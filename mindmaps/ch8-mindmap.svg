@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140.0" height="680.0" viewBox="0 0 1140.0 680.0">
+<defs><style><![CDATA[
+  text { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+]]></style></defs>
+<rect x="0" y="0" width="1140.0" height="680.0" fill="#F8F6F1" />
+<line x1="30" y1="62" x2="1110.0" y2="62" stroke="#161614" stroke-width="1.2" />
+<line x1="30" y1="65.5" x2="1110.0" y2="65.5" stroke="#A79F8F" stroke-width="0.5" />
+<text x="30" y="31" font-size="17" font-weight="700" fill="#161614">第 8 章 功率放大电路 知识思维导图</text>
+<text x="30" y="50" font-size="9.5" fill="#66635B">依据：夏益民教材 Ch8（P246–P264）、期末卷填空/选择、试题汇总功放计算大题</text>
+<rect x="780" y="23" width="102" height="21" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.8" />
+<text x="831" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1E4DB7">PPT 优先高频</text>
+<rect x="892" y="23" width="104" height="21" fill="#F9EAE7" stroke="#A83324" stroke-width="0.8" />
+<text x="944" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#A83324">公式 / 真题大题</text>
+<rect x="1006" y="23" width="104" height="21" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<text x="1058" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#373632">教材核心定义</text>
+<path d="M 192.0 278.2 C 214.0 278.2, 214.0 138.2, 236.0 138.2" fill="none" stroke="#1E4DB7" stroke-width="1.5" />
+<path d="M 434.0 138.2 C 456.0 138.2, 456.0 105.5, 478.0 105.5" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 434.0 138.2 C 456.0 138.2, 456.0 163.2, 478.0 163.2" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 192.0 278.2 C 214.0 278.2, 214.0 303.2, 236.0 303.2" fill="none" stroke="#2B6B46" stroke-width="1.5" />
+<path d="M 434.0 303.2 C 456.0 303.2, 456.0 237.8, 478.0 237.8" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 434.0 303.2 C 456.0 303.2, 456.0 303.2, 478.0 303.2" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 434.0 303.2 C 456.0 303.2, 456.0 368.8, 478.0 368.8" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 192.0 278.2 C 214.0 278.2, 214.0 443.2, 236.0 443.2" fill="none" stroke="#8B5A12" stroke-width="1.5" />
+<path d="M 434.0 443.2 C 456.0 443.2, 456.0 443.2, 478.0 443.2" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<rect x="30.0" y="234.2" width="162.0" height="88.0" fill="#161614" stroke="#161614" stroke-width="1.2" />
+<text x="111.0" y="265.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">第8章</text>
+<text x="111.0" y="284.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">功率放大电路</text>
+<text x="111.0" y="305.2" text-anchor="middle" font-size="8.6" fill="#D4CFC4">效率 · OCL/OTL · 交越失真 · 选管</text>
+<rect x="236.0" y="115.2" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="115.2" x2="434.0" y2="115.2" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="246.0" y="135.2" font-size="10.4" font-weight="700" fill="#161614">8.1 功放特点与甲/乙/甲乙类分类</text>
+<text x="246.0" y="151.2" font-size="8.0" fill="#1E4DB7">大信号分析 · 效率与安全</text>
+<rect x="478.0" y="84.0" width="632.0" height="43.0" fill="#F8F6F1" stroke="#CFC8BA" stroke-width="0.75" />
+<line x1="478.0" y1="84.0" x2="478.0" y2="127.0" stroke="#1E4DB7" stroke-width="2.0" />
+<text x="488.0" y="101.0" font-size="9.0" fill="#161614">功放核心矛盾：既要高输出功率 Pom、高效率 η = Po/Pv，又要</text>
+<text x="488.0" y="116.5" font-size="9.0" fill="#161614">失真小且管子在安全工作区（ICM、U(BR)CEO、PCM）内</text>
+<rect x="1025.0" y="96.5" width="78.0" height="18.0" fill="#EFECE4" />
+<text x="1064.0" y="108.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#66635B">Ch8 P246</text>
+<rect x="478.0" y="134.0" width="632.0" height="58.5" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="478.0" y1="134.0" x2="478.0" y2="192.5" stroke="#1E4DB7" stroke-width="2.0" />
+<text x="488.0" y="150.9" font-size="9.0" fill="#161614">按导通角分：甲类（360°，静态功耗大，理想效率≤50%）；乙类</text>
+<text x="488.0" y="166.4" font-size="9.0" fill="#161614">（180°，ICQ=0，PDC=0，理想效率 78.5%，有交越失真）；甲乙</text>
+<text x="488.0" y="181.9" font-size="9.0" fill="#161614">类（略&gt;180°，消交越失真）</text>
+<rect x="1025.0" y="154.2" width="78.0" height="18.0" fill="#1E4DB7" />
+<text x="1064.0" y="166.4" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">期末填6/选8</text>
+<rect x="236.0" y="280.2" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="280.2" x2="434.0" y2="280.2" stroke="#2B6B46" stroke-width="2.2" />
+<text x="246.0" y="300.2" font-size="10.4" font-weight="700" fill="#161614">8.2 互补对称 OCL / OTL 功放</text>
+<text x="246.0" y="316.2" font-size="8.0" fill="#2B6B46">双电源 OCL 核心公式必背</text>
+<rect x="478.0" y="208.5" width="632.0" height="58.5" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="208.5" x2="478.0" y2="267.0" stroke="#2B6B46" stroke-width="2.0" />
+<text x="488.0" y="225.4" font-size="9.0" fill="#161614">OCL（双电源 ±VCC，省输出大电容）：最大不失真输出功率 Pom </text>
+<text x="488.0" y="240.9" font-size="9.0" fill="#161614">= (VCC - UCES)² / (2RL) ≈ VCC² / (2RL)；此时效率 ηma</text>
+<text x="488.0" y="256.4" font-size="9.0" fill="#161614">x = (π/4)·(VCC-UCES)/VCC ≤ 78.5%</text>
+<rect x="1025.0" y="228.8" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="240.9" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">试题计算四</text>
+<rect x="478.0" y="274.0" width="632.0" height="58.5" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="274.0" x2="478.0" y2="332.5" stroke="#2B6B46" stroke-width="2.0" />
+<text x="488.0" y="290.9" font-size="9.0" fill="#161614">单管最大管耗（最危险工作点不是满功率！）：当 Uom ≈ 0.64VC</text>
+<text x="488.0" y="306.4" font-size="9.0" fill="#161614">C 时单管管耗最大，PT1max ≈ 0.2·Pom ≈ 0.1·VCC²/RL，选</text>
+<text x="488.0" y="321.9" font-size="9.0" fill="#161614">管须满足 PCM &gt; PT1max</text>
+<rect x="1025.0" y="294.2" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="306.4" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">Ch8 · 必考</text>
+<rect x="478.0" y="339.5" width="632.0" height="58.5" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="339.5" x2="478.0" y2="398.0" stroke="#2B6B46" stroke-width="2.0" />
+<text x="488.0" y="356.4" font-size="9.0" fill="#161614">选管耐压与电流：单管最大反压 UCEmax = 2VCC（U(BR)CEO &gt; 2V</text>
+<text x="488.0" y="371.9" font-size="9.0" fill="#161614">CC）；峰值集电极电流 ICmax = VCC/RL（ICM &gt; VCC/RL）；OTL </text>
+<text x="488.0" y="387.4" font-size="9.0" fill="#161614">单电源则将公式中 VCC 换为 VCC/2</text>
+<rect x="1025.0" y="359.8" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="371.9" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">Ch8 P252</text>
+<rect x="236.0" y="420.2" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="420.2" x2="434.0" y2="420.2" stroke="#8B5A12" stroke-width="2.2" />
+<text x="246.0" y="440.2" font-size="10.4" font-weight="700" fill="#161614">8.2.3 消除交越失真电路</text>
+<text x="246.0" y="456.2" font-size="8.0" fill="#8B5A12">甲乙类静态微导通偏置</text>
+<rect x="478.0" y="414.0" width="632.0" height="58.5" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="478.0" y1="414.0" x2="478.0" y2="472.5" stroke="#8B5A12" stroke-width="2.0" />
+<text x="488.0" y="430.9" font-size="9.0" fill="#161614">成因与对策：BJT 存在死区电压 Uon 导致过零附近两管均截止产生</text>
+<text x="488.0" y="446.4" font-size="9.0" fill="#161614">交越失真；在两管基极间串入 2 只二极管或 UBE 倍增电路提供微</text>
+<text x="488.0" y="461.9" font-size="9.0" fill="#161614">导通偏压</text>
+<rect x="1025.0" y="434.2" width="78.0" height="18.0" fill="#1E4DB7" />
+<text x="1064.0" y="446.4" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">Ch8 P254</text>
+</svg>

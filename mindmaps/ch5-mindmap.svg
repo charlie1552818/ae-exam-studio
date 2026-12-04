@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140.0" height="680.0" viewBox="0 0 1140.0 680.0">
+<defs><style><![CDATA[
+  text { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+]]></style></defs>
+<rect x="0" y="0" width="1140.0" height="680.0" fill="#F8F6F1" />
+<line x1="30" y1="62" x2="1110.0" y2="62" stroke="#161614" stroke-width="1.2" />
+<line x1="30" y1="65.5" x2="1110.0" y2="65.5" stroke="#A79F8F" stroke-width="0.5" />
+<text x="30" y="31" font-size="17" font-weight="700" fill="#161614">第 5 章 负反馈放大电路 知识思维导图</text>
+<text x="30" y="50" font-size="9.5" fill="#66635B">依据：雨课堂 L13–L14（45页）、实验4（5页）、补充课件 02/03/04（63页）、教材 Ch5（P148–P183）</text>
+<rect x="780" y="23" width="102" height="21" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.8" />
+<text x="831" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1E4DB7">PPT 优先高频</text>
+<rect x="892" y="23" width="104" height="21" fill="#F9EAE7" stroke="#A83324" stroke-width="0.8" />
+<text x="944" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#A83324">公式 / 真题大题</text>
+<rect x="1006" y="23" width="104" height="21" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<text x="1058" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#373632">教材核心定义</text>
+<path d="M 192.0 340.5 C 214.0 340.5, 214.0 171.0, 236.0 171.0" fill="none" stroke="#1E4DB7" stroke-width="1.5" />
+<path d="M 434.0 171.0 C 456.0 171.0, 456.0 113.2, 478.0 113.2" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 434.0 171.0 C 456.0 171.0, 456.0 171.0, 478.0 171.0" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 434.0 171.0 C 456.0 171.0, 456.0 228.8, 478.0 228.8" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 192.0 340.5 C 214.0 340.5, 214.0 336.0, 236.0 336.0" fill="none" stroke="#2B6B46" stroke-width="1.5" />
+<path d="M 434.0 336.0 C 456.0 336.0, 456.0 303.2, 478.0 303.2" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 434.0 336.0 C 456.0 336.0, 456.0 368.8, 478.0 368.8" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 192.0 340.5 C 214.0 340.5, 214.0 468.2, 236.0 468.2" fill="none" stroke="#8B5A12" stroke-width="1.5" />
+<path d="M 434.0 468.2 C 456.0 468.2, 456.0 443.2, 478.0 443.2" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<path d="M 434.0 468.2 C 456.0 468.2, 456.0 501.0, 478.0 501.0" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<path d="M 192.0 340.5 C 214.0 340.5, 214.0 567.8, 236.0 567.8" fill="none" stroke="#A83324" stroke-width="1.5" />
+<path d="M 434.0 567.8 C 456.0 567.8, 456.0 567.8, 478.0 567.8" fill="none" stroke="#A83324" stroke-width="0.95" />
+<rect x="30.0" y="296.5" width="162.0" height="88.0" fill="#161614" stroke="#161614" stroke-width="1.2" />
+<text x="111.0" y="327.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">第5章</text>
+<text x="111.0" y="346.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">负反馈放大电路</text>
+<text x="111.0" y="367.5" text-anchor="middle" font-size="8.6" fill="#D4CFC4">组态判别 · 深度估算 · 性能改善</text>
+<rect x="236.0" y="148.0" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="148.0" x2="434.0" y2="148.0" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="246.0" y="168.0" font-size="10.4" font-weight="700" fill="#161614">5.1–5.2 反馈分类与四步判别法</text>
+<text x="246.0" y="184.0" font-size="8.0" fill="#1E4DB7">L13 + 04_Ch5 · 场场必考</text>
+<rect x="478.0" y="84.0" width="632.0" height="58.5" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="478.0" y1="84.0" x2="478.0" y2="142.5" stroke="#1E4DB7" stroke-width="2.0" />
+<text x="488.0" y="101.0" font-size="9.0" fill="#161614">①直/交流反馈：看反馈支路处于直流通路（稳Q点）还是交流通路</text>
+<text x="488.0" y="116.5" font-size="9.0" fill="#161614">（改动态）；②正/负反馈：瞬时极性法（⊕/⊖逐级追踪，削弱净</text>
+<text x="488.0" y="131.9" font-size="9.0" fill="#161614">输入为负）</text>
+<rect x="1025.0" y="104.2" width="78.0" height="18.0" fill="#1E4DB7" />
+<text x="1064.0" y="116.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L13 · 必考</text>
+<rect x="478.0" y="149.5" width="632.0" height="43.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="478.0" y1="149.5" x2="478.0" y2="192.5" stroke="#1E4DB7" stroke-width="2.0" />
+<text x="488.0" y="166.4" font-size="9.0" fill="#161614">③电压/电流反馈：令输出端交流短路（uo=0），若反馈量消失则为</text>
+<text x="488.0" y="181.9" font-size="9.0" fill="#161614">电压反馈（稳定 uo），依然存在则为电流反馈（稳定 io）</text>
+<rect x="1025.0" y="162.0" width="78.0" height="18.0" fill="#1E4DB7" />
+<text x="1064.0" y="174.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L13 · 04PPT</text>
+<rect x="478.0" y="199.5" width="632.0" height="58.5" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="478.0" y1="199.5" x2="478.0" y2="258.0" stroke="#1E4DB7" stroke-width="2.0" />
+<text x="488.0" y="216.4" font-size="9.0" fill="#161614">④串联/并联反馈：看反馈信号与输入信号加在同一输入端（并联，</text>
+<text x="488.0" y="231.9" font-size="9.0" fill="#161614">电流求和，宜配高内阻源）还是不同端（串联，电压求和，宜配低内</text>
+<text x="488.0" y="247.4" font-size="9.0" fill="#161614">阻源）</text>
+<rect x="1025.0" y="219.8" width="78.0" height="18.0" fill="#1E4DB7" />
+<text x="1064.0" y="231.9" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L13 · 实验4</text>
+<rect x="236.0" y="313.0" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="313.0" x2="434.0" y2="313.0" stroke="#2B6B46" stroke-width="2.2" />
+<text x="246.0" y="333.0" font-size="10.4" font-weight="700" fill="#161614">5.3 深度负反馈放大倍数估算</text>
+<text x="246.0" y="349.0" font-size="8.0" fill="#2B6B46">L14 + 02_L14 · 12分计算压轴</text>
+<rect x="478.0" y="274.0" width="632.0" height="58.5" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="274.0" x2="478.0" y2="332.5" stroke="#2B6B46" stroke-width="2.0" />
+<text x="488.0" y="290.9" font-size="9.0" fill="#161614">一般表达式 Af = A / (1 + AF)；深度负反馈条件 |1 + AF| ≫ </text>
+<text x="488.0" y="306.4" font-size="9.0" fill="#161614">1 时，净输入 Xid ≈ 0（串联虚短 ui≈uf，并联虚断 ii≈if）</text>
+<text x="488.0" y="321.9" font-size="9.0" fill="#161614">，故 Af ≈ 1 / F</text>
+<rect x="1025.0" y="294.2" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="306.4" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L14 · 核心</text>
+<rect x="478.0" y="339.5" width="632.0" height="58.5" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="339.5" x2="478.0" y2="398.0" stroke="#2B6B46" stroke-width="2.0" />
+<text x="488.0" y="356.4" font-size="9.0" fill="#161614">四组态公式：电压串联 Auf=1/Fuu；电压并联 Ruf=1/Fiu→Auf≈-</text>
+<text x="488.0" y="371.9" font-size="9.0" fill="#161614">Rf/R1；电流串联 Guf=1/Fui→Auf=Guf·RL；电流并联 Aif=1/Fi</text>
+<text x="488.0" y="387.4" font-size="9.0" fill="#161614">i</text>
+<rect x="1025.0" y="359.8" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="371.9" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L14 · 期末五</text>
+<rect x="236.0" y="445.2" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="445.2" x2="434.0" y2="445.2" stroke="#8B5A12" stroke-width="2.2" />
+<text x="246.0" y="465.2" font-size="10.4" font-weight="700" fill="#161614">5.4 交流负反馈对性能的影响</text>
+<text x="246.0" y="481.2" font-size="8.0" fill="#8B5A12">03_Sec5.3 · 选择填空高频</text>
+<rect x="478.0" y="414.0" width="632.0" height="58.5" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="414.0" x2="478.0" y2="472.5" stroke="#8B5A12" stroke-width="2.0" />
+<text x="488.0" y="430.9" font-size="9.0" fill="#161614">稳定增益（相对变化缩至 1/(1+AF)）、展宽通频带（fHf=(1+AF)f</text>
+<text x="488.0" y="446.4" font-size="9.0" fill="#161614">H，fLf=fL/(1+AF)）、减小环内非线性失真与环内噪声（环外源噪</text>
+<text x="488.0" y="461.9" font-size="9.0" fill="#161614">声无效！）</text>
+<rect x="1025.0" y="434.2" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="446.4" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">03PPT · 必考</text>
+<rect x="478.0" y="479.5" width="632.0" height="43.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="479.5" x2="478.0" y2="522.5" stroke="#8B5A12" stroke-width="2.0" />
+<text x="488.0" y="496.4" font-size="9.0" fill="#161614">改变输入/输出电阻口诀：「串大并小（Ri：串联×(1+AF)，并联÷</text>
+<text x="488.0" y="511.9" font-size="9.0" fill="#161614">(1+AF)）；压小流大（Ro：电压÷(1+AF)，电流×(1+AF)）」</text>
+<rect x="1025.0" y="492.0" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="504.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">03PPT · 速记</text>
+<rect x="236.0" y="544.8" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="544.8" x2="434.0" y2="544.8" stroke="#A83324" stroke-width="2.2" />
+<text x="246.0" y="564.8" font-size="10.4" font-weight="700" fill="#161614">5.5 自激振荡与消振补偿</text>
+<text x="246.0" y="580.8" font-size="8.0" fill="#A83324">Ch5 P174 · 稳定性条件</text>
+<rect x="478.0" y="538.5" width="632.0" height="58.5" fill="#F8F6F1" stroke="#CFC8BA" stroke-width="0.75" />
+<line x1="478.0" y1="538.5" x2="478.0" y2="597.0" stroke="#A83324" stroke-width="2.0" />
+<text x="488.0" y="555.5" font-size="9.0" fill="#161614">自激条件：AF = -1（|AF|=1 且附加相移 φA+φF=±180°）；环</text>
+<text x="488.0" y="571.0" font-size="9.0" fill="#161614">路增益越大、级数越多越易自激；消振常用简单滞后补偿/密勒补偿</text>
+<text x="488.0" y="586.5" font-size="9.0" fill="#161614">拉低主极点</text>
+<rect x="1025.0" y="558.8" width="78.0" height="18.0" fill="#EFECE4" />
+<text x="1064.0" y="571.0" text-anchor="middle" font-size="7.6" font-weight="700" fill="#66635B">Ch5 P175</text>
+</svg>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140.0" height="680.0" viewBox="0 0 1140.0 680.0">
+<defs><style><![CDATA[
+  text { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+]]></style></defs>
+<rect x="0" y="0" width="1140.0" height="680.0" fill="#F8F6F1" />
+<line x1="30" y1="62" x2="1110.0" y2="62" stroke="#161614" stroke-width="1.2" />
+<line x1="30" y1="65.5" x2="1110.0" y2="65.5" stroke="#A79F8F" stroke-width="0.5" />
+<text x="30" y="31" font-size="17" font-weight="700" fill="#161614">《模拟电子技术》第 1–9 章全书知识框架全景导图</text>
+<text x="30" y="50" font-size="9.5" fill="#66635B">依据：广工《模拟电子技术》（夏益民/杨健）教材全文 + 2026秋雨课堂 14 次课堂课件 + 4 个实验课件 + 历年真题</text>
+<rect x="780" y="23" width="102" height="21" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.8" />
+<text x="831" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1E4DB7">PPT 优先高频</text>
+<rect x="892" y="23" width="104" height="21" fill="#F9EAE7" stroke="#A83324" stroke-width="0.8" />
+<text x="944" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#A83324">公式 / 真题大题</text>
+<rect x="1006" y="23" width="104" height="21" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<text x="1058" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#373632">教材核心定义</text>
+<path d="M 192.0 369.0 C 214.0 369.0, 214.0 155.5, 236.0 155.5" fill="none" stroke="#1E4DB7" stroke-width="1.5" />
+<path d="M 434.0 155.5 C 456.0 155.5, 456.0 105.5, 478.0 105.5" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 434.0 155.5 C 456.0 155.5, 456.0 155.5, 478.0 155.5" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 434.0 155.5 C 456.0 155.5, 456.0 205.5, 478.0 205.5" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 192.0 369.0 C 214.0 369.0, 214.0 314.5, 236.0 314.5" fill="none" stroke="#2B6B46" stroke-width="1.5" />
+<path d="M 434.0 314.5 C 456.0 314.5, 456.0 264.5, 478.0 264.5" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 434.0 314.5 C 456.0 314.5, 456.0 314.5, 478.0 314.5" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 434.0 314.5 C 456.0 314.5, 456.0 364.5, 478.0 364.5" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 192.0 369.0 C 214.0 369.0, 214.0 448.5, 236.0 448.5" fill="none" stroke="#8B5A12" stroke-width="1.5" />
+<path d="M 434.0 448.5 C 456.0 448.5, 456.0 423.5, 478.0 423.5" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<path d="M 434.0 448.5 C 456.0 448.5, 456.0 473.5, 478.0 473.5" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<path d="M 192.0 369.0 C 214.0 369.0, 214.0 582.5, 236.0 582.5" fill="none" stroke="#A83324" stroke-width="1.5" />
+<path d="M 434.0 582.5 C 456.0 582.5, 456.0 532.5, 478.0 532.5" fill="none" stroke="#A83324" stroke-width="0.95" />
+<path d="M 434.0 582.5 C 456.0 582.5, 456.0 582.5, 478.0 582.5" fill="none" stroke="#A83324" stroke-width="0.95" />
+<path d="M 434.0 582.5 C 456.0 582.5, 456.0 632.5, 478.0 632.5" fill="none" stroke="#A83324" stroke-width="0.95" />
+<rect x="30.0" y="325.0" width="162.0" height="88.0" fill="#161614" stroke="#161614" stroke-width="1.2" />
+<text x="111.0" y="356.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">模拟电子技术</text>
+<text x="111.0" y="375.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">全书总纲</text>
+<text x="111.0" y="396.0" text-anchor="middle" font-size="8.6" fill="#D4CFC4">器件 · 放大 · 反馈 · 应用</text>
+<rect x="236.0" y="132.5" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="132.5" x2="434.0" y2="132.5" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="246.0" y="152.5" font-size="10.4" font-weight="700" fill="#161614">一、核心半导体器件（Ch1–Ch3）</text>
+<text x="246.0" y="168.5" font-size="8.0" fill="#1E4DB7">L01–L04, L10 · 物理机理与模型</text>
+<rect x="478.0" y="84.0" width="632.0" height="43.0" fill="#F8F6F1" stroke="#CFC8BA" stroke-width="0.75" />
+<line x1="478.0" y1="84.0" x2="478.0" y2="127.0" stroke="#1E4DB7" stroke-width="2.0" />
+<text x="488.0" y="101.0" font-size="9.0" fill="#161614">第1章 二极管：本征/N型/P型半导体、PN结单向导电性、伏安特性</text>
+<text x="488.0" y="116.5" font-size="9.0" fill="#161614">、等效模型、限幅/整流/稳压管电路</text>
+<rect x="1025.0" y="96.5" width="78.0" height="18.0" fill="#EFECE4" />
+<text x="1064.0" y="108.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#66635B">L01–L03</text>
+<rect x="478.0" y="134.0" width="632.0" height="43.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="478.0" y1="134.0" x2="478.0" y2="177.0" stroke="#1E4DB7" stroke-width="2.0" />
+<text x="488.0" y="150.9" font-size="9.0" fill="#161614">第2章 三极管 BJT：电流控制器件，发射结正偏+集电结反偏进入放</text>
+<text x="488.0" y="166.4" font-size="9.0" fill="#161614">大区，输入/输出特性曲线与三区判别</text>
+<rect x="1025.0" y="146.5" width="78.0" height="18.0" fill="#1E4DB7" />
+<text x="1064.0" y="158.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L04 · 必考</text>
+<rect x="478.0" y="184.0" width="632.0" height="43.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="478.0" y1="184.0" x2="478.0" y2="227.0" stroke="#1E4DB7" stroke-width="2.0" />
+<text x="488.0" y="200.9" font-size="9.0" fill="#161614">第3章 场效应管 FET：电压控制器件（JFET / 增强型&amp;耗尽型 MOS</text>
+<text x="488.0" y="216.4" font-size="9.0" fill="#161614">FET），高输入电阻 Ri 与跨导 gm</text>
+<rect x="1025.0" y="196.5" width="78.0" height="18.0" fill="#1E4DB7" />
+<text x="1064.0" y="208.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L10–L11</text>
+<rect x="236.0" y="291.5" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="291.5" x2="434.0" y2="291.5" stroke="#2B6B46" stroke-width="2.2" />
+<text x="246.0" y="311.5" font-size="10.4" font-weight="700" fill="#161614">二、基本与多级放大（Ch2–Ch4）</text>
+<text x="246.0" y="327.5" font-size="8.0" fill="#2B6B46">L05–L09, L11–L12 · 静态Q点+微变等效</text>
+<rect x="478.0" y="243.0" width="632.0" height="43.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="243.0" x2="478.0" y2="286.0" stroke="#2B6B46" stroke-width="2.0" />
+<text x="488.0" y="259.9" font-size="9.0" fill="#161614">基本共射放大：直流通路求 IBQ/ICQ/UCEQ（防饱和/截止失真）；</text>
+<text x="488.0" y="275.4" font-size="9.0" fill="#161614">交流通路 h 参数模型求 Au、Ri、Ro</text>
+<rect x="1025.0" y="255.5" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="267.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L05–L07</text>
+<rect x="478.0" y="293.0" width="632.0" height="43.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="478.0" y1="293.0" x2="478.0" y2="336.0" stroke="#2B6B46" stroke-width="2.0" />
+<text x="488.0" y="309.9" font-size="9.0" fill="#161614">Q点稳定与三组态对比：分压式偏置+Re（Ce旁路）；共射反相高增</text>
+<text x="488.0" y="325.4" font-size="9.0" fill="#161614">益、共集电压跟随高Ri低Ro、共基宽频带</text>
+<rect x="1025.0" y="305.5" width="78.0" height="18.0" fill="#1E4DB7" />
+<text x="1064.0" y="317.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L08–L09</text>
+<rect x="478.0" y="343.0" width="632.0" height="43.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="343.0" x2="478.0" y2="386.0" stroke="#2B6B46" stroke-width="2.0" />
+<text x="488.0" y="359.9" font-size="9.0" fill="#161614">差分放大电路：抑制零漂与共模干扰，双入双出/双入单出/单入双</text>
+<text x="488.0" y="375.4" font-size="9.0" fill="#161614">出/单入单出四种接法的 Aud、Auc、KCMR</text>
+<rect x="1025.0" y="355.5" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="367.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L12 · 压轴</text>
+<rect x="236.0" y="425.5" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="425.5" x2="434.0" y2="425.5" stroke="#8B5A12" stroke-width="2.2" />
+<text x="246.0" y="445.5" font-size="10.4" font-weight="700" fill="#161614">三、负反馈放大电路（Ch5）</text>
+<text x="246.0" y="461.5" font-size="8.0" fill="#8B5A12">L13–L14 · 瞬时极性法+深度负反馈</text>
+<rect x="478.0" y="402.0" width="632.0" height="43.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="478.0" y1="402.0" x2="478.0" y2="445.0" stroke="#8B5A12" stroke-width="2.0" />
+<text x="488.0" y="418.9" font-size="9.0" fill="#161614">反馈判别四步：直/交流、正/负反馈（瞬时极性法）、电压/电流采</text>
+<text x="488.0" y="434.4" font-size="9.0" fill="#161614">样（输出短路法）、串联/并联比较</text>
+<rect x="1025.0" y="414.5" width="78.0" height="18.0" fill="#1E4DB7" />
+<text x="1064.0" y="426.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L13 · 必考</text>
+<rect x="478.0" y="452.0" width="632.0" height="43.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="452.0" x2="478.0" y2="495.0" stroke="#8B5A12" stroke-width="2.0" />
+<text x="488.0" y="468.9" font-size="9.0" fill="#161614">深度负反馈（1+AF≫1）：虚短/虚断直接估算 Auf ≈ 1/F，四大</text>
+<text x="488.0" y="484.4" font-size="9.0" fill="#161614">组态对稳定增益、展宽频带、改 Ri/Ro 的规律</text>
+<rect x="1025.0" y="464.5" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="476.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L14 · 大题</text>
+<rect x="236.0" y="559.5" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="559.5" x2="434.0" y2="559.5" stroke="#A83324" stroke-width="2.2" />
+<text x="246.0" y="579.5" font-size="10.4" font-weight="700" fill="#161614">四、运放应用与系统电路（Ch6–Ch9）</text>
+<text x="246.0" y="595.5" font-size="8.0" fill="#A83324">Ch6–Ch9 + 01_Sec7.3 · 真题综合大题</text>
+<rect x="478.0" y="511.0" width="632.0" height="43.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="511.0" x2="478.0" y2="554.0" stroke="#A83324" stroke-width="2.0" />
+<text x="488.0" y="528.0" font-size="9.0" fill="#161614">第6章 集成运放应用：反相/同相比例、加减、积分/微分运算电路</text>
+<text x="488.0" y="543.5" font-size="9.0" fill="#161614">；有源滤波；单限/滞回/窗口电压比较器</text>
+<rect x="1025.0" y="523.5" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="535.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">Ch6 · 大题</text>
+<rect x="478.0" y="561.0" width="632.0" height="43.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="561.0" x2="478.0" y2="604.0" stroke="#A83324" stroke-width="2.0" />
+<text x="488.0" y="578.0" font-size="9.0" fill="#161614">第7章 波形发生：正弦波振荡巴克豪森条件（|AF|=1, φA+φF=2n</text>
+<text x="488.0" y="593.5" font-size="9.0" fill="#161614">π），RC桥式/LC三点式；非正弦方波/三角波</text>
+<rect x="1025.0" y="573.5" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="585.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">Ch7 · 01PPT</text>
+<rect x="478.0" y="611.0" width="632.0" height="43.0" fill="#F8F6F1" stroke="#CFC8BA" stroke-width="0.75" />
+<line x1="478.0" y1="611.0" x2="478.0" y2="654.0" stroke="#A83324" stroke-width="2.0" />
+<text x="488.0" y="628.0" font-size="9.0" fill="#161614">第8–9章 功放与电源：乙类/甲乙类 OCL 互补功放（效率78.5%、</text>
+<text x="488.0" y="643.5" font-size="9.0" fill="#161614">交越失真）；桥式整流、电容滤波与三端/串联稳压</text>
+<rect x="1025.0" y="623.5" width="78.0" height="18.0" fill="#EFECE4" />
+<text x="1064.0" y="635.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#66635B">Ch8–Ch9</text>
+</svg>
