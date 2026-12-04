@@ -1381,13 +1381,29 @@ export default function App() {
           >
             <span className="brand__mark" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                <rect x="3" y="3" width="7" height="7" fill="currentColor" />
-                <rect x="14" y="3" width="7" height="7" stroke="currentColor" strokeWidth="2" />
-                <rect x="3" y="14" width="7" height="7" stroke="currentColor" strokeWidth="2" />
                 <path
-                  d="M10 6.5h4M6.5 10v4M17.5 10v7.5H10"
+                  d="M1.8 8.8H5M1.8 15.2H5"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M5 4.2L15.4 12L5 19.8Z"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M7.2 9.6H9.6M8.4 8.4V10.8M7.2 14.4H9.6"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M15.4 12C16.2 12 16.5 7.2 17.6 7.2C18.7 7.2 18.9 16.8 20 16.8C21.1 16.8 21.4 12 22.2 12"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
                 />
               </svg>
             </span>

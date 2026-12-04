@@ -1,12 +1,12 @@
 {
   "name": "模拟电子技术工作台 · 广工模定期末备考",
   "short_name": "模电工作台",
-  "description": "广工《模拟电子技术》（夏益民/杨健）期末复习：10 张纯矢量思维导图、27 张考纲精读卡、22 道真题精讲、25 份雨课堂与补充 PPT、10 套在线循环刷题与 50 份原始资料。",
+  "description": "广工《模拟电子技术》（夏益民/杨健）期末复习：10 张纯矢量思维导图、27 张考纲精读卡、22 道真题精讲、25 份雨课堂与补充 PPT、143 张国标矢量电路图、19 套 356 题在线刷题与 50 份原始资料。",
   "start_url": "/ae-exam-studio/",
   "scope": "/ae-exam-studio/",
   "display": "standalone",
   "background_color": "#ECE4D2",
-  "theme_color": "#1B1A17",
+  "theme_color": "#16356B",
   "lang": "zh-CN",
   "icons": [
     {
