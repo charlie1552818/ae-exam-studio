@@ -3445,16 +3445,16 @@
   color: var(--color-text-2);
 }
 .rich-exam__figure {
-  margin: var(--space-2) 0;
-  padding: var(--space-4);
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
   border-radius: 0;
   border: 1px solid var(--color-border);
   /* Always light canvas so crisp vector SVG diagrams remain high-contrast in dark mode */
-  background: #F8F6F1;
+  background: #FAF8F3;
   text-align: center;
 }
 .rich-exam__img {
-  max-width: min(100%, 520px);
+  max-width: min(100%, 720px);
   width: auto;
   height: auto;
   display: inline-block;
@@ -3463,6 +3463,103 @@
   margin-top: var(--space-2);
   font-size: var(--text-12);
   color: #4A4740;
+  font-weight: 500;
+}
+
+/* Standard Schemdraw / Matplotlib Circuit Specimen Card */
+.circuit-card {
+  margin: var(--space-3) 0;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.circuit-card--compact {
+  margin: var(--space-2) 0;
+}
+.circuit-card__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  font-size: var(--text-12);
+}
+.circuit-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 11px;
+}
+.circuit-card__title {
+  font-weight: 600;
+  color: var(--color-text);
+  margin-right: auto;
+}
+.circuit-card__stage {
+  padding: var(--space-3) var(--space-4);
+  background: #FAF8F3;
+  text-align: center;
+}
+.circuit-card--compact .circuit-card__stage {
+  padding: var(--space-2) var(--space-3);
+}
+.circuit-card__img {
+  max-width: min(100%, 720px);
+  max-height: 460px;
+  width: auto;
+  height: auto;
+  display: inline-block;
+}
+.circuit-card--compact .circuit-card__img {
+  max-height: 280px;
+}
+.circuit-card__netlist {
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  color: var(--color-text-2);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+}
+.circuit-card__spec-list {
+  margin: 0;
+  padding: 10px 16px 12px 26px;
+  background: var(--color-surface);
+  color: var(--color-text-2);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: left;
+}
+.circuit-card__spec-item + .circuit-card__spec-item {
+  margin-top: 3px;
+}
+.circuit-card__spec-more {
+  list-style: none;
+  margin-top: 6px;
+  color: var(--color-text-3);
+  font-size: 12px;
+}
+.circuit-compete-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.circuit-compete-schematic {
+  padding: var(--space-2) var(--space-3);
+  background: #FAF8F3;
+  border: 1px solid var(--color-border);
+  text-align: center;
 }
 
 .inline-code {

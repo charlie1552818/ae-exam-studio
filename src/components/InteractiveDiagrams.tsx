@@ -99,23 +99,33 @@ export function DiodeLimiterDiagram() {
           </svg>
         </>
       ) : (
-        <svg viewBox="0 0 640 200" className="diagram-svg" role="img" aria-label="双管优先导通判定">
-          <rect x="0" y="0" width="640" height="200" fill="#F8F6F1" />
-          <rect x="32" y="24" width="264" height="152" fill="#EFECE4" stroke="#CFC8BA" strokeWidth="1.2" />
-          <text x="48" y="48" fontSize="12.5" fontWeight="700" fill="#161614">A卷一（b）双管竞争三步法</text>
-          <text x="48" y="74" fontSize="11.2" fill="#373632">1. 先假设 D1、D2 全断开：</text>
-          <text x="58" y="92" fontSize="11" fill="#1E4DB7">公共阳极开路电位 = +6 V</text>
-          <text x="48" y="116" fontSize="11.2" fill="#373632">2. 比较开路正向压差：</text>
-          <text x="58" y="134" fontSize="11" fill="#66635B">U_D1 = 6 - 0 = 6 V；U_D2 = 6 - (-3) = 9 V</text>
-          <text x="48" y="158" fontSize="11.5" fontWeight="700" fill="#A83324">3. U_D2 最大 → D2 优先导通钳位！</text>
+        <div className="circuit-compete-wrap">
+          <div className="circuit-compete-schematic">
+            <img
+              src={`${import.meta.env.BASE_URL}circuits/fig_diode_compete.svg`}
+              alt="双二极管优先导通原理电路图"
+              className="rich-exam__img"
+              loading="lazy"
+            />
+          </div>
+          <svg viewBox="0 0 640 184" className="diagram-svg" role="img" aria-label="双管优先导通判定步骤">
+            <rect x="0" y="0" width="640" height="184" fill="#F8F6F1" />
+            <rect x="24" y="16" width="280" height="152" fill="#EFECE4" stroke="#CFC8BA" strokeWidth="1.2" />
+            <text x="40" y="40" fontSize="12.5" fontWeight="700" fill="#161614">A卷一（b）双管竞争三步法</text>
+            <text x="40" y="66" fontSize="11.2" fill="#373632">1. 先假设 D1、D2 全断开：</text>
+            <text x="50" y="84" fontSize="11" fill="#1E4DB7">公共阳极开路电位 = +6 V</text>
+            <text x="40" y="108" fontSize="11.2" fill="#373632">2. 比较开路正向压差：</text>
+            <text x="50" y="126" fontSize="11" fill="#66635B">U_D1 = 6 - 0 = 6 V；U_D2 = 6 - (-3) = 9 V</text>
+            <text x="40" y="150" fontSize="11.5" fontWeight="700" fill="#A83324">3. U_D2 最大 → D2 优先导通钳位！</text>
 
-          <rect x="320" y="24" width="288" height="152" fill="#E8F3EC" stroke="#2B6B46" strokeWidth="1.4" />
-          <text x="336" y="50" fontSize="12.5" fontWeight="700" fill="#2B6B46">最终稳态验证（恒压降 0.7V）</text>
-          <text x="336" y="78" fontSize="12" fontWeight="700" fill="#161614">✓ D2 导通 → Vo1 = -3 + 0.7 = -2.3 V</text>
-          <text x="336" y="106" fontSize="11.5" fill="#A83324" fontWeight="600">✗ 回代验 D1：U_D1 = -2.3 - 0 = -2.3 V &lt; 0</text>
-          <text x="336" y="126" fontSize="11.2" fill="#373632">故 D1 反偏可靠截止（不可同时导通！）</text>
-          <text x="336" y="156" fontSize="10.8" fill="#66635B">口诀：先断开 → 比正偏压差 → 钳位复验</text>
-        </svg>
+            <rect x="320" y="16" width="296" height="152" fill="#E8F3EC" stroke="#2B6B46" strokeWidth="1.4" />
+            <text x="336" y="42" fontSize="12.5" fontWeight="700" fill="#2B6B46">最终稳态验证（恒压降 0.7V）</text>
+            <text x="336" y="70" fontSize="12" fontWeight="700" fill="#161614">✓ D2 导通 → Vo1 = -3 + 0.7 = -2.3 V</text>
+            <text x="336" y="98" fontSize="11.5" fill="#A83324" fontWeight="600">✗ 回代验 D1：U_D1 = -2.3 - 0 = -2.3 V &lt; 0</text>
+            <text x="336" y="118" fontSize="11.2" fill="#373632">故 D1 反偏可靠截止（不可同时导通！）</text>
+            <text x="336" y="148" fontSize="10.8" fill="#66635B">口诀：先断开 → 比正偏压差 → 钳位复验</text>
+          </svg>
+        </div>
       )}
     </figure>
   );

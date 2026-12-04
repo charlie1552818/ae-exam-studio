@@ -320,7 +320,7 @@ export function PaperCombobox({
       </button>
 
       {open && (
-        <div className="combobox__panel" role="listbox" aria-label="全部 10 套刷题套卷">
+        <div className="combobox__panel" role="listbox" aria-label={`全部 ${papers.length} 套刷题套卷`}>
           <div className="combobox__search">
             <Search size={14} aria-hidden="true" />
             <input

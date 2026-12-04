@@ -1,0 +1,1377 @@
+[
+  {
+    "svg": "circuits/ex_1_4_a.svg",
+    "caption": "题 1-4 图(a)",
+    "matchKeys": [
+      "题 1-4 图(a)",
+      "题1-4图(a)",
+      "题 1-4 图（a）",
+      "题1-4图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_4_b.svg",
+    "caption": "题 1-4 图(b)",
+    "matchKeys": [
+      "题 1-4 图(b)",
+      "题1-4图(b)",
+      "题 1-4 图（b）",
+      "题1-4图（b）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_5_a.svg",
+    "caption": "题 1-5 图(a)",
+    "matchKeys": [
+      "题 1-5 图(a)",
+      "题1-5图(a)",
+      "题 1-5 图（a）",
+      "题1-5图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_5_b.svg",
+    "caption": "题 1-5 图(b)",
+    "matchKeys": [
+      "题 1-5 图(b)",
+      "题1-5图(b)",
+      "题 1-5 图（b）",
+      "题1-5图（b）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_5_c.svg",
+    "caption": "题 1-5 图(c)",
+    "matchKeys": [
+      "题 1-5 图(c)",
+      "题1-5图(c)",
+      "题 1-5 图（c）",
+      "题1-5图（c）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_5_d.svg",
+    "caption": "题 1-5 图(d)",
+    "matchKeys": [
+      "题 1-5 图(d)",
+      "题1-5图(d)",
+      "题 1-5 图（d）",
+      "题1-5图（d）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_5_e.svg",
+    "caption": "题 1-5 图(e)",
+    "matchKeys": [
+      "题 1-5 图(e)",
+      "题1-5图(e)",
+      "题 1-5 图（e）",
+      "题1-5图（e）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_5_f.svg",
+    "caption": "题 1-5 图(f)",
+    "matchKeys": [
+      "题 1-5 图(f)",
+      "题1-5图(f)",
+      "题 1-5 图（f）",
+      "题1-5图（f）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_7_a.svg",
+    "caption": "题 1-7 图(a)",
+    "matchKeys": [
+      "题 1-7 图(a)",
+      "题1-7图(a)",
+      "题 1-7 图（a）",
+      "题1-7图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_7_b.svg",
+    "caption": "题 1-7 图(b)",
+    "matchKeys": [
+      "题 1-7 图(b)",
+      "题1-7图(b)",
+      "题 1-7 图（b）",
+      "题1-7图（b）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_7_c.svg",
+    "caption": "题 1-7 图(c)",
+    "matchKeys": [
+      "题 1-7 图(c)",
+      "题1-7图(c)",
+      "题 1-7 图（c）",
+      "题1-7图（c）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_7_d.svg",
+    "caption": "题 1-7 图(d)",
+    "matchKeys": [
+      "题 1-7 图(d)",
+      "题1-7图(d)",
+      "题 1-7 图（d）",
+      "题1-7图（d）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_8.svg",
+    "caption": "题 1-8 图",
+    "matchKeys": [
+      "题 1-8 图",
+      "题1-8图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_9.svg",
+    "caption": "题 1-9 图",
+    "matchKeys": [
+      "题 1-9 图",
+      "题1-9图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_10.svg",
+    "caption": "题 1-10 图",
+    "matchKeys": [
+      "题 1-10 图",
+      "题1-10图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_11.svg",
+    "caption": "题 1-11 图",
+    "matchKeys": [
+      "题 1-11 图",
+      "题1-11图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_12.svg",
+    "caption": "题 1-12 图",
+    "matchKeys": [
+      "题 1-12 图",
+      "题1-12图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_1_13.svg",
+    "caption": "题 1-13 图",
+    "matchKeys": [
+      "题 1-13 图",
+      "题1-13图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_2_3.svg",
+    "caption": "题 2-3 图",
+    "matchKeys": [
+      "题2-3图",
+      "题 2-3 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_2_4.svg",
+    "caption": "题 2-4 图",
+    "matchKeys": [
+      "题2-4图",
+      "题 2-4 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_2_5.svg",
+    "caption": "题 2-5 图",
+    "matchKeys": [
+      "题2-5图",
+      "题 2-5 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_2_6.svg",
+    "caption": "题 2-6 图",
+    "matchKeys": [
+      "题2-6图",
+      "题 2-6 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_2_7.svg",
+    "caption": "题 2-7 图",
+    "matchKeys": [
+      "题2-7图",
+      "题 2-7 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_2_8.svg",
+    "caption": "题 2-8 图",
+    "matchKeys": [
+      "题2-8图",
+      "题 2-8 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_2_9_a.svg",
+    "caption": "题 2-9 图(a)",
+    "matchKeys": [
+      "题2-9图(a)",
+      "题 2-9 图(a)",
+      "题2-9图（a）",
+      "题 2-9 图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_2_9_b.svg",
+    "caption": "题 2-9 图(b)",
+    "matchKeys": [
+      "题2-9图(b)",
+      "题 2-9 图(b)",
+      "题2-9图（b）",
+      "题 2-9 图（b）"
+    ],
+    "kind": "figure"
+  },
+  {
+    "svg": "circuits/ex_2_10.svg",
+    "caption": "题 2-10 图",
+    "matchKeys": [
+      "题2-10图",
+      "题 2-10 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_2_11.svg",
+    "caption": "题 2-11 图",
+    "matchKeys": [
+      "题2-11图",
+      "题 2-11 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_2_12.svg",
+    "caption": "题 2-12 图",
+    "matchKeys": [
+      "题2-12图",
+      "题 2-12 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_2_13.svg",
+    "caption": "题 2-13 图",
+    "matchKeys": [
+      "题2-13图",
+      "题 2-13 图"
+    ],
+    "kind": "figure"
+  },
+  {
+    "svg": "circuits/ex_2_14.svg",
+    "caption": "题 2-14 图",
+    "matchKeys": [
+      "题2-14图",
+      "题 2-14 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_2_15.svg",
+    "caption": "题 2-15 图",
+    "matchKeys": [
+      "题2-15图",
+      "题 2-15 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_2_16.svg",
+    "caption": "题 2-16 图",
+    "matchKeys": [
+      "题2-16图",
+      "题 2-16 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_3_4_a.svg",
+    "caption": "题 3-4 图(a)",
+    "matchKeys": [
+      "题3-4图(a)",
+      "题 3-4 图(a)",
+      "题3-4图（a）",
+      "题 3-4 图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_3_4_b.svg",
+    "caption": "题 3-4 图(b)",
+    "matchKeys": [
+      "题3-4图(b)",
+      "题 3-4 图(b)",
+      "题3-4图（b）",
+      "题 3-4 图（b）"
+    ],
+    "kind": "figure"
+  },
+  {
+    "svg": "circuits/ex_3_5.svg",
+    "caption": "题 3-5 图",
+    "matchKeys": [
+      "题3-5图",
+      "题 3-5 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_3_6_ab.svg",
+    "caption": "题 3-6 图(a) 和 (b)",
+    "matchKeys": [
+      "题3-6图(a) 和 (b)",
+      "题3-6图(a)和(b)",
+      "题 3-6 图(a) 和 (b)"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_3_6_c.svg",
+    "caption": "题 3-6 图（续）",
+    "matchKeys": [
+      "题3-6图（续）",
+      "题 3-6 图（续）",
+      "题3-6图(续)"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_3_7_a.svg",
+    "caption": "题 3-7 图(a)",
+    "matchKeys": [
+      "题3-7图(a)",
+      "题 3-7 图(a)",
+      "题3-7图（a）",
+      "题 3-7 图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_3_7_bc.svg",
+    "caption": "题 3-7 图(b) 和 (c)",
+    "matchKeys": [
+      "题3-7图(b) 和 (c)",
+      "题3-7图(b)和(c)",
+      "题 3-7 图(b) 和 (c)"
+    ],
+    "kind": "figure"
+  },
+  {
+    "svg": "circuits/ex_3_8_a.svg",
+    "caption": "题 3-8 图（左：放大电路）",
+    "matchKeys": [
+      "题3-8图（左：放大电路）",
+      "题 3-8 图（左：放大电路）",
+      "题3-8图(左：放大电路)"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_3_8_b.svg",
+    "caption": "题 3-8 图（右：转移特性曲线）",
+    "matchKeys": [
+      "题3-8图（右：转移特性曲线）",
+      "题 3-8 图（右：转移特性曲线）",
+      "题3-8图(右：转移特性曲线)"
+    ],
+    "kind": "figure"
+  },
+  {
+    "svg": "circuits/ex_3_9.svg",
+    "caption": "题 3-9 图",
+    "matchKeys": [
+      "题3-9图",
+      "题 3-9 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_3_10.svg",
+    "caption": "题 3-10 图",
+    "matchKeys": [
+      "题3-10图",
+      "题 3-10 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_3_11.svg",
+    "caption": "题 3-11 图",
+    "matchKeys": [
+      "题3-11图",
+      "题 3-11 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_3_12.svg",
+    "caption": "题 3-12 图",
+    "matchKeys": [
+      "题3-12图",
+      "题 3-12 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_3_13.svg",
+    "caption": "题 3-13 图",
+    "matchKeys": [
+      "题3-13图",
+      "题 3-13 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_3_14.svg",
+    "caption": "题 3-14 图",
+    "matchKeys": [
+      "题3-14图",
+      "题 3-14 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_4_3.svg",
+    "caption": "题 4-3 图",
+    "matchKeys": [
+      "题4-3图",
+      "题 4-3 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_4_4.svg",
+    "caption": "题 4-4 图",
+    "matchKeys": [
+      "题4-4图",
+      "题 4-4 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_4_5.svg",
+    "caption": "题 4-5 图",
+    "matchKeys": [
+      "题4-5图",
+      "题 4-5 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_4_6.svg",
+    "caption": "题 4-6 图",
+    "matchKeys": [
+      "题4-6图",
+      "题 4-6 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_4_7.svg",
+    "caption": "题 4-7 图",
+    "matchKeys": [
+      "题4-7图",
+      "题 4-7 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_4_8.svg",
+    "caption": "题 4-8 图",
+    "matchKeys": [
+      "题4-8图",
+      "题 4-8 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_4_9.svg",
+    "caption": "题 4-9 图",
+    "matchKeys": [
+      "题4-9图",
+      "题 4-9 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_4_10.svg",
+    "caption": "题 4-10 图",
+    "matchKeys": [
+      "题4-10图",
+      "题 4-10 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_4_11.svg",
+    "caption": "题 4-11 图",
+    "matchKeys": [
+      "题4-11图",
+      "题 4-11 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_4_12.svg",
+    "caption": "题 4-12 图",
+    "matchKeys": [
+      "题4-12图",
+      "题 4-12 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_4_13.svg",
+    "caption": "题 4-13 图",
+    "matchKeys": [
+      "题4-13图",
+      "题 4-13 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_3_a.svg",
+    "caption": "题 5-3 图(a)",
+    "matchKeys": [
+      "题5-3图(a)",
+      "题 5-3 图(a)",
+      "题5-3图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_3_b.svg",
+    "caption": "题 5-3 图(b)",
+    "matchKeys": [
+      "题5-3图(b)",
+      "题 5-3 图(b)",
+      "题5-3图（b）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_3_c.svg",
+    "caption": "题 5-3 图(c)",
+    "matchKeys": [
+      "题5-3图(c)",
+      "题 5-3 图(c)",
+      "题5-3图（c）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_3_d.svg",
+    "caption": "题 5-3 图(d)",
+    "matchKeys": [
+      "题5-3图(d)",
+      "题 5-3 图(d)",
+      "题5-3图（d）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_3_e.svg",
+    "caption": "题 5-3 图(e)",
+    "matchKeys": [
+      "题5-3图(e)",
+      "题 5-3 图(e)",
+      "题5-3图（e）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_5_a.svg",
+    "caption": "题 5-5 图(a)",
+    "matchKeys": [
+      "题5-5图(a)",
+      "题 5-5 图(a)",
+      "题5-5图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_5_b.svg",
+    "caption": "题 5-5 图(b)",
+    "matchKeys": [
+      "题5-5图(b)",
+      "题 5-5 图(b)",
+      "题5-5图（b）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_5_c.svg",
+    "caption": "题 5-5 图(c)",
+    "matchKeys": [
+      "题5-5图(c)",
+      "题 5-5 图(c)",
+      "题5-5图（c）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_5_d.svg",
+    "caption": "题 5-5 图(d)",
+    "matchKeys": [
+      "题5-5图(d)",
+      "题 5-5 图(d)",
+      "题5-5图（d）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_5_e.svg",
+    "caption": "题 5-5 图(e)",
+    "matchKeys": [
+      "题5-5图(e)",
+      "题 5-5 图(e)",
+      "题5-5图（e）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_5_f.svg",
+    "caption": "题 5-5 图(f)",
+    "matchKeys": [
+      "题5-5图(f)",
+      "题 5-5 图(f)",
+      "题5-5图（f）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_6_a.svg",
+    "caption": "题 5-6 图(a)",
+    "matchKeys": [
+      "题5-6图(a)",
+      "题 5-6 图(a)",
+      "题5-6图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_6_b.svg",
+    "caption": "题 5-6 图(b)",
+    "matchKeys": [
+      "题5-6图(b)",
+      "题 5-6 图(b)",
+      "题5-6图（b）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_6_c.svg",
+    "caption": "题 5-6 图(c)",
+    "matchKeys": [
+      "题5-6图(c)",
+      "题 5-6 图(c)",
+      "题5-6图（c）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_6_d.svg",
+    "caption": "题 5-6 图(d)",
+    "matchKeys": [
+      "题5-6图(d)",
+      "题 5-6 图(d)",
+      "题5-6图（d）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_8.svg",
+    "caption": "题 5-8 图",
+    "matchKeys": [
+      "题5-8图",
+      "题 5-8 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_9.svg",
+    "caption": "题 5-9 图",
+    "matchKeys": [
+      "题5-9图",
+      "题 5-9 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_11_a.svg",
+    "caption": "题 5-11 图(a)",
+    "matchKeys": [
+      "题5-11图(a)",
+      "题 5-11 图(a)",
+      "题5-11图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_11_b.svg",
+    "caption": "题 5-11 图(b)",
+    "matchKeys": [
+      "题5-11图(b)",
+      "题 5-11 图(b)",
+      "题5-11图（b）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_5_14.svg",
+    "caption": "题 5-14 图（回路增益波特图）",
+    "matchKeys": [
+      "题5-14图",
+      "题 5-14 图"
+    ],
+    "kind": "figure"
+  },
+  {
+    "svg": "circuits/ex_6_3_a.svg",
+    "caption": "题 6-3 图(a)",
+    "matchKeys": [
+      "题6-3图(a)",
+      "题 6-3 图(a)",
+      "题6-3图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_3_b.svg",
+    "caption": "题 6-3 图(b)",
+    "matchKeys": [
+      "题6-3图(b)",
+      "题 6-3 图(b)",
+      "题6-3图（b）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_3_c.svg",
+    "caption": "题 6-3 图(c)",
+    "matchKeys": [
+      "题6-3图(c)",
+      "题 6-3 图(c)",
+      "题6-3图（c）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_3_d.svg",
+    "caption": "题 6-3 图(d)",
+    "matchKeys": [
+      "题6-3图(d)",
+      "题 6-3 图(d)",
+      "题6-3图（d）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_4.svg",
+    "caption": "题 6-4 图（T型反馈网络反相比例运算电路）",
+    "matchKeys": [
+      "题6-4图 (T型反馈网络反相比例运算电路)",
+      "题6-4图",
+      "题 6-4 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_5_a.svg",
+    "caption": "题 6-5 图(a)",
+    "matchKeys": [
+      "题6-5图(a)",
+      "题 6-5 图(a)",
+      "题6-5图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_5_b.svg",
+    "caption": "题 6-5 图(b)",
+    "matchKeys": [
+      "题6-5图(b)",
+      "题 6-5 图(b)",
+      "题6-5图（b）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_5_c.svg",
+    "caption": "题 6-5 图(c)",
+    "matchKeys": [
+      "题6-5图(c)",
+      "题 6-5 图(c)",
+      "题6-5图（c）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_6.svg",
+    "caption": "题 6-6 图",
+    "matchKeys": [
+      "题6-6图",
+      "题 6-6 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_7.svg",
+    "caption": "题 6-7 图",
+    "matchKeys": [
+      "题6-7图",
+      "题 6-7 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_8_a.svg",
+    "caption": "题 6-8 图(a)",
+    "matchKeys": [
+      "题6-8图(a)",
+      "题 6-8 图(a)",
+      "题6-8图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_8_b.svg",
+    "caption": "题 6-8 图(b)",
+    "matchKeys": [
+      "题6-8图(b)",
+      "题 6-8 图(b)",
+      "题6-8图（b）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_8_c.svg",
+    "caption": "题 6-8 图(c)",
+    "matchKeys": [
+      "题6-8图(c)",
+      "题 6-8 图(c)",
+      "题6-8图（c）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_8_d.svg",
+    "caption": "题 6-8 图(d)",
+    "matchKeys": [
+      "题6-8图(d)",
+      "题 6-8 图(d)",
+      "题6-8图（d）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_9_a.svg",
+    "caption": "题 6-9 图(a)",
+    "matchKeys": [
+      "题6-9图(a)",
+      "题 6-9 图(a)",
+      "题6-9图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_9_b.svg",
+    "caption": "题 6-9 图(b) 输入电压 u_I 波形",
+    "matchKeys": [
+      "题6-9图(b) 输入电压 u_I 波形",
+      "题6-9图(b)",
+      "题 6-9 图(b)"
+    ],
+    "kind": "figure"
+  },
+  {
+    "svg": "circuits/ex_6_10.svg",
+    "caption": "题 6-10 图",
+    "matchKeys": [
+      "题6-10图",
+      "题 6-10 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_11.svg",
+    "caption": "题 6-11 图",
+    "matchKeys": [
+      "题6-11图",
+      "题 6-11 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_12_a.svg",
+    "caption": "题 6-12 图(a)",
+    "matchKeys": [
+      "题6-12图(a)",
+      "题 6-12 图(a)",
+      "题6-12图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_12_b.svg",
+    "caption": "题 6-12 图(b)",
+    "matchKeys": [
+      "题6-12图(b)",
+      "题 6-12 图(b)",
+      "题6-12图（b）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_12_c.svg",
+    "caption": "题 6-12 图(c)（标注: R1C1 > R2C2）",
+    "matchKeys": [
+      "题6-12图(c) (标注: R_1 C_1 > R_2 C_2)",
+      "题6-12图(c)",
+      "题 6-12 图(c)"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_12_d.svg",
+    "caption": "题 6-12 图(d)",
+    "matchKeys": [
+      "题6-12图(d)",
+      "题 6-12 图(d)",
+      "题6-12图（d）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_13.svg",
+    "caption": "题 6-13 图（五运放级联运算系统）",
+    "matchKeys": [
+      "题6-13图",
+      "题 6-13 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_15.svg",
+    "caption": "题 6-15 图（电压比较器传输特性与输入波形）",
+    "matchKeys": [
+      "题6-15图 电压比较器传输特性与输入波形",
+      "题6-15图",
+      "题 6-15 图"
+    ],
+    "kind": "figure"
+  },
+  {
+    "svg": "circuits/ex_6_16_a.svg",
+    "caption": "题 6-16 图(a)",
+    "matchKeys": [
+      "题6-16图(a)",
+      "题 6-16 图(a)",
+      "题6-16图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_16_b.svg",
+    "caption": "题 6-16 图(b)",
+    "matchKeys": [
+      "题6-16图(b)",
+      "题 6-16 图(b)",
+      "题6-16图（b）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_16_c.svg",
+    "caption": "题 6-16 图(c)",
+    "matchKeys": [
+      "题6-16图(c)",
+      "题 6-16 图(c)",
+      "题6-16图（c）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_16_d.svg",
+    "caption": "题 6-16 图(d)",
+    "matchKeys": [
+      "题6-16图(d)",
+      "题 6-16 图(d)",
+      "题6-16图（d）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_6_16_e.svg",
+    "caption": "题 6-16 图(e)",
+    "matchKeys": [
+      "题6-16图(e)",
+      "题 6-16 图(e)",
+      "题6-16图（e）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_7_4.svg",
+    "caption": "题 7-4 图",
+    "matchKeys": [
+      "题7-4图",
+      "题 7-4 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_7_5.svg",
+    "caption": "题 7-5 图",
+    "matchKeys": [
+      "题7-5图",
+      "题 7-5 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_7_6.svg",
+    "caption": "题 7-6 图",
+    "matchKeys": [
+      "题7-6图",
+      "题 7-6 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_7_7.svg",
+    "caption": "题 7-7 图",
+    "matchKeys": [
+      "题7-7图",
+      "题 7-7 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_7_8.svg",
+    "caption": "题 7-8 图",
+    "matchKeys": [
+      "题7-8图",
+      "题 7-8 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_7_9.svg",
+    "caption": "题 7-9 图",
+    "matchKeys": [
+      "题7-9图",
+      "题 7-9 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_7_10_a.svg",
+    "caption": "题 7-10 图（电路图）",
+    "matchKeys": [
+      "题7-10图",
+      "题 7-10 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_7_10_b.svg",
+    "caption": "题 7-10 图（波形坐标模板）",
+    "matchKeys": [
+      "题7-10图（波形坐标模板）",
+      "题 7-10 图（波形坐标模板）"
+    ],
+    "kind": "figure"
+  },
+  {
+    "svg": "circuits/ex_7_11.svg",
+    "caption": "题 7-11 图",
+    "matchKeys": [
+      "题7-11图",
+      "题 7-11 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_7_12.svg",
+    "caption": "题 7-12 图",
+    "matchKeys": [
+      "题7-12图",
+      "题 7-12 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_7_13.svg",
+    "caption": "题 7-13 图",
+    "matchKeys": [
+      "题7-13图",
+      "题 7-13 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_8_2.svg",
+    "caption": "题 8-2 图",
+    "matchKeys": [
+      "题8-2图",
+      "题 8-2 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_8_3.svg",
+    "caption": "题 8-3 图",
+    "matchKeys": [
+      "题8-3图",
+      "题 8-3 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_8_4.svg",
+    "caption": "题 8-4 图",
+    "matchKeys": [
+      "题8-4图",
+      "题 8-4 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_8_5.svg",
+    "caption": "题 8-5 图",
+    "matchKeys": [
+      "题8-5图",
+      "题 8-5 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_8_6.svg",
+    "caption": "题 8-6 图",
+    "matchKeys": [
+      "题8-6图",
+      "题 8-6 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_8_7.svg",
+    "caption": "题 8-7 图",
+    "matchKeys": [
+      "题8-7图",
+      "题 8-7 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_8_8.svg",
+    "caption": "题 8-8 图",
+    "matchKeys": [
+      "题8-8图",
+      "题 8-8 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_8_9.svg",
+    "caption": "题 8-9 图",
+    "matchKeys": [
+      "题8-9图",
+      "题 8-9 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_8_10.svg",
+    "caption": "题 8-10 图",
+    "matchKeys": [
+      "题8-10图",
+      "题 8-10 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_9_3.svg",
+    "caption": "题 9-3 图",
+    "matchKeys": [
+      "题9-3图",
+      "题 9-3 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_9_4.svg",
+    "caption": "题 9-4 图",
+    "matchKeys": [
+      "题9-4图",
+      "题 9-4 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_9_5.svg",
+    "caption": "题 9-5 图",
+    "matchKeys": [
+      "题9-5图",
+      "题 9-5 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_9_6.svg",
+    "caption": "题 9-6 图",
+    "matchKeys": [
+      "题9-6图",
+      "题 9-6 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_9_7.svg",
+    "caption": "题 9-7 图",
+    "matchKeys": [
+      "题9-7图",
+      "题 9-7 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_9_8.svg",
+    "caption": "题 9-8 图",
+    "matchKeys": [
+      "题9-8图",
+      "题 9-8 图"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_9_9_a.svg",
+    "caption": "题 9-9 图(a)",
+    "matchKeys": [
+      "题9-9图(a)",
+      "题 9-9 图(a)",
+      "题9-9图（a）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_9_9_b.svg",
+    "caption": "题 9-9 图(b)",
+    "matchKeys": [
+      "题9-9图(b)",
+      "题 9-9 图(b)",
+      "题9-9图（b）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/ex_9_9_c.svg",
+    "caption": "题 9-9 图(c)",
+    "matchKeys": [
+      "题9-9图(c)",
+      "题 9-9 图(c)",
+      "题9-9图（c）"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fig_2_5.svg",
+    "caption": "图 2-5 晶体管的输出特性曲线",
+    "matchKeys": [
+      "图 2-5 晶体管的输出特性曲线",
+      "图2-5 晶体管的输出特性曲线",
+      "图 2-5"
+    ],
+    "kind": "figure"
+  },
+  {
+    "svg": "circuits/fig_3_23.svg",
+    "caption": "图 3-23 高频小信号简化模型",
+    "matchKeys": [
+      "图3-23 高频小信号简化模型",
+      "图 3-23 高频小信号简化模型",
+      "图3-23"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fig_4_2.svg",
+    "caption": "图 4-2 集成运放的电路组成方框图",
+    "matchKeys": [
+      "图4-2 集成运放的电路组成方框图",
+      "图 4-2 集成运放的电路组成方框图",
+      "图4-2"
+    ],
+    "kind": "figure"
+  },
+  {
+    "svg": "circuits/fig_4_21.svg",
+    "caption": "图 4-21 微电流源",
+    "matchKeys": [
+      "图4-21 微电流源",
+      "图 4-21 微电流源",
+      "图4-21"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fig_7_8.svg",
+    "caption": "图 7-8 可调频的 RC 桥式正弦波振荡电路示意图",
+    "matchKeys": [
+      "图7-8 可调频的RC桥式正弦波振荡电路示意图",
+      "图 7-8 可调频的RC桥式正弦波振荡电路示意图",
+      "图7-8"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fig_diode_compete.svg",
+    "caption": "双二极管优先导通分析电路",
+    "matchKeys": [
+      "双二极管优先导通",
+      "fig_diode_compete"
+    ],
+    "kind": "circuit"
+  }
+]

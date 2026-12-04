@@ -2,6 +2,7 @@ import { Fragment, useMemo, useState } from 'react';
 import katex from 'katex';
 import { BookOpen, Check, Copy } from 'lucide-react';
 import type { TextbookLocator, VerbatimCitation } from '../types';
+import { CircuitBlockView, isCircuitOrFigureBlock } from './CircuitBlockView';
 
 function safeRenderKatex(expr: string, displayMode: boolean): string {
   try {
@@ -70,12 +71,16 @@ export function HighlightedText({
   text,
   highlight,
   cleanBoxDrawing = false,
+  compactCircuit = false,
 }: {
   text: string;
   highlight?: string;
   cleanBoxDrawing?: boolean;
+  compactCircuit?: boolean;
 }) {
+  const isCircuit = isCircuitOrFigureBlock(text);
   const tokens = useMemo(() => {
+    if (isCircuit) return [];
     const cleaned = cleanSnippetRaw(text, cleanBoxDrawing);
     const out: Array<
       | { kind: 'text'; val: string }
@@ -109,7 +114,11 @@ export function HighlightedText({
       out.push({ kind: 'text', val: cleaned.slice(last) });
     }
     return out;
-  }, [text, cleanBoxDrawing]);
+  }, [text, cleanBoxDrawing, isCircuit]);
+
+  if (isCircuit) {
+    return <CircuitBlockView raw={text} compact={compactCircuit} />;
+  }
 
   return (
     <>
@@ -163,7 +172,7 @@ export function LocatorBar({
     window.setTimeout(() => setCopied(false), 1800);
   };
 
-  const shortDoc = locator.docFile.replace('Data_Structures_Textbook_', '');
+  const shortDoc = locator.docFile.replace('AE_textbook_', '');
 
   return (
     <div className="locator-bar">
@@ -217,14 +226,19 @@ export function VerbatimCitationBlock({
   citation: VerbatimCitation;
   onOpenContext: (corpusId: string, highlight?: string) => void;
 }) {
+  const isCircuit = isCircuitOrFigureBlock(citation.quote);
   return (
     <div className="verbatim-cite-block">
       <div className="verbatim-cite-quote">
-        「<HighlightedText text={citation.quote} />」
+        {isCircuit ? (
+          <CircuitBlockView raw={citation.quote} />
+        ) : (
+          <>「<HighlightedText text={citation.quote} />」</>
+        )}
       </div>
       <LocatorBar
         locator={citation}
-        onOpenContext={(id) => onOpenContext(id, citation.quote)}
+        onOpenContext={(id) => onOpenContext(id, isCircuit ? undefined : citation.quote)}
       />
     </div>
   );

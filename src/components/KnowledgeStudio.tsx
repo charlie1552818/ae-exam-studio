@@ -169,7 +169,7 @@ export function KnowledgeStudio({
               <div key={chapter.id} className="rail-group">
                 <div className="rail-group__head">
                   <span className="rail-group__title">
-                    {chapter.num === 8 ? '第8–9章' : `第${chapter.num}章`} · {chapter.title}
+                    第{chapter.num}章 · {chapter.title}
                   </span>
                   <span className="rail-group__pct num">
                     {doneAnchors}/{totalAnchors}
@@ -254,7 +254,7 @@ export function KnowledgeStudio({
               aria-pressed={selectedChapter === ch.id}
               onClick={() => onSelectChapter(ch.id)}
             >
-              {ch.num === 8 ? '第8–9章' : `第${ch.num}章`} {ch.title}
+              第{ch.num}章 {ch.title}
             </button>
           ))}
         </ScrollStrip>
@@ -374,9 +374,9 @@ export function KnowledgeStudio({
                           <div className="role-card__meta">
                             <span className="badge badge--textbook">教材原文</span>
                           </div>
-                          <p className="textbook-quote-body">
+                          <div className="textbook-quote-body">
                             <HighlightedText text={anc.fullText} highlight={anc.highlight} />
-                          </p>
+                          </div>
                           <LocatorBar
                             locator={anc}
                             onOpenContext={(id) => onOpenContext(id, anc.highlight)}

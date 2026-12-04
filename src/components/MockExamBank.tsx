@@ -716,11 +716,7 @@ export function MockExamBank({
 
     for (const q of dataset.questions) {
       const chObj = chapters.find((c) => c.id === q.chapterId);
-      const chLabel = chObj
-        ? chObj.num === 8
-          ? `第8–9章 ${chObj.title}`
-          : `第${chObj.num}章 ${chObj.title}`
-        : q.chapterId;
+      const chLabel = chObj ? `第${chObj.num}章 ${chObj.title}` : q.chapterId;
 
       const tb = getBucket(typeMap, q.type, q.type);
       const cb = getBucket(chMap, q.chapterId, chLabel);
@@ -808,7 +804,7 @@ export function MockExamBank({
     const chTag =
       customChapters.length === chapters.length
         ? '全书随机'
-        : customChapters.map((c) => (c === 'ch8' ? 'Ch8-9' : c.toUpperCase())).join('+');
+        : customChapters.map((c) => c.toUpperCase()).join('+');
     const title = `自由组卷（${chTag} · ${picked.length}题）`;
 
     onStartNewRound(nextSid, picked.map((q) => q.dedupeKey));
@@ -1003,10 +999,10 @@ export function MockExamBank({
         <header className="page-header">
           <div className="page-header__main">
             <h1>在线刷题</h1>
-            <p className="page-header__sub">正在载入 10 套试卷与 154 道模拟电子技术题库…</p>
+            <p className="page-header__sub">正在载入 19 套试卷与 356 道模拟电子技术题库（含全 9 章教材课后习题）…</p>
           </div>
         </header>
-        <SkeletonCards count={4} label="正在加载 154 道模拟电子技术完整刷题题库" />
+        <SkeletonCards count={4} label="正在加载 356 道模拟电子技术完整刷题题库" />
       </div>
     );
   }
@@ -1448,7 +1444,7 @@ export function MockExamBank({
                     )
                   }
                 >
-                  {ch.num === 8 ? '第8–9章' : `第${ch.num}章`} {ch.title}
+                  第{ch.num}章 {ch.title}
                 </button>
               );
             })}
@@ -2167,7 +2163,7 @@ export function MockExamBank({
                     setBrowsePage(1);
                   }}
                 >
-                  {ch.num === 8 ? '第8–9章' : `第${ch.num}章`}
+                  第{ch.num}章
                 </button>
               ))}
             </ScrollStrip>

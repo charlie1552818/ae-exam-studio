@@ -330,7 +330,7 @@
           "subHeading": "2.1.3 晶体管的伏安特性曲线",
           "page": "P28",
           "searchPrefix": "```figure图 2-5 晶体管的输出特性曲线T",
-          "fullText": "```figure图 2-5 晶体管的输出特性曲线Type: Common-emitter output I-V characteristic familyAxes: horizontal u_CE / V (ticks 0, 2, 4, 6, 8), vertical i_C / mA (ticks 0, 1, 2, 3, 4).Curves (bottom to top): i_B = -I_CBO (along u_CE axis), i_B = 0, 20 μA, 40 μA, 60 μA, 80 μA, 100 μA (corresponding to roughly i_C ≈ 0, 0.8, 1.6, 2.4, 3.2, 4.0 mA in active region).Labeled regions:- 饱和区 (left narrow region near i_C axis, bounded by dashed curve around u_CE < 1 V)- 放大区 (middle flat region where curves are nearly horizontal and evenly spaced)- 截止区 (bottom region below the i_B = 0 curve)```",
+          "fullText": "```figure\n图 2-5 晶体管的输出特性曲线\nType: Common-emitter output I-V characteristic family\nAxes: horizontal u_CE / V (ticks 0, 2, 4, 6, 8), vertical i_C / mA (ticks 0, 1, 2, 3, 4).\nCurves (bottom to top): i_B = -I_CBO (along u_CE axis), i_B = 0, 20 μA, 40 μA, 60 μA, 80 μA, 100 μA (corresponding to roughly i_C ≈ 0, 0.8, 1.6, 2.4, 3.2, 4.0 mA in active region).\nLabeled regions:\n- 饱和区 (left narrow region near i_C axis, bounded by dashed curve around u_CE < 1 V)\n- 放大区 (middle flat region where curves are nearly horizontal and evenly spaced)\n- 截止区 (bottom region below the i_B = 0 curve)\n```",
           "highlight": "放大区",
           "marginNote": "输出特性曲线三大工作区边界"
         },
@@ -569,7 +569,7 @@
           "subHeading": "",
           "page": "P112",
           "searchPrefix": "```circuit题3-9图Rails/Groun",
-          "fullText": "```circuit题3-9图Rails/Ground: +V_DD, GNDActive device: T (N-channel JFET, gate arrow inward): G=N_G, D=+V_DD, S=N_SInput: u_i -- C_1 (electrolytic, + at N_G) -- N_GR_g: N_G -- GNDR_s: N_S -- GNDOutput: N_S -- C_2 (electrolytic, + at N_S) -- u_o```",
+          "fullText": "```circuit\n题3-9图\nRails/Ground: +V_DD, GND\nActive device: T (N-channel JFET, gate arrow inward): G=N_G, D=+V_DD, S=N_S\nInput: u_i -- C_1 (electrolytic, + at N_G) -- N_G\nR_g: N_G -- GND\nR_s: N_S -- GND\nOutput: N_S -- C_2 (electrolytic, + at N_S) -- u_o\n```",
           "highlight": "自给偏压",
           "marginNote": "利用 ID 在 Rs 上的压降反偏栅源结"
         },
@@ -617,7 +617,7 @@
           "subHeading": "3.3.1 场效应管的高频等效模型",
           "page": "P103",
           "searchPrefix": "```circuit图3-23 高频小信号简化模型T",
-          "fullText": "```circuit图3-23 高频小信号简化模型Terminals: g (gate), d (drain), s (common bottom reference line)Input side (g -- s):  U_gs (phasor): (+) at g, (-) at s  C'_gd (printed label; represents equivalent input capacitance C'_gs): g -- sOutput side (d -- s):  VCCS (g_m * U_gs): directed downward from d to s```",
+          "fullText": "```circuit\n图3-23 高频小信号简化模型\nTerminals: g (gate), d (drain), s (common bottom reference line)\nInput side (g -- s):\n  U_gs (phasor): (+) at g, (-) at s\n  C'_gd (printed label; represents equivalent input capacitance C'_gs): g -- s\nOutput side (d -- s):\n  VCCS (g_m * U_gs): directed downward from d to s\n```",
           "highlight": "微变等效",
           "marginNote": "跨导 gm 是场效应管动态分析核心参数"
         },
@@ -679,7 +679,7 @@
           "subHeading": "4.1.2 集成运放的组成",
           "page": "P116",
           "searchPrefix": "```figure图4-2 集成运放的电路组成方框图",
-          "fullText": "```figure图4-2 集成运放的电路组成方框图Type: Block diagramSignal flow:- Differential inputs u_+, u_- -> [输入级] -> [中间级] -> [输出级] -> output u_oBiasing:- [偏置电路] provides bias connections (arrows) to [输入级], [中间级], and [输出级].```",
+          "fullText": "```figure\n图4-2 集成运放的电路组成方框图\nType: Block diagram\nSignal flow:\n- Differential inputs u_+, u_- -> [输入级] -> [中间级] -> [输出级] -> output u_o\nBiasing:\n- [偏置电路] provides bias connections (arrows) to [输入级], [中间级], and [输出级].\n```",
           "highlight": "输入级",
           "marginNote": "四部分各自的核心工程职责"
         },
@@ -818,7 +818,7 @@
           "subHeading": "4.3.3 微电流源",
           "page": "P135",
           "searchPrefix": "```circuit图4-21 微电流源Rails:",
-          "fullText": "```circuit图4-21 微电流源Rails: +V_CC, GNDActive devices:- T_1 (NPN): B=N_B, C=N_C1, E=GND- T_2 (NPN): B=N_B, C=N_O, E=N_E2Components & Connections:- R: +V_CC -- N_C1- Short: N_C1 -- N_B (T_1 diode-connected; T_1.B and T_2.B share node N_B)- R_e2: N_E2 -- GND- Output port: N_O (T_2 collector)Currents:- I_R: downward through R- I_C1: downward into T_1.C- I_B1+I_B2: rightward from N_C1 into N_B- I_B1: leftward into T_1.B; I_B2: rightward into T_2.B- I_E2: downward through R_e2- I_O = I_C2: downward into T_2.C```",
+          "fullText": "```circuit\n图4-21 微电流源\nRails: +V_CC, GND\nActive devices:\n- T_1 (NPN): B=N_B, C=N_C1, E=GND\n- T_2 (NPN): B=N_B, C=N_O, E=N_E2\nComponents & Connections:\n- R: +V_CC -- N_C1\n- Short: N_C1 -- N_B (T_1 diode-connected; T_1.B and T_2.B share node N_B)\n- R_e2: N_E2 -- GND\n- Output port: N_O (T_2 collector)\nCurrents:\n- I_R: downward through R\n- I_C1: downward into T_1.C\n- I_B1+I_B2: rightward from N_C1 into N_B\n- I_B1: leftward into T_1.B; I_B2: rightward into T_2.B\n- I_E2: downward through R_e2\n- I_O = I_C2: downward into T_2.C\n```",
           "highlight": "微电流源",
           "marginNote": "无需超大电阻即可获得微安级恒流"
         }
@@ -1214,7 +1214,7 @@
           "subHeading": "7.1.2 $RC$ 正弦波振荡电路",
           "page": "P224",
           "searchPrefix": "```circuit图7-8 可调频的RC桥式正弦波",
-          "fullText": "```circuit图7-8 可调频的RC桥式正弦波振荡电路示意图Rails/Ground: bottom common rail ('-')Ports:- Input \\dot{U}_o: '+' at top-left, '-' at bottom-left- Output \\dot{U}_f: '+' at N_f (middle-right), '-' at bottom-rightComponents & connections:- Series arm (between \\dot{U}_o '+' and N_f):  - Upper deck of dual-gang rotary band switch selects one of C_1, C_2, C_3, C_4 (connected to \\dot{U}_o '+') -> coaxial potentiometer R_w (wiper tied to upper end) -> fixed resistor R -> N_f- Parallel arm (between N_f and common rail '-'):  - Resistive branch: coaxial potentiometer R_w (ganged with series-arm R_w) -> fixed resistor R -> '-'  - Capacitive branch: lower deck of dual-gang rotary band switch (ganged with upper deck) selects matching capacitor C_1, C_2, C_3, or C_4 between N_f and '-'```",
+          "fullText": "```circuit\n图7-8 可调频的RC桥式正弦波振荡电路示意图\nRails/Ground: bottom common rail ('-')\nPorts:\n- Input \\dot{U}_o: '+' at top-left, '-' at bottom-left\n- Output \\dot{U}_f: '+' at N_f (middle-right), '-' at bottom-right\nComponents & connections:\n- Series arm (between \\dot{U}_o '+' and N_f):\n  - Upper deck of dual-gang rotary band switch selects one of C_1, C_2, C_3, C_4 (connected to \\dot{U}_o '+') -> coaxial potentiometer R_w (wiper tied to upper end) -> fixed resistor R -> N_f\n- Parallel arm (between N_f and common rail '-'):\n  - Resistive branch: coaxial potentiometer R_w (ganged with series-arm R_w) -> fixed resistor R -> '-'\n  - Capacitive branch: lower deck of dual-gang rotary band switch (ganged with upper deck) selects matching capacitor C_1, C_2, C_3, or C_4 between N_f and '-'\n```",
           "highlight": "RC桥式",
           "marginNote": "f0=1/(2πRC)，F=1/3，起振需 Rf > 2R1"
         }
@@ -1902,8 +1902,8 @@
               "subHeading": "2.1.3 晶体管的伏安特性曲线",
               "page": "P28",
               "searchPrefix": "```figure图 2-5 晶体管的输出特性曲线T",
-              "fullText": "```figure图 2-5 晶体管的输出特性曲线Type: Common-emitter output I-V characteristic familyAxes: horizontal u_CE / V (ticks 0, 2, 4, 6, 8), vertical i_C / mA (ticks 0, 1, 2, 3, 4).Curves (bottom to top): i_B = -I_CBO (along u_CE axis), i_B = 0, 20 μA, 40 μA, 60 μA, 80 μA, 100 μA (corresponding to roughly i_C ≈ 0, 0.8, 1.6, 2.4, 3.2, 4.0 mA in active region).Labeled regions:- 饱和区 (left narrow region near i_C axis, bounded by dashed curve around u_CE < 1 V)- 放大区 (middle flat region where curves are nearly horizontal and evenly spaced)- 截止区 (bottom region below the i_B = 0 curve)```",
-              "quote": "```figure图 2-5 晶体管的输出特性曲线Type: Common-emitter output I-V characteristic familyAxes: horizontal u_CE / V (ticks 0, 2, 4, 6, 8), vertical i_C / mA (ticks 0, 1, 2, 3, 4).Curves (botto"
+              "fullText": "```figure\n图 2-5 晶体管的输出特性曲线\nType: Common-emitter output I-V characteristic family\nAxes: horizontal u_CE / V (ticks 0, 2, 4, 6, 8), vertical i_C / mA (ticks 0, 1, 2, 3, 4).\nCurves (bottom to top): i_B = -I_CBO (along u_CE axis), i_B = 0, 20 μA, 40 μA, 60 μA, 80 μA, 100 μA (corresponding to roughly i_C ≈ 0, 0.8, 1.6, 2.4, 3.2, 4.0 mA in active region).\nLabeled regions:\n- 饱和区 (left narrow region near i_C axis, bounded by dashed curve around u_CE < 1 V)\n- 放大区 (middle flat region where curves are nearly horizontal and evenly spaced)\n- 截止区 (bottom region below the i_B = 0 curve)\n```",
+              "quote": "```figure\n图 2-5 晶体管的输出特性曲线\nType: Common-emitter output I-V characteristic family\nAxes: horizontal u_CE / V (ticks 0, 2, 4, 6, 8), vertical i_C / mA (ticks 0, 1, 2, 3, 4).\nCurves (bottom to top): i_B = -I_CBO (along u_CE axis), i_B = 0, 20 μA, 40 μA, 60 μA, 80 μA, 100 μA (corresponding to roughly i_C ≈ 0, 0.8, 1.6, 2.4, 3.2, 4.0 mA in active region).\nLabeled regions:\n- 饱和区 (left narrow region near i_C axis, bounded by dashed curve around u_CE < 1 V)\n- 放大区 (middle flat region where curves are nearly horizontal and evenly spaced)\n- 截止区 (bottom region below the i_B = 0 curve)\n```"
             }
           ],
           "teacherWalkthrough": "放大区要求基极电位居中间：$U_C = 0\\text{ V} > U_B = -9.3\\text{ V} > U_E = -10\\text{ V}$。因 $U_B > U_E$ 且 $U_C > U_B$，故为 **NPN 型硅管**。",
@@ -2513,8 +2513,8 @@
               "subHeading": "3.3.1 场效应管的高频等效模型",
               "page": "P103",
               "searchPrefix": "```circuit图3-23 高频小信号简化模型T",
-              "fullText": "```circuit图3-23 高频小信号简化模型Terminals: g (gate), d (drain), s (common bottom reference line)Input side (g -- s):  U_gs (phasor): (+) at g, (-) at s  C'_gd (printed label; represents equivalent input capacitance C'_gs): g -- sOutput side (d -- s):  VCCS (g_m * U_gs): directed downward from d to s```",
-              "quote": "```circuit图3-23 高频小信号简化模型Terminals: g (gate), d (drain), s (common bottom reference line)Input side (g -- s):  U_gs (phasor): (+) at g, (-) at s  C'_gd (printed label; represents e"
+              "fullText": "```circuit\n图3-23 高频小信号简化模型\nTerminals: g (gate), d (drain), s (common bottom reference line)\nInput side (g -- s):\n  U_gs (phasor): (+) at g, (-) at s\n  C'_gd (printed label; represents equivalent input capacitance C'_gs): g -- s\nOutput side (d -- s):\n  VCCS (g_m * U_gs): directed downward from d to s\n```",
+              "quote": "```circuit\n图3-23 高频小信号简化模型\nTerminals: g (gate), d (drain), s (common bottom reference line)\nInput side (g -- s):\n  U_gs (phasor): (+) at g, (-) at s\n  C'_gd (printed label; represents equivalent input capacitance C'_gs): g -- s\nOutput side (d -- s):\n  VCCS (g_m * U_gs): directed downward from d to s\n```"
             }
           ],
           "teacherWalkthrough": "第二级射极电阻被旁路：$R_{i2} = R_3 // R_4 // r_{be} = 90 // 10 // 0.5 \\approx 0.474\\text{ k}\\Omega$；\n总输入电阻 $R_i = 1\\text{ M}\\Omega$，总输出电阻 $R_o = R_5 = 4\\text{ k}\\Omega$。",
@@ -2627,8 +2627,8 @@
               "subHeading": "4.1.2 集成运放的组成",
               "page": "P116",
               "searchPrefix": "```figure图4-2 集成运放的电路组成方框图",
-              "fullText": "```figure图4-2 集成运放的电路组成方框图Type: Block diagramSignal flow:- Differential inputs u_+, u_- -> [输入级] -> [中间级] -> [输出级] -> output u_oBiasing:- [偏置电路] provides bias connections (arrows) to [输入级], [中间级], and [输出级].```",
-              "quote": "```figure图4-2 集成运放的电路组成方框图Type: Block diagramSignal flow:- Differential inputs u_+, u_- -> [输入级] -> [中间级] -> [输出级] -> output u_oBiasing:- [偏置电路] provides bias connections (arrows) "
+              "fullText": "```figure\n图4-2 集成运放的电路组成方框图\nType: Block diagram\nSignal flow:\n- Differential inputs u_+, u_- -> [输入级] -> [中间级] -> [输出级] -> output u_o\nBiasing:\n- [偏置电路] provides bias connections (arrows) to [输入级], [中间级], and [输出级].\n```",
+              "quote": "```figure\n图4-2 集成运放的电路组成方框图\nType: Block diagram\nSignal flow:\n- Differential inputs u_+, u_- -> [输入级] -> [中间级] -> [输出级] -> output u_o\nBiasing:\n- [偏置电路] provides bias connections (arrows) to [输入级], [中间级], and [输出级].\n```"
             }
           ],
           "teacherWalkthrough": "通用集成运放采用直接耦合方式，差分放大电路具备**极高的共模抑制比 $K_{\\text{CMR}}$**，能有效抑制零点漂移和共模干扰。",
@@ -3530,8 +3530,8 @@
               "subHeading": "7.1.2 $RC$ 正弦波振荡电路",
               "page": "P224",
               "searchPrefix": "```circuit图7-8 可调频的RC桥式正弦波",
-              "fullText": "```circuit图7-8 可调频的RC桥式正弦波振荡电路示意图Rails/Ground: bottom common rail ('-')Ports:- Input \\dot{U}_o: '+' at top-left, '-' at bottom-left- Output \\dot{U}_f: '+' at N_f (middle-right), '-' at bottom-rightComponents & connections:- Series arm (between \\dot{U}_o '+' and N_f):  - Upper deck of dual-gang rotary band switch selects one of C_1, C_2, C_3, C_4 (connected to \\dot{U}_o '+') -> coaxial potentiometer R_w (wiper tied to upper end) -> fixed resistor R -> N_f- Parallel arm (between N_f and common rail '-'):  - Resistive branch: coaxial potentiometer R_w (ganged with series-arm R_w) -> fixed resistor R -> '-'  - Capacitive branch: lower deck of dual-gang rotary band switch (ganged with upper deck) selects matching capacitor C_1, C_2, C_3, or C_4 between N_f and '-'```",
-              "quote": "```circuit图7-8 可调频的RC桥式正弦波振荡电路示意图Rails/Ground: bottom common rail ('-')Ports:- Input \\dot{U}_o: '+' at top-left, '-' at bottom-left- Output \\dot{U}_f: '+' at N_f (middle-right), '-"
+              "fullText": "```circuit\n图7-8 可调频的RC桥式正弦波振荡电路示意图\nRails/Ground: bottom common rail ('-')\nPorts:\n- Input \\dot{U}_o: '+' at top-left, '-' at bottom-left\n- Output \\dot{U}_f: '+' at N_f (middle-right), '-' at bottom-right\nComponents & connections:\n- Series arm (between \\dot{U}_o '+' and N_f):\n  - Upper deck of dual-gang rotary band switch selects one of C_1, C_2, C_3, C_4 (connected to \\dot{U}_o '+') -> coaxial potentiometer R_w (wiper tied to upper end) -> fixed resistor R -> N_f\n- Parallel arm (between N_f and common rail '-'):\n  - Resistive branch: coaxial potentiometer R_w (ganged with series-arm R_w) -> fixed resistor R -> '-'\n  - Capacitive branch: lower deck of dual-gang rotary band switch (ganged with upper deck) selects matching capacitor C_1, C_2, C_3, or C_4 between N_f and '-'\n```",
+              "quote": "```circuit\n图7-8 可调频的RC桥式正弦波振荡电路示意图\nRails/Ground: bottom common rail ('-')\nPorts:\n- Input \\dot{U}_o: '+' at top-left, '-' at bottom-left\n- Output \\dot{U}_f: '+' at N_f (middle-right), '-' at bottom-right\nComponents & connections:\n- Series arm (between \\dot{U}_o '+' and N_f):\n  - Upper deck of dual-gang rotary band switch selects one of C_1, C_2, C_3, C_4 (connected to \\dot{U}_o '+') -> coaxial potentiometer R_w (wiper tied to upper end) -> fixed resistor R -> N_f\n- Parallel arm (between N_f and common rail '-'):\n  - Resistive branch: coaxial potentiometer R_w (ganged with series-arm R_w) -> fixed resistor R -> '-'\n  - Capacitive branch: lower deck of dual-gang rotary band switch (ganged with upper deck) selects matching capacitor C_1, C_2, C_3, or C_4 between N_f and '-'\n```"
             }
           ],
           "teacherWalkthrough": "由 **RC 串并联选频网络** 和 **同相比例运算电路** 组成；$f_0 = \\frac{1}{2\\pi RC} \\approx 1.59\\text{ kHz}$；起振要求 $1 + R_f/R_1 > 3 \\Rightarrow R_f > 2R_1$。",

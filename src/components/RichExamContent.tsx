@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import katex from 'katex';
+import { CircuitBlockView } from './CircuitBlockView';
 
 let mermaidInitialized = false;
 
@@ -232,6 +233,7 @@ export function RichInline({ text }: { text: string }) {
 type Block =
   | { kind: 'heading'; text: string }
   | { kind: 'mermaid'; code: string }
+  | { kind: 'circuit'; raw: string }
   | { kind: 'image'; alt: string; src: string }
   | { kind: 'code'; lang: string; code: string }
   | { kind: 'table'; headers: string[]; rows: string[][] }
@@ -276,6 +278,8 @@ function parseBlocks(markdown: string): Block[] {
       const code = buf.join('\n').trimEnd();
       if (lang === 'mermaid') {
         blocks.push({ kind: 'mermaid', code });
+      } else if (lang === 'circuit' || lang === 'figure') {
+        blocks.push({ kind: 'circuit', raw: `\`\`\`${lang}\n${code}\n\`\`\`` });
       } else {
         blocks.push({ kind: 'code', lang, code });
       }
@@ -372,6 +376,9 @@ export function RichExamContent({ markdown }: { markdown: string }) {
         }
         if (block.kind === 'mermaid') {
           return <MermaidDiagram key={idx} code={block.code} />;
+        }
+        if (block.kind === 'circuit') {
+          return <CircuitBlockView key={idx} raw={block.raw} />;
         }
         if (block.kind === 'image') {
           const resolvedSrc = /^https?:\/\//i.test(block.src)

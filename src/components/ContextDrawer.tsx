@@ -528,12 +528,12 @@ export function ContextDrawer({
                           第 {rec.paraIndex} 段 · {rec.page} · {rec.section || rec.chapter}
                           {isTarget ? ' · 当前定位段' : ''}
                         </div>
-                        <p className="textbook-quote-body">
+                        <div className="textbook-quote-body">
                           <HighlightedText
                             text={rec.text}
                             highlight={isTarget ? target.highlight : undefined}
                           />
-                        </p>
+                        </div>
                       </div>
                     );
                   })}

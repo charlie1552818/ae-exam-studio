@@ -387,13 +387,13 @@ export function KnowledgeFramework({
                 </button>
                 <UsageTipPopover
                   label="使用说明"
-                  summary="本页集成 10 张纯矢量思维导图、9 章考点蓝图、放大/负反馈速查表与 50 份原始资料（含雨课堂 2026秋全部 14 节课堂与 4 个实验 PPT）；顶部导航或 Ctrl/⌘ K 可直达考点精读、真题精讲、154 题循环刷题与全文检索。"
+                  summary="本页集成 10 张纯矢量思维导图、9 章考点蓝图、放大/负反馈速查表与 50 份原始资料（含雨课堂 2026秋全部 14 节课堂与 4 个实验 PPT）；顶部导航或 Ctrl/⌘ K 可直达考点精读、真题精讲、19 卷 356 题循环刷题（含第 1–9 章全部教材课后习题与 143 张国标矢量电路图）与全文检索。"
                 />
               </div>
             </div>
             <h1 className="hero-panel__title">导图与资料总览</h1>
             <p className="hero-panel__lead">
-              一站汇聚雨课堂 2026秋全部 14 次课堂与 4 个实验高清 PPT、夏益民/杨健教材 9 章全文、历年真题与 154 题在线自动判分刷题库。
+              一站汇聚雨课堂 2026秋全部 14 次课堂与 4 个实验高清 PPT、夏益民/杨健教材 9 章全文与全量课后习题、143 张国标矢量电路原理图，以及 19 卷 356 题在线刷题库。
             </p>
             <button
               type="button"
@@ -413,7 +413,7 @@ export function KnowledgeFramework({
             </button>
             {showCollectionDetails && (
               <p className="hero-panel__details">
-                完整收录 2026秋杨健老师雨课堂全部 14 节课堂讲义（278 页高清原图）+ 4 个实验课件（34 页高清排版还原）+ 本地 7 份专题拓展 PPT（149 页），共 25 份课件 461 页全部完成中文 OCR 索引与站内 PDF 逐页预览；配套夏益民/杨健《模拟电子技术》第 1–9 章 Word 全文（4,531 段含 LaTeX 公式）、历年期末与 A 卷真题解析、40 页试题汇总、实验指导书、课堂录音笔记与错题日志，结合 10 张矢量思维导图、8 个交互电路原理图解与 10 套循环刷题试卷。
+                完整收录 2026秋杨健老师雨课堂全部 14 节课堂讲义（278 页高清原图）+ 4 个实验课件（34 页高清排版还原）+ 本地 7 份专题拓展 PPT（149 页），共 25 份课件 461 页全部完成中文 OCR 索引与站内 PDF 逐页预览；配套夏益民/杨健《模拟电子技术》第 1–9 章 Word 全文（4,531 段含 LaTeX 公式）与全部课后习题、143 张基于 schemdraw/matplotlib 绘制的标准矢量电路原理图与特性曲线、历年期末与 A 卷真题解析、实验指导书、课堂笔记与错题日志，结合 10 张矢量思维导图、8 个交互原理图解与 19 套共 356 题循环刷题试卷。
               </p>
             )}
           </div>
@@ -434,8 +434,8 @@ export function KnowledgeFramework({
               <Layers size={18} />
             </span>
             <div className="kpi-tile__body">
-              <span className="kpi-tile__val num">154</span>
-              <span className="kpi-tile__label">刷题总题（136 自动判分）</span>
+              <span className="kpi-tile__val num">356</span>
+              <span className="kpi-tile__label">刷题总题（含全9章教材题·143张电路图）</span>
             </div>
           </div>
           <div className="kpi-tile">
@@ -591,7 +591,7 @@ export function KnowledgeFramework({
             <span className="module-card__icon">
               <Layers size={18} aria-hidden="true" />
             </span>
-            <span className="badge num">10 卷 · 154 题</span>
+            <span className="badge num">19 卷 · 356 题</span>
           </div>
           <h3 className="module-card__title">在线刷题</h3>
           <p className="module-card__desc">随机选项洗牌、即时判分、错题间隔复习与走势图</p>
@@ -838,7 +838,7 @@ export function KnowledgeFramework({
                 <div className="mastery-row__name">
                   <div className="mastery-row__title-line">
                     <strong>
-                      {row.ch.num === 8 ? '第8–9章' : `第${row.ch.num}章`} {row.ch.title}
+                      第{row.ch.num}章 {row.ch.title}
                     </strong>
                     {isPriorityWeak && <span className="badge badge--warning">优先补强</span>}
                   </div>
@@ -899,8 +899,7 @@ export function KnowledgeFramework({
                   <div className="blueprint-card__title-group">
                     <span className="blueprint-card__eyebrow">{bp.layerTag}</span>
                     <h3 className="blueprint-card__title">
-                      {ch?.num === 8 ? '第 8–9 章 ' : `第 ${ch?.num} 章 `}
-                      {ch?.title}
+                      第 {ch?.num} 章 {ch?.title}
                     </h3>
                   </div>
                   <span className="badge num">

@@ -21,6 +21,7 @@ import type {
   UserAnnotationState,
 } from '../types';
 import { HighlightedText } from './VerbatimLocatorBar';
+import { isCircuitOrFigureBlock } from './CircuitBlockView';
 import { RichInline } from './RichExamContent';
 import { PPT_PDF_MAP } from './ContextDrawer';
 import { EmptyState, ScrollStrip, SkeletonCards } from './UiPrimitives';
@@ -410,7 +411,7 @@ export function TextbookReader({
                 aria-pressed={docFilter === d}
                 onClick={() => setDocFilter(d)}
               >
-                {d.replace('Data_Structures_Textbook_', '').replace('.docx', '')}
+                {d.replace('AE_textbook_', '').replace('.docx', '')}
               </button>
             ))}
           </ScrollStrip>
@@ -451,19 +452,20 @@ export function TextbookReader({
                       <div className="badge-row">
                         <span className="ft-badge ft-badge--docx">DOCX</span>
                         <span className="badge badge--accent">
-                          {r.docFile.replace('Data_Structures_Textbook_', '')}
+                          {r.docFile.replace('AE_textbook_', '')}
                         </span>
                         <span className="badge">{r.chapter}</span>
                         <span className="badge num">{r.page}</span>
                         <span className="badge num">第 {r.paraIndex} 段</span>
                       </div>
-                      <p className="result-card__snippet">
+                      <div className="result-card__snippet">
                         <HighlightedText
-                          text={r.text.slice(0, 380)}
+                          text={isCircuitOrFigureBlock(r.text) ? r.text : r.text.slice(0, 380)}
                           highlight={pickHighlightTerm(r.text, expandedQuery)}
                           cleanBoxDrawing
+                          compactCircuit
                         />
-                      </p>
+                      </div>
                       <div className="result-card__actions">
                         <button
                           type="button"
