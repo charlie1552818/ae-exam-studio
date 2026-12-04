@@ -1,16 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#16356B"/>
-  <rect x="2.5" y="2.5" width="59" height="59" rx="11.5" fill="none" stroke="#3B6BB8" stroke-width="1.6"/>
-  <!-- Subtle oscilloscope grid crosshair -->
-  <path d="M9 32H55M32 9V55" stroke="#254C8A" stroke-width="1" opacity="0.6"/>
-  <!-- Op-Amp input leads -->
-  <path d="M5.5 23.5H13.5M5.5 40.5H13.5" stroke="#FAF8F3" stroke-width="3.2" stroke-linecap="round"/>
-  <!-- Op-Amp body -->
-  <path d="M13.5 11.5L41.5 32L13.5 52.5Z" fill="#21488A" stroke="#FAF8F3" stroke-width="3.4" stroke-linejoin="round"/>
-  <!-- + and - differential input marks cleanly centered inside triangle -->
-  <path d="M18.8 25.5H24.2M21.5 22.8V28.2" stroke="#FAF8F3" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M18.8 38.5H24.2" stroke="#FAF8F3" stroke-width="2.4" stroke-linecap="round"/>
-  <!-- Symmetric amplified analog sine wave output -->
-  <path d="M41.5 32C43.6 32 44.3 19.5 47 19.5C49.7 19.5 50.3 44.5 53 44.5C55.7 44.5 56.4 32 58.5 32" fill="none" stroke="#FF9F43" stroke-width="3.4" stroke-linecap="round"/>
-  <circle cx="41.5" cy="32" r="2.8" fill="#FF9F43"/>
+  <rect width="64" height="64" fill="#F8F5EE"/>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#1C1B18" stroke-width="4"/>
+  <!-- Op-Amp differential input leads -->
+  <path d="M8 24H15.5M8 40H15.5" stroke="#1C1B18" stroke-width="3.4" stroke-linecap="square"/>
+  <!-- Op-Amp triangle body -->
+  <path d="M15.5 13.5L39.5 32L15.5 50.5Z" fill="none" stroke="#1C1B18" stroke-width="3.6" stroke-linejoin="round"/>
+  <!-- + and - signs inside op-amp -->
+  <path d="M20.2 26H25.4M22.8 23.4V28.6" stroke="#1C1B18" stroke-width="2.4" stroke-linecap="square"/>
+  <path d="M20.2 38H25.4" stroke="#1C1B18" stroke-width="2.4" stroke-linecap="square"/>
+  <!-- Output stub + symmetric sine wave -->
+  <path d="M39.5 32H41.5C43.3 32 43.9 21.5 46.3 21.5C48.7 21.5 49.3 42.5 51.7 42.5C54.1 42.5 54.7 32 56.5 32" fill="none" stroke="#1C1B18" stroke-width="3.4" stroke-linecap="round"/>
 </svg>
