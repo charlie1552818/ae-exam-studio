@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140.0" height="680.0" viewBox="0 0 1140.0 680.0">
+<defs><style><![CDATA[
+  text { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+]]></style></defs>
+<rect x="0" y="0" width="1140.0" height="680.0" fill="#F8F6F1" />
+<line x1="30" y1="62" x2="1110.0" y2="62" stroke="#161614" stroke-width="1.2" />
+<line x1="30" y1="65.5" x2="1110.0" y2="65.5" stroke="#A79F8F" stroke-width="0.5" />
+<text x="30" y="31" font-size="17" font-weight="700" fill="#161614">第 2 章 晶体三极管及其放大电路 知识思维导图</text>
+<text x="30" y="50" font-size="9.5" fill="#66635B">依据：雨课堂 L04–L09（106页）、实验1–2（16页）、课堂笔记（10-14/10-21）、夏益民教材 Ch2（P24–P83）</text>
+<rect x="780" y="23" width="102" height="21" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.8" />
+<text x="831" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1E4DB7">PPT 优先高频</text>
+<rect x="892" y="23" width="104" height="21" fill="#F9EAE7" stroke="#A83324" stroke-width="0.8" />
+<text x="944" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#A83324">公式 / 真题大题</text>
+<rect x="1006" y="23" width="104" height="21" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<text x="1058" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#373632">教材核心定义</text>
+<path d="M 192.0 367.2 C 214.0 367.2, 214.0 155.5, 236.0 155.5" fill="none" stroke="#1E4DB7" stroke-width="1.5" />
+<path d="M 434.0 155.5 C 456.0 155.5, 456.0 105.5, 478.0 105.5" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 434.0 155.5 C 456.0 155.5, 456.0 155.5, 478.0 155.5" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 434.0 155.5 C 456.0 155.5, 456.0 205.5, 478.0 205.5" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 192.0 367.2 C 214.0 367.2, 214.0 322.2, 236.0 322.2" fill="none" stroke="#2B6B46" stroke-width="1.5" />
+<path d="M 434.0 322.2 C 456.0 322.2, 456.0 264.5, 478.0 264.5" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 434.0 322.2 C 456.0 322.2, 456.0 314.5, 478.0 314.5" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 434.0 322.2 C 456.0 322.2, 456.0 372.2, 478.0 372.2" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 192.0 367.2 C 214.0 367.2, 214.0 471.8, 236.0 471.8" fill="none" stroke="#8B5A12" stroke-width="1.5" />
+<path d="M 434.0 471.8 C 456.0 471.8, 456.0 446.8, 478.0 446.8" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<path d="M 434.0 471.8 C 456.0 471.8, 456.0 504.5, 478.0 504.5" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<path d="M 192.0 367.2 C 214.0 367.2, 214.0 596.2, 236.0 596.2" fill="none" stroke="#A83324" stroke-width="1.5" />
+<path d="M 434.0 596.2 C 456.0 596.2, 456.0 563.5, 478.0 563.5" fill="none" stroke="#A83324" stroke-width="0.95" />
+<path d="M 434.0 596.2 C 456.0 596.2, 456.0 621.2, 478.0 621.2" fill="none" stroke="#A83324" stroke-width="0.95" />
+<rect x="30.0" y="323.2" width="162.0" height="88.0" fill="#161614" stroke="#161614" stroke-width="1.2" />
+<text x="111.0" y="354.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">第2章</text>
+<text x="111.0" y="373.2" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">三极管及放大电路</text>
+<text x="111.0" y="394.2" text-anchor="middle" font-size="8.6" fill="#D4CFC4">Q点 · 微变等效 · 三组态 · 频响</text>
+<rect x="236.0" y="132.5" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="132.5" x2="434.0" y2="132.5" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="246.0" y="152.5" font-size="10.4" font-weight="700" fill="#161614">2.1 三极管与三区判别</text>
+<text x="246.0" y="168.5" font-size="8.0" fill="#1E4DB7">L04 · 电极与工作状态</text>
+<rect x="478.0" y="84.0" width="632.0" height="43.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="478.0" y1="84.0" x2="478.0" y2="127.0" stroke="#1E4DB7" stroke-width="2.0" />
+<text x="488.0" y="101.0" font-size="9.0" fill="#161614">电流分配：IE = IB + IC，放大区 IC = βIB；结构特点：发射区</text>
+<text x="488.0" y="116.5" font-size="9.0" fill="#161614">高掺杂、基区极薄低掺杂、集电区面积大</text>
+<rect x="1025.0" y="96.5" width="78.0" height="18.0" fill="#1E4DB7" />
+<text x="1064.0" y="108.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L04 · 必考</text>
+<rect x="478.0" y="134.0" width="632.0" height="43.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="134.0" x2="478.0" y2="177.0" stroke="#1E4DB7" stroke-width="2.0" />
+<text x="488.0" y="150.9" font-size="9.0" fill="#161614">三区条件（NPN）：放大（发射结正偏、集电结反偏 UCE&gt;UBE）；饱</text>
+<text x="488.0" y="166.4" font-size="9.0" fill="#161614">和（两结正偏 UCE≤UCES≈0.3V）；截止（两结反偏 IB=0）</text>
+<rect x="1025.0" y="146.5" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="158.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">期末选1</text>
+<rect x="478.0" y="184.0" width="632.0" height="43.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="478.0" y1="184.0" x2="478.0" y2="227.0" stroke="#1E4DB7" stroke-width="2.0" />
+<text x="488.0" y="200.9" font-size="9.0" fill="#161614">实测三电位判管型：先找差值约 0.7V(硅)/0.2V(锗) 的一对即 B</text>
+<text x="488.0" y="216.4" font-size="9.0" fill="#161614">、E；余下为 C；按大小序判定 NPN（C&gt;B&gt;E）或 PNP（E&gt;B&gt;C）</text>
+<rect x="1025.0" y="196.5" width="78.0" height="18.0" fill="#1E4DB7" />
+<text x="1064.0" y="208.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">错题日志</text>
+<rect x="236.0" y="299.2" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="299.2" x2="434.0" y2="299.2" stroke="#2B6B46" stroke-width="2.2" />
+<text x="246.0" y="319.2" font-size="10.4" font-weight="700" fill="#161614">2.2–2.3 静态分析与微变等效</text>
+<text x="246.0" y="335.2" font-size="8.0" fill="#2B6B46">L05–L08 · 期末核心大题</text>
+<rect x="478.0" y="243.0" width="632.0" height="43.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="243.0" x2="478.0" y2="286.0" stroke="#2B6B46" stroke-width="2.0" />
+<text x="488.0" y="259.9" font-size="9.0" fill="#161614">基本共射与分压偏置：先画直流通路（电容开路）算 IBQ/ICQ/UCE</text>
+<text x="488.0" y="275.4" font-size="9.0" fill="#161614">Q；Q点过高产生饱和失真（削底），过低产生截止失真（削顶）</text>
+<rect x="1025.0" y="255.5" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="267.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L06 · 实验1</text>
+<rect x="478.0" y="293.0" width="632.0" height="43.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="293.0" x2="478.0" y2="336.0" stroke="#2B6B46" stroke-width="2.0" />
+<text x="488.0" y="309.9" font-size="9.0" fill="#161614">h 参数小信号模型：rbe = rbb&#x27; + (1+β)·(26mV / IEQ)；共射</text>
+<text x="488.0" y="325.4" font-size="9.0" fill="#161614"> Au = -β(Rc//RL)/rbe，Ri = Rb//rbe，Ro ≈ Rc</text>
+<rect x="1025.0" y="305.5" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="317.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L07 · 必考</text>
+<rect x="478.0" y="343.0" width="632.0" height="58.5" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="478.0" y1="343.0" x2="478.0" y2="401.5" stroke="#2B6B46" stroke-width="2.0" />
+<text x="488.0" y="359.9" font-size="9.0" fill="#161614">分压式 Q 点稳定：温度↑→IC↑→UE↑→UBE↓→IB↓→IC↓（直</text>
+<text x="488.0" y="375.4" font-size="9.0" fill="#161614">流负反馈）；带未旁路 Re 时 Au≈-βRL&#x27;/[rbe+(1+β)Re]，Ri </text>
+<text x="488.0" y="390.9" font-size="9.0" fill="#161614">显著增大</text>
+<rect x="1025.0" y="363.2" width="78.0" height="18.0" fill="#1E4DB7" />
+<text x="1064.0" y="375.4" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L08 · A卷二</text>
+<rect x="236.0" y="448.8" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="448.8" x2="434.0" y2="448.8" stroke="#8B5A12" stroke-width="2.2" />
+<text x="246.0" y="468.8" font-size="10.4" font-weight="700" fill="#161614">2.4 三种基本组态对比</text>
+<text x="246.0" y="484.8" font-size="8.0" fill="#8B5A12">L09 · 共射/共集/共基</text>
+<rect x="478.0" y="417.5" width="632.0" height="58.5" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="478.0" y1="417.5" x2="478.0" y2="476.0" stroke="#8B5A12" stroke-width="2.0" />
+<text x="488.0" y="434.4" font-size="9.0" fill="#161614">共集（射极输出器）：0 &lt; Au &lt; 1 且 ≈ 1（同相电压跟随）、Ri</text>
+<text x="488.0" y="449.9" font-size="9.0" fill="#161614"> 极大 [Rb//(rbe+(1+β)RL&#x27;)]、Ro 极小，作输入级/输出级/缓</text>
+<text x="488.0" y="465.4" font-size="9.0" fill="#161614">冲级</text>
+<rect x="1025.0" y="437.8" width="78.0" height="18.0" fill="#1E4DB7" />
+<text x="1064.0" y="449.9" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L09 · 必考</text>
+<rect x="478.0" y="483.0" width="632.0" height="43.0" fill="#F8F6F1" stroke="#CFC8BA" stroke-width="0.75" />
+<line x1="478.0" y1="483.0" x2="478.0" y2="526.0" stroke="#8B5A12" stroke-width="2.0" />
+<text x="488.0" y="499.9" font-size="9.0" fill="#161614">共基放大电路：Au &gt; 0（同相，数值与共射相近）、Ri 极小、高频</text>
+<text x="488.0" y="515.5" font-size="9.0" fill="#161614">特性极佳，用于高频/宽带放大与电流缓冲</text>
+<rect x="1025.0" y="495.5" width="78.0" height="18.0" fill="#EFECE4" />
+<text x="1064.0" y="507.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#66635B">L09 P54</text>
+<rect x="236.0" y="573.2" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="573.2" x2="434.0" y2="573.2" stroke="#A83324" stroke-width="2.2" />
+<text x="246.0" y="593.2" font-size="10.4" font-weight="700" fill="#161614">2.5–2.6 多级耦合与频率响应</text>
+<text x="246.0" y="609.2" font-size="8.0" fill="#A83324">实验2 · 波特图与上下限频率</text>
+<rect x="478.0" y="542.0" width="632.0" height="43.0" fill="#F8F6F1" stroke="#CFC8BA" stroke-width="0.75" />
+<line x1="478.0" y1="542.0" x2="478.0" y2="585.0" stroke="#A83324" stroke-width="2.0" />
+<text x="488.0" y="559.0" font-size="9.0" fill="#161614">耦合方式：阻容耦合（Q点独立、通交隔直）、直接耦合（可放大直</text>
+<text x="488.0" y="574.5" font-size="9.0" fill="#161614">流、易集成、存在零漂）、变压器耦合（阻抗变换）</text>
+<rect x="1025.0" y="554.5" width="78.0" height="18.0" fill="#EFECE4" />
+<text x="1064.0" y="566.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#66635B">实验2 · P58</text>
+<rect x="478.0" y="592.0" width="632.0" height="58.5" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="592.0" x2="478.0" y2="650.5" stroke="#A83324" stroke-width="2.0" />
+<text x="488.0" y="609.0" font-size="9.0" fill="#161614">频率响应：耦合/旁路电容决定下限频率 fL（增大 C 或增大 Ri 使</text>
+<text x="488.0" y="624.5" font-size="9.0" fill="#161614"> fL 降低）；结电容/分布电容决定上限频率 fH；增益带宽积近似</text>
+<text x="488.0" y="640.0" font-size="9.0" fill="#161614">守恒</text>
+<rect x="1025.0" y="612.2" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="624.5" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">期末选4</text>
+</svg>

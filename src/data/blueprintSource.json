@@ -1,0 +1,155 @@
+[
+  {
+    "chapterId": "ch1",
+    "layerTag": "器件起点 · 半导体与二极管",
+    "sections": [
+      "本征半导体（热激发电子-空穴对）、N型（多子自由电子）/ P型（多子空穴）杂质半导体与 PN 结单向导电性",
+      "二极管伏安特性（死区电压 $U_{\\text{on}}$、正向压降 $0.7\\text{ V}$/硅、$0.2\\text{ V}$/锗、反向饱和电流 $I_S$ 随温度升高而增大）",
+      "四大等效模型（理想 / 恒压降 / 折线 / 微变小信号 $r_d \\approx U_T / I_D$）与多管优先导通分析法",
+      "稳压管反向击穿稳压（$I_{Z\\min} \\le I_Z \\le I_{Z\\max}$，必串限流电阻）及发光/光电二极管工作区辨析"
+    ],
+    "formulas": [
+      "小信号动态电阻：$r_d \\approx \\dfrac{U_T}{I_D} = \\dfrac{26\\text{ mV}}{I_D(\\text{mA})}$；常温 $U_T \\approx 26\\text{ mV}$",
+      "限幅/钳位判定：断开所有二极管求开路电位差，$U_{AK}$ 最大且 $> U_{\\text{on}}$ 者优先导通并钳位检验其余管"
+    ],
+    "examTraps": "温度升高时二极管正向压降 $U_D$ 减小（约 $-2\\text{ mV}/^\\circ\\text{C}$）、反向饱和电流 $I_S$ 增大（每升 $10^\\circ\\text{C}$ 约翻倍）；稳压管稳压工作在**反向击穿区**，发光二极管在**正向导通区**！",
+    "pptFile": "L03_20260916_Sec1.2_Diode.pptx",
+    "textbookDoc": "AE_textbook_Ch01.docx"
+  },
+  {
+    "chapterId": "ch2",
+    "layerTag": "期末重镇 · BJT 与基本放大电路",
+    "sections": [
+      "BJT 电流分配（$I_E = I_B + I_C$，$I_C = \\beta I_B$）与放大/饱和/截止三区条件、三电极实测电位判管型",
+      "基本共射与分压偏置静态分析（直流通路算 $I_{BQ}, I_{CQ}, U_{CEQ}$）及饱和失真（削底）vs 截止失真（削顶）",
+      "h 参数微变等效电路法（$r_{be}$ 计算、$A_u, A_{us}, R_i, R_o$ 推导）与撤去旁路电容 $C_e$ 的剧烈变化",
+      "共射 / 共集（射极输出器）/ 共基三种基本组态对比，多级阻容/直接耦合与高/低频响应（$f_L, f_H$）"
+    ],
+    "formulas": [
+      "输入电阻参数：$r_{be} = r_{bb'} + (1+\\beta)\\dfrac{26\\text{ mV}}{I_{EQ}(\\text{mA})}$；共射 $A_u = -\\dfrac{\\beta (R_c // R_L)}{r_{be}}$",
+      "带未旁路 $R_e$：$A_u = -\\dfrac{\\beta R_L'}{r_{be}+(1+\\beta)R_e} \\approx -\\dfrac{R_L'}{R_e}$，$R_i = R_{b1}//R_{b2}//[r_{be}+(1+\\beta)R_e]$"
+    ],
+    "examTraps": "NPN 共射电路中 **Q 点过高** 引起**饱和失真**（输出 $u_o$ 负半周削底），**Q 点过低** 引起**截止失真**（输出 $u_o$ 正半周削顶）；算 $A_{us}$ 别忘乘分压系数 $\\frac{R_i}{R_i+R_s}$！",
+    "pptFile": "L07_20261014_Sec2.3.3_Small_Signal.pptx",
+    "textbookDoc": "AE_textbook_Ch02_Part1.docx"
+  },
+  {
+    "chapterId": "ch3",
+    "layerTag": "压控器件 · 场效应管及放大电路",
+    "sections": [
+      "JFET 与增强型/耗尽型 MOSFET 结构差异，转移特性曲线判管型（看 $u_{GS}=0$ 有无 $i_D$ 及延伸方向）",
+      "场效应管静态工作点求解：自给偏压（仅耗尽型/JFET）vs 分压式偏置（通用，增强型必需）及恒流区检验",
+      "场效应管微变等效模型（G-S 开路，D-S 受控源 $g_m u_{gs}$）与共源 / 共漏放大电路动态指标计算",
+      "场效应管与三极管组合多级放大电路分析（前级高 $R_i$ 共源 + 后级共射/共集）"
+    ],
+    "formulas": [
+      "耗尽型/JFET：$i_D = I_{DSS}\\left(1 - \\dfrac{u_{GS}}{U_{GS(\\text{off})}}\\right)^2$；增强型：$i_D = K(u_{GS}-U_{GS(\\text{th})})^2$",
+      "共源增益：$A_u = -g_m(R_d // R_L)$；共漏（源极跟随器）：$A_u = \\dfrac{g_m R_L'}{1 + g_m R_L'}$，$R_o = R_s // \\dfrac{1}{g_m}$"
+    ],
+    "examTraps": "增强型 MOSFET 不能用自给偏压电路！分压偏置算完 $I_{DQ}, U_{DSQ}$ 后必须验证恒流区条件（N 沟道增强型需 $u_{DS} \\ge u_{GS} - U_{GS(\\text{th})}$）。",
+    "pptFile": "L10_20261104_Ch3_FET_1.pptx",
+    "textbookDoc": "AE_textbook_Ch03.docx"
+  },
+  {
+    "chapterId": "ch4",
+    "layerTag": "运放核心 · 差分放大与集成运放",
+    "sections": [
+      "集成运放四部分组成（差分输入级、高增益中间级、互补输出级、电流源偏置级）与理想化条件",
+      "直接耦合零点漂移抑制机理：双管对称抵消 + 射极公共电阻 $R_e$（或恒流源）的深度共模负反馈",
+      "差模信号 $u_{id}=u_{i1}-u_{i2}$ 与共模信号 $u_{ic}=(u_{i1}+u_{i2})/2$ 分解及共模抑制比 $K_{\\text{CMR}}$",
+      "差分放大四种接法（双入双出 / 双入单出 / 单入双出 / 单入单出）的 $A_{ud}, A_{uc}, R_{id}, R_o$ 系统对比"
+    ],
+    "formulas": [
+      "双入双出：$A_{ud} = -\\dfrac{\\beta (R_c // \\frac{1}{2}R_L)}{R_b + r_{be}}$，$A_{uc}=0$；双入单出 $A_{ud}$ 减半，$R_o = R_c$",
+      "双入单出共模：$A_{uc} = -\\dfrac{\\beta (R_c // R_L)}{R_b + r_{be} + 2(1+\\beta)R_e}$；$K_{\\text{CMR}} = \\left|\\dfrac{A_{ud}}{A_{uc}}\\right|$（dB 取 $20\\lg$）"
+    ],
+    "examTraps": "共模半电路中射极公共电阻 $R_e$ 必须**翻倍写成 $2R_e$**（因为流过 $R_e$ 的是两管之和 $2i_{ec}$）！双端输出时负载 $R_L$ 折算到半电路为 $\\frac{1}{2}R_L$。",
+    "pptFile": "L12_20261118_Diff_Amp.pptx",
+    "textbookDoc": "AE_textbook_Ch04.docx"
+  },
+  {
+    "chapterId": "ch5",
+    "layerTag": "全书灵魂 · 负反馈判别与深度估算",
+    "sections": [
+      "四步精准判反馈：交/直流、正/负反馈（瞬时极性法）、电压/电流（输出交流短路法）、串联/并联（输入接点法）",
+      "负反馈一般表达式 $A_f = A / (1+AF)$ 与深度负反馈条件 $|1+AF| \\gg 1$ 下的虚短/虚断近似 $A_f \\approx 1/F$",
+      "四种交流负反馈组态（压串/压并/流串/流并）的深度增益估算完整步骤与典型两级/运放电路实战",
+      "负反馈对性能的影响（稳增益、展频带、抑环内失真与噪声、改 $R_i/R_o$）及引入原则、自激振荡消除"
+    ],
+    "formulas": [
+      "深度负反馈估算：压串 $A_{uf} \\approx 1/F_{uu}$；压并 $R_{uf} \\approx 1/F_{iu}$；流串 $G_{uf} \\approx 1/F_{ui}$；流并 $A_{if} \\approx 1/F_{ii}$",
+      "阻抗口诀：串联 $R_{if}=(1+AF)R_i$，并联 $R_{if}=R_i/(1+AF)$；电压 $R_{of}=R_o/(1+AF)$，电流 $R_{of}=(1+AF)R_o$"
+    ],
+    "examTraps": "负反馈**只能抑制反馈环内部**产生的失真和噪声，对输入信号本身携带的噪声无能为力！判电压/电流反馈切记令**输出电压交流短路**而非断开负载。",
+    "pptFile": "L13_20261125_Ch5_Neg_Feedback.pptx",
+    "textbookDoc": "AE_textbook_Ch05.docx"
+  },
+  {
+    "chapterId": "ch6",
+    "layerTag": "运放应用 · 线性运算、滤波与比较器",
+    "sections": [
+      "理想运放线性区（深度负反馈）「虚短 $u_+ = u_-$、虚断 $i_+ = i_- = 0$」求解反相/同相比例、加减法电路",
+      "积分运算电路（输入方波→三角波，$u_o = -\\frac{1}{RC}\\int u_i\\mathrm{d}t$）与微分运算电路",
+      "有源滤波电路选型（低通 / 高通 / 带通 / 带阻滤 50Hz）及二阶 VCVS 稳定条件 $A_{uf} < 3$",
+      "电压比较器（开环或正反馈非线性饱和）：单限、滞回比较器门限 $U_{T+}, U_{T-}$ 与电压传输特性画法"
+    ],
+    "formulas": [
+      "反相比例：$u_o = -\\dfrac{R_f}{R_1}u_i$；同相比例：$u_o = \\left(1 + \\dfrac{R_f}{R_1}\\right)u_i$；积分：$u_o(t) = u_o(0) - \\dfrac{1}{RC}\\int_0^t u_i\\,\\mathrm{d}t$",
+      "滞回比较器求阈值：令 $u_+ = u_-$，分别代入 $u_o = +U_Z$ 与 $-U_Z$ 解出 $U_{T+}, U_{T-}$，回差 $\\Delta U_T = U_{T+} - U_{T-}$"
+    ],
+    "examTraps": "比较器电路中运放工作在**开环或正反馈**非线性状态，**绝对不能用虚短 $u_+ = u_-$ 求输出**，仅在临界翻转瞬间令 $u_+ = u_-$ 求阈值电压！",
+    "pptFile": "05_L11_Sec3.2_Integrated_OpAmp_Overview.pptx",
+    "textbookDoc": "AE_textbook_Ch06.docx"
+  },
+  {
+    "chapterId": "ch7",
+    "layerTag": "自激生波 · 正弦振荡与非正弦发生",
+    "sections": [
+      "正弦波振荡巴克豪森条件：幅值平衡 $|AF|=1$、相位平衡 $\\varphi_A+\\varphi_F=2n\\pi$、起振条件 $|AF|>1$",
+      "RC 桥式（文氏电桥）正弦波振荡电路：串并联选频网络 + 同相比例放大（起振需 $R_f > 2R_1$）",
+      "LC 三点式（电容/电感三点式）相位判断口诀「射同基反 / 源同栅反」与振荡频率公式、石英晶振",
+      "非正弦波发生电路（矩形波 = 滞回比较器 + RC 积分；三角波/锯齿波 = 滞回 + 反相积分器）"
+    ],
+    "formulas": [
+      "RC 桥式：$f_0 = \\dfrac{1}{2\\pi RC}$，起振条件 $A_{uf} = 1 + \\dfrac{R_f}{R_1} > 3$；LC 三点式：$f_0 = \\dfrac{1}{2\\pi\\sqrt{LC}}$",
+      "对称矩形波周期：$T = 2RC\\ln\\left(1 + \\dfrac{2R_1}{R_2}\\right)$（其中反馈系数 $B = \\dfrac{R_1}{R_1+R_2}$）"
+    ],
+    "examTraps": "判断振荡电路能否起振要过两关：①直流偏置是否使放大管工作在放大区（有无直流通路短路/断路）；②交流通路用瞬时极性法验正反馈（LC 三点式验「射同基反」）。",
+    "pptFile": "01_Sec7.3_Nonsinusoidal_Wave_Generators.pptx",
+    "textbookDoc": "AE_textbook_Ch07.docx"
+  },
+  {
+    "chapterId": "ch8",
+    "layerTag": "大信号输出 · 互补对称功率放大电路",
+    "sections": [
+      "功率放大特点与甲类（效率 $\\le 50\\%$）/ 乙类（效率 $78.5\\%$，有交越失真）/ 甲乙类（消交越失真）对比",
+      "双电源互补对称 OCL 功放的最大不失真输出功率 $P_{om}$、电源消耗功率 $P_V$ 与效率 $\\eta$ 计算",
+      "单管最大管耗 $P_{T1\\max} \\approx 0.2 P_{om}$（出现在 $U_{om} \\approx 0.64 V_{CC}$，而非满功率处！）及功放管选型三指标",
+      "单电源 OTL 功放（输出耦合大电容，公式以 $V_{CC}/2$ 替代 $V_{CC}$）与二极管/ $U_{BE}$ 倍增偏置电路"
+    ],
+    "formulas": [
+      "OCL 最大输出功率：$P_{om} = \\dfrac{(V_{CC}-U_{CES})^2}{2R_L} \\approx \\dfrac{V_{CC}^2}{2R_L}$，理想最大效率 $\\eta_{\\max} = \\dfrac{\\pi}{4} \\approx 78.5\\%$",
+      "选管三条件：$U_{(BR)CEO} > 2V_{CC}$，$I_{CM} > \\dfrac{V_{CC}}{R_L}$，$P_{CM} > P_{T1\\max} \\approx 0.2 P_{om} = \\dfrac{V_{CC}^2}{\\pi^2 R_L}$"
+    ],
+    "examTraps": "乙类功放单管管耗最大值发生在 $U_{om} = \\frac{2}{\\pi}V_{CC} \\approx 0.64V_{CC}$ 处，约等于 $0.2 P_{om}$，**不是**输出功率最大时！OTL 单电源须将公式中 $V_{CC}$ 换作 $\\frac{1}{2}V_{CC}$。",
+    "pptFile": "05_L11_Sec3.2_Integrated_OpAmp_Overview.pptx",
+    "textbookDoc": "AE_textbook_Ch08.docx"
+  },
+  {
+    "chapterId": "ch9",
+    "layerTag": "系统供电 · 整流、滤波与串联稳压电源",
+    "sections": [
+      "直流稳压电源四大环节：电源变压器 → 单相桥式整流 → 电容滤波 → 串联型/集成三端稳压",
+      "单相桥式整流（无滤波 $0.9U_2$）与电容滤波（满载 $\\approx 1.2U_2$，空载 $\\sqrt{2}U_2$）的电压及二极管反压计算",
+      "串联型可调稳压电源四环节识别（调整管、基准电压、采样电路、比较放大）与输出电压范围 $U_{o\\min} \\sim U_{o\\max}$",
+      "集成三端固定稳压器型号速读（78XX 正压、79XX 负压，如 CW7915 输出 $-15\\text{ V}$）"
+    ],
+    "formulas": [
+      "桥式整流：$U_o = 0.9U_2$（无滤波）/ $1.2U_2$（电容滤波满载），二极管反压 $U_{RM} = \\sqrt{2}U_2$，$I_D = 0.5 I_o$",
+      "串联稳压输出：$U_{o\\min} = \\dfrac{R_1+R_2+R_3}{R_2+R_3} U_{\\text{ref}}$，$U_{o\\max} = \\dfrac{R_1+R_2+R_3}{R_3} U_{\\text{ref}}$（$U_{\\text{ref}} = U_Z + U_{BE2}$ 或 $U_Z$）"
+    ],
+    "examTraps": "CW7915 是**负**稳压器，输出为 **$-15\\text{ V}$**（千万别漏负号！）；串联稳压电路中电位器滑片调到**最上端**时采样比最大、$U_o$ 最小，滑片调到**最下端**时 $U_o$ 最大！",
+    "pptFile": "L03_20260916_Sec1.2_Diode.pptx",
+    "textbookDoc": "AE_textbook_Ch09.docx"
+  }
+]

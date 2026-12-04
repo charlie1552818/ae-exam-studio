@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140.0" height="680.0" viewBox="0 0 1140.0 680.0">
+<defs><style><![CDATA[
+  text { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif; }
+]]></style></defs>
+<rect x="0" y="0" width="1140.0" height="680.0" fill="#F8F6F1" />
+<line x1="30" y1="62" x2="1110.0" y2="62" stroke="#161614" stroke-width="1.2" />
+<line x1="30" y1="65.5" x2="1110.0" y2="65.5" stroke="#A79F8F" stroke-width="0.5" />
+<text x="30" y="31" font-size="17" font-weight="700" fill="#161614">第 3 章 场效应管及其放大电路 知识思维导图</text>
+<text x="30" y="50" font-size="9.5" fill="#66635B">依据：雨课堂 L10–L11（40页）、补充课件 07_L9（24页）、课堂录音整理（11-04/11-11）、教材 Ch3（P84–P114）</text>
+<rect x="780" y="23" width="102" height="21" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.8" />
+<text x="831" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1E4DB7">PPT 优先高频</text>
+<rect x="892" y="23" width="104" height="21" fill="#F9EAE7" stroke="#A83324" stroke-width="0.8" />
+<text x="944" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#A83324">公式 / 真题大题</text>
+<rect x="1006" y="23" width="104" height="21" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<text x="1058" y="37" text-anchor="middle" font-size="8.8" font-weight="700" fill="#373632">教材核心定义</text>
+<path d="M 192.0 280.0 C 214.0 280.0, 214.0 155.5, 236.0 155.5" fill="none" stroke="#1E4DB7" stroke-width="1.5" />
+<path d="M 434.0 155.5 C 456.0 155.5, 456.0 105.5, 478.0 105.5" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 434.0 155.5 C 456.0 155.5, 456.0 155.5, 478.0 155.5" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 434.0 155.5 C 456.0 155.5, 456.0 205.5, 478.0 205.5" fill="none" stroke="#1E4DB7" stroke-width="0.95" />
+<path d="M 192.0 280.0 C 214.0 280.0, 214.0 297.2, 236.0 297.2" fill="none" stroke="#2B6B46" stroke-width="1.5" />
+<path d="M 434.0 297.2 C 456.0 297.2, 456.0 264.5, 478.0 264.5" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 434.0 297.2 C 456.0 297.2, 456.0 322.2, 478.0 322.2" fill="none" stroke="#2B6B46" stroke-width="0.95" />
+<path d="M 192.0 280.0 C 214.0 280.0, 214.0 421.8, 236.0 421.8" fill="none" stroke="#8B5A12" stroke-width="1.5" />
+<path d="M 434.0 421.8 C 456.0 421.8, 456.0 389.0, 478.0 389.0" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<path d="M 434.0 421.8 C 456.0 421.8, 456.0 446.8, 478.0 446.8" fill="none" stroke="#8B5A12" stroke-width="0.95" />
+<rect x="30.0" y="236.0" width="162.0" height="88.0" fill="#161614" stroke="#161614" stroke-width="1.2" />
+<text x="111.0" y="267.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">第3章</text>
+<text x="111.0" y="286.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F8F6F1">场效应管及放大</text>
+<text x="111.0" y="307.0" text-anchor="middle" font-size="8.6" fill="#D4CFC4">压控 · 转移特性 · gm · 共源/共漏</text>
+<rect x="236.0" y="132.5" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="132.5" x2="434.0" y2="132.5" stroke="#1E4DB7" stroke-width="2.2" />
+<text x="246.0" y="152.5" font-size="10.4" font-weight="700" fill="#161614">3.1 场效应管分类与机理</text>
+<text x="246.0" y="168.5" font-size="8.0" fill="#1E4DB7">L10 · JFET 与 MOSFET</text>
+<rect x="478.0" y="84.0" width="632.0" height="43.0" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
+<line x1="478.0" y1="84.0" x2="478.0" y2="127.0" stroke="#1E4DB7" stroke-width="2.0" />
+<text x="488.0" y="101.0" font-size="9.0" fill="#161614">压控单极型器件：仅靠多子导电（热稳定性好、噪声低、IG≈0 故</text>
+<text x="488.0" y="116.5" font-size="9.0" fill="#161614">输入电阻极高 10^7–10^15 Ω）</text>
+<rect x="1025.0" y="96.5" width="78.0" height="18.0" fill="#1E4DB7" />
+<text x="1064.0" y="108.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L10 · 必考</text>
+<rect x="478.0" y="134.0" width="632.0" height="43.0" fill="#F8F6F1" stroke="#CFC8BA" stroke-width="0.75" />
+<line x1="478.0" y1="134.0" x2="478.0" y2="177.0" stroke="#1E4DB7" stroke-width="2.0" />
+<text x="488.0" y="150.9" font-size="9.0" fill="#161614">六大类型：N/P沟道结型 JFET（仅耗尽型，夹断电压 UGS(off)）</text>
+<text x="488.0" y="166.4" font-size="9.0" fill="#161614">；N/P沟道增强型 MOS（开启电压 UGS(th)）；N/P沟道耗尽型 MOS</text>
+<rect x="1025.0" y="146.5" width="78.0" height="18.0" fill="#EFECE4" />
+<text x="1064.0" y="158.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#66635B">L10 · 期末选2</text>
+<rect x="478.0" y="184.0" width="632.0" height="43.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="184.0" x2="478.0" y2="227.0" stroke="#1E4DB7" stroke-width="2.0" />
+<text x="488.0" y="200.9" font-size="9.0" fill="#161614">转移特性判管型：看 UGS=0 时是否有 iD（无=增强型，有=耗尽型</text>
+<text x="488.0" y="216.4" font-size="9.0" fill="#161614">）；看曲线向右/左延伸判 N沟道/P沟道；JFET 仅允许反偏</text>
+<rect x="1025.0" y="196.5" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="208.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L10 · 高频</text>
+<rect x="236.0" y="274.2" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="274.2" x2="434.0" y2="274.2" stroke="#2B6B46" stroke-width="2.2" />
+<text x="246.0" y="294.2" font-size="10.4" font-weight="700" fill="#161614">3.2 静态工作点设置与计算</text>
+<text x="246.0" y="310.2" font-size="8.0" fill="#2B6B46">L11 · 自给偏压 vs 分压偏置</text>
+<rect x="478.0" y="243.0" width="632.0" height="43.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="243.0" x2="478.0" y2="286.0" stroke="#2B6B46" stroke-width="2.0" />
+<text x="488.0" y="259.9" font-size="9.0" fill="#161614">自给偏压电路（仅适用耗尽型/JFET）：UGS = -ID·Rs，联立转移</text>
+<text x="488.0" y="275.4" font-size="9.0" fill="#161614">方程 iD = IDSS(1 - UGS/UGS(off))² 求解 Q 点</text>
+<rect x="1025.0" y="255.5" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="267.7" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L11 · 必考</text>
+<rect x="478.0" y="293.0" width="632.0" height="58.5" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="293.0" x2="478.0" y2="351.5" stroke="#2B6B46" stroke-width="2.0" />
+<text x="488.0" y="309.9" font-size="9.0" fill="#161614">分压式偏置（通用，增强型必需）：UG = [Rg2/(Rg1+Rg2)]VDD，U</text>
+<text x="488.0" y="325.4" font-size="9.0" fill="#161614">GS = UG - ID·Rs，联立 iD = K(UGS - UGS(th))² 并验 UDS </text>
+<text x="488.0" y="340.9" font-size="9.0" fill="#161614">≥ UGS - UGS(th)</text>
+<rect x="1025.0" y="313.2" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="325.4" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L11 · 07PPT</text>
+<rect x="236.0" y="398.8" width="198.0" height="46.0" fill="#EFECE4" stroke="#A79F8F" stroke-width="0.8" />
+<line x1="236.0" y1="398.8" x2="434.0" y2="398.8" stroke="#8B5A12" stroke-width="2.2" />
+<text x="246.0" y="418.8" font-size="10.4" font-weight="700" fill="#161614">3.2.3 场效应管动态分析</text>
+<text x="246.0" y="434.8" font-size="8.0" fill="#8B5A12">L11 + A卷三 · 微变等效</text>
+<rect x="478.0" y="367.5" width="632.0" height="43.0" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="367.5" x2="478.0" y2="410.5" stroke="#8B5A12" stroke-width="2.0" />
+<text x="488.0" y="384.4" font-size="9.0" fill="#161614">低频小信号模型：G-S 间开路，D-S 间为受控电流源 gm·ugs（gm</text>
+<text x="488.0" y="399.9" font-size="9.0" fill="#161614"> = ΔiD/ΔuGS），必要时并联 rds</text>
+<rect x="1025.0" y="380.0" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="392.2" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">L11 · 必考</text>
+<rect x="478.0" y="417.5" width="632.0" height="58.5" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
+<line x1="478.0" y1="417.5" x2="478.0" y2="476.0" stroke="#8B5A12" stroke-width="2.0" />
+<text x="488.0" y="434.4" font-size="9.0" fill="#161614">共源放大：Au = -gm(Rd//RL)，Ri = Rg3 + Rg1//Rg2，Ro ≈ R</text>
+<text x="488.0" y="449.9" font-size="9.0" fill="#161614">d；共漏（源极跟随器）：Au = gmRL&#x27;/(1+gmRL&#x27;)，Ro = Rs//(1/</text>
+<text x="488.0" y="465.4" font-size="9.0" fill="#161614">gm)</text>
+<rect x="1025.0" y="437.8" width="78.0" height="18.0" fill="#A83324" />
+<text x="1064.0" y="449.9" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">A卷三 · 大题</text>
+</svg>

@@ -1,0 +1,152 @@
+{
+  "L01_20260902_Intro.pptx": {
+    "pdfUrl": "materials/ppt-pdf/L01_20260902_Intro.pdf",
+    "pages": 27,
+    "chapterId": "ch1",
+    "title": "L01 模拟电子技术绪论与半导体基础（2026-09-02）"
+  },
+  "L02_20260909_Semiconductor.pptx": {
+    "pdfUrl": "materials/ppt-pdf/L02_20260909_Semiconductor.pdf",
+    "pages": 19,
+    "chapterId": "ch1",
+    "title": "L02 半导体基础与PN结（2026-09-09）"
+  },
+  "L03_20260916_Sec1.2_Diode.pptx": {
+    "pdfUrl": "materials/ppt-pdf/L03_20260916_Sec1.2_Diode.pdf",
+    "pages": 15,
+    "chapterId": "ch1",
+    "title": "L03 §1.2 半导体二极管及其电路（2026-09-16）"
+  },
+  "L04_20260923_BJT.pptx": {
+    "pdfUrl": "materials/ppt-pdf/L04_20260923_BJT.pdf",
+    "pages": 19,
+    "chapterId": "ch2",
+    "title": "L04 双极性三极管（2026-09-23）"
+  },
+  "L05_20260930_Sec2.2_Amp_Metrics_1.pptx": {
+    "pdfUrl": "materials/ppt-pdf/L05_20260930_Sec2.2_Amp_Metrics_1.pdf",
+    "pages": 26,
+    "chapterId": "ch2",
+    "title": "L05 §2.2 晶体管放大电路主要性能指标（上）（2026-09-30）"
+  },
+  "L06_20261010_Sec2.2_Amp_Metrics_2.pptx": {
+    "pdfUrl": "materials/ppt-pdf/L06_20261010_Sec2.2_Amp_Metrics_2.pdf",
+    "pages": 12,
+    "chapterId": "ch2",
+    "title": "L06 §2.2 放大电路性能指标与静态分析（下）（2026-10-10）"
+  },
+  "L07_20261014_Sec2.3.3_Small_Signal.pptx": {
+    "pdfUrl": "materials/ppt-pdf/L07_20261014_Sec2.3.3_Small_Signal.pdf",
+    "pages": 13,
+    "chapterId": "ch2",
+    "title": "L07 §2.3.3 微变等效电路法（2026-10-14）"
+  },
+  "L08_20261021_Sec2.3.4_Q_Point_Stability.pptx": {
+    "pdfUrl": "materials/ppt-pdf/L08_20261021_Sec2.3.4_Q_Point_Stability.pdf",
+    "pages": 21,
+    "chapterId": "ch2",
+    "title": "L08 §2.3.4 静态工作点的稳定（2026-10-21）"
+  },
+  "L09_20261028_Sec2.4_CC_CB_Amp.pptx": {
+    "pdfUrl": "materials/ppt-pdf/L09_20261028_Sec2.4_CC_CB_Amp.pdf",
+    "pages": 15,
+    "chapterId": "ch2",
+    "title": "L09 §2.4 共集放大电路与共基放大电路（2026-10-28）"
+  },
+  "L10_20261104_Ch3_FET_1.pptx": {
+    "pdfUrl": "materials/ppt-pdf/L10_20261104_Ch3_FET_1.pdf",
+    "pages": 16,
+    "chapterId": "ch3",
+    "title": "L10 第3章 场效应管及其放大电路（上）（2026-11-04）"
+  },
+  "L11_20261111_Ch3_FET_2.pptx": {
+    "pdfUrl": "materials/ppt-pdf/L11_20261111_Ch3_FET_2.pdf",
+    "pages": 24,
+    "chapterId": "ch3",
+    "title": "L11 第3章 场效应管及其放大电路（下）（2026-11-11）"
+  },
+  "L12_20261118_Diff_Amp.pptx": {
+    "pdfUrl": "materials/ppt-pdf/L12_20261118_Diff_Amp.pdf",
+    "pages": 26,
+    "chapterId": "ch4",
+    "title": "L12 差分放大电路与集成运放输入级（2026-11-18）"
+  },
+  "L13_20261125_Ch5_Neg_Feedback.pptx": {
+    "pdfUrl": "materials/ppt-pdf/L13_20261125_Ch5_Neg_Feedback.pdf",
+    "pages": 16,
+    "chapterId": "ch5",
+    "title": "L13 第5章 负反馈放大电路与组态判别（2026-11-25）"
+  },
+  "L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx": {
+    "pdfUrl": "materials/ppt-pdf/L14_20261202_Sec5.3_Deep_Neg_Feedback.pdf",
+    "pages": 29,
+    "chapterId": "ch5",
+    "title": "L14 §5.3 深度负反馈放大电路估算（2026-12-02）"
+  },
+  "Lab01_CE_Single_Stage_Amp.pptx": {
+    "pdfUrl": "materials/ppt-pdf/Lab01_CE_Single_Stage_Amp.pdf",
+    "pages": 12,
+    "chapterId": "ch2",
+    "title": "实验1 晶体管共射单管放大电路"
+  },
+  "Lab02_Two_Stage_RC_Amp.pptx": {
+    "pdfUrl": "materials/ppt-pdf/Lab02_Two_Stage_RC_Amp.pdf",
+    "pages": 4,
+    "chapterId": "ch2",
+    "title": "实验2 两级阻容耦合放大电路"
+  },
+  "Lab03_Diff_DC_Amp.pptx": {
+    "pdfUrl": "materials/ppt-pdf/Lab03_Diff_DC_Amp.pdf",
+    "pages": 13,
+    "chapterId": "ch4",
+    "title": "实验3 差分直流放大电路"
+  },
+  "Lab04_Neg_Feedback_Amp.pptx": {
+    "pdfUrl": "materials/ppt-pdf/Lab04_Neg_Feedback_Amp.pdf",
+    "pages": 5,
+    "chapterId": "ch5",
+    "title": "实验4 负反馈放大电路"
+  },
+  "07_L9_FET_and_Basic_Amplifier_Circuits.pptx": {
+    "pdfUrl": "materials/ppt-pdf/07_L9_FET_and_Basic_Amplifier_Circuits.pdf",
+    "pages": 24,
+    "chapterId": "ch3",
+    "title": "补充课件 · L9 场效应管及其基本放大电路"
+  },
+  "06_Diff_Amp_Four_Configurations.pptx": {
+    "pdfUrl": "materials/ppt-pdf/06_Diff_Amp_Four_Configurations.pdf",
+    "pages": 23,
+    "chapterId": "ch4",
+    "title": "补充课件 · 差分放大电路的四种接法"
+  },
+  "05_L11_Sec3.2_Integrated_OpAmp_Overview.pptx": {
+    "pdfUrl": "materials/ppt-pdf/05_L11_Sec3.2_Integrated_OpAmp_Overview.pdf",
+    "pages": 19,
+    "chapterId": "ch4",
+    "title": "补充课件 · L11 集成运算放大电路概述"
+  },
+  "04_Ch5_Feedback_in_Amplifier_Circuits.pptx": {
+    "pdfUrl": "materials/ppt-pdf/04_Ch5_Feedback_in_Amplifier_Circuits.pdf",
+    "pages": 28,
+    "chapterId": "ch5",
+    "title": "补充课件 · 第五章 放大电路中的反馈"
+  },
+  "02_L14_Sec5.2_Neg_Feedback_Amp_Block_Diagram_and_Gain_Est.pptx": {
+    "pdfUrl": "materials/ppt-pdf/02_L14_Sec5.2_Neg_Feedback_Amp_Block_Diagram_and_Gain_Est.pdf",
+    "pages": 20,
+    "chapterId": "ch5",
+    "title": "补充课件 · L14 (§5.2) 负反馈方框图与增益估算"
+  },
+  "03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx": {
+    "pdfUrl": "materials/ppt-pdf/03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pdf",
+    "pages": 15,
+    "chapterId": "ch5",
+    "title": "补充课件 · §5.3 交流负反馈对放大电路性能的影响"
+  },
+  "01_Sec7.3_Nonsinusoidal_Wave_Generators.pptx": {
+    "pdfUrl": "materials/ppt-pdf/01_Sec7.3_Nonsinusoidal_Wave_Generators.pdf",
+    "pages": 20,
+    "chapterId": "ch7",
+    "title": "补充课件 · §7.3 非正弦波发生电路"
+  }
+}
