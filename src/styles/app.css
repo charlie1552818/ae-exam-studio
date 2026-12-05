@@ -1280,8 +1280,89 @@
 .verbatim-mark {
   background: var(--color-textbook-mark);
   color: var(--color-textbook-mark-ink);
-  padding: 1px 4px;
+  padding: 2px 4px;
   border-radius: 0;
+  box-shadow: inset 0 -2px 0 var(--color-textbook-mark-underline);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  font-weight: 500;
+}
+.verbatim-mark .katex {
+  color: var(--color-textbook-mark-ink);
+}
+
+/* [批] Solid Stamp Badge & Full-Book Walkthrough Strip */
+.margin-note-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  background: var(--color-text);
+  color: var(--color-surface);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.textbook-walkthrough-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-textbook-border);
+  background: var(--color-textbook-bg);
+}
+.textbook-walkthrough-bar__info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 240px;
+  flex: 1;
+}
+.textbook-walkthrough-bar__title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--text-13);
+  color: var(--color-text);
+}
+.textbook-walkthrough-bar__swatch {
+  display: inline-block;
+  padding: 1px 6px;
+  background: var(--color-textbook-mark);
+  color: var(--color-textbook-mark-ink);
+  box-shadow: inset 0 -2px 0 var(--color-textbook-mark-underline);
+  font-size: 12px;
+  font-weight: 600;
+}
+.textbook-walkthrough-bar__track {
+  height: 6px;
+  width: 100%;
+  max-width: 420px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+.textbook-walkthrough-bar__fill {
+  display: block;
+  height: 100%;
+  background: #DF9519;
+  transition: width 220ms var(--ease-out);
+}
+.walkthrough-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  margin-top: var(--space-2);
 }
 
 /* Role 4: 标准答案 */

@@ -4,10 +4,10 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  BookMarked,
   BookOpen,
   Check,
   CheckCircle2,
+  Highlighter,
   ListFilter,
   Presentation,
   Search,
@@ -35,6 +35,16 @@ interface Props {
   onJumpToProblem: (problemId: string) => void;
 }
 
+function getCardPageRange(card: KnowledgeCard): string {
+  const pages = card.anchors
+    .map((a) => a.page?.trim())
+    .filter((p): p is string => Boolean(p));
+  if (pages.length === 0) return '';
+  const first = pages[0];
+  const last = pages[pages.length - 1];
+  return first === last ? first : `${first}–${last}`;
+}
+
 export function KnowledgeStudio({
   chapters,
   cards,
@@ -51,12 +61,29 @@ export function KnowledgeStudio({
   onJumpToProblem,
 }: Props) {
   const [filterText, setFilterText] = useState('');
+  const [onlyUnfinished, setOnlyUnfinished] = useState(false);
   const [mobileRailOpen, setMobileRailOpen] = useState(false);
   const [savedNoteKey, setSavedNoteKey] = useState<string | null>(null);
+
+  const bookStats = useMemo(() => {
+    let done = 0;
+    let total = 0;
+    for (const c of cards) {
+      total += c.anchors.length;
+      for (let i = 0; i < c.anchors.length; i += 1) {
+        if (userState.checkedIds[`${c.id}-a-${i}`]) done += 1;
+      }
+    }
+    return { done, total, pct: total > 0 ? Math.round((done / total) * 100) : 0 };
+  }, [cards, userState.checkedIds]);
 
   const visibleCards = useMemo(() => {
     return cards.filter((c) => {
       if (selectedChapter !== 'all' && c.chapterId !== selectedChapter) return false;
+      if (onlyUnfinished) {
+        const doneCount = c.anchors.filter((_, idx) => Boolean(userState.checkedIds[`${c.id}-a-${idx}`])).length;
+        if (c.anchors.length > 0 && doneCount === c.anchors.length) return false;
+      }
       if (!filterText.trim()) return true;
       const q = filterText.trim().toLowerCase();
       return (
@@ -65,11 +92,37 @@ export function KnowledgeStudio({
         c.pptPriority.points.some((p) => p.toLowerCase().includes(q)) ||
         c.anchors.some(
           (a) =>
-            a.fullText.toLowerCase().includes(q) || a.marginNote.toLowerCase().includes(q),
+            a.fullText.toLowerCase().includes(q) ||
+            a.highlight.toLowerCase().includes(q) ||
+            a.marginNote.toLowerCase().includes(q) ||
+            a.page.toLowerCase().includes(q),
         )
       );
     });
-  }, [cards, selectedChapter, filterText]);
+  }, [cards, selectedChapter, onlyUnfinished, filterText, userState.checkedIds]);
+
+  const handleJumpNextUnfinished = () => {
+    const nextCard = cards.find((c) =>
+      c.anchors.some((_, idx) => !userState.checkedIds[`${c.id}-a-${idx}`]),
+    );
+    if (!nextCard) return;
+    if (selectedChapter !== 'all' && selectedChapter !== nextCard.chapterId) {
+      onSelectChapter('all');
+    }
+    onSelectCard(nextCard.id);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleCheckAllInCard = (card: KnowledgeCard) => {
+    const allChecked = card.anchors.every((_, idx) => Boolean(userState.checkedIds[`${card.id}-a-${idx}`]));
+    card.anchors.forEach((_, idx) => {
+      const k = `${card.id}-a-${idx}`;
+      const isChecked = Boolean(userState.checkedIds[k]);
+      if (allChecked ? isChecked : !isChecked) {
+        onToggleChecked(k);
+      }
+    });
+  };
 
   const activeIndex = useMemo(() => {
     const idx = visibleCards.findIndex((c) => c.id === selectedCardId);
@@ -210,7 +263,7 @@ export function KnowledgeStudio({
                             )}
                           </div>
                           <span className="rail-item__sub num">
-                            已掌握 {doneCount}/{card.anchors.length}
+                            {getCardPageRange(card) ? `${getCardPageRange(card)} · ` : ''}已勾画 {doneCount}/{card.anchors.length}
                           </span>
                         </button>
                       </li>
@@ -227,6 +280,41 @@ export function KnowledgeStudio({
 
   return (
     <div className="studio-page">
+      <div className="textbook-walkthrough-bar" role="region" aria-label="全书教材勾画带读进度">
+        <div className="textbook-walkthrough-bar__info">
+          <div className="textbook-walkthrough-bar__title">
+            <Highlighter size={15} aria-hidden="true" />
+            <strong>教材勾画带读（全 9 章 P1 → P284）</strong>
+            <span className="textbook-walkthrough-bar__swatch">金橙色标出可能考点原句</span>
+            <span className="badge num">
+              已勾画 {bookStats.done} / {bookStats.total} 处（{bookStats.pct}%）
+            </span>
+          </div>
+          <div className="textbook-walkthrough-bar__track" aria-hidden="true">
+            <span className="textbook-walkthrough-bar__fill" style={{ width: `${bookStats.pct}%` }} />
+          </div>
+        </div>
+        <div className="btn-group">
+          <button
+            type="button"
+            className={onlyUnfinished ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+            aria-pressed={onlyUnfinished}
+            onClick={() => setOnlyUnfinished((v) => !v)}
+          >
+            仅看未勾画
+          </button>
+          <button
+            type="button"
+            className="btn btn--primary btn--sm"
+            disabled={bookStats.done >= bookStats.total}
+            onClick={handleJumpNextUnfinished}
+          >
+            <span>{bookStats.done >= bookStats.total ? '全书已勾完' : '跳至下一处未勾画'}</span>
+            {bookStats.done < bookStats.total && <ArrowRight size={14} aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+
       <div className="toolbar-row">
         <button
           type="button"
@@ -278,7 +366,10 @@ export function KnowledgeStudio({
                 <div className="detail-card-head__row">
                   <div className="badge-row">
                     <span className="badge badge--accent">{activeCard.syllabusTag}</span>
-                    <span className="badge num">含 {activeCard.anchors.length} 处教材逐字定位</span>
+                    {getCardPageRange(activeCard) && (
+                      <span className="badge num">教材 {getCardPageRange(activeCard)}</span>
+                    )}
+                    <span className="badge num">含 {activeCard.anchors.length} 处金橙色考点原句</span>
                   </div>
                   <div className="btn-group">
                     <button
@@ -356,10 +447,10 @@ export function KnowledgeStudio({
               </section>
 
               {/* Section 2: Textbook Verbatim Side-by-Side */}
-              <section className="content-section" aria-label="教材原文对照">
+              <section className="content-section" aria-label="教材原文勾画与书旁批注">
                 <div className="content-section__head">
-                  <h3>教材原文对照</h3>
-                  <span className="section-hint">左栏核对教材逐字原文，右栏打卡与个人笔记</span>
+                  <h3>教材逐字勾画对照</h3>
+                  <span className="section-hint">左栏金橙色高亮标出可能考点原句，右栏建议抄写在书旁并勾选进度</span>
                 </div>
 
                 <div className="folio-stack">
@@ -372,7 +463,8 @@ export function KnowledgeStudio({
                       <article key={noteKey} className="folio-pair">
                         <div className="role-card role-card--textbook folio-pair__quote">
                           <div className="role-card__meta">
-                            <span className="badge badge--textbook">教材原文</span>
+                            <span className="badge badge--textbook">教材原文 · {anc.page}</span>
+                            {anc.subHeading && <span className="role-card__source">{anc.subHeading}</span>}
                           </div>
                           <div className="textbook-quote-body">
                             <HighlightedText text={anc.fullText} highlight={anc.highlight} />
@@ -383,11 +475,11 @@ export function KnowledgeStudio({
                           />
                         </div>
 
-                        <aside className="folio-pair__note" aria-label="考点速记与个人笔记">
+                        <aside className="folio-pair__note" aria-label="建议写在该段书旁与个人笔记">
                           <div className="folio-pair__note-head">
                             <span className="folio-pair__note-title">
-                              <BookMarked size={14} aria-hidden="true" />
-                              <span>考点速记</span>
+                              <span className="margin-note-stamp" aria-hidden="true">批</span>
+                              <span>建议写在该段书旁</span>
                             </span>
                             <label className={isChecked ? 'check-pill check-pill--checked' : 'check-pill'}>
                               <input
@@ -398,7 +490,7 @@ export function KnowledgeStudio({
                               <span className="check-pill__box" aria-hidden="true">
                                 {isChecked && <Check size={12} />}
                               </span>
-                              <span>{isChecked ? '已掌握' : '标记掌握'}</span>
+                              <span>{isChecked ? '已抄' : '标记已抄'}</span>
                             </label>
                           </div>
 
@@ -408,13 +500,13 @@ export function KnowledgeStudio({
 
                           <div className="note-editor">
                             <label htmlFor={`note-${noteKey}`} className="visually-hidden">
-                              补充个人记忆口诀或错题笔记
+                              补充我自己的易错提醒或页码记号
                             </label>
                             <textarea
                               id={`note-${noteKey}`}
                               className="textarea"
                               rows={3}
-                              placeholder="写下你的记忆口诀或易错提醒…"
+                              placeholder="补充我自己的易错提醒或页码记号…"
                               value={customNote}
                               onChange={(e) => handleNoteChange(noteKey, e.target.value)}
                             />
@@ -465,6 +557,47 @@ export function KnowledgeStudio({
                   </div>
                 </section>
               )}
+              {/* Bottom Sequential Walkthrough Bar */}
+              <footer className="walkthrough-footer" aria-label="顺序过教材翻节导航">
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--sm"
+                  disabled={activeIndex <= 0}
+                  onClick={() => {
+                    onSelectCard(visibleCards[activeIndex - 1].id);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                >
+                  <ArrowLeft size={14} aria-hidden="true" />
+                  <span>上一节</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="btn btn--ghost btn--sm"
+                  onClick={() => handleCheckAllInCard(activeCard)}
+                >
+                  <CheckCircle2 size={14} aria-hidden="true" />
+                  <span>
+                    {activeCard.anchors.every((_, idx) => Boolean(userState.checkedIds[`${activeCard.id}-a-${idx}`]))
+                      ? '取消本节全部已抄'
+                      : '本节全部标记已抄'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  className="btn btn--primary btn--sm"
+                  disabled={activeIndex >= visibleCards.length - 1}
+                  onClick={() => {
+                    onSelectCard(visibleCards[activeIndex + 1].id);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                >
+                  <span>下一节（继续过教材）</span>
+                  <ArrowRight size={14} aria-hidden="true" />
+                </button>
+              </footer>
             </div>
           )}
         </section>

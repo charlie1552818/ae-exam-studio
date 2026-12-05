@@ -16,35 +16,120 @@ function safeRenderKatex(expr: string, displayMode: boolean): string {
   }
 }
 
-function renderPlainWithHighlight(segment: string, highlight?: string) {
-  if (!highlight || !highlight.trim()) return segment;
-  const q = highlight.trim();
-  const lowerSeg = segment.toLowerCase();
-  const lowerQ = q.toLowerCase();
-  const parts: Array<string | { mark: string }> = [];
-  let cursor = 0;
-  let pos = lowerSeg.indexOf(lowerQ, cursor);
-  while (pos !== -1) {
-    if (pos > cursor) parts.push(segment.slice(cursor, pos));
-    parts.push({ mark: segment.slice(pos, pos + q.length) });
-    cursor = pos + q.length;
-    pos = lowerSeg.indexOf(lowerQ, cursor);
+type InlineToken =
+  | { kind: 'text'; val: string }
+  | { kind: 'math'; val: string; display: boolean }
+  | { kind: 'code'; val: string }
+  | { kind: 'bold'; val: string };
+
+const INLINE_TOKEN_RE =
+  /\$\$([^$]+)\$\$|\$([^$\n]+)\$|`([^`\n]+)`|\*\*([^*\n]+)\*\*|(\\(?:frac\{[^{}]+\}\{[^{}]+\}|(?:text|mathrm|operatorname|mathbf)\{[^{}]+\}|(?:times|cdot|le|leq|ge|geq|neq|ne|approx|pm|infty|dots|cdots|ldots|to|rightarrow|leftarrow|Rightarrow|in|notin|subset|cup|cap|lfloor|rfloor|lceil|rceil|log_2|log|sum|prod)\b))/g;
+
+function tokenizeInline(segment: string): InlineToken[] {
+  const out: InlineToken[] = [];
+  const re = new RegExp(INLINE_TOKEN_RE.source, 'g');
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(segment)) !== null) {
+    if (m.index > last) {
+      out.push({ kind: 'text', val: segment.slice(last, m.index) });
+    }
+    if (m[1] !== undefined) {
+      out.push({ kind: 'math', val: m[1], display: true });
+    } else if (m[2] !== undefined) {
+      out.push({ kind: 'math', val: m[2], display: false });
+    } else if (m[3] !== undefined) {
+      out.push({ kind: 'code', val: m[3] });
+    } else if (m[4] !== undefined) {
+      out.push({ kind: 'bold', val: m[4] });
+    } else if (m[5] !== undefined) {
+      out.push({ kind: 'math', val: m[5], display: false });
+    }
+    last = re.lastIndex;
   }
-  if (cursor < segment.length) parts.push(segment.slice(cursor));
-  if (parts.length === 1 && typeof parts[0] === 'string') return segment;
+  if (last < segment.length) {
+    out.push({ kind: 'text', val: segment.slice(last) });
+  }
+  return out;
+}
+
+function renderInlineTokens(segment: string, keyPrefix: string) {
+  const tokens = tokenizeInline(segment);
   return (
     <>
-      {parts.map((p, idx) =>
-        typeof p === 'string' ? (
-          <Fragment key={idx}>{p}</Fragment>
-        ) : (
-          <mark key={idx} className="verbatim-mark">
-            {p.mark}
-          </mark>
-        ),
-      )}
+      {tokens.map((tok, i) => {
+        const k = `${keyPrefix}-${i}`;
+        if (tok.kind === 'math') {
+          return (
+            <span
+              key={k}
+              className={tok.display ? 'katex-display-wrap' : 'katex-inline-wrap'}
+              dangerouslySetInnerHTML={{ __html: safeRenderKatex(tok.val, tok.display) }}
+            />
+          );
+        }
+        if (tok.kind === 'code') {
+          return (
+            <code key={k} className="inline-code">
+              {tok.val}
+            </code>
+          );
+        }
+        if (tok.kind === 'bold') {
+          return <strong key={k}>{tok.val}</strong>;
+        }
+        return <Fragment key={k}>{tok.val}</Fragment>;
+      })}
     </>
   );
+}
+
+function splitHighlightSpans(
+  source: string,
+  highlight?: string,
+): Array<{ text: string; marked: boolean }> {
+  if (!highlight || !highlight.trim()) return [{ text: source, marked: false }];
+  const phrases = highlight
+    .split('||')
+    .map((p) => p.trim())
+    .filter((p) => p.length > 0);
+  if (phrases.length === 0) return [{ text: source, marked: false }];
+
+  const lowerSrc = source.toLowerCase();
+  const ranges: Array<[number, number]> = [];
+
+  for (const phrase of phrases) {
+    const lowerQ = phrase.toLowerCase();
+    let cursor = 0;
+    let pos = lowerSrc.indexOf(lowerQ, cursor);
+    while (pos !== -1) {
+      ranges.push([pos, pos + phrase.length]);
+      cursor = pos + phrase.length;
+      pos = lowerSrc.indexOf(lowerQ, cursor);
+    }
+  }
+
+  if (ranges.length === 0) return [{ text: source, marked: false }];
+
+  ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  const merged: Array<[number, number]> = [];
+  for (const [s, e] of ranges) {
+    if (merged.length === 0 || s > merged[merged.length - 1][1]) {
+      merged.push([s, e]);
+    } else if (e > merged[merged.length - 1][1]) {
+      merged[merged.length - 1][1] = e;
+    }
+  }
+
+  const out: Array<{ text: string; marked: boolean }> = [];
+  let cursor = 0;
+  for (const [s, e] of merged) {
+    if (s > cursor) out.push({ text: source.slice(cursor, s), marked: false });
+    out.push({ text: source.slice(s, e), marked: true });
+    cursor = e;
+  }
+  if (cursor < source.length) out.push({ text: source.slice(cursor), marked: false });
+  return out;
 }
 
 function cleanSnippetRaw(text: string, stripBoxDrawing: boolean): string {
@@ -63,9 +148,9 @@ function cleanSnippetRaw(text: string, stripBoxDrawing: boolean): string {
 
 /**
  * Renders verbatim textbook quotes and search snippets cleanly:
- * - Parses $$...$$, $...$, `code`, **bold**, and bare LaTeX expressions (\times, \le, \text{...}, \frac{...}{...}) via KaTeX
+ * - Highlights full key exam sentences / clauses (supporting multi-clause `||` and inline KaTeX formulas) in golden-amber `<mark className="verbatim-mark">`
+ * - Parses $$...$$, $...$, `code`, **bold**, and bare LaTeX expressions via KaTeX
  * - Cleans Word box-drawing border artifacts when requested
- * - Highlights search or key phrases with a marker-style <mark className="verbatim-mark">
  */
 export function HighlightedText({
   text,
@@ -79,42 +164,11 @@ export function HighlightedText({
   compactCircuit?: boolean;
 }) {
   const isCircuit = isCircuitOrFigureBlock(text);
-  const tokens = useMemo(() => {
+  const spans = useMemo(() => {
     if (isCircuit) return [];
     const cleaned = cleanSnippetRaw(text, cleanBoxDrawing);
-    const out: Array<
-      | { kind: 'text'; val: string }
-      | { kind: 'math'; val: string; display: boolean }
-      | { kind: 'code'; val: string }
-      | { kind: 'bold'; val: string }
-    > = [];
-
-    const re =
-      /\$\$([^$]+)\$\$|\$([^$\n]+)\$|`([^`\n]+)`|\*\*([^*\n]+)\*\*|(\\(?:frac\{[^{}]+\}\{[^{}]+\}|(?:text|mathrm|operatorname|mathbf)\{[^{}]+\}|(?:times|cdot|le|leq|ge|geq|neq|ne|approx|pm|infty|dots|cdots|ldots|to|rightarrow|leftarrow|Rightarrow|in|notin|subset|cup|cap|lfloor|rfloor|lceil|rceil|log_2|log|sum|prod)\b))/g;
-    let last = 0;
-    let m: RegExpExecArray | null;
-    while ((m = re.exec(cleaned)) !== null) {
-      if (m.index > last) {
-        out.push({ kind: 'text', val: cleaned.slice(last, m.index) });
-      }
-      if (m[1] !== undefined) {
-        out.push({ kind: 'math', val: m[1], display: true });
-      } else if (m[2] !== undefined) {
-        out.push({ kind: 'math', val: m[2], display: false });
-      } else if (m[3] !== undefined) {
-        out.push({ kind: 'code', val: m[3] });
-      } else if (m[4] !== undefined) {
-        out.push({ kind: 'bold', val: m[4] });
-      } else if (m[5] !== undefined) {
-        out.push({ kind: 'math', val: m[5], display: false });
-      }
-      last = re.lastIndex;
-    }
-    if (last < cleaned.length) {
-      out.push({ kind: 'text', val: cleaned.slice(last) });
-    }
-    return out;
-  }, [text, cleanBoxDrawing, isCircuit]);
+    return splitHighlightSpans(cleaned, highlight);
+  }, [text, highlight, cleanBoxDrawing, isCircuit]);
 
   if (isCircuit) {
     return <CircuitBlockView raw={text} compact={compactCircuit} />;
@@ -122,28 +176,15 @@ export function HighlightedText({
 
   return (
     <>
-      {tokens.map((tok, i) => {
-        if (tok.kind === 'math') {
-          return (
-            <span
-              key={i}
-              className={tok.display ? 'katex-display-wrap' : 'katex-inline-wrap'}
-              dangerouslySetInnerHTML={{ __html: safeRenderKatex(tok.val, tok.display) }}
-            />
-          );
-        }
-        if (tok.kind === 'code') {
-          return (
-            <code key={i} className="inline-code">
-              {tok.val}
-            </code>
-          );
-        }
-        if (tok.kind === 'bold') {
-          return <strong key={i}>{renderPlainWithHighlight(tok.val, highlight)}</strong>;
-        }
-        return <Fragment key={i}>{renderPlainWithHighlight(tok.val, highlight)}</Fragment>;
-      })}
+      {spans.map((span, idx) =>
+        span.marked ? (
+          <mark key={idx} className="verbatim-mark">
+            {renderInlineTokens(span.text, `m-${idx}`)}
+          </mark>
+        ) : (
+          <Fragment key={idx}>{renderInlineTokens(span.text, `t-${idx}`)}</Fragment>
+        ),
+      )}
     </>
   );
 }

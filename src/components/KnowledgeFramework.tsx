@@ -549,7 +549,7 @@ export function KnowledgeFramework({
             <span className="module-card__icon">
               <BookOpen size={18} aria-hidden="true" />
             </span>
-            <span className="badge num">27 卡 · 67 原文</span>
+            <span className="badge num">44 节 · 206 金橙色考点</span>
           </div>
           <h3 className="module-card__title">考点精读</h3>
           <p className="module-card__desc">PPT 考纲提炼与教材逐字原文双栏对照打卡</p>

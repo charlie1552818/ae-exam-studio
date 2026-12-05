@@ -112,7 +112,7 @@ const NAV_ITEMS: Array<{
     id: 'knowledge',
     label: '考点精读',
     shortLabel: '考点',
-    title: '27 张分章高频考纲卡片与夏益民教材逐字对照',
+    title: '44 节全书教材勾画卡（206 处金橙色考点原句）与书旁批注带读',
     icon: BookOpen,
   },
   {
@@ -1514,7 +1514,7 @@ export default function App() {
               <div className="page-header__main">
                 <h1>考点精读</h1>
                 <p className="page-header__sub">
-                  27 张分章高频考纲卡片，提炼雨课堂要点与夏益民/杨健教材逐字原文左右对照。
+                  44 节全书分节教材勾画卡（P2 → P281），金橙色标出 206 处可能考点原句，右栏配套「建议写在该段书旁」批注与逐节带读。
                 </p>
               </div>
               <div className="page-header__meta">
@@ -1643,7 +1643,7 @@ export default function App() {
                   onJumpToProblem={handleJumpToProblem}
                 />
               ) : (
-                <SkeletonCards count={4} label="正在载入 27 张模电考纲精读卡片…" />
+                <SkeletonCards count={4} label="正在载入 44 节全书教材勾画卡片（206 处考点）…" />
               ))}
 
             {activeView === 'problems' &&
