@@ -1,6 +1,6 @@
-const SHELL_CACHE = 'ae-studio-shell-v4';
-const RUNTIME_CACHE = 'ae-studio-runtime-v4';
-const MAX_RUNTIME_ENTRIES = 180;
+const SHELL_CACHE = 'ae-studio-shell-v5';
+const RUNTIME_CACHE = 'ae-studio-runtime-v5';
+const MAX_RUNTIME_ENTRIES = 320;
 
 const BASE = self.registration.scope;
 const PRECACHE_URLS = [
