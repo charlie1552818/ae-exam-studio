@@ -58,7 +58,7 @@ export function canShuffleOptionTexts(texts: string[], questionType?: string): b
   return true;
 }
 
-const DISPLAY_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+const DISPLAY_LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N'];
 
 export function buildShuffledOptions<T>(
   items: T[],

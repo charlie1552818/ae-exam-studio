@@ -999,10 +999,10 @@ export function MockExamBank({
         <header className="page-header">
           <div className="page-header__main">
             <h1>在线刷题</h1>
-            <p className="page-header__sub">正在载入 19 套试卷与 356 道模拟电子技术题库（含全 9 章教材课后习题）…</p>
+            <p className="page-header__sub">正在载入 26 套试卷与 473 道模拟电子技术题库（含全 9 章教材题与全 25 套 PPT 例题/测验）…</p>
           </div>
         </header>
-        <SkeletonCards count={4} label="正在加载 356 道模拟电子技术完整刷题题库" />
+        <SkeletonCards count={4} label="正在加载 473 道模拟电子技术完整刷题题库" />
       </div>
     );
   }
@@ -1989,7 +1989,7 @@ export function MockExamBank({
                           <span>原卷 PDF P{currentQ.sourcePdf.pageNum}</span>
                         </button>
                       )}
-                      {currentQ.pptAnchors?.slice(0, 1).map((pa) => (
+                      {currentQ.pptAnchors?.slice(0, 2).map((pa) => (
                         <button
                           key={pa.pptId}
                           type="button"
