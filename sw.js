@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'ae-studio-shell-v5';
-const RUNTIME_CACHE = 'ae-studio-runtime-v5';
+const SHELL_CACHE = 'ae-studio-shell-v6';
+const RUNTIME_CACHE = 'ae-studio-runtime-v6';
 const MAX_RUNTIME_ENTRIES = 320;
 
 const BASE = self.registration.scope;
