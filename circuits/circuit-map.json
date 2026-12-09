@@ -1373,5 +1373,165 @@
       "fig_diode_compete"
     ],
     "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fb_sp_01.svg",
+    "caption": "负反馈专项图 1（两级共射交流电压串联负反馈）",
+    "matchKeys": [
+      "fb_sp_01",
+      "负反馈专项图 1",
+      "负反馈专项图1"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fb_sp_02.svg",
+    "caption": "负反馈专项图 2（两级运放交直流电压并联负反馈）",
+    "matchKeys": [
+      "fb_sp_02",
+      "负反馈专项图 2",
+      "负反馈专项图2"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fb_sp_03.svg",
+    "caption": "负反馈专项图 3（运放+BJT 交直流电流串联负反馈）",
+    "matchKeys": [
+      "fb_sp_03",
+      "负反馈专项图 3",
+      "负反馈专项图3"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fb_sp_04.svg",
+    "caption": "负反馈专项图 4（运放+BJT 交直流电流并联负反馈）",
+    "matchKeys": [
+      "fb_sp_04",
+      "负反馈专项图 4",
+      "负反馈专项图4"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fb_sp_05.svg",
+    "caption": "负反馈专项图 5（三级共射正反馈陷阱电路）",
+    "matchKeys": [
+      "fb_sp_05",
+      "负反馈专项图 5",
+      "负反馈专项图5"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fb_sp_06.svg",
+    "caption": "负反馈专项图 6（射极旁路电容只直不交陷阱电路）",
+    "matchKeys": [
+      "fb_sp_06",
+      "负反馈专项图 6",
+      "负反馈专项图6"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fb_sp_07.svg",
+    "caption": "负反馈专项图 7（共基输入+共射交流电压并联负反馈）",
+    "matchKeys": [
+      "fb_sp_07",
+      "负反馈专项图 7",
+      "负反馈专项图7"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fb_sp_08.svg",
+    "caption": "负反馈专项图 8（JFET共源+BJT共射交流电流并联负反馈）",
+    "matchKeys": [
+      "fb_sp_08",
+      "负反馈专项图 8",
+      "负反馈专项图8"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fb_sp_09.svg",
+    "caption": "负反馈专项图 9（双反相运放串联电压串联负反馈）",
+    "matchKeys": [
+      "fb_sp_09",
+      "负反馈专项图 9",
+      "负反馈专项图9"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fb_sp_10.svg",
+    "caption": "负反馈专项图 10（T型反馈网络电压并联深度负反馈）",
+    "matchKeys": [
+      "fb_sp_10",
+      "负反馈专项图 10",
+      "负反馈专项图10"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fb_sp_11.svg",
+    "caption": "负反馈专项图 11（运放+BJT 射极分流电流串联负反馈）",
+    "matchKeys": [
+      "fb_sp_11",
+      "负反馈专项图 11",
+      "负反馈专项图11"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fb_sp_12.svg",
+    "caption": "负反馈专项图 12（运放+BJT 按要求补画反馈连线图）",
+    "matchKeys": [
+      "fb_sp_12",
+      "负反馈专项图 12",
+      "负反馈专项图12"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fb_sp_13.svg",
+    "caption": "负反馈专项图 13（两级共射错误反馈接法改错图）",
+    "matchKeys": [
+      "fb_sp_13",
+      "负反馈专项图 13",
+      "负反馈专项图13"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fb_sp_14.svg",
+    "caption": "负反馈专项图 14（悬浮负载电流并联负反馈判别图）",
+    "matchKeys": [
+      "fb_sp_14",
+      "负反馈专项图 14",
+      "负反馈专项图14"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fb_sp_15.svg",
+    "caption": "负反馈专项图 15（两级共射按需补画交流反馈支路图）",
+    "matchKeys": [
+      "fb_sp_15",
+      "负反馈专项图 15",
+      "负反馈专项图15"
+    ],
+    "kind": "circuit"
+  },
+  {
+    "svg": "circuits/fb_sp_16.svg",
+    "caption": "负反馈专项图 16（差分对+PNP共射电压串联压轴大题电路）",
+    "matchKeys": [
+      "fb_sp_16",
+      "负反馈专项图 16",
+      "负反馈专项图16"
+    ],
+    "kind": "circuit"
   }
 ]
