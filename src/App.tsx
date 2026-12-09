@@ -11,6 +11,7 @@ import {
   RefreshCw,
   Search,
   Sun,
+  Target,
   X,
 } from 'lucide-react';
 import { STUDY_INDEX } from './data/studyIndex.generated';
@@ -52,6 +53,9 @@ import { isWeChatBrowser } from './utils/wechat';
 const KnowledgeFramework = lazy(() =>
   import('./components/KnowledgeFramework').then((m) => ({ default: m.KnowledgeFramework })),
 );
+const FeedbackSprintStudio = lazy(() =>
+  import('./components/FeedbackSprintStudio').then((m) => ({ default: m.FeedbackSprintStudio })),
+);
 const KnowledgeStudio = lazy(() =>
   import('./components/KnowledgeStudio').then((m) => ({ default: m.KnowledgeStudio })),
 );
@@ -78,7 +82,7 @@ const STORAGE_KEY = 'ae-exam-studio-annotations-v1';
 const MOCK_STORAGE_KEY = 'ae-exam-studio-quiz-v1';
 const THEME_STORAGE_KEY = 'ae-exam-studio-theme-v1';
 
-type WorkspaceView = 'framework' | 'knowledge' | 'problems' | 'mockbank' | 'reader';
+type WorkspaceView = 'framework' | 'feedback' | 'knowledge' | 'problems' | 'mockbank' | 'reader';
 type ThemeMode = 'light' | 'dark';
 
 function detectInitialTheme(): ThemeMode {
@@ -109,6 +113,13 @@ const NAV_ITEMS: Array<{
     icon: Network,
   },
   {
+    id: 'feedback',
+    label: '负反馈30分',
+    shortLabel: '负反馈',
+    title: '第 5 章负反馈 30 分高权重专项攻坚：考点地图、8 电路看图判别闯关、实时验算器与 3 套专项/全真 30 分卷',
+    icon: Target,
+  },
+  {
     id: 'knowledge',
     label: '考点精读',
     shortLabel: '考点',
@@ -119,14 +130,14 @@ const NAV_ITEMS: Array<{
     id: 'problems',
     label: '真题精讲',
     shortLabel: '真题',
-    title: '22 道典型真题大题分步精讲、8 个交互电路图解与满分答案',
+    title: '25 道典型真题大题分步精讲（含 6 道负反馈压轴题）、8 个交互电路图解与满分答案',
     icon: ClipboardCheck,
   },
   {
     id: 'mockbank',
     label: '在线刷题',
     shortLabel: '刷题',
-    title: '10 套卷共 154 题自动判分、错题本与历次正确率曲线',
+    title: '29 套卷共 518 题自动判分（含第 5 章 108 题与 30 分全真模拟卷）、错题本与正确率曲线',
     icon: Layers,
   },
   {
@@ -143,6 +154,7 @@ function readUrlParams() {
   const rawView = params.get('view');
   const view: WorkspaceView =
     rawView === 'framework' ||
+    rawView === 'feedback' ||
     rawView === 'knowledge' ||
     rawView === 'problems' ||
     rawView === 'mockbank' ||
@@ -615,7 +627,7 @@ export default function App() {
   }, [activeView, manifest, manifestLoading, manifestError, fetchManifest]);
 
   useEffect(() => {
-    if (activeView === 'mockbank' && !mockDataset && !mockLoading && !mockError) {
+    if ((activeView === 'mockbank' || activeView === 'feedback') && !mockDataset && !mockLoading && !mockError) {
       void fetchMockExams();
     }
   }, [activeView, mockDataset, mockLoading, mockError, fetchMockExams]);
@@ -1548,7 +1560,7 @@ export default function App() {
               <div className="page-header__main">
                 <h1>真题精讲</h1>
                 <p className="page-header__sub">
-                  覆盖全九章的 22 道期末与 A 卷代表题，配 8 个交互电路原理图解与分步精讲。
+                  覆盖全九章的 25 道期末与 A 卷代表题（含第 5 章负反馈 6 道核心压轴大题），配 8 个交互电路原理图解与分步精讲。
                 </p>
               </div>
               <div className="page-header__meta">
@@ -1625,6 +1637,21 @@ export default function App() {
               />
             )}
 
+            {activeView === 'feedback' && (
+              <FeedbackSprintStudio
+                cardIndex={STUDY_INDEX.cardIndex}
+                problemIndex={STUDY_INDEX.problemIndex}
+                userState={userState}
+                mockPractice={mockPractice}
+                mockDataset={mockDataset}
+                onJumpToPaper={handleJumpToPaper}
+                onJumpToChapterQuiz={handleJumpToChapterQuiz}
+                onJumpToCard={handleJumpToCard}
+                onJumpToProblem={handleJumpToProblem}
+                onOpenPptRef={handleOpenPptRef}
+              />
+            )}
+
             {activeView === 'knowledge' &&
               (fullStudyData ? (
                 <KnowledgeStudio
@@ -1668,7 +1695,7 @@ export default function App() {
                   onOpenPptRef={handleOpenPptRef}
                 />
               ) : (
-                <SkeletonCards count={4} label="正在载入 22 道模电真题精讲与交互电路图解…" />
+                <SkeletonCards count={4} label="正在载入 25 道模电真题精讲与交互电路图解…" />
               ))}
 
             {activeView === 'mockbank' && (

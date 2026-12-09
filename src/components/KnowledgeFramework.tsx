@@ -19,6 +19,7 @@ import {
   Presentation,
   Printer,
   Search,
+  Target,
   Trash2,
   X,
 } from 'lucide-react';
@@ -185,7 +186,7 @@ interface KnowledgeFrameworkProps {
   onRetryManifest: () => void;
   onClearResume: () => void;
   onExportNotesMd: () => void;
-  onSwitchView: (view: 'framework' | 'knowledge' | 'problems' | 'mockbank' | 'reader') => void;
+  onSwitchView: (view: 'framework' | 'feedback' | 'knowledge' | 'problems' | 'mockbank' | 'reader') => void;
   onJumpToCard: (cardId: string) => void;
   onJumpToProblem: (problemId: string) => void;
   onJumpToChapterCards: (chapterId: string) => void;
@@ -387,13 +388,13 @@ export function KnowledgeFramework({
                 </button>
                 <UsageTipPopover
                   label="使用说明"
-                  summary="本页集成 10 张纯矢量思维导图、9 章考点蓝图、放大/负反馈速查表与 50 份原始资料（含雨课堂 2026秋全部 14 节课堂与 4 个实验 PPT）；顶部导航或 Ctrl/⌘ K 可直达考点精读、真题精讲、26 卷 473 题循环刷题（含全 9 章教材题与全 25 套 PPT 例题/随堂测验及 287 张原图/电路图）与全文检索。"
+                  summary="本页集成 10 张纯矢量思维导图、9 章考点蓝图、放大/负反馈速查表与 50 份原始资料（含雨课堂 2026秋全部 14 节课堂与 4 个实验 PPT）；顶部导航或 Ctrl/⌘ K 可直达第 5 章负反馈 30 分专项攻坚、44 节金橙色教材带读、25 道真题精讲、29 卷 518 题循环刷题（含全 9 章教材题、全 25 套 PPT 例题及 3 套负反馈专项卷）与全文检索。"
                 />
               </div>
             </div>
             <h1 className="hero-panel__title">导图与资料总览</h1>
             <p className="hero-panel__lead">
-              一站汇聚雨课堂 2026秋全部 14 次课堂与 4 个实验高清 PPT、夏益民/杨健教材 9 章全文与全量课后习题、全 25 套 PPT 逐页例题与随堂测验、287 张国标矢量电路图与 PPT 原题图，共 26 卷 473 题在线刷题库。
+              一站汇聚雨课堂 2026秋全部 14 次课堂与 4 个实验高清 PPT、夏益民/杨健教材 9 章全文与全量课后习题、全 25 套 PPT 逐页例题、第 5 章负反馈 30 分专项攻坚与 303 张国标矢量电路图/PPT 原题图，共 29 卷 518 题在线刷题库。
             </p>
             <button
               type="button"
@@ -434,8 +435,8 @@ export function KnowledgeFramework({
               <Layers size={18} />
             </span>
             <div className="kpi-tile__body">
-              <span className="kpi-tile__val num">473</span>
-              <span className="kpi-tile__label">刷题总题（含全9章教材+全25套PPT题）</span>
+              <span className="kpi-tile__val num">518</span>
+              <span className="kpi-tile__label">刷题总题（含负反馈 108 题专项）</span>
             </div>
           </div>
           <div className="kpi-tile">
@@ -456,6 +457,37 @@ export function KnowledgeFramework({
               <span className="kpi-tile__label">份可查可下资料</span>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* High-Weight Chapter 5 Negative Feedback 30-Point Spotlight */}
+      <section className="fb-home-spotlight no-print" aria-label="第5章负反馈30分专项攻坚入口">
+        <div className="fb-home-spotlight__left">
+          <span className="fb-home-spotlight__stamp" aria-hidden="true">30分</span>
+          <div>
+            <h2 className="fb-home-spotlight__title">高权重攻坚 · 第 5 章「负反馈」期末 30/100 分专项工作台</h2>
+            <p className="fb-home-spotlight__desc">
+              专为期末占 30 分的负反馈章节打造：含 30 分题型配比地图、四步零失误判别 SOP、8 张矢量电路交互判别闯关、深度负反馈实时验算器，以及 3 套专项卷（含 1:1 复刻 30 分考场模拟卷）共 108 道负反馈题！
+            </p>
+          </div>
+        </div>
+        <div className="fb-home-spotlight__actions">
+          <button
+            type="button"
+            className="btn btn--primary btn--sm"
+            onClick={() => onSwitchView('feedback')}
+          >
+            <Target size={14} aria-hidden="true" />
+            <span>进入负反馈 30 分专项</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm"
+            onClick={() => onJumpToPaper(29)}
+          >
+            <Play size={14} aria-hidden="true" />
+            <span>直接开考 30 分全真模拟卷</span>
+          </button>
         </div>
       </section>
 

@@ -1,25 +1,25 @@
 {
   "summary": {
-    "sourceTitle": "模拟电子技术期末真题、教材第1–9章全量习题与全25套本地PPT例题/随堂题库",
+    "sourceTitle": "模拟电子技术期末真题、教材全量习题、全25套PPT例题与第5章负反馈30分专项攻坚题库",
     "hasOfficialAnswers": true,
-    "answerNotice": "全量收录期末真题、各章高频强化、夏益民/杨健《模拟电子技术》第1–9章全部课后习题（配143张国标矢量电路图），以及本地全部25套PPT（461页）的逐页例题、雨课堂随堂测验与实验思考题（配无剧透高清题图、解图与原页直达）。",
-    "totalPapers": 26,
-    "totalQuestions": 473,
-    "uniqueQuestions": 473,
+    "answerNotice": "全量收录期末真题、各章高频强化、夏益民/杨健《模拟电子技术》第1–9章全部课后习题（配国标矢量电路图）、全25套本地PPT逐页例题与随堂测验，以及针对第5章负反馈（期末占30分）专设的3套专项攻坚卷与1:1全真30分模拟卷。",
+    "totalPapers": 29,
+    "totalQuestions": 518,
+    "uniqueQuestions": 518,
     "repeatedUnique": 0,
-    "gradableCount": 268,
+    "gradableCount": 306,
     "errataCount": 35,
     "warnErrataCount": 0,
-    "diagramQuestions": 233,
+    "diagramQuestions": 258,
     "mermaidCount": 0,
     "tableCount": 6,
-    "mathCount": 413,
+    "mathCount": 455,
     "typeCounts": {
-      "单选题": 170,
+      "单选题": 200,
       "填空题": 23,
-      "问答题": 182,
-      "判断题": 88,
-      "多选题": 10
+      "问答题": 189,
+      "判断题": 95,
+      "多选题": 11
     },
     "chapterCounts": {
       "ch2": 103,
@@ -30,7 +30,7 @@
       "ch6": 35,
       "ch1": 62,
       "ch9": 34,
-      "ch5": 63
+      "ch5": 108
     }
   },
   "papers": [
@@ -765,6 +765,81 @@
         "AE-PPT-P26-Q05",
         "AE-PPT-P26-Q06",
         "AE-PPT-P26-Q07"
+      ]
+    },
+    {
+      "id": 27,
+      "title": "第 5 章负反馈 30 分专项 · 卷一：瞬时极性与四大组态高频判别（18 题全自动判分）",
+      "questionCount": 18,
+      "totalScore": 33,
+      "typeSummary": "单选题13道 / 多选题1道 / 判断题4道",
+      "diagramCount": 10,
+      "questionIds": [
+        "AE-FB-P27-Q01",
+        "AE-FB-P27-Q02",
+        "AE-FB-P27-Q03",
+        "AE-FB-P27-Q04",
+        "AE-FB-P27-Q05",
+        "AE-FB-P27-Q06",
+        "AE-FB-P27-Q07",
+        "AE-FB-P27-Q08",
+        "AE-FB-P27-Q09",
+        "AE-FB-P27-Q10",
+        "AE-FB-P27-Q11",
+        "AE-FB-P27-Q12",
+        "AE-FB-P27-Q13",
+        "AE-FB-P27-Q14",
+        "AE-FB-P27-Q15",
+        "AE-FB-P27-Q16",
+        "AE-FB-P27-Q17",
+        "AE-FB-P27-Q18"
+      ]
+    },
+    {
+      "id": 28,
+      "title": "第 5 章负反馈 30 分专项 · 卷二：深度负反馈估算、补画改错与性能定量计算（16 题）",
+      "questionCount": 16,
+      "totalScore": 64,
+      "typeSummary": "单选题11道 / 问答题5道",
+      "diagramCount": 11,
+      "questionIds": [
+        "AE-FB-P28-Q01",
+        "AE-FB-P28-Q02",
+        "AE-FB-P28-Q03",
+        "AE-FB-P28-Q04",
+        "AE-FB-P28-Q05",
+        "AE-FB-P28-Q06",
+        "AE-FB-P28-Q07",
+        "AE-FB-P28-Q08",
+        "AE-FB-P28-Q09",
+        "AE-FB-P28-Q10",
+        "AE-FB-P28-Q11",
+        "AE-FB-P28-Q12",
+        "AE-FB-P28-Q13",
+        "AE-FB-P28-Q14",
+        "AE-FB-P28-Q15",
+        "AE-FB-P28-Q16"
+      ]
+    },
+    {
+      "id": 29,
+      "title": "第 5 章负反馈 30 分期末全真模拟套卷（1:1 复刻 30 分考场配比 · 11 题限时 35 分钟）",
+      "questionCount": 11,
+      "totalScore": 30,
+      "typeSummary": "单选题6道 / 判断题3道 / 问答题2道",
+      "diagramCount": 4,
+      "questionIds": [
+        "AE-FB-P29-Q01",
+        "AE-FB-P29-Q02",
+        "AE-FB-P29-Q03",
+        "AE-FB-P29-Q04",
+        "AE-FB-P29-Q05",
+        "AE-FB-P29-Q06",
+        "AE-FB-P29-Q07",
+        "AE-FB-P29-Q08",
+        "AE-FB-P29-Q09",
+        "AE-FB-P29-Q10",
+        "AE-FB-P29-Q11"
       ]
     }
   ],
@@ -26214,6 +26289,3290 @@
       ],
       "sourceLabel": "实验四·负反馈放大 P5（实验思考题）",
       "sourcePdf": null
+    },
+    {
+      "id": "AE-FB-P27-Q01",
+      "paperId": 27,
+      "num": 1,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【看图判别 · 两级共射经典电路】如图所示两级共射放大电路，所有电容对交流信号可视为短路。由 $C_f$、$R_f$ 引入的**级间**反馈属于（ ）。\n\n![负反馈专项图 1（两级共射交流电压串联负反馈）](circuits/fb_sp_01.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "交流电压串联负反馈"
+        },
+        {
+          "key": "B",
+          "text": "交流电压并联负反馈"
+        },
+        {
+          "key": "C",
+          "text": "交、直流电压串联负反馈"
+        },
+        {
+          "key": "D",
+          "text": "交流电流串联负反馈"
+        }
+      ],
+      "answerMarkdown": "**答案：A（交流电压串联负反馈）**\n\n**逐步瞬时极性追踪**：\n1. **直/交流**：反馈支路串有电容 $C_f$（且取自输出耦合电容 $C_3$ 外侧），直流通路断开 → **仅交流反馈**。\n2. **正/负反馈**：设 $\\dot{U}_i(+)$ → $b_1(+)$ → $c_1(-)$ → $b_2(-)$ → $c_2(+)$ → $\\dot{U}_o(+)$ → 经 $R_f, C_f$ 送回 $e_1(+)$。因为 $u_{be1} = u_{b1} - u_{e1}$，两者同相上升使净输入 $u_{be1}$ 减小 → **负反馈**。\n3. **电压/电流**：令 $\\dot{U}_o = 0$（输出短路接地），反馈支路右端接地，反馈信号消失 → **电压反馈**。\n4. **串联/并联**：输入信号加在 $b_1$，反馈信号引回 $e_1$（异端电压求和） → **串联反馈**。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q01",
+      "chapterId": "ch5",
+      "searchKeyword": "电压串联负反馈 两级共射 瞬时极性",
+      "anchors": [
+        {
+          "corpusId": "tb-02506",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P152",
+          "searchPrefix": "（4）对比反馈信号与输入信号的极性，观察反馈信号是削"
+        },
+        {
+          "corpusId": "tb-02543",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P155",
+          "searchPrefix": "电压反馈与电流反馈的区别在于基本放大电路的输出回路与"
+        },
+        {
+          "corpusId": "tb-02529",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "在串联反馈中，反馈信号与输入信号以电压形式在输入回路"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L13_20261125_Ch5_Neg_Feedback.pptx-s10",
+          "docFile": "L13_20261125_Ch5_Neg_Feedback.pptx",
+          "slideNum": 10,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L13·负反馈判别",
+          "materialUrl": "materials/ppt/L13_20261125_Ch5_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "relatedProblemId": "prob-ch5-1"
+    },
+    {
+      "id": "AE-FB-P27-Q02",
+      "paperId": 27,
+      "num": 2,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【看图判别 · 双运放级联】如图所示两级理想运放放大电路，电阻 $R_f$ 引入的级间反馈属于（ ）。\n\n![负反馈专项图 2（两级运放交直流电压并联负反馈）](circuits/fb_sp_02.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "交、直流电压串联负反馈"
+        },
+        {
+          "key": "B",
+          "text": "交、直流电压并联负反馈"
+        },
+        {
+          "key": "C",
+          "text": "交、直流电流并联负反馈"
+        },
+        {
+          "key": "D",
+          "text": "交、直流电压并联正反馈"
+        }
+      ],
+      "answerMarkdown": "**答案：B（交、直流电压并联负反馈）**\n\n**判别解析**：\n1. **直/交流**：全电路直接耦合，$R_f$ 无隔直电容 → **交、直流反馈**。\n2. **极性**：设 $\\dot{U}_i(+)$ → $A_{1-}(+)$ → $u_{o1}(-)$ → $A_{2+}(-)$ → $\\dot{U}_o(-)$ → 经 $R_f$ 拉低 $A_{1-}$ 电位（分流输入电流），净输入减小 → **负反馈**。\n3. **采样**：令 $\\dot{U}_o=0$，反馈支路接地无反馈电流 → **电压反馈**。\n4. **比较**：$R_1$ 与 $R_f$ 汇于同一节点 $A_{1-}$（电流求和） → **并联反馈**。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q02",
+      "chapterId": "ch5",
+      "searchKeyword": "电压并联负反馈 双运放 瞬时极性",
+      "anchors": [
+        {
+          "corpusId": "tb-02506",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P152",
+          "searchPrefix": "（4）对比反馈信号与输入信号的极性，观察反馈信号是削"
+        },
+        {
+          "corpusId": "tb-02530",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "在并联反馈中，反馈信号与输入信号在输入节点上以电流形"
+        },
+        {
+          "corpusId": "tb-02543",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P155",
+          "searchPrefix": "电压反馈与电流反馈的区别在于基本放大电路的输出回路与"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L13_20261125_Ch5_Neg_Feedback.pptx-s13",
+          "docFile": "L13_20261125_Ch5_Neg_Feedback.pptx",
+          "slideNum": 13,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L13·负反馈判别",
+          "materialUrl": "materials/ppt/L13_20261125_Ch5_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "relatedProblemId": "prob-ch5-1"
+    },
+    {
+      "id": "AE-FB-P27-Q03",
+      "paperId": 27,
+      "num": 3,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【看图判别 · 运放+BJT 恒流结构】如图所示放大电路，输出电压 $\\dot{U}_o$ 取自 $T_1$ 集电极（负载 $R_L$ 接于集电极与 $+V_{CC}$ 之间）。反馈支路从 $T_1$ 发射极直接引回 $A_1$ 反相端，该级间反馈属于（ ）。\n\n![负反馈专项图 3（运放+BJT 交直流电流串联负反馈）](circuits/fb_sp_03.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "交、直流电压串联负反馈"
+        },
+        {
+          "key": "B",
+          "text": "交、直流电流并联负反馈"
+        },
+        {
+          "key": "C",
+          "text": "交、直流电流串联负反馈"
+        },
+        {
+          "key": "D",
+          "text": "交、直流电流串联正反馈"
+        }
+      ],
+      "answerMarkdown": "**答案：C（交、直流电流串联负反馈）**\n\n**判别解析**：\n1. **直/交流**：直耦回路 → **交、直流反馈**。\n2. **极性**：$\\dot{U}_i(+)\\to A_{1+}(+)\\to u_{o1}(+)\\to b_1(+)\\to e_1(+)\\to A_{1-}(+)$，$u_{id}=u_+-u_-$ 减小 → **负反馈**。\n3. **采样（核心考点）**：令 $\\dot{U}_o=0$（即短接负载 $R_L$，将集电极交流接地），发射极电流 $i_e \\approx i_c = i_o$ 依然流经 $R_e$ 产生反馈电压 $u_f = i_e R_e$，反馈**不消失** → **电流反馈**。\n4. **比较**：$\\dot{U}_i$ 接 $A_{1+}$，$u_f$ 接 $A_{1-}$（异端电压求和） → **串联反馈**。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q03",
+      "chapterId": "ch5",
+      "searchKeyword": "电流串联负反馈 输出短路法 运放三极管",
+      "anchors": [
+        {
+          "corpusId": "tb-02529",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "在串联反馈中，反馈信号与输入信号以电压形式在输入回路"
+        },
+        {
+          "corpusId": "tb-02543",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P155",
+          "searchPrefix": "电压反馈与电流反馈的区别在于基本放大电路的输出回路与"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx-s9",
+          "docFile": "L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx",
+          "slideNum": 9,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L14·深度负反馈",
+          "materialUrl": "materials/ppt/L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "relatedProblemId": "prob-ch5-2"
+    },
+    {
+      "id": "AE-FB-P27-Q04",
+      "paperId": 27,
+      "num": 4,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【看图判别 · 运放+BJT 并联取样】如图所示放大电路（输出 $\\dot{U}_o$ 取自 $T_1$ 集电极），电阻 $R_f$ 从 $T_1$ 发射极引回 $A_1$ 反相输入端。关于该电路反馈类型及输出相位的判断，完全正确的是（ ）。\n\n![负反馈专项图 4（运放+BJT 交直流电流并联负反馈）](circuits/fb_sp_04.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "交、直流电压并联负反馈，且 $\\dot{U}_o$ 与 $\\dot{U}_i$ 反相"
+        },
+        {
+          "key": "B",
+          "text": "交、直流电流并联负反馈，且 $\\dot{U}_o$ 与 $\\dot{U}_i$ 反相"
+        },
+        {
+          "key": "C",
+          "text": "交、直流电流串联负反馈，且 $\\dot{U}_o$ 与 $\\dot{U}_i$ 同相"
+        },
+        {
+          "key": "D",
+          "text": "交、直流电流并联负反馈，且 $\\dot{U}_o$ 与 $\\dot{U}_i$ 同相"
+        }
+      ],
+      "answerMarkdown": "**答案：D（交、直流电流并联负反馈，且 $\\dot{U}_o$ 与 $\\dot{U}_i$ 同相）**\n\n**判别解析**：\n1. **极性与输出相位**：设 $\\dot{U}_i(+)$ → $A_{1-}(+)$ → $u_{o1}(-)$ → $b_1(-)$ → 发射极 $e_1(-)$（经 $R_f$ 抽走 $A_{1-}$ 电流，为**负反馈**）；而集电极 $c_1$ 与 $b_1$ 反相，故 $\\dot{U}_o = u_{c1}$ 为 **$(+)$**，即 **$\\dot{U}_o$ 与 $\\dot{U}_i$ 同相**！\n2. **采样与比较**：短接 $R_L$ 令 $\\dot{U}_o=0$ 时 $i_e \\approx i_c$ 仍在 $R_e$ 上产生压降并送回 $i_f$ → **电流反馈**；输入与反馈汇于同一节点 $A_{1-}$ → **并联反馈**。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q04",
+      "chapterId": "ch5",
+      "searchKeyword": "电流并联负反馈 输出相位 瞬时极性",
+      "anchors": [
+        {
+          "corpusId": "tb-02530",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "在并联反馈中，反馈信号与输入信号在输入节点上以电流形"
+        },
+        {
+          "corpusId": "tb-02543",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P155",
+          "searchPrefix": "电压反馈与电流反馈的区别在于基本放大电路的输出回路与"
+        },
+        {
+          "corpusId": "tb-02648",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "searchPrefix": "（3）$\\dot{A}$、$\\dot{F}$、$\\d"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx-s16",
+          "docFile": "L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx",
+          "slideNum": 16,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L14·深度负反馈",
+          "materialUrl": "materials/ppt/L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "relatedProblemId": "prob-ch5-4"
+    },
+    {
+      "id": "AE-FB-P27-Q05",
+      "paperId": 27,
+      "num": 5,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【高频陷阱 · 三级共射极性翻车】如图所示三级共射放大电路，红线支路（$C_f, R_f$）从输出端接回 $T_1$ 发射极 $e_1$。该级间反馈的极性与组态为（ ）。\n\n![负反馈专项图 5（三级共射正反馈陷阱电路）](circuits/fb_sp_05.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "交流电压串联负反馈"
+        },
+        {
+          "key": "B",
+          "text": "交流电压并联负反馈"
+        },
+        {
+          "key": "C",
+          "text": "交流电压串联正反馈"
+        },
+        {
+          "key": "D",
+          "text": "交流电流串联正反馈"
+        }
+      ],
+      "answerMarkdown": "**答案：C（交流电压串联正反馈）**\n\n**排雷解析**：千万不要看到“从输出接回 $e_1$”就背诵“电压串联负反馈”！务必逐级数反相次数：\n- $b_1(+) \\to c_1(-) \\to b_2(-) \\to c_2(+) \\to b_3(+) \\to c_3(-)$（共 3 级共射，奇数次反相！）；\n- 反馈将 $\\dot{U}_o(-)$ 送回 $e_1(-)$，导致净输入 $u_{be1} = u_{b1}(+) - u_{e1}(-)$ **增大** → **交流电压串联正反馈**！\n- 若要改为负反馈，需将 $R_f$ 左端改接 $b_1$（电压并联负反馈），或将第 3 级改为射极跟随器（共集同相）。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q05",
+      "chapterId": "ch5",
+      "searchKeyword": "三级共射 正反馈陷阱 瞬时极性法",
+      "anchors": [
+        {
+          "corpusId": "tb-02500",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P151",
+          "searchPrefix": "正反馈和负反馈是电子电路中两种基本的反馈类型，其核心"
+        },
+        {
+          "corpusId": "tb-02506",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P152",
+          "searchPrefix": "（4）对比反馈信号与输入信号的极性，观察反馈信号是削"
+        },
+        {
+          "corpusId": "tb-02521",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P153",
+          "searchPrefix": "在由晶体管构成的基本放大电路中，共射放大电路以基极为"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L13_20261125_Ch5_Neg_Feedback.pptx-s15",
+          "docFile": "L13_20261125_Ch5_Neg_Feedback.pptx",
+          "slideNum": 15,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L13·负反馈判别",
+          "materialUrl": "materials/ppt/L13_20261125_Ch5_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "relatedProblemId": "prob-ch5-5"
+    },
+    {
+      "id": "AE-FB-P27-Q06",
+      "paperId": 27,
+      "num": 6,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【高频陷阱 · 射极旁路电容 $C_{e1}$】如图所示直接耦合两级共射放大电路（所有电容对交流信号视为短路），关于电阻 $R_f$ 引入的级间反馈，下列说法完全正确的是（ ）。\n\n![负反馈专项图 6（射极旁路电容只直不交陷阱电路）](circuits/fb_sp_06.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "交、直流电压串联负反馈"
+        },
+        {
+          "key": "B",
+          "text": "仅引入直流电压串联负反馈，无交流级间反馈"
+        },
+        {
+          "key": "C",
+          "text": "仅引入交流电压串联负反馈，无直流反馈"
+        },
+        {
+          "key": "D",
+          "text": "既无直流反馈也无交流反馈"
+        }
+      ],
+      "answerMarkdown": "**答案：B（仅引入直流电压串联负反馈，无交流级间反馈）**\n\n**排雷解析（考场 40% 易错点！）**：\n1. **直流通路**：电容 $C_{e1}$ 开路，$T_2$ 集电极直流电位 $U_{C2}$ 经 $R_f$ 送回 $T_1$ 发射极 $e_1$。当温度升高引起 $I_{C1}\\uparrow \\to U_{C1}\\downarrow \\to I_{B2}\\downarrow \\to I_{C2}\\downarrow \\to U_{C2}\\uparrow \\to U_{E1}\\uparrow \\to U_{BE1}\\downarrow \\to I_{B1}\\downarrow$，稳定静态工作点 → **直流电压串联负反馈**。\n2. **交流通路**：由于 $T_1$ 发射极并联了大容量旁路电容 $C_{e1}$，交流通路中 $e_1$ 直接短接到交流地（$u_{e1} \\equiv 0$），$R_f$ 回送的交流信号全部被 $C_{e1}$ 旁路入地，无法影响 $u_{be1}$ → **无交流级间反馈**！",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q06",
+      "chapterId": "ch5",
+      "searchKeyword": "旁路电容 直流负反馈 只直不交 陷阱",
+      "anchors": [
+        {
+          "corpusId": "tb-02489",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P150",
+          "searchPrefix": "根据反馈信号的性质和作用频率范围，反馈可以分为直流反"
+        },
+        {
+          "corpusId": "tb-02506",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P152",
+          "searchPrefix": "（4）对比反馈信号与输入信号的极性，观察反馈信号是削"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L13_20261125_Ch5_Neg_Feedback.pptx-s6",
+          "docFile": "L13_20261125_Ch5_Neg_Feedback.pptx",
+          "slideNum": 6,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L13·负反馈判别",
+          "materialUrl": "materials/ppt/L13_20261125_Ch5_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "relatedProblemId": "prob-ch5-3"
+    },
+    {
+      "id": "AE-FB-P27-Q07",
+      "paperId": 27,
+      "num": 7,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【高频陷阱 · 共基极输入】如图所示两级放大电路中，$T_1$ 为共基极输入级（基极经 $C_b$ 交流接地，信号从发射极 $e_1$ 输入），$T_2$ 为共射极放大级。由 $C_f, R_f$ 引入的级间反馈为（ ）。\n\n![负反馈专项图 7（共基输入+共射交流电压并联负反馈）](circuits/fb_sp_07.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "交流电压串联负反馈"
+        },
+        {
+          "key": "B",
+          "text": "交流电压串联正反馈"
+        },
+        {
+          "key": "C",
+          "text": "交流电流并联负反馈"
+        },
+        {
+          "key": "D",
+          "text": "交流电压并联负反馈"
+        }
+      ],
+      "answerMarkdown": "**答案：D（交流电压并联负反馈）**\n\n**排雷解析（专治死背“接 $e_1$ 就是串联”！）**：\n1. **共基极同相**：设 $\\dot{U}_s(+)$ → $e_1(+)$；因 $T_1$ 为共基极组态，发射极与集电极**同相**，故 $c_1(+)$ → $b_2(+)$ → $T_2$ 共射反相得 $c_2(-)$ → $\\dot{U}_o(-)$。\n2. **比较方式**：输入信号 $\\dot{U}_s$ 与反馈支路 $R_f$ **同时接在发射极 $e_1$ 这同一个节点上**！同点电流求和 → **并联反馈**！\n3. **极性与采样**：$\\dot{U}_o(-)$ 经 $R_f$ 抽走 $e_1$ 节点输入电流，净输入减小 → **负反馈**；令 $\\dot{U}_o=0$ 反馈消失 → **电压反馈**；串有 $C_f$ → **交流电压并联负反馈**。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q07",
+      "chapterId": "ch5",
+      "searchKeyword": "共基极 输入节点 电压并联负反馈 陷阱",
+      "anchors": [
+        {
+          "corpusId": "tb-02521",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P153",
+          "searchPrefix": "在由晶体管构成的基本放大电路中，共射放大电路以基极为"
+        },
+        {
+          "corpusId": "tb-02530",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "在并联反馈中，反馈信号与输入信号在输入节点上以电流形"
+        },
+        {
+          "corpusId": "tb-02543",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P155",
+          "searchPrefix": "电压反馈与电流反馈的区别在于基本放大电路的输出回路与"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-04_Ch5_Feedback_in_Amplifier_Circuits.pptx-s12",
+          "docFile": "04_Ch5_Feedback_in_Amplifier_Circuits.pptx",
+          "slideNum": 12,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题04·反馈判别",
+          "materialUrl": "materials/ppt/04_Ch5_Feedback_in_Amplifier_Circuits.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "relatedProblemId": "prob-ch5-1"
+    },
+    {
+      "id": "AE-FB-P27-Q08",
+      "paperId": 27,
+      "num": 8,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【看图判别 · JFET+BJT 混合两级】如图所示场效应管共源级（$T_1$）与三极管共射级（$T_2$）混合放大电路（负载 $R_L$ 位于 $T_2$ 集电极支路），由 $C_f, R_f$ 引入的级间反馈属于（ ）。\n\n![负反馈专项图 8（JFET共源+BJT共射交流电流并联负反馈）](circuits/fb_sp_08.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "交流电压并联负反馈"
+        },
+        {
+          "key": "B",
+          "text": "交流电流串联负反馈"
+        },
+        {
+          "key": "C",
+          "text": "交流电流并联负反馈"
+        },
+        {
+          "key": "D",
+          "text": "交流电流并联正反馈"
+        }
+      ],
+      "answerMarkdown": "**答案：C（交流电流并联负反馈）**\n\n**判别解析**：\n1. **极性追踪**：设 $\\dot{U}_i(+)$ → 栅极 $g_1(+)$ → JFET 共源反相得漏极 $d_1(-)$ → $b_2(-)$ → $T_2$ 发射极 $e_2(-)$（$b\\to e$ 同相）→ 经 $R_f, C_f$ 送回栅极 $g_1$，拉低 $g_1$ 电位（分流输入电流）→ **负反馈**。\n2. **直/交流**：支路串有 $C_f$ → **交流反馈**。\n3. **采样**：令 $\\dot{U}_o = 0$（短接集电极负载 $R_L$），$i_{e2}\\approx i_{c2}$ 仍在 $R_{e2}$ 上产生压降并通过 $R_f$ 反馈 → **电流反馈**。\n4. **比较**：输入与反馈汇于同一节点 $g_1$ → **并联反馈**。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q08",
+      "chapterId": "ch5",
+      "searchKeyword": "JFET 共源 电流并联负反馈",
+      "anchors": [
+        {
+          "corpusId": "tb-02521",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P153",
+          "searchPrefix": "在由晶体管构成的基本放大电路中，共射放大电路以基极为"
+        },
+        {
+          "corpusId": "tb-02530",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "在并联反馈中，反馈信号与输入信号在输入节点上以电流形"
+        },
+        {
+          "corpusId": "tb-02543",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P155",
+          "searchPrefix": "电压反馈与电流反馈的区别在于基本放大电路的输出回路与"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L13_20261125_Ch5_Neg_Feedback.pptx-s11",
+          "docFile": "L13_20261125_Ch5_Neg_Feedback.pptx",
+          "slideNum": 11,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L13·负反馈判别",
+          "materialUrl": "materials/ppt/L13_20261125_Ch5_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "relatedProblemId": "prob-ch5-4"
+    },
+    {
+      "id": "AE-FB-P27-Q09",
+      "paperId": 27,
+      "num": 9,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【高频陷阱 · 双反相运放接同相端】如图所示两级理想运放电路，输入信号 $\\dot{U}_i$ 接在 $A_1$ 反相端，输出 $\\dot{U}_o$ 经 $R_f, R_1$ 分压后引回 $A_1$ **同相端**。该级间反馈属于（ ）。\n\n![负反馈专项图 9（双反相运放串联电压串联负反馈）](circuits/fb_sp_09.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "交、直流电压串联负反馈"
+        },
+        {
+          "key": "B",
+          "text": "交、直流电压串联正反馈"
+        },
+        {
+          "key": "C",
+          "text": "交、直流电压并联负反馈"
+        },
+        {
+          "key": "D",
+          "text": "交、直流电流串联负反馈"
+        }
+      ],
+      "answerMarkdown": "**答案：A（交、直流电压串联负反馈）**\n\n**排雷解析（专治“接同相端就是正反馈”误区！）**：\n- 设 $\\dot{U}_i(+)$ → $A_{1-}(+)$ → $u_{o1}(-)$ → $A_{2-}(-)$ → 经 $A_2$ 再次反相得 $\\dot{U}_o(+)$！\n- $\\dot{U}_o(+)$ 经 $R_f, R_1$ 分压后送回 $A_{1+}$，使 $u_{+}$ 变为 $(+)$；此时 $A_1$ 的净输入 $u_{id} = u_+ - u_-$ 的绝对值因 $u_+$ 与 $u_-$ 同步上升而**减小** → **负反馈**！\n- 采样为输出电压，输入在 `−` 端、反馈在 `+` 端（异端电压求和）→ **交、直流电压串联负反馈**！",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q09",
+      "chapterId": "ch5",
+      "searchKeyword": "双反相运放 接同相端 电压串联负反馈 陷阱",
+      "anchors": [
+        {
+          "corpusId": "tb-02506",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P152",
+          "searchPrefix": "（4）对比反馈信号与输入信号的极性，观察反馈信号是削"
+        },
+        {
+          "corpusId": "tb-02529",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "在串联反馈中，反馈信号与输入信号以电压形式在输入回路"
+        },
+        {
+          "corpusId": "tb-02543",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P155",
+          "searchPrefix": "电压反馈与电流反馈的区别在于基本放大电路的输出回路与"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L13_20261125_Ch5_Neg_Feedback.pptx-s13",
+          "docFile": "L13_20261125_Ch5_Neg_Feedback.pptx",
+          "slideNum": 13,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L13·负反馈判别",
+          "materialUrl": "materials/ppt/L13_20261125_Ch5_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "relatedProblemId": "prob-ch5-1"
+    },
+    {
+      "id": "AE-FB-P27-Q10",
+      "paperId": 27,
+      "num": 10,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【看图判别 · 悬浮负载电路】如图所示两级运放放大电路，负载电阻 $R_L$ 悬浮接在 $A_2$ 输出端与采样节点 $N$ 之间，反馈电阻 $R_f$ 从节点 $N$ 引回 $A_1$ 反相端。该电路引入的级间反馈类型是（ ）。\n\n![负反馈专项图 14（悬浮负载电流并联负反馈判别图）](circuits/fb_sp_14.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "交、直流电压并联负反馈"
+        },
+        {
+          "key": "B",
+          "text": "交、直流电压串联负反馈"
+        },
+        {
+          "key": "C",
+          "text": "交、直流电流串联负反馈"
+        },
+        {
+          "key": "D",
+          "text": "交、直流电流并联负反馈"
+        }
+      ],
+      "answerMarkdown": "**答案：D（交、直流电流并联负反馈）**\n\n**判别解析**：\n1. **极性**：$\\dot{U}_i(+)\\to A_{1-}(+)\\to u_{o1}(-)\\to A_{2+}(-)\\to u_{o2}(-)\\to N(-)\\xrightarrow{R_f} A_{1-}$（抽走输入电流）→ **负反馈**。\n2. **采样**：输出电压是负载 $R_L$ 两端电压 $u_o = i_o R_L$。将负载 $R_L$ 两端短路（令 $u_o=0$），$A_2$ 输出直接接节点 $N$，输出电流 $i_o$ 依然流向 $N$ 与 $R_5$ 并经 $R_f$ 产生反馈电流 → **电流反馈**！\n3. **比较**：输入与反馈同接 $A_{1-}$ → **并联反馈**。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q10",
+      "chapterId": "ch5",
+      "searchKeyword": "悬浮负载 电流并联负反馈 输出短路法",
+      "anchors": [
+        {
+          "corpusId": "tb-02530",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "在并联反馈中，反馈信号与输入信号在输入节点上以电流形"
+        },
+        {
+          "corpusId": "tb-02543",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P155",
+          "searchPrefix": "电压反馈与电流反馈的区别在于基本放大电路的输出回路与"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx-s16",
+          "docFile": "L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx",
+          "slideNum": 16,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L14·深度负反馈",
+          "materialUrl": "materials/ppt/L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "relatedProblemId": "prob-ch5-4"
+    },
+    {
+      "id": "AE-FB-P27-Q11",
+      "paperId": 27,
+      "num": 11,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "关于单管晶体管放大电路三种基本组态的**输入与输出瞬时电位极性关系**，下列哪一组总结完全正确？（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "共射反相；共集反相；共基同相"
+        },
+        {
+          "key": "B",
+          "text": "共射反相；共集同相；共基同相"
+        },
+        {
+          "key": "C",
+          "text": "共射同相；共集同相；共基反相"
+        },
+        {
+          "key": "D",
+          "text": "共射反相；共集同相；共基反相"
+        }
+      ],
+      "answerMarkdown": "**答案：B（共射反相；共集同相；共基同相）**\n\n**瞬时极性速记口诀**：\n- **共射（$b\\to c$）**：反相（`+ → −`）；\n- **共集 / 射随（$b\\to e$）**：同相（`+ → +`）；\n- **共基（$e\\to c$）**：同相（`+ → +`）；\n- **场效应管对应**：共源（$g\\to d$）反相，共漏（$g\\to s$）同相，共栅（$s\\to d$）同相。\n（注意：PNP 与 NPN 管的交流瞬时电位变化极性规律完全一致！）",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q11",
+      "chapterId": "ch5",
+      "searchKeyword": "瞬时极性 共射 共集 共基 同相 反相",
+      "anchors": [
+        {
+          "corpusId": "tb-02521",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P153",
+          "searchPrefix": "在由晶体管构成的基本放大电路中，共射放大电路以基极为"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L13_20261125_Ch5_Neg_Feedback.pptx-s4",
+          "docFile": "L13_20261125_Ch5_Neg_Feedback.pptx",
+          "slideNum": 4,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L13·负反馈判别",
+          "materialUrl": "materials/ppt/L13_20261125_Ch5_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "relatedProblemId": "prob-ch5-1"
+    },
+    {
+      "id": "AE-FB-P27-Q12",
+      "paperId": 27,
+      "num": 12,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "某传感器可等效为**高内阻电流源**（内阻 $R_s$ 极大），现希望放大电路尽量完整地吸收其输出电流，并在负载变化时保持**输出电压稳定**，则放大电路应引入（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "交流电压串联负反馈"
+        },
+        {
+          "key": "B",
+          "text": "交流电压并联负反馈"
+        },
+        {
+          "key": "C",
+          "text": "交流电流串联负反馈"
+        },
+        {
+          "key": "D",
+          "text": "交流电流并联负反馈"
+        }
+      ],
+      "answerMarkdown": "**答案：B（交流电压并联负反馈）**\n\n**按需选型口诀**：\n- 要求**吸收电流源全部电流**（高内阻信号源且并联效果好）→ 输入电阻 $R_{if}$ 要小 → 选**并联负反馈**；\n- 要求**负载变化时输出电压稳定**（降低输出电阻 $R_{of}$）→ 选**电压负反馈**；\n- 两者组合为**电压并联负反馈**（对应互阻放大器 CCVS，转换关系 $\\dot{U}_o / \\dot{I}_i \\approx 1/F_{iu}$）。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q12",
+      "chapterId": "ch5",
+      "searchKeyword": "按需引入 高内阻电流源 电压并联负反馈",
+      "anchors": [
+        {
+          "corpusId": "tb-02534",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "需要注意的是，串联负反馈电路所加信号源均为电压源，这"
+        },
+        {
+          "corpusId": "tb-02724",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P170",
+          "searchPrefix": "从式(5-37)中可以看出，加入串联负反馈后，闭环输"
+        },
+        {
+          "corpusId": "tb-02746",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P171",
+          "searchPrefix": "式(5-41)表明，加入电压负反馈后，闭环输出电阻为"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx-s11",
+          "docFile": "03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx",
+          "slideNum": 11,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题03·负反馈性能",
+          "materialUrl": "materials/ppt/03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "relatedProblemId": "prob-ch5-1"
+    },
+    {
+      "id": "AE-FB-P27-Q13",
+      "paperId": 27,
+      "num": 13,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "关于**差分放大输入级**（$T_1$ 基极为 $b_1$、$T_2$ 基极为 $b_2$，输入信号加在 $b_1$）的瞬时极性规律，下列说法错误的是（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "当 $b_1$ 为 $(+)$ 时，同侧集电极 $c_1$ 为 $(-)$"
+        },
+        {
+          "key": "B",
+          "text": "当 $b_1$ 为 $(+)$ 时，对侧集电极 $c_2$ 为 $(+)$"
+        },
+        {
+          "key": "C",
+          "text": "反馈信号送回另一输入端 $b_2$ 属于串联反馈"
+        },
+        {
+          "key": "D",
+          "text": "若反馈使 $b_2$ 电位呈 $(-)$，则构成串联负反馈"
+        }
+      ],
+      "answerMarkdown": "**答案：D**\n\n**差分输入级瞬时极性口诀**：\n- 设 $b_1(+)$，由于公共射极（长尾/恒流源）的电流分配，必有 $i_{c1}\\uparrow, i_{c2}\\downarrow$，从而 **$c_1(-)$（与 $b_1$ 反相）、$c_2(+)$（与 $b_1$ 同相）**；\n- 差分净输入为 $u_{id} = u_{b1} - u_{b2}$，因此反馈送回 $b_2$ 时，只有当 $u_{b2}$ 呈 **$(+)$**（与 $u_{b1}$ 同相）才能减小 $u_{id}$ 构成负反馈，故 D 说“$u_{b2}$ 为 $(-)$ 构成负反馈”是**错误**的！",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q13",
+      "chapterId": "ch5",
+      "searchKeyword": "差分放大输入级 瞬时极性 串联负反馈",
+      "anchors": [
+        {
+          "corpusId": "tb-02506",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P152",
+          "searchPrefix": "（4）对比反馈信号与输入信号的极性，观察反馈信号是削"
+        },
+        {
+          "corpusId": "tb-02521",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P153",
+          "searchPrefix": "在由晶体管构成的基本放大电路中，共射放大电路以基极为"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx-s27",
+          "docFile": "L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx",
+          "slideNum": 27,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L14·深度负反馈",
+          "materialUrl": "materials/ppt/L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "relatedProblemId": "prob-ch5-1"
+    },
+    {
+      "id": "AE-FB-P27-Q14",
+      "paperId": 27,
+      "num": 14,
+      "type": "多选题",
+      "score": "3分",
+      "stemMarkdown": "【多选辨析】关于**负反馈的四种基本组态与受控源特性**，下列对应关系完全正确的有（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "电压串联负反馈对应压控电压源（VCVS），$R_{if}\\uparrow, R_{of}\\downarrow$"
+        },
+        {
+          "key": "B",
+          "text": "电流串联负反馈对应压控电流源（VCCS），$R_{if}\\uparrow, R_{of}\\uparrow$"
+        },
+        {
+          "key": "C",
+          "text": "电压并联负反馈对应流控电压源（CCVS），$R_{if}\\downarrow, R_{of}\\downarrow$"
+        },
+        {
+          "key": "D",
+          "text": "电流并联负反馈对应流控电流源（CCCS），$R_{if}\\downarrow, R_{of}\\uparrow$"
+        }
+      ],
+      "answerMarkdown": "**答案：A、B、C、D（全选）**\n\n**四大受控源考前必背表**：\n- 电压串联负反馈：大 $R_{if}$、小 $R_{of}$ → **压控电压源（VCVS）**，稳定 $\\dot{A}_{uf} = \\dot{U}_o/\\dot{U}_i$；\n- 电流串联负反馈：大 $R_{if}$、大 $R_{of}$ → **压控电流源（VCCS）**，稳定 $\\dot{G}_{uf} = \\dot{I}_o/\\dot{U}_i$；\n- 电压并联负反馈：小 $R_{if}$、小 $R_{of}$ → **流控电压源（CCVS）**，稳定 $\\dot{R}_{uf} = \\dot{U}_o/\\dot{I}_i$；\n- 电流并联负反馈：小 $R_{if}$、大 $R_{of}$ → **流控电流源（CCCS）**，稳定 $\\dot{A}_{if} = \\dot{I}_o/\\dot{I}_i$。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q14",
+      "chapterId": "ch5",
+      "searchKeyword": "四种组态 受控源 VCVS VCCS CCVS CCCS",
+      "anchors": [
+        {
+          "corpusId": "tb-02529",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "在串联反馈中，反馈信号与输入信号以电压形式在输入回路"
+        },
+        {
+          "corpusId": "tb-02530",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "在并联反馈中，反馈信号与输入信号在输入节点上以电流形"
+        },
+        {
+          "corpusId": "tb-02724",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P170",
+          "searchPrefix": "从式(5-37)中可以看出，加入串联负反馈后，闭环输"
+        },
+        {
+          "corpusId": "tb-02746",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P171",
+          "searchPrefix": "式(5-41)表明，加入电压负反馈后，闭环输出电阻为"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx-s11",
+          "docFile": "03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx",
+          "slideNum": 11,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题03·负反馈性能",
+          "materialUrl": "materials/ppt/03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "relatedProblemId": "prob-ch5-1"
+    },
+    {
+      "id": "AE-FB-P27-Q15",
+      "paperId": 27,
+      "num": 15,
+      "type": "判断题",
+      "score": "1分",
+      "stemMarkdown": "若某电压负反馈放大电路的开环电压放大倍数为负值（如单级共射电路 $\\dot{A}_u < 0$），则无论反馈网络如何连接，所引入的一定是负反馈。（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确（√）"
+        },
+        {
+          "key": "B",
+          "text": "错误（×）"
+        }
+      ],
+      "answerMarkdown": "**答案：错（×）**\n\n**解析**：正/负反馈取决于**环路增益 $\\dot{A}\\dot{F}$ 的正负**（或净输入信号是被削弱还是被增强），而非开环放大倍数 $\\dot{A}$ 自身正负。若 $\\dot{A} < 0$ 且 $\\dot{F} > 0$，则 $\\dot{A}\\dot{F} < 0$ 反而构成正反馈！",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q15",
+      "chapterId": "ch5",
+      "searchKeyword": "开环增益为负 环路增益 正负反馈",
+      "anchors": [
+        {
+          "corpusId": "tb-02484",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.1 反馈的概念及其一般表达式",
+          "page": "P150",
+          "searchPrefix": "当电路引入的是负反馈时，$\\dot{A}\\dot{F"
+        },
+        {
+          "corpusId": "tb-02500",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P151",
+          "searchPrefix": "正反馈和负反馈是电子电路中两种基本的反馈类型，其核心"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L13_20261125_Ch5_Neg_Feedback.pptx-s2",
+          "docFile": "L13_20261125_Ch5_Neg_Feedback.pptx",
+          "slideNum": 2,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L13·负反馈判别",
+          "materialUrl": "materials/ppt/L13_20261125_Ch5_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "relatedProblemId": "prob-ch5-3"
+    },
+    {
+      "id": "AE-FB-P27-Q16",
+      "paperId": 27,
+      "num": 16,
+      "type": "判断题",
+      "score": "1分",
+      "stemMarkdown": "串联负反馈电路中，若信号源是内阻 $R_s = 0$ 的**理想电压源**，串联负反馈能充分发挥作用；若信号源是内阻 $R_s \\to \\infty$ 的**理想电流源**，串联负反馈将彻底失去反馈作用。（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确（√）"
+        },
+        {
+          "key": "B",
+          "text": "错误（×）"
+        }
+      ],
+      "answerMarkdown": "**答案：对（√）**\n\n**解析**：串联负反馈的反馈电压 $u_f$ 与信号源电压 $u_s$ 串联分压；若信号源为理想电流源（$R_s \\to \\infty$），流过放大器输入端的电流被恒流源强行锁定为 $i_s$，$u_f$ 无法改变净输入电流，串联反馈完全失效！反之，并联负反馈不可用于理想电压源（$R_s = 0$ 会把输入节点电位钳死）。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q16",
+      "chapterId": "ch5",
+      "searchKeyword": "理想电压源 理想电流源 信号源内阻",
+      "anchors": [
+        {
+          "corpusId": "tb-02534",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "需要注意的是，串联负反馈电路所加信号源均为电压源，这"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-04_Ch5_Feedback_in_Amplifier_Circuits.pptx-s11",
+          "docFile": "04_Ch5_Feedback_in_Amplifier_Circuits.pptx",
+          "slideNum": 11,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题04·反馈判别",
+          "materialUrl": "materials/ppt/04_Ch5_Feedback_in_Amplifier_Circuits.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "relatedProblemId": "prob-ch5-1"
+    },
+    {
+      "id": "AE-FB-P27-Q17",
+      "paperId": 27,
+      "num": 17,
+      "type": "判断题",
+      "score": "1分",
+      "stemMarkdown": "只要放大电路中存在从后级连回前级的电阻，就必然构成级间负反馈或级间正反馈。（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确（√）"
+        },
+        {
+          "key": "B",
+          "text": "错误（×）"
+        }
+      ],
+      "answerMarkdown": "**答案：错（×）**\n\n**解析**：常见三大“伪反馈（无反馈）”情形：① 连接在交流地或恒压源两端（信号被短路，如被大旁路电容接地）；② 仅处于直流通路而被隔直/旁路电容隔离了交流通路（无交流反馈）；③ 元件只连接在信号源侧或纯负载侧，未形成“输出→输入”闭环路径。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": false,
+      "dedupeKey": "AE-FB-P27-Q17",
+      "chapterId": "ch5",
+      "searchKeyword": "有无反馈 伪反馈 旁路电容",
+      "anchors": [
+        {
+          "corpusId": "tb-02467",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.1 反馈的概念及其一般表达式",
+          "page": "P149",
+          "searchPrefix": "在放大电路中，将输出信号（电压或电流）的部分或全部，"
+        },
+        {
+          "corpusId": "tb-02489",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P150",
+          "searchPrefix": "根据反馈信号的性质和作用频率范围，反馈可以分为直流反"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-04_Ch5_Feedback_in_Amplifier_Circuits.pptx-s12",
+          "docFile": "04_Ch5_Feedback_in_Amplifier_Circuits.pptx",
+          "slideNum": 12,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题04·反馈判别",
+          "materialUrl": "materials/ppt/04_Ch5_Feedback_in_Amplifier_Circuits.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "relatedProblemId": "prob-ch5-3"
+    },
+    {
+      "id": "AE-FB-P27-Q18",
+      "paperId": 27,
+      "num": 18,
+      "type": "判断题",
+      "score": "1分",
+      "stemMarkdown": "电压负反馈能够稳定输出电压，因而当负载电阻 $R_L$ 发生变化时，输出电流 $I_o = U_o / R_L$ 也会随之保持恒定。（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确（√）"
+        },
+        {
+          "key": "B",
+          "text": "错误（×）"
+        }
+      ],
+      "answerMarkdown": "**答案：错（×）**\n\n**解析（教材习题 5-2 高频必考原句！）**：电压负反馈稳定的是 $U_o$；当 $R_L$ 变化时，既然 $U_o$ 基本恒定，输出电流 $I_o = U_o / R_L$ 必然随 $R_L$ 成反比变化，绝不会恒定！要稳定 $I_o$ 必须引入电流负反馈。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P27-Q18",
+      "chapterId": "ch5",
+      "searchKeyword": "电压负反馈 稳定输出电压 负载变化",
+      "anchors": [
+        {
+          "corpusId": "tb-02746",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P171",
+          "searchPrefix": "式(5-41)表明，加入电压负反馈后，闭环输出电阻为"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx-s8",
+          "docFile": "03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx",
+          "slideNum": 8,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题03·负反馈性能",
+          "materialUrl": "materials/ppt/03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        27
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "relatedProblemId": "prob-ch5-1"
+    },
+    {
+      "id": "AE-FB-P28-Q01",
+      "paperId": 28,
+      "num": 1,
+      "type": "单选题",
+      "score": "3分",
+      "stemMarkdown": "【深度估算 · 电压串联】在如图所示两级共射交流电压串联负反馈电路中，已知 $R_{e1} = 1\\text{ k}\\Omega$，$R_f = 19\\text{ k}\\Omega$，$R_L = 5\\text{ k}\\Omega$。在满足深度负反馈条件下，闭环电压放大倍数 $\\dot{A}_{uf} = \\dot{U}_o / \\dot{U}_i$ 约为（ ）。\n\n![负反馈专项图 1（两级共射交流电压串联负反馈）](circuits/fb_sp_01.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-20$"
+        },
+        {
+          "key": "B",
+          "text": "$+20$"
+        },
+        {
+          "key": "C",
+          "text": "$+19$"
+        },
+        {
+          "key": "D",
+          "text": "$+100$"
+        }
+      ],
+      "answerMarkdown": "**答案：B（$+20$）**\n\n**解析**：交流电压串联深度负反馈下 $\\dot{U}_i \\approx \\dot{U}_f = \\dot{U}_{e1}$；反馈网络由 $R_f$ 与 $R_{e1}$ 分压得 $\\dot{U}_f = \\frac{R_{e1}}{R_{e1}+R_f}\\dot{U}_o$（因 $i_{b1}$ 极小且流向 $R_{e1}$ 电流主要由 $R_f$ 提供，或直接用 $F_{uu} = \\frac{R_{e1}}{R_{e1}+R_f}$），故：\n$$\\dot{A}_{uf} \\approx \\frac{1}{F_{uu}} = 1 + \\frac{R_f}{R_{e1}} = 1 + \\frac{19}{1} = +20$$\n注意电压串联负反馈的闭环增益与负载 $R_L$ 无关！",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P28-Q01",
+      "chapterId": "ch5",
+      "searchKeyword": "深度负反馈 电压串联 闭环电压放大倍数",
+      "anchors": [
+        {
+          "corpusId": "tb-02599",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P160",
+          "searchPrefix": "当满足深度负反馈条件（即环路增益），即 $|1 + "
+        },
+        {
+          "corpusId": "tb-02603",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P160",
+          "searchPrefix": "由上述分析可知：深度负反馈的实质是在近似分析中忽略净"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx-s9",
+          "docFile": "L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx",
+          "slideNum": 9,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L14·深度负反馈",
+          "materialUrl": "materials/ppt/L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        28
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "relatedProblemId": "prob-ch5-2"
+    },
+    {
+      "id": "AE-FB-P28-Q02",
+      "paperId": 28,
+      "num": 2,
+      "type": "单选题",
+      "score": "3分",
+      "stemMarkdown": "【深度估算 · 双反相运放陷阱】在如图所示两级理想运放电压串联负反馈电路中，已知 $R_1 = 2\\text{ k}\\Omega$，$R_2 = 10\\text{ k}\\Omega$，$R_f = 18\\text{ k}\\Omega$。则闭环电压放大倍数 $\\dot{A}_{uf} = \\dot{U}_o / \\dot{U}_i$ 约为（ ）。\n\n![负反馈专项图 9（双反相运放串联电压串联负反馈）](circuits/fb_sp_09.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-9$"
+        },
+        {
+          "key": "B",
+          "text": "$-10$"
+        },
+        {
+          "key": "C",
+          "text": "$+10$"
+        },
+        {
+          "key": "D",
+          "text": "$+9$"
+        }
+      ],
+      "answerMarkdown": "**答案：C（$+10$）**\n\n**解析**：\n1. 先由瞬时极性确认：$\\dot{U}_i(+)\\to A_{1-}(+)\\to u_{o1}(-)\\to A_{2-}(-)\\to \\dot{U}_o(+)$，经 $R_f, R_1$ 送回 $A_{1+}(+)$，为**电压串联负反馈**，且输出与输入**同相**。\n2. 深度负反馈（理想运放虚短、虚断）：$u_+ \\approx u_- = \\dot{U}_i$，且 $u_+ = \\frac{R_1}{R_1+R_f}\\dot{U}_o$。\n3. 故 $\\dot{A}_{uf} = 1 + \\frac{R_f}{R_1} = 1 + \\frac{18}{2} = +10$（与级间电阻 $R_2$ 无关！）。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P28-Q02",
+      "chapterId": "ch5",
+      "searchKeyword": "双反相运放 深度负反馈 虚短 虚断",
+      "anchors": [
+        {
+          "corpusId": "tb-02603",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P160",
+          "searchPrefix": "由上述分析可知：深度负反馈的实质是在近似分析中忽略净"
+        },
+        {
+          "corpusId": "tb-02648",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "searchPrefix": "（3）$\\dot{A}$、$\\dot{F}$、$\\d"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-02_L14_Sec5.2_Neg_Feedback_Amp_Block_Diagram_and_Gain_Est.pptx-s17",
+          "docFile": "02_L14_Sec5.2_Neg_Feedback_Amp_Block_Diagram_and_Gain_Est.pptx",
+          "slideNum": 17,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题02·深度负反馈",
+          "materialUrl": "materials/ppt/02_L14_Sec5.2_Neg_Feedback_Amp_Block_Diagram_and_Gain_Est.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        28
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "relatedProblemId": "prob-ch5-2"
+    },
+    {
+      "id": "AE-FB-P28-Q03",
+      "paperId": 28,
+      "num": 3,
+      "type": "单选题",
+      "score": "3分",
+      "stemMarkdown": "【深度估算 · 电压并联（含源内阻）】在如图所示两级运放电压并联负反馈电路中，若 $R_1 = 5\\text{ k}\\Omega$，$R_2 = 5\\text{ k}\\Omega$，$R_f = 50\\text{ k}\\Omega$，$R_L = 10\\text{ k}\\Omega$，则深度负反馈下的闭环电压放大倍数 $\\dot{A}_{uf} = \\dot{U}_o / \\dot{U}_i$ 为（ ）。\n\n![负反馈专项图 2（两级运放交直流电压并联负反馈）](circuits/fb_sp_02.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-10$"
+        },
+        {
+          "key": "B",
+          "text": "$+10$"
+        },
+        {
+          "key": "C",
+          "text": "$-11$"
+        },
+        {
+          "key": "D",
+          "text": "$-20$"
+        }
+      ],
+      "answerMarkdown": "**答案：A（$-10$）**\n\n**解析**：电压并联深度负反馈下 $A_{1-}$ 处于虚地（$u_- \\approx 0$）且虚断（$i_- \\approx 0$），输入电流 $\\dot{I}_1 = \\frac{\\dot{U}_i}{R_1}$ 全部经 $R_f$ 流向输出端：$\\dot{U}_o = 0 - \\dot{I}_1 R_f = -\\frac{R_f}{R_1}\\dot{U}_i$，故 $\\dot{A}_{uf} = -\\frac{50}{5} = -10$（与平衡电阻 $R_2$ 和负载 $R_L$ 均无关）。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P28-Q03",
+      "chapterId": "ch5",
+      "searchKeyword": "电压并联 深度负反馈 虚地",
+      "anchors": [
+        {
+          "corpusId": "tb-02603",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P160",
+          "searchPrefix": "由上述分析可知：深度负反馈的实质是在近似分析中忽略净"
+        },
+        {
+          "corpusId": "tb-02646",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "searchPrefix": "（1）当电路中引入并联负反馈时，输入量为电流，在计算"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-02_L14_Sec5.2_Neg_Feedback_Amp_Block_Diagram_and_Gain_Est.pptx-s3",
+          "docFile": "02_L14_Sec5.2_Neg_Feedback_Amp_Block_Diagram_and_Gain_Est.pptx",
+          "slideNum": 3,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题02·深度负反馈",
+          "materialUrl": "materials/ppt/02_L14_Sec5.2_Neg_Feedback_Amp_Block_Diagram_and_Gain_Est.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        28
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "relatedProblemId": "prob-ch5-4"
+    },
+    {
+      "id": "AE-FB-P28-Q04",
+      "paperId": 28,
+      "num": 4,
+      "type": "单选题",
+      "score": "3分",
+      "stemMarkdown": "【深度估算 · 电流串联与符号】如图所示运放+BJT 电流串联负反馈电路（输出取自集电极），已知 $R_e = 1\\text{ k}\\Omega$，$R_L = 4\\text{ k}\\Omega$，三极管 $\\beta = 100$。在深度负反馈下，$\\dot{A}_{uf} = \\dot{U}_o / \\dot{U}_i$ 约为（ ）。\n\n![负反馈专项图 3（运放+BJT 交直流电流串联负反馈）](circuits/fb_sp_03.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "$+4$"
+        },
+        {
+          "key": "B",
+          "text": "$+5$"
+        },
+        {
+          "key": "C",
+          "text": "$-5$"
+        },
+        {
+          "key": "D",
+          "text": "$-4$"
+        }
+      ],
+      "answerMarkdown": "**答案：D（$-4$）**\n\n**解析**：\n1. 由虚短 $u_- \\approx u_+ = \\dot{U}_i$，且 $u_- = u_e = \\dot{I}_e R_e$，得 $\\dot{I}_c \\approx \\dot{I}_e = \\frac{\\dot{U}_i}{R_e}$。\n2. 集电极交流输出电压 $\\dot{U}_o = -\\dot{I}_c R_L \\approx -\\frac{R_L}{R_e}\\dot{U}_i$（核对瞬时极性：$\\dot{U}_i(+)\\to b_1(+)\\to c_1(-)$，反相取负号！）。\n3. 代入数值：$\\dot{A}_{uf} \\approx -\\frac{4}{1} = -4$。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P28-Q04",
+      "chapterId": "ch5",
+      "searchKeyword": "电流串联 深度负反馈 负号 RL/Re",
+      "anchors": [
+        {
+          "corpusId": "tb-02647",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "searchPrefix": "（2）当电路中引入电流负反馈时，输出量为电流，在计算"
+        },
+        {
+          "corpusId": "tb-02648",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "searchPrefix": "（3）$\\dot{A}$、$\\dot{F}$、$\\d"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx-s9",
+          "docFile": "L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx",
+          "slideNum": 9,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L14·深度负反馈",
+          "materialUrl": "materials/ppt/L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        28
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "relatedProblemId": "prob-ch5-2"
+    },
+    {
+      "id": "AE-FB-P28-Q05",
+      "paperId": 28,
+      "num": 5,
+      "type": "单选题",
+      "score": "3分",
+      "stemMarkdown": "【深度估算 · T 型反馈网络】如图所示含 T 型反馈网络的理想运放电路，已知 $R_1 = 10\\text{ k}\\Omega$，$R_2 = R_4 = 100\\text{ k}\\Omega$，$R_3 = 10\\text{ k}\\Omega$。则闭环电压放大倍数 $\\dot{A}_{uf} = \\dot{U}_o / \\dot{U}_i$ 等于（ ）。\n\n![负反馈专项图 10（T型反馈网络电压并联深度负反馈）](circuits/fb_sp_10.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-20$"
+        },
+        {
+          "key": "B",
+          "text": "$-100$"
+        },
+        {
+          "key": "C",
+          "text": "$-120$"
+        },
+        {
+          "key": "D",
+          "text": "$-220$"
+        }
+      ],
+      "answerMarkdown": "**答案：C（$-120$）**\n\n**解析**：由虚地 $u_-\\approx 0$、$i_2 = i_1 = \\dot{U}_i/R_1$，得节点 $M$ 电位 $\\dot{U}_M = -\\frac{R_2}{R_1}\\dot{U}_i$；再由 KCL 得流过 $R_4$ 的电流 $\\dot{I}_4 = \\dot{I}_2 - \\frac{\\dot{U}_M}{R_3} = \\frac{\\dot{U}_i}{R_1}\\left(1+\\frac{R_2}{R_3}\\right)$；于是：\n$$\\dot{A}_{uf} = -\\frac{R_2 + R_4 + \\dfrac{R_2 R_4}{R_3}}{R_1} = -\\frac{100 + 100 + 1000}{10} = -120$$",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P28-Q05",
+      "chapterId": "ch5",
+      "searchKeyword": "T型反馈网络 电压并联 深度负反馈",
+      "anchors": [
+        {
+          "corpusId": "tb-02603",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P160",
+          "searchPrefix": "由上述分析可知：深度负反馈的实质是在近似分析中忽略净"
+        },
+        {
+          "corpusId": "tb-02646",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "searchPrefix": "（1）当电路中引入并联负反馈时，输入量为电流，在计算"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-02_L14_Sec5.2_Neg_Feedback_Amp_Block_Diagram_and_Gain_Est.pptx-s17",
+          "docFile": "02_L14_Sec5.2_Neg_Feedback_Amp_Block_Diagram_and_Gain_Est.pptx",
+          "slideNum": 17,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题02·深度负反馈",
+          "materialUrl": "materials/ppt/02_L14_Sec5.2_Neg_Feedback_Amp_Block_Diagram_and_Gain_Est.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        28
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "relatedProblemId": "prob-ch5-4"
+    },
+    {
+      "id": "AE-FB-P28-Q06",
+      "paperId": 28,
+      "num": 6,
+      "type": "单选题",
+      "score": "3分",
+      "stemMarkdown": "【深度估算 · 共基输入电压并联】在如图所示共基+共射交流电压并联负反馈电路中，已知 $R_s = 1\\text{ k}\\Omega$，$R_f = 15\\text{ k}\\Omega$，$R_{e1} = 2\\text{ k}\\Omega$。在满足深度负反馈条件下，源电压放大倍数 $\\dot{A}_{usf} = \\dot{U}_o / \\dot{U}_s$ 约为（ ）。\n\n![负反馈专项图 7（共基输入+共射交流电压并联负反馈）](circuits/fb_sp_07.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-15$"
+        },
+        {
+          "key": "B",
+          "text": "$+15$"
+        },
+        {
+          "key": "C",
+          "text": "$-16$"
+        },
+        {
+          "key": "D",
+          "text": "$-7.5$"
+        }
+      ],
+      "answerMarkdown": "**答案：A（$-15$）**\n\n**解析**：由于输入节点 $e_1$ 为并联负反馈求和点，在深度负反馈下 $u_{e1} \\approx 0$（交流虚地），故流过 $R_{e1}$ 的交流电流近似为零！信号源输入电流 $\\dot{I}_s \\approx \\frac{\\dot{U}_s}{R_s}$ 全部经 $R_f$ 流向输出端 $\\dot{U}_o$：$\\dot{U}_o \\approx -\\dot{I}_s R_f = -\\frac{R_f}{R_s}\\dot{U}_s$，因此 $\\dot{A}_{usf} \\approx -\\frac{15}{1} = -15$。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P28-Q06",
+      "chapterId": "ch5",
+      "searchKeyword": "源电压放大倍数 共基极 电压并联",
+      "anchors": [
+        {
+          "corpusId": "tb-02646",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "searchPrefix": "（1）当电路中引入并联负反馈时，输入量为电流，在计算"
+        },
+        {
+          "corpusId": "tb-02648",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "searchPrefix": "（3）$\\dot{A}$、$\\dot{F}$、$\\d"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-02_L14_Sec5.2_Neg_Feedback_Amp_Block_Diagram_and_Gain_Est.pptx-s3",
+          "docFile": "02_L14_Sec5.2_Neg_Feedback_Amp_Block_Diagram_and_Gain_Est.pptx",
+          "slideNum": 3,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题02·深度负反馈",
+          "materialUrl": "materials/ppt/02_L14_Sec5.2_Neg_Feedback_Amp_Block_Diagram_and_Gain_Est.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        28
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "relatedProblemId": "prob-ch5-4"
+    },
+    {
+      "id": "AE-FB-P28-Q07",
+      "paperId": 28,
+      "num": 7,
+      "type": "单选题",
+      "score": "3分",
+      "stemMarkdown": "【深度估算 · 电流并联分流】在如图所示 JFET 共源 + BJT 共射交流电流并联负反馈电路中，已知 $R_1 = 5\\text{ k}\\Omega$，$R_f = 9\\text{ k}\\Omega$，$R_{e2} = 1\\text{ k}\\Omega$，$R_L = 2\\text{ k}\\Omega$。深度负反馈下 $\\dot{A}_{uf} = \\dot{U}_o / \\dot{U}_i$ 约为（ ）。\n\n![负反馈专项图 8（JFET共源+BJT共射交流电流并联负反馈）](circuits/fb_sp_08.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "$-4$"
+        },
+        {
+          "key": "B",
+          "text": "$+4$"
+        },
+        {
+          "key": "C",
+          "text": "$+3.6$"
+        },
+        {
+          "key": "D",
+          "text": "$+10$"
+        }
+      ],
+      "answerMarkdown": "**答案：B（$+4$）**\n\n**解析**：\n1. 先验输出极性：$g_1(+)\\to d_1(-)\\to b_2(-)\\to c_2(+)$，输出与输入**同相（取正号）**！\n2. 深度并联虚地 $u_{g1}\\approx 0$，输入电流 $\\dot{I}_1 = \\dot{U}_i / R_1 \\approx \\dot{I}_f$（流向 $e_2$）；$u_{e2} = -\\dot{I}_f R_f$；发射极向下交流电流 $\\dot{I}_{e2} = -\\left(1 + \\frac{R_f}{R_{e2}}\\right)\\dot{I}_f$；\n3. 集电极输出 $\\dot{U}_o = -\\dot{I}_{c2} R_L \\approx +\\left(1 + \\frac{R_f}{R_{e2}}\\right)\\frac{R_L}{R_1}\\dot{U}_i = +\\left(1 + \\frac{9}{1}\\right)\\times \\frac{2}{5}\\dot{U}_i = +4\\dot{U}_i$。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P28-Q07",
+      "chapterId": "ch5",
+      "searchKeyword": "电流并联 闭环增益 分流比",
+      "anchors": [
+        {
+          "corpusId": "tb-02646",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "searchPrefix": "（1）当电路中引入并联负反馈时，输入量为电流，在计算"
+        },
+        {
+          "corpusId": "tb-02647",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "searchPrefix": "（2）当电路中引入电流负反馈时，输出量为电流，在计算"
+        },
+        {
+          "corpusId": "tb-02648",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "searchPrefix": "（3）$\\dot{A}$、$\\dot{F}$、$\\d"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx-s16",
+          "docFile": "L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx",
+          "slideNum": 16,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L14·深度负反馈",
+          "materialUrl": "materials/ppt/L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        28
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "relatedProblemId": "prob-ch5-4"
+    },
+    {
+      "id": "AE-FB-P28-Q08",
+      "paperId": 28,
+      "num": 8,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【定量性能 · 增益稳定性】某放大电路未引入负反馈时开环增益 $A = 500$，因电源波动使开环增益相对变化 $\\frac{\\Delta A}{A} = 10\\%$。现要求引入负反馈后闭环增益 $A_f = 25$，则此时反馈系数 $F$ 及闭环增益的相对变化率 $\\frac{\\Delta A_f}{A_f}$ 分别约为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$F = 0.040$，$0.5\\%$"
+        },
+        {
+          "key": "B",
+          "text": "$F = 0.038$，$0.5\\%$"
+        },
+        {
+          "key": "C",
+          "text": "$F = 0.038$，$1.0\\%$"
+        },
+        {
+          "key": "D",
+          "text": "$F = 0.020$，$0.5\\%$"
+        }
+      ],
+      "answerMarkdown": "**答案：B（$F = 0.038$，$\\frac{\\Delta A_f}{A_f} = 0.5\\%$）**\n\n**解析**：\n- 反馈深度 $1 + AF = \\frac{A}{A_f} = \\frac{500}{25} = 20$；\n- 反馈系数 $F = \\frac{20 - 1}{500} = 0.038$（注意不是 $1/25 = 0.04$！精确式必减 1）；\n- 闭环增益相对变化率 $\\frac{\\Delta A_f}{A_f} = \\frac{1}{1+AF}\\frac{\\Delta A}{A} = \\frac{10\\%}{20} = 0.5\\%$。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P28-Q08",
+      "chapterId": "ch5",
+      "searchKeyword": "反馈深度 反馈系数 增益稳定性",
+      "anchors": [
+        {
+          "corpusId": "tb-02484",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.1 反馈的概念及其一般表达式",
+          "page": "P150",
+          "searchPrefix": "当电路引入的是负反馈时，$\\dot{A}\\dot{F"
+        },
+        {
+          "corpusId": "tb-02669",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P166",
+          "searchPrefix": "由式(5-25)可以看出，放大电路中引入负反馈后，闭"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx-s3",
+          "docFile": "03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx",
+          "slideNum": 3,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题03·负反馈性能",
+          "materialUrl": "materials/ppt/03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        28
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "relatedProblemId": "prob-ch5-6"
+    },
+    {
+      "id": "AE-FB-P28-Q09",
+      "paperId": 28,
+      "num": 9,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【定量性能 · 阻抗与带宽】某单极点放大电路开环指标为 $A_m = 200$、$R_i = 10\\text{ k}\\Omega$、$R_o = 2\\text{ k}\\Omega$、$f_H = 20\\text{ kHz}$。引入反馈系数 $F = 0.045$ 的**电流并联负反馈**后，闭环输入电阻 $R_{if}$、闭环输出电阻 $R_{of}$ 与上限截止频率 $f_{Hf}$ 依次为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$100\\text{ k}\\Omega$，$200\\,\\Omega$，$200\\text{ kHz}$"
+        },
+        {
+          "key": "B",
+          "text": "$1\\text{ k}\\Omega$，$200\\,\\Omega$，$200\\text{ kHz}$"
+        },
+        {
+          "key": "C",
+          "text": "$1\\text{ k}\\Omega$，$20\\text{ k}\\Omega$，$200\\text{ kHz}$"
+        },
+        {
+          "key": "D",
+          "text": "$100\\text{ k}\\Omega$，$20\\text{ k}\\Omega$，$2\\text{ kHz}$"
+        }
+      ],
+      "answerMarkdown": "**答案：C（$1\\text{ k}\\Omega$，$20\\text{ k}\\Omega$，$200\\text{ kHz}$）**\n\n**解析**：\n- 反馈深度 $1 + A_m F = 1 + 200\\times 0.045 = 10$；\n- 电流并联负反馈：**并联降 $R_i$**（$R_{if} = 10\\text{ k}\\Omega / 10 = 1\\text{ k}\\Omega$），**电流升 $R_o$**（$R_{of} = 2\\text{ k}\\Omega \\times 10 = 20\\text{ k}\\Omega$）；\n- 上限截止频率展宽：$f_{Hf} = 10 \\times 20\\text{ kHz} = 200\\text{ kHz}$。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P28-Q09",
+      "chapterId": "ch5",
+      "searchKeyword": "输入电阻 输出电阻 上限截止频率 电流并联",
+      "anchors": [
+        {
+          "corpusId": "tb-02686",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P168",
+          "searchPrefix": "式(5-29)表明引入负反馈后上限截止频率增大到基本"
+        },
+        {
+          "corpusId": "tb-02724",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P170",
+          "searchPrefix": "从式(5-37)中可以看出，加入串联负反馈后，闭环输"
+        },
+        {
+          "corpusId": "tb-02746",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P171",
+          "searchPrefix": "式(5-41)表明，加入电压负反馈后，闭环输出电阻为"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx-s9",
+          "docFile": "03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx",
+          "slideNum": 9,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题03·负反馈性能",
+          "materialUrl": "materials/ppt/03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        28
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "relatedProblemId": "prob-ch5-6"
+    },
+    {
+      "id": "AE-FB-P28-Q10",
+      "paperId": 28,
+      "num": 10,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【自激振荡与稳定裕度】为了保证多级负反馈放大电路稳定工作、不产生自激振荡且避免高频大幅度尖峰，工程上通常要求幅值裕度 $G_m$ 和相位裕度 $\\phi_m$ 满足（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$G_m \\le -10\\text{ dB}$ 且 $\\phi_m \\ge 45^\\circ$"
+        },
+        {
+          "key": "B",
+          "text": "$G_m \\ge +10\\text{ dB}$ 且 $\\phi_m \\le 45^\\circ$"
+        },
+        {
+          "key": "C",
+          "text": "$G_m \\le 0\\text{ dB}$ 且 $\\phi_m = 0^\\circ$"
+        },
+        {
+          "key": "D",
+          "text": "$G_m \\ge -3\\text{ dB}$ 且 $\\phi_m \\ge 180^\\circ$"
+        }
+      ],
+      "answerMarkdown": "**答案：A（$G_m \\le -10\\text{ dB}$ 且 $\\phi_m \\ge 45^\\circ$）**\n\n**解析（教材 P176 必背标准值）**：\n- **幅值裕度 $G_m$**：在附加相移达到 $-180^\\circ$ 的频率 $f_0$ 处，环路增益分贝值 $20\\lg|\\dot{A}\\dot{F}|$ 应足够低于 $0\\text{ dB}$，通常要求 $G_m \\le -10\\text{ dB}$；\n- **相位裕度 $\\phi_m$**：在 $|\\dot{A}\\dot{F}| = 1$（$0\\text{ dB}$）的交越频率 $f_c$ 处，距离 $-180^\\circ$ 的安全余量通常要求 $\\phi_m \\ge 45^\\circ$。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P28-Q10",
+      "chapterId": "ch5",
+      "searchKeyword": "幅值裕度 相位裕度 自激振荡 稳定性",
+      "anchors": [
+        {
+          "corpusId": "tb-02833",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.5 负反馈放大电路的自激振荡",
+          "page": "P176",
+          "searchPrefix": "① 幅值裕度 $G_{\\mathrm{m}}$ 是指"
+        },
+        {
+          "corpusId": "tb-02834",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.5 负反馈放大电路的自激振荡",
+          "page": "P176",
+          "searchPrefix": "② 相位裕度 $\\phi_{\\mathrm{m}}$"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx-s14",
+          "docFile": "03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx",
+          "slideNum": 14,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题03·负反馈性能",
+          "materialUrl": "materials/ppt/03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        28
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "relatedProblemId": "prob-ch5-6"
+    },
+    {
+      "id": "AE-FB-P28-Q11",
+      "paperId": 28,
+      "num": 11,
+      "type": "单选题",
+      "score": "3分",
+      "stemMarkdown": "【按需连线 · 节点选择】在如图所示放大电路中（节点标注为 ①、②、③、④），若仅通过接入一只反馈电阻 $R_f$ 引入**交、直流电流串联负反馈**（稳定输出电流、提高输入电阻），$R_f$ 应连接在（ ）。\n\n![负反馈专项图 12（运放+BJT 按要求补画反馈连线图）](circuits/fb_sp_12.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "节点 ③ 与节点 ② 之间"
+        },
+        {
+          "key": "B",
+          "text": "节点 ④ 与节点 ② 之间"
+        },
+        {
+          "key": "C",
+          "text": "节点 ③ 与节点 ① 之间"
+        },
+        {
+          "key": "D",
+          "text": "节点 ④ 与节点 ① 之间"
+        }
+      ],
+      "answerMarkdown": "**答案：B（节点 ④ 与节点 ② 之间）**\n\n**解析**：\n- 瞬时极性追踪：$\\dot{U}_i(+)\\to$ ①$(+)\\to u_{o1}(+)\\to b_1(+)$，故节点 ④（$e_1$）为 $(+)$、节点 ③（$c_1$）为 $(-)$。\n- 电流反馈须取自射极节点 ④；串联反馈须送回非输入端节点 ②（$A_{1-}$）；④$(+)$ 送回 $A_{1-}$ 使净输入 $u_{id}=u_+-u_-$ 减小，确实为**交、直流电流串联负反馈**！（注：若接 ③ 与 ① 则构成电压并联负反馈；若接 ③ 与 ② 则构成正反馈！）",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P28-Q11",
+      "chapterId": "ch5",
+      "searchKeyword": "补画连线 节点选择 电流串联负反馈",
+      "anchors": [
+        {
+          "corpusId": "tb-02529",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "在串联反馈中，反馈信号与输入信号以电压形式在输入回路"
+        },
+        {
+          "corpusId": "tb-02543",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P155",
+          "searchPrefix": "电压反馈与电流反馈的区别在于基本放大电路的输出回路与"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L13_20261125_Ch5_Neg_Feedback.pptx-s16",
+          "docFile": "L13_20261125_Ch5_Neg_Feedback.pptx",
+          "slideNum": 16,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L13·负反馈判别",
+          "materialUrl": "materials/ppt/L13_20261125_Ch5_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        28
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "relatedProblemId": "prob-ch5-5"
+    },
+    {
+      "id": "AE-FB-P28-Q12",
+      "paperId": 28,
+      "num": 12,
+      "type": "问答题",
+      "score": "8分",
+      "stemMarkdown": "【深度估算进阶 · 射极分流大题】如图所示放大电路，已知 $R_1 = 10\\text{ k}\\Omega$，$R_f = 90\\text{ k}\\Omega$，$R_e = 1\\text{ k}\\Omega$，$R_L = 2\\text{ k}\\Omega$，假设集成运放为理想运放、晶体管 $\\beta \\gg 1$ 且满足深度负反馈条件：\n（1）判别电路中引入的级间反馈组态；\n（2）利用“虚短”“虚断”写出发射极电位 $\\dot{U}_e$ 与输入电压 $\\dot{U}_i$ 的关系；\n（3）**分别用严格 KCL 分流法与近似法（忽略 $R_f+R_1$ 分流）**估算闭环电压放大倍数 $\\dot{A}_{uf} = \\dot{U}_o / \\dot{U}_i$，并比较误差。\n\n![负反馈专项图 11（运放+BJT 射极分流电流串联负反馈）](circuits/fb_sp_11.svg)",
+      "options": [],
+      "answerMarkdown": "**标准解答与给分点**：\n1. **组态判别（2 分）**：$\\dot{U}_i(+)\\to A_{1+}(+)\\to u_{o1}(+)\\to b_1(+)\\to e_1(+)\\xrightarrow{R_f,R_1} A_{1-}(+)$，净输入减小；令 $\\dot{U}_o=0$（短接 $R_L$）反馈仍在；异端求和 → **交、直流电流串联负反馈**。\n2. **发射极电位关系（2 分）**：由理想运放虚短 $u_- \\approx u_+ = \\dot{U}_i$、虚断 $i_- \\approx 0$，电阻 $R_f, R_1$ 构成分压器：\n   $$\\dot{U}_- = \\frac{R_1}{R_1+R_f}\\dot{U}_e \\implies \\dot{U}_e = \\left(1 + \\frac{R_f}{R_1}\\right)\\dot{U}_i = \\left(1 + \\frac{90}{10}\\right)\\dot{U}_i = 10\\,\\dot{U}_i$$\n3. **严格 KCL 分流估算与近似对比（4 分）**：\n   - **严格 KCL（满分写法）**：发射极总电流分成流过 $R_e$ 和流过 $(R_f+R_1)$ 两支路：\n     $$\\dot{I}_c \\approx \\dot{I}_e = \\frac{\\dot{U}_e}{R_e} + \\frac{\\dot{U}_e}{R_f + R_1} = \\frac{10\\,\\dot{U}_i}{1\\text{ k}\\Omega} + \\frac{10\\,\\dot{U}_i}{100\\text{ k}\\Omega} = 10.1\\,\\text{mS}\\cdot \\dot{U}_i$$\n     又集电极交流输出 $\\dot{U}_o = -\\dot{I}_c R_L$（核对极性：$b_1(+)\\to c_1(-)$ 取负号），故：\n     $$\\dot{A}_{uf} = -10.1\\,\\text{mS} \\times 2\\text{ k}\\Omega = -20.2$$\n   - **工程近似法**：因 $R_f+R_1 = 100\\text{ k}\\Omega \\gg R_e = 1\\text{ k}\\Omega$，忽略反馈支路分流得 $\\dot{A}_{uf} \\approx -\\left(1+\\frac{R_f}{R_1}\\right)\\frac{R_L}{R_e} = -20$，相对误差仅 $1\\%$（但若题目中 $R_1$ 与 $R_e$ 同量级，则必须用严格 KCL 法！）。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P28-Q12",
+      "chapterId": "ch5",
+      "searchKeyword": "电流串联 射极分流 严格KCL 深度负反馈",
+      "anchors": [
+        {
+          "corpusId": "tb-02603",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P160",
+          "searchPrefix": "由上述分析可知：深度负反馈的实质是在近似分析中忽略净"
+        },
+        {
+          "corpusId": "tb-02647",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "searchPrefix": "（2）当电路中引入电流负反馈时，输出量为电流，在计算"
+        },
+        {
+          "corpusId": "tb-02648",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "searchPrefix": "（3）$\\dot{A}$、$\\dot{F}$、$\\d"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx-s11",
+          "docFile": "L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx",
+          "slideNum": 11,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L14·深度负反馈",
+          "materialUrl": "materials/ppt/L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx"
+        },
+        {
+          "pptId": "ppt-L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx-s17",
+          "docFile": "L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx",
+          "slideNum": 17,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L14·深度负反馈",
+          "materialUrl": "materials/ppt/L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        28
+      ],
+      "relatedProblemId": "prob-ch5-2"
+    },
+    {
+      "id": "AE-FB-P28-Q13",
+      "paperId": 28,
+      "num": 13,
+      "type": "问答题",
+      "score": "6分",
+      "stemMarkdown": "【工程改错大题】在如图所示两级共射放大电路中，某同学直接将电阻 $R_f$ 接在 $T_2$ 集电极与 $T_1$ 基极之间（图中红线），希望引入交流电压负反馈以稳定输出电压、且不改变原电路静态工作点。请指出该方案存在的**两处错误**，并写出具体修改方法及修改后的反馈组态与深度负反馈增益表达式。\n\n![负反馈专项图 13（两级共射错误反馈接法改错图）](circuits/fb_sp_13.svg)",
+      "options": [],
+      "answerMarkdown": "**标准解答与给分点**：\n1. **两处错误诊断（3 分）**：\n   - **错误 ①（正反馈）**：两级共射放大电路 $b_1(+) \\to c_1(-) \\to b_2(-) \\to c_2(+)$，将 $c_2(+)$ 引回输入节点 $b_1(+)$ 会增大净输入，构成**电压并联正反馈**，电路无法正常工作。\n   - **错误 ②（破坏直流 Q 点）**：反馈支路未串隔直电容，且取自耦合电容 $C_3$ 左侧，高直流电位 $U_{C2}$ 会经 $R_f$ 灌入 $T_1$ 基极，严重破坏各级静态工作点。\n2. **正确改正方案（2 分）**：\n   - 将 $R_f$ 左端改接至 $T_1$ 未旁路的发射极 $e_1$，并在反馈支路串联大容量隔直电容 $C_f$（或右端直接改接在耦合电容 $C_3$ 右侧输出端 $\\dot{U}_o$）。\n3. **改后组态与增益估算（1 分）**：\n   - 改后构成**交流电压串联负反馈**，深度负反馈下闭环电压放大倍数 $\\dot{A}_{uf} \\approx 1 + \\dfrac{R_f}{R_{e1}}$。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P28-Q13",
+      "chapterId": "ch5",
+      "searchKeyword": "电路改错 正反馈 隔直电容 两级共射",
+      "anchors": [
+        {
+          "corpusId": "tb-02506",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P152",
+          "searchPrefix": "（4）对比反馈信号与输入信号的极性，观察反馈信号是削"
+        },
+        {
+          "corpusId": "tb-02521",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P153",
+          "searchPrefix": "在由晶体管构成的基本放大电路中，共射放大电路以基极为"
+        },
+        {
+          "corpusId": "tb-02603",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P160",
+          "searchPrefix": "由上述分析可知：深度负反馈的实质是在近似分析中忽略净"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L13_20261125_Ch5_Neg_Feedback.pptx-s16",
+          "docFile": "L13_20261125_Ch5_Neg_Feedback.pptx",
+          "slideNum": 16,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L13·负反馈判别",
+          "materialUrl": "materials/ppt/L13_20261125_Ch5_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        28
+      ],
+      "relatedProblemId": "prob-ch5-5"
+    },
+    {
+      "id": "AE-FB-P28-Q14",
+      "paperId": 28,
+      "num": 14,
+      "type": "问答题",
+      "score": "8分",
+      "stemMarkdown": "【深度估算 · 悬浮负载电流并联】如图所示两级理想运放放大电路，已知 $R_1 = 2\\text{ k}\\Omega$，$R_f = 18\\text{ k}\\Omega$，$R_5 = 2\\text{ k}\\Omega$，$R_L = 1\\text{ k}\\Omega$。\n（1）判别电路中的级间反馈组态；\n（2）求深度负反馈下的闭环电流放大倍数 $A_{if} = \\dot{I}_o / \\dot{I}_1$；\n（3）求负载 $R_L$ 上的输出电压与输入电压之比 $\\dot{A}_{uf} = \\dot{U}_o / \\dot{U}_i$（以 $\\dot{I}_o$ 流入 $R_L$ 左正右负为 $\\dot{U}_o$ 正方向）。\n\n![负反馈专项图 14（悬浮负载电流并联负反馈判别图）](circuits/fb_sp_14.svg)",
+      "options": [],
+      "answerMarkdown": "**标准解答与给分点**：\n1. **组态判别（2 分）**：$\\dot{U}_i(+)\\to A_{1-}(+)\\to u_{o1}(-)\\to A_{2+}(-)\\to u_{o2}(-)\\to N(-)\\xrightarrow{R_f} A_{1-}$（抽流削弱净输入）→ 负反馈；短接 $R_L$（$u_o=0$）电流反馈仍在；汇于 $A_{1-}$ → **交、直流电流并联负反馈**。\n2. **闭环电流增益 $A_{if}$（3 分）**：\n   - 由 $A_1$ 虚地（$u_- \\approx 0$）和虚断（$i_- \\approx 0$）：$\\dot{I}_f = \\dot{I}_1 = \\frac{\\dot{U}_i}{R_1}$（方向从 $A_{1-}$ 经 $R_f$ 流向节点 $N$）；\n   - 节点 $N$ 电位 $\\dot{U}_N = 0 - \\dot{I}_f R_f = -R_f \\dot{I}_1$；\n   - 对节点 $N$ 列 KCL（$\\dot{I}_o$ 从左向右流入 $N$，$\\dot{I}_f$ 从上向右流入 $N$，两者汇合向下流入 $R_5$）：\n     $$\\dot{I}_o + \\dot{I}_f = \\frac{\\dot{U}_N}{R_5} = -\\frac{R_f}{R_5}\\dot{I}_1 \\implies \\dot{I}_o = -\\left(1 + \\frac{R_f}{R_5}\\right)\\dot{I}_1$$\n   - 故 $A_{if} = \\dfrac{\\dot{I}_o}{\\dot{I}_1} = -\\left(1 + \\dfrac{18}{2}\\right) = -10$（负号说明当 $\\dot{U}_i > 0$ 时，$u_{o2} < 0$，实际电流向右为负、向左为正）。\n3. **闭环电压增益 $\\dot{A}_{uf}$（3 分）**：\n   $$\\dot{U}_o = \\dot{I}_o R_L = -\\left(1 + \\frac{R_f}{R_5}\\right)\\frac{R_L}{R_1}\\dot{U}_i \\implies \\dot{A}_{uf} = -10 \\times \\frac{1}{2} = -5$$",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P28-Q14",
+      "chapterId": "ch5",
+      "searchKeyword": "悬浮负载 电流并联 闭环电流增益",
+      "anchors": [
+        {
+          "corpusId": "tb-02646",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "searchPrefix": "（1）当电路中引入并联负反馈时，输入量为电流，在计算"
+        },
+        {
+          "corpusId": "tb-02647",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "searchPrefix": "（2）当电路中引入电流负反馈时，输出量为电流，在计算"
+        },
+        {
+          "corpusId": "tb-02648",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P165",
+          "searchPrefix": "（3）$\\dot{A}$、$\\dot{F}$、$\\d"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx-s16",
+          "docFile": "L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx",
+          "slideNum": 16,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L14·深度负反馈",
+          "materialUrl": "materials/ppt/L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        28
+      ],
+      "relatedProblemId": "prob-ch5-4"
+    },
+    {
+      "id": "AE-FB-P28-Q15",
+      "paperId": 28,
+      "num": 15,
+      "type": "问答题",
+      "score": "6分",
+      "stemMarkdown": "【定量性能与频带综合计算】某放大电路开环中频电压增益 $A_{um} = 1000$，开环输入电阻 $R_i = 2\\text{ k}\\Omega$，开环输出电阻 $R_o = 3\\text{ k}\\Omega$，$f_L = 100\\text{ Hz}$，$f_H = 10\\text{ kHz}$。引入交流电压串联负反馈，反馈系数 $F_{uu} = 0.019$。试求：\n（1）闭环中频增益 $A_{ufm}$ 与反馈深度 $1+A_{um}F_{uu}$；\n（2）闭环输入电阻 $R_{if}$、闭环输出电阻 $R_{of}$ 与闭环通频带 $BW_f$；\n（3）若开环增益下降 $20\\%$，闭环增益相对变化约多少？",
+      "options": [],
+      "answerMarkdown": "**标准解答**：\n1. $1 + A_{um}F_{uu} = 1 + 1000\\times 0.019 = 20$；$A_{ufm} = \\dfrac{1000}{20} = 50$。\n2. 电压串联负反馈增大 $R_i$、减小 $R_o$、展宽频带：\n   - $R_{if} = 20 \\times 2\\text{ k}\\Omega = 40\\text{ k}\\Omega$；\n   - $R_{of} = \\dfrac{3\\text{ k}\\Omega}{20} = 150\\,\\Omega$；\n   - $f_{Hf} = 20 \\times 10\\text{ kHz} = 200\\text{ kHz}$，$f_{Lf} = \\dfrac{100\\text{ Hz}}{20} = 5\\text{ Hz}$，$BW_f = f_{Hf} - f_{Lf} \\approx 200\\text{ kHz}$。\n3. $\\dfrac{\\mathrm{d}A_{uf}}{A_{uf}} = \\dfrac{1}{20}\\times (-20\\%) = -1\\%$（增益稳定性提高了 20 倍）。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P28-Q15",
+      "chapterId": "ch5",
+      "searchKeyword": "反馈深度 闭环通频带 输入输出电阻 增益稳定性",
+      "anchors": [
+        {
+          "corpusId": "tb-02669",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P166",
+          "searchPrefix": "由式(5-25)可以看出，放大电路中引入负反馈后，闭"
+        },
+        {
+          "corpusId": "tb-02686",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P168",
+          "searchPrefix": "式(5-29)表明引入负反馈后上限截止频率增大到基本"
+        },
+        {
+          "corpusId": "tb-02724",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P170",
+          "searchPrefix": "从式(5-37)中可以看出，加入串联负反馈后，闭环输"
+        },
+        {
+          "corpusId": "tb-02746",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P171",
+          "searchPrefix": "式(5-41)表明，加入电压负反馈后，闭环输出电阻为"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx-s3",
+          "docFile": "03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx",
+          "slideNum": 3,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题03·负反馈性能",
+          "materialUrl": "materials/ppt/03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx"
+        },
+        {
+          "pptId": "ppt-03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx-s9",
+          "docFile": "03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx",
+          "slideNum": 9,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题03·负反馈性能",
+          "materialUrl": "materials/ppt/03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        28
+      ],
+      "relatedProblemId": "prob-ch5-6"
+    },
+    {
+      "id": "AE-FB-P28-Q16",
+      "paperId": 28,
+      "num": 16,
+      "type": "问答题",
+      "score": "6分",
+      "stemMarkdown": "【自激振荡与消振简答】试回答下列与多级负反馈放大电路稳定性密切相关的三个必考问题：\n（1）写出负反馈放大电路产生自激振荡的幅值条件与相位条件；\n（2）为什么单级、两级阻容/直接耦合放大电路引入负反馈通常不会高频自激，而三级以上放大电路引入深度负反馈极易自激？\n（3）简述工程中常用的「简单滞后补偿（或密勒补偿）」消除自激的基本原理及其代价。",
+      "options": [],
+      "answerMarkdown": "**标准满分答法**：\n1. **自激振荡条件（2 分）**：由 $\\dot{A}_f = \\dfrac{\\dot{A}}{1+\\dot{A}\\dot{F}}$，当 $1 + \\dot{A}\\dot{F} = 0$（即 $\\dot{A}\\dot{F} = -1$）时闭环增益趋于无穷大，自激条件为：\n   - **幅值条件**：$|\\dot{A}\\dot{F}| \\ge 1$（起振需 $>1$，平衡维持 $=1$）；\n   - **相位条件**：$\\varphi_A + \\varphi_F = \\pm(2n+1)\\pi$（$n=0,1,2,\\dots$，即附加相移达到 $-180^\\circ$，使负反馈反转为正反馈）。\n2. **三级易自激成因（2 分）**：每级放大电路在高频段等效为一个一阶低通环节，最多产生 $-90^\\circ$ 附加相移。单级最大 $-90^\\circ$、两级最大趋近 $-180^\\circ$（仅在 $f\\to\\infty$ 处），故通常不自激；**三级电路高频最大附加相移可达 $-270^\\circ$**，必在某一有限频率 $f_0$ 处达到 $-180^\\circ$，且三级开环增益极大、深度负反馈下易同时满足 $|\\dot{A}(jf_0)\\dot{F}| \\ge 1$，从而引发自激。\n3. **滞后/密勒补偿原理与代价（2 分）**：在低频主极点处并接补偿电容（或跨接高增益反相级利用密勒效应放大等效电容），**大幅降低主极点频率**，迫使开环幅频曲线在次极点产生大相移之前就以 $-20\\text{ dB/十倍频}$ 斜率衰减至 $0\\text{ dB}$ 以下（保证 $\\phi_m \\ge 45^\\circ, G_m \\le -10\\text{ dB}$）；其主要代价是**显著减小了放大电路的通频带（以带宽换稳定）**。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P28-Q16",
+      "chapterId": "ch5",
+      "searchKeyword": "自激振荡 附加相移 密勒补偿 滞后补偿",
+      "anchors": [
+        {
+          "corpusId": "tb-02809",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.5 负反馈放大电路的自激振荡",
+          "page": "P175",
+          "searchPrefix": "闭环放大倍数为 $\\dot{A}_{\\mathrm{"
+        },
+        {
+          "corpusId": "tb-02823",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.5 负反馈放大电路的自激振荡",
+          "page": "P175",
+          "searchPrefix": "可见，放大电路的级数越多，耦合电容、旁路电容越多，引"
+        },
+        {
+          "corpusId": "tb-02834",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.5 负反馈放大电路的自激振荡",
+          "page": "P176",
+          "searchPrefix": "② 相位裕度 $\\phi_{\\mathrm{m}}$"
+        },
+        {
+          "corpusId": "tb-02837",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.5 负反馈放大电路的自激振荡",
+          "page": "P177",
+          "searchPrefix": "电路图如图 5-39 所示。在负反馈电路中，将补偿电"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx-s14",
+          "docFile": "03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx",
+          "slideNum": 14,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题03·负反馈性能",
+          "materialUrl": "materials/ppt/03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx"
+        }
+      ],
+      "sourceLabel": "第5章 30分专项攻坚",
+      "sourcePdf": null,
+      "isRealExam": false,
+      "freq": 1,
+      "appearsInPapers": [
+        28
+      ],
+      "relatedProblemId": "prob-ch5-6"
+    },
+    {
+      "id": "AE-FB-P29-Q01",
+      "paperId": 29,
+      "num": 1,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【期末全真 · 单选 1（2分）】在放大电路中，为了**稳定静态工作点**应引入（ ① ），为了**抑制放大电路内部的非线性失真与展宽通频带**应引入（ ② ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "① 直流负反馈；② 交流负反馈"
+        },
+        {
+          "key": "B",
+          "text": "① 交流负反馈；② 直流负反馈"
+        },
+        {
+          "key": "C",
+          "text": "① 交流正反馈；② 交流负反馈"
+        },
+        {
+          "key": "D",
+          "text": "① 直流负反馈；② 直流负反馈"
+        }
+      ],
+      "answerMarkdown": "**答案：A（① 直流负反馈；② 交流负反馈）**\n\n**解析**：直流负反馈工作于直流通路，稳定静态工作点 $Q$、抑制温漂；交流负反馈工作于交流通路，改善动态性能（稳定增益、展宽频带、减小环内非线性失真、改变 $R_{if}/R_{of}$）。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P29-Q01",
+      "chapterId": "ch5",
+      "searchKeyword": "直流负反馈 交流负反馈 静态工作点 非线性失真",
+      "anchors": [
+        {
+          "corpusId": "tb-02489",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P150",
+          "searchPrefix": "根据反馈信号的性质和作用频率范围，反馈可以分为直流反"
+        },
+        {
+          "corpusId": "tb-02710",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P169",
+          "searchPrefix": "因此非线性失真分量 $D$ 被减小为原来的 $(1 "
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx-s2",
+          "docFile": "03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx",
+          "slideNum": 2,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题03·负反馈性能",
+          "materialUrl": "materials/ppt/03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx"
+        }
+      ],
+      "sourceLabel": "30分期末全真模拟",
+      "sourcePdf": null,
+      "isRealExam": true,
+      "freq": 1,
+      "appearsInPapers": [
+        29
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "relatedProblemId": "prob-ch5-3"
+    },
+    {
+      "id": "AE-FB-P29-Q02",
+      "paperId": 29,
+      "num": 2,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【期末全真 · 单选 2（2分）】某仪表测量前置放大器要求从信号源索取的电流极小（$R_{if}$ 极大），且带动变化负载时输出电流保持恒定（$R_{of}$ 极大），则应在电路中引入（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "交流电压串联负反馈"
+        },
+        {
+          "key": "B",
+          "text": "交流电压并联负反馈"
+        },
+        {
+          "key": "C",
+          "text": "交流电流串联负反馈"
+        },
+        {
+          "key": "D",
+          "text": "交流电流并联负反馈"
+        }
+      ],
+      "answerMarkdown": "**答案：C（交流电流串联负反馈）**\n\n**解析**：要求 $R_{if}$ 极大 → 串联负反馈；要求稳定输出电流（$R_{of}$ 极大）→ 电流负反馈。合起来即**交流电流串联负反馈**（压控恒流源 VCCS）。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P29-Q02",
+      "chapterId": "ch5",
+      "searchKeyword": "按需引入 电流串联负反馈 输入输出电阻",
+      "anchors": [
+        {
+          "corpusId": "tb-02724",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P170",
+          "searchPrefix": "从式(5-37)中可以看出，加入串联负反馈后，闭环输"
+        },
+        {
+          "corpusId": "tb-02746",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P171",
+          "searchPrefix": "式(5-41)表明，加入电压负反馈后，闭环输出电阻为"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx-s11",
+          "docFile": "03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx",
+          "slideNum": 11,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题03·负反馈性能",
+          "materialUrl": "materials/ppt/03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx"
+        }
+      ],
+      "sourceLabel": "30分期末全真模拟",
+      "sourcePdf": null,
+      "isRealExam": true,
+      "freq": 1,
+      "appearsInPapers": [
+        29
+      ],
+      "answerKeys": [
+        "C"
+      ],
+      "relatedProblemId": "prob-ch5-1"
+    },
+    {
+      "id": "AE-FB-P29-Q03",
+      "paperId": 29,
+      "num": 3,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【期末全真 · 单选 3（2分）】为使**并联负反馈**在输入端发挥较强的反馈效果，对信号源内阻 $R_s$ 的要求是（ ），此时信号源宜近似视为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$R_s$ 越小越好；电压源"
+        },
+        {
+          "key": "B",
+          "text": "$R_s$ 越大越好；电流源"
+        },
+        {
+          "key": "C",
+          "text": "$R_s$ 越大越好；电压源"
+        },
+        {
+          "key": "D",
+          "text": "$R_s$ 与放大器输入电阻相等；功率源"
+        }
+      ],
+      "answerMarkdown": "**答案：B（$R_s$ 越大越好；电流源）**\n\n**解析**：并联负反馈在输入节点进行电流求和，只有信号源内阻 $R_s$ 越大（越接近理想电流源），反馈电流 $i_f$ 才越不容易被信号源内阻旁路分流，反馈效果才越好！相反，串联负反馈要求 $R_s$ 越小越好（电压源）。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P29-Q03",
+      "chapterId": "ch5",
+      "searchKeyword": "并联负反馈 信号源内阻 电流源",
+      "anchors": [
+        {
+          "corpusId": "tb-02534",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "需要注意的是，串联负反馈电路所加信号源均为电压源，这"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-04_Ch5_Feedback_in_Amplifier_Circuits.pptx-s11",
+          "docFile": "04_Ch5_Feedback_in_Amplifier_Circuits.pptx",
+          "slideNum": 11,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题04·反馈判别",
+          "materialUrl": "materials/ppt/04_Ch5_Feedback_in_Amplifier_Circuits.pptx"
+        }
+      ],
+      "sourceLabel": "30分期末全真模拟",
+      "sourcePdf": null,
+      "isRealExam": true,
+      "freq": 1,
+      "appearsInPapers": [
+        29
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "relatedProblemId": "prob-ch5-1"
+    },
+    {
+      "id": "AE-FB-P29-Q04",
+      "paperId": 29,
+      "num": 4,
+      "type": "单选题",
+      "score": "2分",
+      "stemMarkdown": "【期末全真 · 单选 4（2分）】某基本放大电路开环中频电压增益 $A_{um} = 500$、上限截止频率 $f_H = 15\\text{ kHz}$。引入反馈系数 $F = 0.018$ 的负反馈后，闭环中频电压增益 $A_{ufm}$ 与闭环上限截止频率 $f_{Hf}$ 分别为（ ）。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$55.6$，$150\\text{ kHz}$"
+        },
+        {
+          "key": "B",
+          "text": "$50$，$1.5\\text{ kHz}$"
+        },
+        {
+          "key": "C",
+          "text": "$55.6$，$135\\text{ kHz}$"
+        },
+        {
+          "key": "D",
+          "text": "$50$，$150\\text{ kHz}$"
+        }
+      ],
+      "answerMarkdown": "**答案：D（$50$，$150\\text{ kHz}$）**\n\n**解析**：反馈深度 $1 + A_{um}F = 1 + 500\\times 0.018 = 10$；故 $A_{ufm} = 500 / 10 = 50$，$f_{Hf} = 10 \\times 15\\text{ kHz} = 150\\text{ kHz}$（增益带宽积恒为 $7.5\\text{ MHz}$）。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P29-Q04",
+      "chapterId": "ch5",
+      "searchKeyword": "闭环增益 上限截止频率 反馈深度",
+      "anchors": [
+        {
+          "corpusId": "tb-02484",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.1 反馈的概念及其一般表达式",
+          "page": "P150",
+          "searchPrefix": "当电路引入的是负反馈时，$\\dot{A}\\dot{F"
+        },
+        {
+          "corpusId": "tb-02686",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P168",
+          "searchPrefix": "式(5-29)表明引入负反馈后上限截止频率增大到基本"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx-s5",
+          "docFile": "03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx",
+          "slideNum": 5,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题03·负反馈性能",
+          "materialUrl": "materials/ppt/03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx"
+        }
+      ],
+      "sourceLabel": "30分期末全真模拟",
+      "sourcePdf": null,
+      "isRealExam": true,
+      "freq": 1,
+      "appearsInPapers": [
+        29
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "relatedProblemId": "prob-ch5-6"
+    },
+    {
+      "id": "AE-FB-P29-Q05",
+      "paperId": 29,
+      "num": 5,
+      "type": "判断题",
+      "score": "1分",
+      "stemMarkdown": "【期末全真 · 判断 1（1分）】引入交流负反馈不仅能有效抑制反馈环内产生的干扰与非线性失真，也能同等程度地消除输入信号本身混入的外部干扰噪声。（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确（√）"
+        },
+        {
+          "key": "B",
+          "text": "错误（×）"
+        }
+      ],
+      "answerMarkdown": "**答案：错（×）**\n\n**解析**：输入信号中混入的噪声（环外噪声）与有用信号从同一输入端进入反馈环，负反馈无法区分两者，因此**只能抑制反馈环内产生的干扰与失真，不能抑制环外输入噪声**（不会提高信噪比）。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": false,
+      "dedupeKey": "AE-FB-P29-Q05",
+      "chapterId": "ch5",
+      "searchKeyword": "环内噪声 环外噪声 非线性失真",
+      "anchors": [
+        {
+          "corpusId": "tb-02710",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P169",
+          "searchPrefix": "因此非线性失真分量 $D$ 被减小为原来的 $(1 "
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx-s6",
+          "docFile": "03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx",
+          "slideNum": 6,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "专题03·负反馈性能",
+          "materialUrl": "materials/ppt/03_Sec5.3_AC_Neg_Feedback_Effects_on_Amp_Performance.pptx"
+        }
+      ],
+      "sourceLabel": "30分期末全真模拟",
+      "sourcePdf": null,
+      "isRealExam": true,
+      "freq": 1,
+      "appearsInPapers": [
+        29
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "relatedProblemId": "prob-ch5-3"
+    },
+    {
+      "id": "AE-FB-P29-Q06",
+      "paperId": 29,
+      "num": 6,
+      "type": "判断题",
+      "score": "1分",
+      "stemMarkdown": "【期末全真 · 判断 2（1分）】只要电路引入深度负反馈，其闭环放大倍数就近似仅由反馈网络的参数决定（$\\dot{A}_f \\approx 1/\\dot{F}$），与基本放大电路自身参数几乎无关。（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确（√）"
+        },
+        {
+          "key": "B",
+          "text": "错误（×）"
+        }
+      ],
+      "answerMarkdown": "**答案：对（√）**\n\n**解析（教材 P160 原句）**：当 $|1 + \\dot{A}\\dot{F}| \\gg 1$ 时，$\\dot{A}_f = \\frac{\\dot{A}}{1+\\dot{A}\\dot{F}} \\approx \\frac{1}{\\dot{F}}$，说明深度负反馈下闭环增益仅取决于反馈网络（由无源稳定电阻构成），因此稳定性极高。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P29-Q06",
+      "chapterId": "ch5",
+      "searchKeyword": "深度负反馈 1/F 反馈网络",
+      "anchors": [
+        {
+          "corpusId": "tb-02599",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P160",
+          "searchPrefix": "当满足深度负反馈条件（即环路增益），即 $|1 + "
+        },
+        {
+          "corpusId": "tb-02603",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P160",
+          "searchPrefix": "由上述分析可知：深度负反馈的实质是在近似分析中忽略净"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx-s3",
+          "docFile": "L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx",
+          "slideNum": 3,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L14·深度负反馈",
+          "materialUrl": "materials/ppt/L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "30分期末全真模拟",
+      "sourcePdf": null,
+      "isRealExam": true,
+      "freq": 1,
+      "appearsInPapers": [
+        29
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "relatedProblemId": "prob-ch5-2"
+    },
+    {
+      "id": "AE-FB-P29-Q07",
+      "paperId": 29,
+      "num": 7,
+      "type": "判断题",
+      "score": "1分",
+      "stemMarkdown": "【期末全真 · 判断 3（1分）】只要集成运放电路引入了从输出端到反相输入端的直连电阻反馈，就一定是负反馈，绝不可能变成正反馈。（ ）",
+      "options": [
+        {
+          "key": "A",
+          "text": "正确（√）"
+        },
+        {
+          "key": "B",
+          "text": "错误（×）"
+        }
+      ],
+      "answerMarkdown": "**答案：错（×）**\n\n**解析**：如果是单级运放从输出接反相端确实是负反馈；但若为**两级以上多级放大电路**（如后级多了一次反相，或如专项图 9 经过两级反相），输出端相位可能翻转，接回第一级反相端反而会变成**正反馈**！必须用瞬时极性法逐级验证。",
+      "hasMermaid": false,
+      "hasDiagram": false,
+      "hasTable": false,
+      "hasMath": false,
+      "dedupeKey": "AE-FB-P29-Q07",
+      "chapterId": "ch5",
+      "searchKeyword": "多级运放 瞬时极性 反相端 陷阱",
+      "anchors": [
+        {
+          "corpusId": "tb-02506",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P152",
+          "searchPrefix": "（4）对比反馈信号与输入信号的极性，观察反馈信号是削"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L13_20261125_Ch5_Neg_Feedback.pptx-s13",
+          "docFile": "L13_20261125_Ch5_Neg_Feedback.pptx",
+          "slideNum": 13,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L13·负反馈判别",
+          "materialUrl": "materials/ppt/L13_20261125_Ch5_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "30分期末全真模拟",
+      "sourcePdf": null,
+      "isRealExam": true,
+      "freq": 1,
+      "appearsInPapers": [
+        29
+      ],
+      "answerKeys": [
+        "B"
+      ],
+      "relatedProblemId": "prob-ch5-1"
+    },
+    {
+      "id": "AE-FB-P29-Q08",
+      "paperId": 29,
+      "num": 8,
+      "type": "单选题",
+      "score": "3分",
+      "stemMarkdown": "【期末全真 · 看图判别 1（3分）】如图所示共基+共射两级放大电路，所有电容对交流信号可视为短路。由 $C_f, R_f$ 引入的级间反馈组态及其对输入、输出电阻的影响分别是（ ）。\n\n![负反馈专项图 7（共基输入+共射交流电压并联负反馈）](circuits/fb_sp_07.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "交流电压串联负反馈；$R_{if}$ 增大、$R_{of}$ 减小"
+        },
+        {
+          "key": "B",
+          "text": "交流电流串联负反馈；$R_{if}$ 增大、$R_{of}$ 增大"
+        },
+        {
+          "key": "C",
+          "text": "交流电流并联负反馈；$R_{if}$ 减小、$R_{of}$ 增大"
+        },
+        {
+          "key": "D",
+          "text": "交流电压并联负反馈；$R_{if}$ 减小、$R_{of}$ 减小"
+        }
+      ],
+      "answerMarkdown": "**答案：D（交流电压并联负反馈；$R_{if}$ 减小、$R_{of}$ 减小）**\n\n**解析（3 分拆解）**：\n- 极性：$e_1(+)\\to c_1(+)$（共基同相）$\\to b_2(+)\\to c_2(-)\\xrightarrow{R_f,C_f} e_1$（拉低 $e_1$ / 分流输入电流）→ 负反馈（1 分）；\n- 组态：令 $\\dot{U}_o=0$ 反馈消失 → 电压；输入与反馈同接 $e_1$ → 并联；有 $C_f$ → 交流电压并联负反馈（1 分）；\n- 阻抗影响：并联降 $R_{if}$、电压降 $R_{of}$（1 分）。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P29-Q08",
+      "chapterId": "ch5",
+      "searchKeyword": "共基输入 电压并联负反馈 输入输出电阻",
+      "anchors": [
+        {
+          "corpusId": "tb-02521",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P153",
+          "searchPrefix": "在由晶体管构成的基本放大电路中，共射放大电路以基极为"
+        },
+        {
+          "corpusId": "tb-02530",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "在并联反馈中，反馈信号与输入信号在输入节点上以电流形"
+        },
+        {
+          "corpusId": "tb-02724",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P170",
+          "searchPrefix": "从式(5-37)中可以看出，加入串联负反馈后，闭环输"
+        },
+        {
+          "corpusId": "tb-02746",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P171",
+          "searchPrefix": "式(5-41)表明，加入电压负反馈后，闭环输出电阻为"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L13_20261125_Ch5_Neg_Feedback.pptx-s15",
+          "docFile": "L13_20261125_Ch5_Neg_Feedback.pptx",
+          "slideNum": 15,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L13·负反馈判别",
+          "materialUrl": "materials/ppt/L13_20261125_Ch5_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "30分期末全真模拟",
+      "sourcePdf": null,
+      "isRealExam": true,
+      "freq": 1,
+      "appearsInPapers": [
+        29
+      ],
+      "answerKeys": [
+        "D"
+      ],
+      "relatedProblemId": "prob-ch5-1"
+    },
+    {
+      "id": "AE-FB-P29-Q09",
+      "paperId": 29,
+      "num": 9,
+      "type": "单选题",
+      "score": "3分",
+      "stemMarkdown": "【期末全真 · 看图判别 2（3分）】如图所示直接耦合两级共射放大电路（所有电容对交流信号短路），关于电阻 $R_f$ 引入的级间反馈，以下结论正确的是（ ）。\n\n![负反馈专项图 6（射极旁路电容只直不交陷阱电路）](circuits/fb_sp_06.svg)",
+      "options": [
+        {
+          "key": "A",
+          "text": "只存在直流电压串联负反馈，可稳定静态工作点，但不能改变中频交流增益与通频带"
+        },
+        {
+          "key": "B",
+          "text": "存在交、直流电压串联负反馈，既稳静态工作点又能展宽通频带"
+        },
+        {
+          "key": "C",
+          "text": "只存在交流电压串联负反馈，不影响静态工作点"
+        },
+        {
+          "key": "D",
+          "text": "由于 $C_{e1}$ 接地，电路中既无直流反馈也无交流反馈"
+        }
+      ],
+      "answerMarkdown": "**答案：A（只存在直流电压串联负反馈，可稳定静态工作点，但不能改变中频交流增益与通频带）**\n\n**解析（3 分拆解）**：\n- $C_{e1}$ 旁路了 $T_1$ 发射极的全部交流信号（$u_{e1}\\equiv 0$），故交流通路中无级间反馈，不能改善中频增益稳定性或展宽通频带（1.5 分）；\n- 直流通路中 $C_{e1}$ 开路，$R_f$ 从 $c_2$ 接回 $e_1$ 形成直流电压串联负反馈，稳定静态工作点 $Q$（1.5 分）。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P29-Q09",
+      "chapterId": "ch5",
+      "searchKeyword": "旁路电容 直流负反馈 陷阱",
+      "anchors": [
+        {
+          "corpusId": "tb-02489",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P150",
+          "searchPrefix": "根据反馈信号的性质和作用频率范围，反馈可以分为直流反"
+        },
+        {
+          "corpusId": "tb-02506",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P152",
+          "searchPrefix": "（4）对比反馈信号与输入信号的极性，观察反馈信号是削"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L13_20261125_Ch5_Neg_Feedback.pptx-s6",
+          "docFile": "L13_20261125_Ch5_Neg_Feedback.pptx",
+          "slideNum": 6,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L13·负反馈判别",
+          "materialUrl": "materials/ppt/L13_20261125_Ch5_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "30分期末全真模拟",
+      "sourcePdf": null,
+      "isRealExam": true,
+      "freq": 1,
+      "appearsInPapers": [
+        29
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "relatedProblemId": "prob-ch5-3"
+    },
+    {
+      "id": "AE-FB-P29-Q10",
+      "paperId": 29,
+      "num": 10,
+      "type": "问答题",
+      "score": "3分",
+      "stemMarkdown": "【期末全真 · 补画反馈支路（3分）】如图所示两级共射放大电路（节点标为 A、B、C、D，所有耦合电容对交流信号视为短路），请在**不破坏各级原有静态工作点**的前提下：\n（1）若要引入**交流电压串联负反馈**，应将反馈电阻 $R_f$ 与隔直电容 $C_f$ 串联后接在图中哪两个节点之间？（1.5 分）\n（2）若要引入**交流电流并联负反馈**，应将 $R_f$ 与 $C_f$ 串联后接在图中哪两个节点之间？（1.5 分）\n\n![负反馈专项图 15（两级共射按需补画交流反馈支路图）](circuits/fb_sp_15.svg)",
+      "options": [],
+      "answerMarkdown": "**标准给分答案（共 3 分）**：\n先用瞬时极性法标出各节点交流极性：\n- 设 A（$b_1$）为 $(+)$ → $c_1(-)$ → $b_2(-)$ → **D（$e_2$）为 $(-)$**，**C（$\\dot{U}_o$，即 $c_2$ 外侧）为 $(+)$**；B（$e_1$）与 A 为异端。\n\n1. **交流电压串联负反馈（1.5 分）**：\n   - 接在 **C 与 B 之间**（从输出节点 C 经 $R_f$、$C_f$ 接回 $T_1$ 发射极 B；注：C 已在耦合电容 $C_3$ 外侧，串联 $C_f$ 或直接接 $R_f$ 至 B 均不引入直流偏置，但写明串 $C_f$ 最稳妥！）。\n   - 校验：C$(+) \\to$ B$(+)$，$u_{be1}=u_A - u_B$ 减小 → 电压串联负反馈。\n2. **交流电流并联负反馈（1.5 分）**：\n   - 接在 **D 与 A 之间**（从 $T_2$ 发射极 D 经 $R_f$ 串联隔直电容 $C_f$ 接回 $T_1$ 基极 A）。\n   - 校验：D$(-) \\to$ A$(+)$ 同点抽流 → 负反馈；短接 $R_L$ 时 $i_{e2}\\approx i_{c2}$ 仍在 $R_{e2}$ 上 → 电流反馈；串 $C_f$ 隔直不改变静态工作点！",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P29-Q10",
+      "chapterId": "ch5",
+      "searchKeyword": "补画反馈支路 节点ABCD 交流电压串联 交流电流并联",
+      "anchors": [
+        {
+          "corpusId": "tb-02506",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P152",
+          "searchPrefix": "（4）对比反馈信号与输入信号的极性，观察反馈信号是削"
+        },
+        {
+          "corpusId": "tb-02529",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "在串联反馈中，反馈信号与输入信号以电压形式在输入回路"
+        },
+        {
+          "corpusId": "tb-02530",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "在并联反馈中，反馈信号与输入信号在输入节点上以电流形"
+        },
+        {
+          "corpusId": "tb-02543",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P155",
+          "searchPrefix": "电压反馈与电流反馈的区别在于基本放大电路的输出回路与"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L13_20261125_Ch5_Neg_Feedback.pptx-s16",
+          "docFile": "L13_20261125_Ch5_Neg_Feedback.pptx",
+          "slideNum": 16,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L13·负反馈判别",
+          "materialUrl": "materials/ppt/L13_20261125_Ch5_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "30分期末全真模拟",
+      "sourcePdf": null,
+      "isRealExam": true,
+      "freq": 1,
+      "appearsInPapers": [
+        29
+      ],
+      "relatedProblemId": "prob-ch5-5"
+    },
+    {
+      "id": "AE-FB-P29-Q11",
+      "paperId": 29,
+      "num": 11,
+      "type": "问答题",
+      "score": "10分",
+      "stemMarkdown": "【期末全真 · 压轴综合大题（10分）】如图所示由差分放大输入级（$T_1, T_2$，NPN）与共射输出级（$T_3$，PNP）构成的多级直接耦合放大电路，已知反馈网络电阻 $R_f = 90\\text{ k}\\Omega$，$R_1 = 10\\text{ k}\\Omega$，满足深度负反馈条件且三极管参数理想对称。试完成以下四问：\n（1）用瞬时极性法逐级判断级间反馈的极性（正/负）、交直流性质以及反馈组态；（3 分）\n（2）说明引入该负反馈对闭环输入电阻 $R_{if}$、闭环输出电阻 $R_{of}$ 以及电路通频带的影响；（2 分）\n（3）在深度负反馈条件下，推导并计算闭环电压放大倍数 $\\dot{A}_{uf} = \\dot{U}_o / \\dot{U}_i$；（3 分）\n（4）若装配时误将 $T_3$ 的基极从 $T_1$ 集电极改接到 $T_2$ 集电极，电路的反馈极性会发生什么变化？此时还能线性放大吗？为什么？（2 分）\n\n![负反馈专项图 16（差分对+PNP共射电压串联压轴大题电路）](circuits/fb_sp_16.svg)",
+      "options": [],
+      "answerMarkdown": "**标准给分细则（满分 10 分）**：\n\n**（1）瞬时极性法与组态判别（3 分）**：\n- **瞬时极性追踪（1.5 分）**：设输入 $\\dot{U}_i(+)$，即 $b_1(+)$ → 差分输入级同侧集电极 $c_1(-)$ → $T_3$ 基极 $b_3(-)$；由于 $T_3$ 为 PNP 共射放大级（$b_3$ 电位下降使 $|u_{eb3}|$ 增大、集电极向下电流 $i_{c3}$ 增大，流过 $R_{c3}$ 使集电极电位上升），故 **$c_3(+)$，即 $\\dot{U}_o(+)$** → 经 $R_f, R_1$ 分压后送回 $T_2$ 基极，得 **$b_2(+)$**。\n- 差分输入级净输入 $u_{id} = u_{b1} - u_{b2}$，因 $u_{b1}(+)$ 与 $u_{b2}(+)$ 同步上升，净输入 $u_{id}$ 减小 → **负反馈**。\n- **完整名称（1.5 分）**：全电路直耦（交、直流）；令 $\\dot{U}_o=0$ 时 $b_2$ 反馈电压为零（电压反馈）；输入加在 $b_1$、反馈送回 $b_2$（异端电压求和，串联反馈）→ **交、直流电压串联负反馈**。\n\n**（2）对三大性能指标的影响（2 分）**：\n- 串联负反馈使闭环输入电阻 **$R_{if}$ 增大**（近似为开环的 $1+AF$ 倍）；\n- 电压负反馈使闭环输出电阻 **$R_{of}$ 减小**（稳定输出电压，带负载能力增强）；\n- 交流负反馈使**通频带展宽**（$f_{Hf}$ 升高、$f_{Lf}$ 降低），且直流负反馈显著**稳定静态工作点、抑制零点漂移**。\n\n**（3）深度负反馈闭环电压放大倍数估算（3 分）**：\n- 在深度负反馈下，净输入电压 $u_{id} = u_{b1} - u_{b2} \\approx 0$，即 **$\\dot{U}_{b2} \\approx \\dot{U}_{b1} = \\dot{U}_i$**（1 分）；\n- 反馈网络由 $R_f$ 与 $R_1$ 构成分压电路（忽略极小的基极电流 $i_{b2}$）：\n  $$\\dot{U}_f = \\dot{U}_{b2} \\approx \\frac{R_1}{R_1 + R_f}\\dot{U}_o \\implies F_{uu} = \\frac{R_1}{R_1 + R_f} = \\frac{10}{10 + 90} = 0.1$$\n  （1 分）\n- 故闭环电压放大倍数为：\n  $$\\dot{A}_{uf} = \\frac{\\dot{U}_o}{\\dot{U}_i} \\approx \\frac{1}{F_{uu}} = 1 + \\frac{R_f}{R_1} = 1 + \\frac{90}{10} = +10$$\n  （1 分，核对极性：$\\dot{U}_o(+)$ 与 $\\dot{U}_i(+)$ 同相，取正号！）\n\n**（4）错接 $c_2$ 后的故障分析（2 分）**：\n- 若将 $b_3$ 改接至 $T_2$ 集电极 $c_2$：当 $b_1(+)$ 时，差分对另一侧 $c_2$ 为 $(+)$ → $b_3(+)$ → PNP 共射反相使 $\\dot{U}_o = c_3(-)$ → 经 $R_f, R_1$ 送回 $b_2(-)$。\n- 此时净输入 $u_{id} = u_{b1}(+) - u_{b2}(-)$ 剧烈**增大**，电路变为**交、直流电压串联正反馈**（1 分）。\n- **后果**：电路**不能线性放大**，输出会迅速进入正或负饱和截止状态（成为双稳态/滞回开关电路），或产生剧烈自激振荡（1 分）。",
+      "hasMermaid": false,
+      "hasDiagram": true,
+      "hasTable": false,
+      "hasMath": true,
+      "dedupeKey": "AE-FB-P29-Q11",
+      "chapterId": "ch5",
+      "searchKeyword": "差分放大 PNP共射 电压串联负反馈 压轴大题",
+      "anchors": [
+        {
+          "corpusId": "tb-02506",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P152",
+          "searchPrefix": "（4）对比反馈信号与输入信号的极性，观察反馈信号是削"
+        },
+        {
+          "corpusId": "tb-02529",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P154",
+          "searchPrefix": "在串联反馈中，反馈信号与输入信号以电压形式在输入回路"
+        },
+        {
+          "corpusId": "tb-02543",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.2 反馈的分类与判断方法",
+          "page": "P155",
+          "searchPrefix": "电压反馈与电流反馈的区别在于基本放大电路的输出回路与"
+        },
+        {
+          "corpusId": "tb-02599",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P160",
+          "searchPrefix": "当满足深度负反馈条件（即环路增益），即 $|1 + "
+        },
+        {
+          "corpusId": "tb-02603",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.3 深度负反馈放大电路",
+          "page": "P160",
+          "searchPrefix": "由上述分析可知：深度负反馈的实质是在近似分析中忽略净"
+        },
+        {
+          "corpusId": "tb-02724",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P170",
+          "searchPrefix": "从式(5-37)中可以看出，加入串联负反馈后，闭环输"
+        },
+        {
+          "corpusId": "tb-02746",
+          "sourceKind": "word_textbook",
+          "chapter": "第5章 负反馈放大电路",
+          "section": "5.4 负反馈对放大电路性能的影响",
+          "page": "P171",
+          "searchPrefix": "式(5-41)表明，加入电压负反馈后，闭环输出电阻为"
+        }
+      ],
+      "pptAnchors": [
+        {
+          "pptId": "ppt-L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx-s27",
+          "docFile": "L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx",
+          "slideNum": 27,
+          "chapter": "第5章 负反馈放大电路",
+          "title": "雨课堂L14·深度负反馈",
+          "materialUrl": "materials/ppt/L14_20261202_Sec5.3_Deep_Neg_Feedback.pptx"
+        }
+      ],
+      "sourceLabel": "30分期末全真模拟",
+      "sourcePdf": null,
+      "isRealExam": true,
+      "freq": 1,
+      "appearsInPapers": [
+        29
+      ],
+      "relatedProblemId": "prob-ch5-2"
     }
   ]
 }
