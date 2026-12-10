@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
-import katex from 'katex';
+import { renderLatexHtml, tokenizeRichInline } from '../utils/autoLatex';
 import { CircuitBlockView } from './CircuitBlockView';
 
 let mermaidInitialized = false;
@@ -66,7 +66,7 @@ async function getMermaid() {
         secondaryColor: '#EAE4D6',
         tertiaryColor: '#F8F6F1',
         edgeLabelBackground: '#F8F6F1',
-        fontFamily: 'Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif',
+        fontFamily: '"PingFang SC", "PingFang Local", "苹方", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif',
         fontSize: '13px',
       },
     });
@@ -134,18 +134,6 @@ function MermaidDiagram({ code }: { code: string }) {
   );
 }
 
-function renderLatexHtml(expr: string, displayMode: boolean): string {
-  try {
-    return katex.renderToString(expr.trim(), {
-      throwOnError: false,
-      displayMode,
-      strict: 'ignore',
-    });
-  } catch {
-    return expr;
-  }
-}
-
 export function stripMarkdownPlain(text: string): string {
   return text
     .replace(/\$\$([^$]+)\$\$/g, '$1')
@@ -157,41 +145,8 @@ export function stripMarkdownPlain(text: string): string {
     .trim();
 }
 
-export function RichInline({ text }: { text: string }) {
-  const nodes = useMemo(() => {
-    const out: Array<
-      | { kind: 'text'; val: string }
-      | { kind: 'bold'; val: string }
-      | { kind: 'italic'; val: string }
-      | { kind: 'code'; val: string }
-      | { kind: 'math'; val: string; display: boolean }
-    > = [];
-    const re = /\$\$([^$]+)\$\$|\$([^$\n]+)\$|\*\*([\s\S]+?)\*\*|`([^`\n]+)`|\*([^*\n]+)\*/g;
-    let last = 0;
-    let m: RegExpExecArray | null;
-
-    while ((m = re.exec(text)) !== null) {
-      if (m.index > last) {
-        out.push({ kind: 'text', val: text.slice(last, m.index) });
-      }
-      if (m[1] !== undefined) {
-        out.push({ kind: 'math', val: m[1], display: true });
-      } else if (m[2] !== undefined) {
-        out.push({ kind: 'math', val: m[2], display: false });
-      } else if (m[3] !== undefined) {
-        out.push({ kind: 'bold', val: m[3] });
-      } else if (m[4] !== undefined) {
-        out.push({ kind: 'code', val: m[4] });
-      } else if (m[5] !== undefined) {
-        out.push({ kind: 'italic', val: m[5] });
-      }
-      last = m.index + m[0].length;
-    }
-    if (last < text.length) {
-      out.push({ kind: 'text', val: text.slice(last) });
-    }
-    return out;
-  }, [text]);
+export function RichInline({ text, autoLatex = true }: { text: string; autoLatex?: boolean }) {
+  const nodes = useMemo(() => tokenizeRichInline(text, autoLatex), [text, autoLatex]);
 
   return (
     <>
@@ -200,14 +155,14 @@ export function RichInline({ text }: { text: string }) {
         if (node.kind === 'bold') {
           return (
             <strong key={idx}>
-              <RichInline text={node.val} />
+              <RichInline text={node.val} autoLatex={autoLatex} />
             </strong>
           );
         }
         if (node.kind === 'italic') {
           return (
             <em key={idx}>
-              <RichInline text={node.val} />
+              <RichInline text={node.val} autoLatex={autoLatex} />
             </em>
           );
         }
@@ -218,10 +173,15 @@ export function RichInline({ text }: { text: string }) {
             </code>
           );
         }
+        const cls = node.display
+          ? 'katex-display-wrap'
+          : node.isFormula
+            ? 'katex-inline-wrap katex-inline-wrap--formula'
+            : 'katex-inline-wrap katex-inline-wrap--atom';
         return (
           <span
             key={idx}
-            className={node.display ? 'katex-display-wrap' : 'katex-inline-wrap'}
+            className={cls}
             dangerouslySetInnerHTML={{ __html: renderLatexHtml(node.val, node.display) }}
           />
         );
@@ -232,6 +192,7 @@ export function RichInline({ text }: { text: string }) {
 
 type Block =
   | { kind: 'heading'; text: string }
+  | { kind: 'displayMath'; tex: string }
   | { kind: 'mermaid'; code: string }
   | { kind: 'circuit'; raw: string }
   | { kind: 'image'; alt: string; src: string }
@@ -283,6 +244,30 @@ function parseBlocks(markdown: string): Block[] {
       } else {
         blocks.push({ kind: 'code', lang, code });
       }
+      continue;
+    }
+
+    // Multi-line or single-line display math block $$...$$
+    if (trimmed.startsWith('$$')) {
+      if (trimmed.length > 4 && trimmed.endsWith('$$')) {
+        blocks.push({ kind: 'displayMath', tex: trimmed.slice(2, -2).trim() });
+        i += 1;
+        continue;
+      }
+      const mBuf: string[] = [];
+      const firstRest = trimmed.slice(2).trim();
+      if (firstRest) mBuf.push(firstRest);
+      i += 1;
+      while (i < lines.length && !lines[i].trim().endsWith('$$')) {
+        mBuf.push(lines[i]);
+        i += 1;
+      }
+      if (i < lines.length) {
+        const lastRest = lines[i].trim().slice(0, -2).trim();
+        if (lastRest) mBuf.push(lastRest);
+        i += 1;
+      }
+      blocks.push({ kind: 'displayMath', tex: mBuf.join('\n').trim() });
       continue;
     }
 
@@ -346,6 +331,7 @@ function parseBlocks(markdown: string): Block[] {
       i < lines.length &&
       lines[i].trim() !== '' &&
       !lines[i].trim().startsWith('```') &&
+      !lines[i].trim().startsWith('$$') &&
       !/^!\[(.+)\]\(([^()\s]+)\)$/.test(lines[i].trim()) &&
       !/^#{2,5}\s+/.test(lines[i].trim()) &&
       !lines[i].trim().startsWith('|') &&
@@ -372,6 +358,15 @@ export function RichExamContent({ markdown }: { markdown: string }) {
             <h4 key={idx} className="rich-exam__subhead">
               <RichInline text={block.text} />
             </h4>
+          );
+        }
+        if (block.kind === 'displayMath') {
+          return (
+            <div
+              key={idx}
+              className="katex-display-wrap"
+              dangerouslySetInnerHTML={{ __html: renderLatexHtml(block.tex, true) }}
+            />
           );
         }
         if (block.kind === 'mermaid') {

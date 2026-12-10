@@ -613,24 +613,24 @@ export function FeedbackSprintStudio({
       depth = 1 + safeAm * fFactor;
       deepGain = 1 + safeRf / safeR1;
       exactGain = safeAm / depth;
-      fLabel = `F_uu = R1 / (R1 + Rf) = ${fFactor.toFixed(4)}`;
-      deepAufLabel = `+${deepGain.toFixed(2)}（1 + Rf/R1，与 RL 无关）`;
+      fLabel = `$F_{uu} = \\dfrac{R_1}{R_1 + R_f} = ${fFactor.toFixed(4)}$`;
+      deepAufLabel = `$+${deepGain.toFixed(2)}$（$1 + R_f/R_1$，与 $R_L$ 无关）`;
     } else if (calcTopo === 'vp') {
       // Voltage-shunt: use effective dimensionless loop AF = Am * (R1 / (R1 + Rf))
       fFactor = safeR1 / (safeR1 + safeRf);
       depth = 1 + safeAm * fFactor;
       deepGain = -(safeRf / safeR1);
       exactGain = (-safeAm * (safeRf / (safeR1 + safeRf))) / depth;
-      fLabel = `F_iu = -1 / Rf = ${(-1 / safeRf).toFixed(4)} mS（环路衰减 β = ${(fFactor).toFixed(4)}）`;
-      deepAufLabel = `${deepGain.toFixed(2)}（-Rf / R1，与 RL 无关）`;
+      fLabel = `$F_{iu} = -\\dfrac{1}{R_f} = ${(-1 / safeRf).toFixed(4)}\\,\\mathrm{mS}$（环路衰减 $\\beta = ${fFactor.toFixed(4)}$）`;
+      deepAufLabel = `$${deepGain.toFixed(2)}$（$-R_f / R_1$，与 $R_L$ 无关）`;
     } else if (calcTopo === 'cs') {
       // Current-series: Guf ≈ 1/Re (mS), Auf ≈ -RL/Re, loop depth modeled with beta = Re/(Re+RL) or Am*(Re/RL)
       fFactor = safeRe / Math.max(0.1, safeRe + safeRl);
       depth = 1 + safeAm * fFactor;
       deepGain = -(safeRl / safeRe);
       exactGain = -(safeAm * (safeRl / (safeRe + safeRl))) / depth;
-      fLabel = `F_ui = Re = ${safeRe.toFixed(2)} kΩ（G_uf ≈ ${(1 / safeRe).toFixed(2)} mS）`;
-      deepAufLabel = `${deepGain.toFixed(2)}（-RL / Re，随 RL 线性变化）`;
+      fLabel = `$F_{ui} = R_e = ${safeRe.toFixed(2)}\\,\\mathrm{k}\\Omega$（$G_{uf} \\approx ${(1 / safeRe).toFixed(2)}\\,\\mathrm{mS}$）`;
+      deepAufLabel = `$${deepGain.toFixed(2)}$（$-R_L / R_e$，随 $R_L$ 线性变化）`;
     } else if (calcTopo === 'cp') {
       // Current-shunt: Aif ≈ 1 + Rf/Re, Auf ≈ +(1 + Rf/Re)*(RL/R1)
       const aif = 1 + safeRf / safeRe;
@@ -638,8 +638,8 @@ export function FeedbackSprintStudio({
       depth = 1 + safeAm * fFactor;
       deepGain = aif * (safeRl / safeR1);
       exactGain = (safeAm * (safeRl / safeR1)) / depth;
-      fLabel = `F_ii = Re / (Re + Rf) = ${fFactor.toFixed(4)}（A_if ≈ ${aif.toFixed(2)}）`;
-      deepAufLabel = `+${deepGain.toFixed(2)}（+(1 + Rf/Re)·RL/R1）`;
+      fLabel = `$F_{ii} = \\dfrac{R_e}{R_e + R_f} = ${fFactor.toFixed(4)}$（$A_{if} \\approx ${aif.toFixed(2)}$）`;
+      deepAufLabel = `$+${deepGain.toFixed(2)}$（$+(1 + R_f/R_e)\\cdot R_L/R_1$）`;
     } else {
       // T-network voltage-shunt: R2 = R4 = Rf, R3 = Re
       const rfEq = safeRf + safeRf + (safeRf * safeRf) / safeRe;
@@ -647,8 +647,8 @@ export function FeedbackSprintStudio({
       depth = 1 + safeAm * fFactor;
       deepGain = -(rfEq / safeR1);
       exactGain = (-safeAm * (rfEq / (safeR1 + rfEq))) / depth;
-      fLabel = `R_feq = R2 + R4 + R2·R4/R3 = ${rfEq.toFixed(1)} kΩ（设 R2=R4=Rf, R3=Re）`;
-      deepAufLabel = `${deepGain.toFixed(2)}（-R_feq / R1）`;
+      fLabel = `$R_{f\\mathrm{eq}} = R_2 + R_4 + \\dfrac{R_2 R_4}{R_3} = ${rfEq.toFixed(1)}\\,\\mathrm{k}\\Omega$（设 $R_2=R_4=R_f,\\; R_3=R_e$）`;
+      deepAufLabel = `$${deepGain.toFixed(2)}$（$-R_{f\\mathrm{eq}} / R_1$）`;
     }
 
     const meta = CALC_TOPO_META[calcTopo];
@@ -1096,10 +1096,10 @@ export function FeedbackSprintStudio({
                 {[
                   { key: 'acdc' as const, label: '1. 直/交流属性', opts: ['交流', '直流', '交、直流'] as const },
                   { key: 'polarity' as const, label: '2. 反馈极性（瞬时极性法）', opts: ['负反馈', '正反馈'] as const },
-                  { key: 'sample' as const, label: '3. 输出取样（令 uo=0 短路法）', opts: ['电压反馈', '电流反馈', '无交流反馈'] as const },
+                  { key: 'sample' as const, label: '3. 输出取样（令 $u_o=0$ 短路法）', opts: ['电压反馈', '电流反馈', '无交流反馈'] as const },
                   { key: 'compare' as const, label: '4. 输入比较（同点并 / 异端串）', opts: ['串联反馈', '并联反馈', '无交流反馈'] as const },
-                  { key: 'rif' as const, label: '5. 对交流输入电阻 Rif 影响', opts: ['增大', '减小', '交流不变'] as const },
-                  { key: 'rof' as const, label: '6. 对交流输出电阻 Rof 影响', opts: ['增大', '减小', '交流不变'] as const },
+                  { key: 'rif' as const, label: '5. 对交流输入电阻 $R_{if}$ 影响', opts: ['增大', '减小', '交流不变'] as const },
+                  { key: 'rof' as const, label: '6. 对交流输出电阻 $R_{of}$ 影响', opts: ['增大', '减小', '交流不变'] as const },
                 ].map((row) => {
                   const chosen = curPick[row.key];
                   const correctVal = curDrill.ans[row.key];
@@ -1111,7 +1111,7 @@ export function FeedbackSprintStudio({
                       className={`fb-rubric-row ${isOk ? 'fb-rubric-row--ok' : isBad ? 'fb-rubric-row--bad' : ''}`}
                     >
                       <div className="fb-rubric-row__label">
-                        <span>{row.label}</span>
+                        <span><RichInline text={row.label} /></span>
                         {isCurChecked && (
                           <span className="fb-rubric-row__verdict">
                             {isOk ? (
@@ -1241,9 +1241,13 @@ export function FeedbackSprintStudio({
                 </p>
               </div>
               <span className={`fb-score-pill ${calcResult.isDeep ? 'fb-score-pill--ok' : 'fb-score-pill--warn'}`}>
-                {calcResult.isDeep
-                  ? `深度负反馈成立（1+AF = ${calcResult.depth.toFixed(1)} ≥ 10）`
-                  : `非深度负反馈（1+AF = ${calcResult.depth.toFixed(1)} < 10，近似误差偏大）`}
+                <RichInline
+                  text={
+                    calcResult.isDeep
+                      ? `深度负反馈成立（$1+AF = ${calcResult.depth.toFixed(1)} \\ge 10$）`
+                      : `非深度负反馈（$1+AF = ${calcResult.depth.toFixed(1)} < 10$，近似误差偏大）`
+                  }
+                />
               </span>
             </div>
 
@@ -1269,60 +1273,62 @@ export function FeedbackSprintStudio({
               {/* Inputs */}
               <div className="fb-calc-inputs">
                 <label className="fb-calc-field">
-                  <span>开环中频增益 <i>A</i><sub>m</sub>：<strong>{amVal}</strong></span>
+                  <span><RichInline text={`开环中频增益 $A_m$：**$${amVal}$**`} /></span>
                   <input type="range" min={20} max={5000} step={20} value={amVal} onChange={(e) => setAmVal(Number(e.target.value))} />
                 </label>
                 <label className="fb-calc-field">
-                  <span>输入/分压电阻 <i>R</i><sub>1</sub> (kΩ)：<strong>{r1Val} kΩ</strong></span>
+                  <span><RichInline text={`输入/分压电阻 $R_1$ ($\\mathrm{k}\\Omega$)：**$${r1Val}\\,\\mathrm{k}\\Omega$**`} /></span>
                   <input type="range" min={1} max={50} step={1} value={r1Val} onChange={(e) => setR1Val(Number(e.target.value))} />
                 </label>
                 <label className="fb-calc-field">
                   <span>
-                    {calcTopo === 'tnet' ? (
-                      <>T 型桥臂电阻 <i>R</i><sub>2</sub>=<i>R</i><sub>4</sub> (kΩ)</>
-                    ) : (
-                      <>反馈电阻 <i>R</i><sub>f</sub> (kΩ)</>
-                    )}
-                    ：<strong>{rfVal} kΩ</strong>
+                    <RichInline
+                      text={
+                        calcTopo === 'tnet'
+                          ? `T 型桥臂电阻 $R_2=R_4$ ($\\mathrm{k}\\Omega$)：**$${rfVal}\\,\\mathrm{k}\\Omega$**`
+                          : `反馈电阻 $R_f$ ($\\mathrm{k}\\Omega$)：**$${rfVal}\\,\\mathrm{k}\\Omega$**`
+                      }
+                    />
                   </span>
                   <input type="range" min={5} max={200} step={5} value={rfVal} onChange={(e) => setRfVal(Number(e.target.value))} />
                 </label>
                 {(calcTopo === 'cs' || calcTopo === 'cp' || calcTopo === 'tnet') && (
                   <label className="fb-calc-field">
                     <span>
-                      {calcTopo === 'tnet' ? (
-                        <>T 型对地电阻 <i>R</i><sub>3</sub> (kΩ)</>
-                      ) : (
-                        <>电流采样电阻 <i>R</i><sub>e</sub> (kΩ)</>
-                      )}
-                      ：<strong>{reVal} kΩ</strong>
+                      <RichInline
+                        text={
+                          calcTopo === 'tnet'
+                            ? `T 型对地电阻 $R_3$ ($\\mathrm{k}\\Omega$)：**$${reVal}\\,\\mathrm{k}\\Omega$**`
+                            : `电流采样电阻 $R_e$ ($\\mathrm{k}\\Omega$)：**$${reVal}\\,\\mathrm{k}\\Omega$**`
+                        }
+                      />
                     </span>
                     <input type="range" min={0.5} max={20} step={0.5} value={reVal} onChange={(e) => setReVal(Number(e.target.value))} />
                   </label>
                 )}
                 <label className="fb-calc-field">
-                  <span>负载电阻 <i>R</i><sub>L</sub> (kΩ)：<strong>{rlVal} kΩ</strong></span>
+                  <span><RichInline text={`负载电阻 $R_L$ ($\\mathrm{k}\\Omega$)：**$${rlVal}\\,\\mathrm{k}\\Omega$**`} /></span>
                   <input type="range" min={0.5} max={20} step={0.5} value={rlVal} onChange={(e) => setRlVal(Number(e.target.value))} />
                 </label>
                 <div className="fb-calc-inline-row">
                   <label className="fb-calc-field">
-                    <span>开环 <i>R</i><sub>i</sub> (kΩ)</span>
+                    <span><RichInline text="开环 $R_i$ ($\\mathrm{k}\\Omega$)" /></span>
                     <input type="number" min={0.1} step={0.5} value={riVal} onChange={(e) => setRiVal(Math.max(0.1, Number(e.target.value) || 0.1))} />
                   </label>
                   <label className="fb-calc-field">
-                    <span>开环 <i>R</i><sub>o</sub> (kΩ)</span>
+                    <span><RichInline text="开环 $R_o$ ($\\mathrm{k}\\Omega$)" /></span>
                     <input type="number" min={0.1} step={0.5} value={roVal} onChange={(e) => setRoVal(Math.max(0.1, Number(e.target.value) || 0.1))} />
                   </label>
                   <label className="fb-calc-field">
-                    <span>开环 <i>f</i><sub>L</sub> (Hz)</span>
+                    <span><RichInline text="开环 $f_L$ ($\\mathrm{Hz}$)" /></span>
                     <input type="number" min={1} step={10} value={flVal} onChange={(e) => setFlVal(Math.max(1, Number(e.target.value) || 1))} />
                   </label>
                   <label className="fb-calc-field">
-                    <span>开环 <i>f</i><sub>H</sub> (kHz)</span>
+                    <span><RichInline text="开环 $f_H$ ($\\mathrm{kHz}$)" /></span>
                     <input type="number" min={1} step={5} value={fhVal} onChange={(e) => setFhVal(Math.max(1, Number(e.target.value) || 1))} />
                   </label>
                   <label className="fb-calc-field">
-                    <span>开环漂移 ΔA/A (%)</span>
+                    <span><RichInline text="开环漂移 $\\Delta A/A$ ($\\%$)" /></span>
                     <input type="number" min={1} max={50} step={5} value={dAPct} onChange={(e) => setDAPct(Math.max(1, Number(e.target.value) || 1))} />
                   </label>
                 </div>
@@ -1332,51 +1338,67 @@ export function FeedbackSprintStudio({
               <div className="fb-calc-outputs">
                 <div className="fb-calc-main-box">
                   <div className="fb-calc-main-box__label">反馈网络系数与深度</div>
-                  <div className="fb-calc-mono">{calcResult.fLabel}</div>
+                  <div className="fb-calc-mono"><RichInline text={calcResult.fLabel} /></div>
                   <div className="fb-calc-depth-row">
-                    <span>反馈深度 <strong>1 + AF = {calcResult.depth.toFixed(2)}</strong></span>
-                    <span>深度近似相对误差 <strong>{calcResult.relErrPct.toFixed(2)}%</strong></span>
+                    <span><RichInline text={`反馈深度 **$1 + AF = ${calcResult.depth.toFixed(2)}$**`} /></span>
+                    <span><RichInline text={`深度近似相对误差 **$ ${calcResult.relErrPct.toFixed(2)}\\%$**`.replace('$ ', '$')} /></span>
                   </div>
                 </div>
 
                 <div className="fb-calc-result-grid">
                   <div className="fb-calc-metric">
                     <span>深度负反馈近似 <RichInline text="$\dot{A}_{uf}$" /></span>
-                    <strong className="fb-calc-metric__gold">{calcResult.deepAufLabel}</strong>
+                    <strong className="fb-calc-metric__gold"><RichInline text={calcResult.deepAufLabel} /></strong>
                   </div>
                   <div className="fb-calc-metric">
-                    <span>含有限 <i>A</i><sub>m</sub> 精确闭环值</span>
-                    <strong>{calcResult.exactGain.toFixed(2)}</strong>
+                    <span><RichInline text="含有限 $A_m$ 精确闭环值" /></span>
+                    <strong><RichInline text={`$${calcResult.exactGain.toFixed(2)}$`} /></strong>
                   </div>
                   <div className="fb-calc-metric">
-                    <span>闭环输入电阻 <i>R</i><sub>if</sub></span>
+                    <span><RichInline text="闭环输入电阻 $R_{if}$" /></span>
                     <strong>
-                      {calcResult.rif >= 1 ? `${calcResult.rif.toFixed(2)} kΩ` : `${(calcResult.rif * 1000).toFixed(1)} Ω`}
+                      <RichInline
+                        text={
+                          calcResult.rif >= 1
+                            ? `$${calcResult.rif.toFixed(2)}\\,\\mathrm{k}\\Omega$`
+                            : `$${(calcResult.rif * 1000).toFixed(1)}\\,\\Omega$`
+                        }
+                      />
                       <small>（{CALC_TOPO_META[calcTopo].riDir === 'up' ? '串联↑' : '并联↓'}）</small>
                     </strong>
                   </div>
                   <div className="fb-calc-metric">
-                    <span>闭环输出电阻 <i>R</i><sub>of</sub></span>
+                    <span><RichInline text="闭环输出电阻 $R_{of}$" /></span>
                     <strong>
-                      {calcResult.rof >= 1 ? `${calcResult.rof.toFixed(2)} kΩ` : `${(calcResult.rof * 1000).toFixed(1)} Ω`}
+                      <RichInline
+                        text={
+                          calcResult.rof >= 1
+                            ? `$${calcResult.rof.toFixed(2)}\\,\\mathrm{k}\\Omega$`
+                            : `$${(calcResult.rof * 1000).toFixed(1)}\\,\\Omega$`
+                        }
+                      />
                       <small>（{CALC_TOPO_META[calcTopo].roDir === 'up' ? '电流↑' : '电压↓'}）</small>
                     </strong>
                   </div>
                   <div className="fb-calc-metric">
-                    <span>闭环通频带 <i>f</i><sub>Lf</sub> ~ <i>f</i><sub>Hf</sub></span>
-                    <strong>{calcResult.flf.toFixed(2)} Hz ~ {calcResult.fhf.toFixed(1)} kHz</strong>
+                    <span><RichInline text="闭环通频带 $f_{Lf} \\sim f_{Hf}$" /></span>
+                    <strong><RichInline text={`$${calcResult.flf.toFixed(2)}\\,\\mathrm{Hz} \\sim ${calcResult.fhf.toFixed(1)}\\,\\mathrm{kHz}$`} /></strong>
                   </div>
                   <div className="fb-calc-metric">
-                    <span>闭环增益相对变化 ΔAf/Af</span>
-                    <strong>±{calcResult.dAfPct.toFixed(2)}% <small>（稳定度提高 {calcResult.depth.toFixed(1)}×）</small></strong>
+                    <span><RichInline text="闭环增益相对变化 $\\Delta A_f/A_f$" /></span>
+                    <strong>
+                      <RichInline text={`$\\pm ${calcResult.dAfPct.toFixed(2)}\\%$`} />{' '}
+                      <small><RichInline text={`（稳定度提高 $${calcResult.depth.toFixed(1)}\\times$）`} /></small>
+                    </strong>
                   </div>
                 </div>
 
                 <div className="fb-calc-gbw">
                   <Sparkles size={14} aria-hidden="true" />
                   <span>
-                    增益带宽积守恒校验：开环 <code>A_m·f_H = {(calcResult.gbwOpen / 1000).toFixed(2)} MHz</code> = 闭环{' '}
-                    <code>A_fm·f_Hf = {(calcResult.gbwClosed / 1000).toFixed(2)} MHz</code>
+                    <RichInline
+                      text={`增益带宽积守恒校验：开环 $A_m\\cdot f_H = ${(calcResult.gbwOpen / 1000).toFixed(2)}\\,\\mathrm{MHz}$ $=$ 闭环 $A_{fm}\\cdot f_{Hf} = ${(calcResult.gbwClosed / 1000).toFixed(2)}\\,\\mathrm{MHz}$`}
+                    />
                   </span>
                 </div>
               </div>

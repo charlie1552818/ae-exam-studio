@@ -4275,7 +4275,7 @@
           "highlight": "此时认为二极管导通后管压降是恒定的，即不随电流变化||其横轴对应的电压典型值为$0.7\\,\\mathrm{V}$（硅管）或$0.2\\,\\mathrm{V}$（锗管）",
           "marginNote": "【模型依据】本题指定恒压降模型且 $U_D = 0.7\\text{ V}$，导通后压降恒定不变，兼顾精度与简洁度，是期末大题最常用的工程近似模型。",
           "priorityTag": "必考公式",
-          "focusTag": "模型选取 · 硅管恒压降 0.7 V"
+          "focusTag": "模型选取 · 硅管恒压降 $0.7\\,\\mathrm{V}$"
         },
         {
           "corpusId": "tb-00342",
@@ -5025,7 +5025,7 @@
           "highlight": "式中，$r_{\\mathrm{bb'}}$ 为体电阻，$U_{\\mathrm{T}}$ 常温下约为 $26\\ \\mathrm{mV}$。$r_{\\mathrm{be}}$ 只与 $Q$ 点有关，$Q$ 点愈高，$I_{\\mathrm{EQ}}$ 愈大，$r_{\\mathrm{be}}$ 愈小",
           "marginNote": "【计算依据】静态决定动态的核心桥梁（P45 式 2-23）：代入 $I_{EQ}\\approx 1.11\\text{ mA}$、$r_{bb'}=200\\,\\Omega$、$\\beta=50$ 得 $r_{be}=r_{bb'}+(1+\\beta)\\frac{26\\text{ mV}}{I_{EQ}}\\approx 1.40\\text{ k}\\Omega$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)问 · 静态转动态桥梁 r_be",
+          "focusTag": "第(2)问 · 静态转动态桥梁 $r_{be}$",
           "generalNote": "【全书第一高频公式】紧盯上方 P45 式(2-23)：$r_{\\mathrm{be}} = r_{\\mathrm{bb'}} + (1 + \\beta)\\frac{26\\,\\mathrm{mV}}{I_{\\mathrm{EQ}}(\\mathrm{mA})}$；静态决定动态的唯一桥梁正是 $I_{\\mathrm{EQ}} \\to r_{\\mathrm{be}}$！"
         },
         {
@@ -5360,7 +5360,7 @@
           "highlight": "当 $|\\dot{A}_{um}|$ 降低到 $\\frac{|\\dot{A}_{um}|}{\\sqrt{2}}$ 时，对应的两个工作频率称为放大电路的下限截止频率 $f_{\\mathrm{L}}$ 和上限截止频率 $f_{\\mathrm{H}}$||通频带(带宽)$f_{\\mathrm{BW}}$ 等于 $f_{\\mathrm{H}}$ 与 $f_{\\mathrm{L}}$ 之差",
           "marginNote": "【概念基础】下限截止频率 $f_L$ 降低意味着放大电路能无显著衰减地通过更低频率的信号，低频带向零频展宽，整体通频带 $f_{\\mathrm{BW}}=f_H-f_L$ 拓宽。",
           "priorityTag": "必背核心",
-          "focusTag": "概念定义 · 下限频率 f_L 与通频带",
+          "focusTag": "概念定义 · 下限频率 $f_L$ 与通频带",
           "generalNote": "【必考定义】$1/\\sqrt{2} \\approx 0.707$ 对应输出功率减半（$-3\\,\\mathrm{dB}$）；通频带 $f_{\\mathrm{BW}} = f_{\\mathrm{H}} - f_{\\mathrm{L}} \\approx f_{\\mathrm{H}}$（$f_{\\mathrm{H}} \\gg f_{\\mathrm{L}}$ 时）；低频因耦合/旁路电容衰减，高频因极间电容衰减。"
         },
         {
@@ -5393,7 +5393,7 @@
           "highlight": "当 $f = f_{\\mathrm{L}}$ 时，$\\dot{A}_{usl} = 1/\\sqrt{2}\\ \\dot{A}_{usm}$。下限频率 $f_{\\mathrm{L}}$ 主要由电容 $C_1$ 所在回路的时间常数 $\\tau_{\\mathrm{L}}$ 决定",
           "marginNote": "【解题核心】由同页上式 $\\tau_L=(R_s+R_i)C$ 得 $f_L=\\frac{1}{2\\pi(R_s+R_i)C}$；$R_s$ 恒定时，$f_L$ 与 $C$ 及 $(R_s+R_i)$ 均成反比，故**增大 $C$、增大 $R_i$**（选 D）均可降低 $f_L$！",
           "priorityTag": "必考公式",
-          "focusTag": "核心公式 · 增大 C 与 Ri 降 f_L",
+          "focusTag": "核心公式 · 增大 $C$ 与 $R_i$ 降 $f_L$",
           "generalNote": "【计算/选择高频】$f_{\\mathrm{L}} = \\frac{1}{2\\pi(R_{\\mathrm{s}} + R_{\\mathrm{i}})C_1}$（同页上式）：欲降低 $f_{\\mathrm{L}}$ 改善低频，应**增大耦合/旁路电容**或增大回路等效电阻；高频 $f_{\\mathrm{H}} = \\frac{1}{2\\pi R C'_\\pi}$（P73）则应减小 $R$ 与结电容！"
         },
         {
@@ -5410,7 +5410,7 @@
           "highlight": "当 $f = f_{\\mathrm{L}}$ 时，增益下降 $3\\text{ dB}$，且产生 $+45^\\circ$ 相移||当 $f < f_{\\mathrm{L}}$ 时，随着频率的降低，增益按一定的规律衰减，且相移增大，最终趋于 $+90^\\circ$",
           "marginNote": "【易错排雷】耦合电容决定低频 $f_L$（高通，须**增大** $R,C$ 降 $f_L$），切勿与高频极间电容 $C'_\\pi$ 决定的 $f_H=\\frac{1}{2\\pi R C'_\\pi}$（低通，须**减小** $R,C$ 升 $f_H$）方向记反！",
           "priorityTag": "易错排雷",
-          "focusTag": "波特图特征 · 高通 -3 dB 与 +45°",
+          "focusTag": "波特图特征 · 高通 $-3\\,\\mathrm{dB}$ 与 $+45^\\circ$",
           "generalNote": "【波特图必背】高通管低频（$+20\\,\\mathrm{dB}/\\text{十倍频}$，在 $f_{\\mathrm{L}}$ 降 $3\\,\\mathrm{dB}$、超前 $+45^\\circ$）；低通管高频（$-20\\,\\mathrm{dB}/\\text{十倍频}$，在 $f_{\\mathrm{H}}$ 降 $3\\,\\mathrm{dB}$、滞后 $-45^\\circ$，见 P66）。"
         }
       ]
@@ -5554,7 +5554,7 @@
           "highlight": "为了使N沟道结型场效应管正常工作，需要在其栅-源之间加负向电压（$u_{\\mathrm{GS}}<0\\ \\mathrm{V}$），在漏-源之间加正向电压（$u_{\\mathrm{DS}}>0\\ \\mathrm{V}$）",
           "marginNote": "【排雷辨析】为何排除 N 沟道 JFET？因 JFET 靠栅-沟道 PN 结反偏维持高阻，只能工作在第二象限 $u_{GS}\\le 0$；若曲线延伸至 $u_{GS}>0$ 会致 PN 结正偏失效，故绝非 JFET！",
           "priorityTag": "易错排雷",
-          "focusTag": "排除 JFET · 结型管不可取正 u_GS",
+          "focusTag": "排除 JFET · 结型管不可取正 $u_{GS}$",
           "generalNote": "【核心原理】JFET 靠“栅-沟道 PN 结反偏”获得极高输入电阻（$10^8\\sim 10^{12}\\,\\Omega$），故 N 沟道 JFET 只能 $u_{\\mathrm{GS}} \\le 0$（P 沟道则只能 $u_{\\mathrm{GS}} \\ge 0$）！"
         },
         {
@@ -7549,7 +7549,7 @@
           "highlight": "对于三级放大电路，当 $f\\to\\infty$ 时，$\\varphi_A\\to -270^\\circ$，$|\\dot{A}|\\to 0$，对于产生 $-180^\\circ$ 附加相移的信号频率，有可能满足起振条件，故引入负反馈后电路可能振荡。",
           "marginNote": "【自激成因】三级高频极点 $10, 50, 100\\text{ kHz}$ 累计最大相移达 $-270^\\circ$，必在某频点达到 $-180^\\circ$ 使负反馈反转成正反馈，叠加深度 $20$（$26\\text{ dB}$）极易满足 $|\\dot{A}\\dot{F}|\\ge 1$ 引发高频自激！",
           "priorityTag": "必背核心",
-          "focusTag": "第(4)问 · 三级 -270° 相移与自激"
+          "focusTag": "第(4)问 · 三级 $-270^\\circ$ 相移与自激"
         },
         {
           "corpusId": "tb-02837",
@@ -8073,7 +8073,7 @@
           "highlight": "滞回比较器具有两个阈值电压，比较器的输出状态不同，对应的阈值电压也不同。滞回比较器是通过正反馈来实现在不同输出状态下阈值电压的改变的。",
           "marginNote": "【计算步骤】由虚断得分压 $u_+=\\frac{R_1}{R_1+R_2}u_o=\\frac{10}{10+20}(\\pm 6)=\\pm 2\\text{ V}$；令 $u_-=u_i=u_+$ 得 $U_{T+}=+2\\text{ V}$、$U_{T-}=-2\\text{ V}$，回差 $\\Delta U_T=U_{T+}-U_{T-}=4\\text{ V}$！",
           "priorityTag": "必考公式",
-          "focusTag": "第(1)问 · 双阈值电压与回差 ΔUT",
+          "focusTag": "第(1)问 · 双阈值电压与回差 $\\Delta U_T$",
           "generalNote": "【必考公式】反相滞回（图 6-32 含 $U_{\\mathrm{REF}}$）：$U_{\\mathrm{T}}=\\frac{R_3}{R_2+R_3}U_{\\mathrm{REF}}\\pm\\frac{R_2}{R_2+R_3}U_{\\mathrm{Z}}$；回差宽度 $\\Delta U_{\\mathrm{T}}=U_{\\mathrm{T2}}-U_{\\mathrm{T1}}=\\frac{2R_2}{R_2+R_3}U_{\\mathrm{Z}}$。"
         },
         {
@@ -8314,7 +8314,7 @@
           "highlight": "当且仅当 $f = f_0 = \\dfrac{1}{2\\pi RC}$ 时，$\\dot{F}$ 的幅值最大，$|\\dot{F}|_{\\max} = \\dfrac{1}{3}$，$\\varphi_F = 0$",
           "marginNote": "【计算步骤】将 $R=10\\text{ k}\\Omega, C=0.01\\,\\mu\\text{F}$ 代入 $f_0=\\frac{1}{2\\pi RC}=\\frac{1}{2\\pi\\times 10^4\\times 10^{-8}}\\approx 1.59\\text{ kHz}$；仅在此唯一频点零相移且传输系数最大为 $1/3$！",
           "priorityTag": "必考公式",
-          "focusTag": "第(1)问 · 振荡频率 f0 与 |F|=1/3",
+          "focusTag": "第(1)问 · 振荡频率 $f_0$ 与 $|F|=1/3$",
           "generalNote": "【必考公式】文氏桥选频网络两大铁律：仅在 $f_0=\\frac{1}{2\\pi RC}$ 处无相移且传输系数最大为 $1/3$；$f<f_0$ 时 $\\varphi_F>0^\\circ$ 超前，$f>f_0$ 时 $\\varphi_F<0^\\circ$ 滞后，偏离 $f_0$ 幅值迅速衰减。"
         },
         {
@@ -8331,7 +8331,7 @@
           "highlight": "因此负反馈支路电阻应满足 $R_{\\mathrm{f}} \\geqslant 2R_1$。由于 $R_{\\mathrm{f}}$ 引入电压串联负反馈，既能提高输入电阻，还能减小输出电阻",
           "marginNote": "【起振条件】由 $|\\dot{A}_u\\dot{F}|>1$ 与 $|\\dot{F}|_{\\max}=1/3$，须同相增益 $A_u=1+\\frac{R_f}{R_1}>3$，即起振条件 **$R_f > 2R_1$**（稳幅平衡时 $R_f=2R_1$，靠热敏电阻或二极管自动稳幅）。",
           "priorityTag": "必考公式",
-          "focusTag": "第(1)问 · 起振条件 Rf > 2R1",
+          "focusTag": "第(1)问 · 起振条件 $R_f > 2R_1$",
           "generalNote": "【必考公式】由 $|\\dot{A}_u\\dot{F}|>1$ 与 $|\\dot{F}|_{\\max}=1/3$ 得起振条件 $A_u=1+\\frac{R_{\\mathrm{f}}}{R_1}>3 \\Rightarrow R_{\\mathrm{f}}>2R_1$；稳幅平衡时 $R_{\\mathrm{f}}=2R_1$（$A_u=3$）。"
         },
         {
@@ -8768,7 +8768,7 @@
           "highlight": "$$\nP_{\\mathrm{V}} = \\frac{2}{\\pi} \\cdot \\frac{V_{\\mathrm{CC}}^2}{R_{\\mathrm{L}}} \\tag{8-4}\n$$",
           "marginNote": "【计算步骤】满幅时双电源直流供电功率 $P_V=\\frac{2}{\\pi}\\frac{12^2}{16}\\approx 5.73\\text{ W}$；转换效率 $\\eta_{\\max}=\\frac{P_{om}}{P_V}=\\frac{\\pi}{4}\\approx 78.5\\%$（P253 式 8-5），为理想乙类功放最高理论效率！",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)问 · 电源功率 PV 与 78.5% 效率"
+          "focusTag": "第(2)问 · 电源功率 $P_V$ 与 $78.5\\%$ 效率"
         },
         {
           "corpusId": "tb-03958",
@@ -9174,7 +9174,7 @@
           "highlight": "$$U_{\\mathrm{O(AV)}} = 1.2U_2 \\tag{9-13}$$",
           "marginNote": "【高频陷阱】审题看清 $u_2=20\\sin\\omega t\\text{ V}$ 给的是**峰值 $20\\text{ V}$**！先除 $\\sqrt{2}$ 得有效值 $U_2=\\frac{20}{\\sqrt{2}}\\approx 14.14\\text{ V}$，再按桥式电容滤波带载估算 $U_i\\approx 1.2U_2\\approx 17\\text{ V}$！",
           "priorityTag": "易错排雷",
-          "focusTag": "第(1)问 · 峰转有效值再算 Ui≈1.2U2"
+          "focusTag": "第(1)问 · 峰转有效值再算 $U_i \\approx 1.2\\,U_2$"
         },
         {
           "corpusId": "tb-04374",
@@ -9207,7 +9207,7 @@
           "highlight": "$$U_{\\mathrm{O}} = \\frac{R'_1 + R'_2}{R'_2} U_{\\mathrm{Z}} = \\frac{R_1 + R_2 + R_{\\mathrm{W}}}{R'_2} U_{\\mathrm{Z}} \\tag{9-19}$$",
           "marginNote": "【分立电路修正】$T_2$ 为三极管比较放大，基准采样电位为 $U_{\\mathrm{ref}}=U_Z+U_{BE2}=5.3+0.7=6.0\\text{ V}$！总取样阻 $1000\\,\\Omega$：滑片最上端 $U_{o\\min}=\\frac{1000}{600}\\times 6=10\\text{ V}$，最下端 $U_{o\\max}=\\frac{1000}{400}\\times 6=15\\text{ V}$！",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)问 · 滑片极位求 Uomin~Uomax"
+          "focusTag": "第(2)问 · 滑片极位求 $U_{o\\min} \\sim U_{o\\max}$"
         },
         {
           "corpusId": "tb-00405",

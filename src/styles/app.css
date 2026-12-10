@@ -1278,27 +1278,35 @@
   border-color: var(--color-textbook-border);
 }
 .textbook-quote-body {
-  font-family: var(--font-serif);
-  font-size: var(--text-15);
-  line-height: 1.85;
+  font-family: var(--font-sans);
+  font-size: var(--text-16);
+  line-height: 1.88;
   color: var(--color-text);
 }
 .verbatim-mark {
-  background: linear-gradient(180deg, rgba(248, 214, 130, 0.34) 0%, rgba(244, 188, 72, 0.68) 100%);
+  font-family: var(--font-highlight);
+  font-size: 1.13em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, var(--color-textbook-mark-top) 0%, var(--color-textbook-mark) 100%);
   color: var(--color-textbook-mark-ink);
-  padding: 2px 4px;
+  border-bottom: 2px solid var(--color-textbook-mark-border);
+  padding: 1px 5px 2px;
   border-radius: 0;
-  box-shadow: inset 0 -2.5px 0 #d97706;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  font-weight: 500;
-}
-:root[data-theme="dark"] .verbatim-mark {
-  background: linear-gradient(180deg, rgba(244, 178, 52, 0.24) 0%, rgba(244, 178, 52, 0.44) 100%);
-  box-shadow: inset 0 -2.5px 0 #f5b942;
 }
 .verbatim-mark .katex {
   color: var(--color-textbook-mark-ink);
+}
+.verbatim-mark .katex-inline-wrap .katex {
+  font-size: 0.96em;
+}
+.verbatim-mark .katex-inline-wrap--formula {
+  background: transparent;
+  border-bottom: 0;
+  padding: 0;
+  margin-inline: 0.12em;
 }
 
 /* [批] Solid Stamp Badge & Full-Book Walkthrough Strip */
@@ -2404,12 +2412,23 @@
 .tmc-focus-chip {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 1px;
   padding: 3px 8px;
   background: var(--color-surface-2);
   border: 1px solid var(--color-border-strong);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--color-text);
+}
+.tmc-focus-chip .katex-inline-wrap .katex {
+  font-size: 1.02em;
+}
+.tmc-focus-chip .katex-inline-wrap--formula {
+  background: transparent;
+  border-bottom: 0;
+  padding: 0;
+  margin-inline: 0.1em;
 }
 .tmc-general-note {
   padding-top: 8px;
@@ -2511,8 +2530,8 @@
 }
 .tmc-quote__body {
   flex: 1;
-  font-family: var(--font-serif);
-  font-size: 1.02rem;
+  font-family: var(--font-sans);
+  font-size: 1.03rem;
   line-height: 1.9;
   color: var(--color-text);
 }
@@ -4141,11 +4160,48 @@
 .katex-inline-wrap {
   display: inline-block;
   vertical-align: baseline;
+  color: var(--color-math-ink);
+  line-height: 1.28;
+}
+.katex-inline-wrap .katex {
+  font-size: 1.07em;
+  font-weight: 400;
+  color: inherit;
+}
+.katex-inline-wrap .katex .text,
+.katex-display-wrap .katex .text {
+  font-family: var(--font-sans);
+  font-size: 0.92em;
+  letter-spacing: 0.01em;
+}
+.katex-inline-wrap--atom {
+  margin-inline: 0.11em;
+}
+.katex-inline-wrap--formula {
+  margin-inline: 0.18em;
+  padding: 0.03em 0.32em 0.07em;
+  background: var(--color-math-bg);
+  border-bottom: 1px solid var(--color-math-underline);
+}
+.badge .katex-inline-wrap--formula,
+.fb-score-pill .katex-inline-wrap--formula,
+th .katex-inline-wrap--formula {
+  background: transparent;
+  border-bottom: 0;
+  padding: 0;
+  margin-inline: 0.1em;
 }
 .katex-display-wrap {
   display: block;
   overflow-x: auto;
-  padding-block: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  margin: var(--space-2) 0;
+  background: var(--color-math-bg);
+  border-left: 2px solid var(--color-ink);
+  color: var(--color-math-ink);
+}
+.katex-display-wrap .katex {
+  font-size: 1.12em;
 }
 
 /* =====================================================================

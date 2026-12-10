@@ -1,88 +1,8 @@
 import { Fragment, useMemo, useState } from 'react';
-import katex from 'katex';
 import { BookOpen, Check, Copy } from 'lucide-react';
 import type { TextbookLocator, VerbatimCitation } from '../types';
 import { CircuitBlockView, isCircuitOrFigureBlock } from './CircuitBlockView';
-
-function safeRenderKatex(expr: string, displayMode: boolean): string {
-  try {
-    return katex.renderToString(expr.trim(), {
-      throwOnError: false,
-      displayMode,
-      strict: 'ignore',
-    });
-  } catch {
-    return expr;
-  }
-}
-
-type InlineToken =
-  | { kind: 'text'; val: string }
-  | { kind: 'math'; val: string; display: boolean }
-  | { kind: 'code'; val: string }
-  | { kind: 'bold'; val: string };
-
-const INLINE_TOKEN_RE =
-  /\$\$([^$]+)\$\$|\$([^$\n]+)\$|`([^`\n]+)`|\*\*([^*\n]+)\*\*|(\\(?:frac\{[^{}]+\}\{[^{}]+\}|(?:text|mathrm|operatorname|mathbf)\{[^{}]+\}|(?:times|cdot|le|leq|ge|geq|neq|ne|approx|pm|infty|dots|cdots|ldots|to|rightarrow|leftarrow|Rightarrow|in|notin|subset|cup|cap|lfloor|rfloor|lceil|rceil|log_2|log|sum|prod)\b))/g;
-
-function tokenizeInline(segment: string): InlineToken[] {
-  const out: InlineToken[] = [];
-  const re = new RegExp(INLINE_TOKEN_RE.source, 'g');
-  let last = 0;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(segment)) !== null) {
-    if (m.index > last) {
-      out.push({ kind: 'text', val: segment.slice(last, m.index) });
-    }
-    if (m[1] !== undefined) {
-      out.push({ kind: 'math', val: m[1], display: true });
-    } else if (m[2] !== undefined) {
-      out.push({ kind: 'math', val: m[2], display: false });
-    } else if (m[3] !== undefined) {
-      out.push({ kind: 'code', val: m[3] });
-    } else if (m[4] !== undefined) {
-      out.push({ kind: 'bold', val: m[4] });
-    } else if (m[5] !== undefined) {
-      out.push({ kind: 'math', val: m[5], display: false });
-    }
-    last = re.lastIndex;
-  }
-  if (last < segment.length) {
-    out.push({ kind: 'text', val: segment.slice(last) });
-  }
-  return out;
-}
-
-function renderInlineTokens(segment: string, keyPrefix: string) {
-  const tokens = tokenizeInline(segment);
-  return (
-    <>
-      {tokens.map((tok, i) => {
-        const k = `${keyPrefix}-${i}`;
-        if (tok.kind === 'math') {
-          return (
-            <span
-              key={k}
-              className={tok.display ? 'katex-display-wrap' : 'katex-inline-wrap'}
-              dangerouslySetInnerHTML={{ __html: safeRenderKatex(tok.val, tok.display) }}
-            />
-          );
-        }
-        if (tok.kind === 'code') {
-          return (
-            <code key={k} className="inline-code">
-              {tok.val}
-            </code>
-          );
-        }
-        if (tok.kind === 'bold') {
-          return <strong key={k}>{tok.val}</strong>;
-        }
-        return <Fragment key={k}>{tok.val}</Fragment>;
-      })}
-    </>
-  );
-}
+import { RichInline } from './RichExamContent';
 
 function splitHighlightSpans(
   source: string,
@@ -111,9 +31,26 @@ function splitHighlightSpans(
 
   if (ranges.length === 0) return [{ text: source, marked: false }];
 
-  ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  // Never split inside a $$...$$ or $...$ math expression; expand overlapping highlight ranges to math boundaries
+  const mathRanges: Array<[number, number]> = [];
+  const mathRe = /\$\$[^$]+\$\$|\$[^$\n]+\$/g;
+  let mm: RegExpExecArray | null;
+  while ((mm = mathRe.exec(source)) !== null) {
+    mathRanges.push([mm.index, mm.index + mm[0].length]);
+  }
+  const safeRanges: Array<[number, number]> = ranges.map(([s, e]) => {
+    let ns = s;
+    let ne = e;
+    for (const [ms, me] of mathRanges) {
+      if (ns > ms && ns < me) ns = ms;
+      if (ne > ms && ne < me) ne = me;
+    }
+    return [ns, ne];
+  });
+
+  safeRanges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
   const merged: Array<[number, number]> = [];
-  for (const [s, e] of ranges) {
+  for (const [s, e] of safeRanges) {
     if (merged.length === 0 || s > merged[merged.length - 1][1]) {
       merged.push([s, e]);
     } else if (e > merged[merged.length - 1][1]) {
@@ -179,10 +116,12 @@ export function HighlightedText({
       {spans.map((span, idx) =>
         span.marked ? (
           <mark key={idx} className="verbatim-mark">
-            {renderInlineTokens(span.text, `m-${idx}`)}
+            <RichInline text={span.text} />
           </mark>
         ) : (
-          <Fragment key={idx}>{renderInlineTokens(span.text, `t-${idx}`)}</Fragment>
+          <Fragment key={idx}>
+            <RichInline text={span.text} />
+          </Fragment>
         ),
       )}
     </>

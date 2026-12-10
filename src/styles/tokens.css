@@ -1,3 +1,74 @@
+@font-face {
+  font-family: "PingFang Local";
+  src:
+    local("PingFang SC Regular"),
+    local("PingFangSC-Regular"),
+    local(".PingFang SC Regular"),
+    local("苹方 常规"),
+    local("苹方-简 常规体"),
+    local(".萍方-简 正规体"),
+    local("PingFang SC");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PingFang Local";
+  src:
+    local("PingFang SC Medium"),
+    local("PingFangSC-Medium"),
+    local(".PingFang SC Medium"),
+    local("苹方 中等"),
+    local("苹方-简 中黑体"),
+    local(".萍方-简 中黑体");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PingFang Local";
+  src:
+    local("PingFang SC Semibold"),
+    local("PingFang SC Bold"),
+    local("PingFangSC-Semibold"),
+    local("PingFangSC-Bold"),
+    local(".PingFang SC Semibold"),
+    local("苹方 粗体"),
+    local("苹方-简 中粗体"),
+    local(".萍方-简 中粗体");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PingFang Local";
+  src:
+    local("PingFang SC Bold"),
+    local("PingFang SC Heavy"),
+    local("PingFangSC-Bold"),
+    local("苹方 粗体"),
+    local("苹方 特粗");
+  font-weight: 700 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JiangxiZhuokai";
+  src:
+    local("江西拙楷"),
+    local("jiangxizhuokai"),
+    local("jiangxizhuokai Regular"),
+    local("jiangxizhuokai-Regular"),
+    url("../assets/fonts/jiangxizhuokai-subset.woff") format("woff");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
 
@@ -47,9 +118,10 @@
   --text-title: var(--text-18);
   --text-lead: var(--text-15);
 
-  /* Fonts */
-  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
-  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
+  /* Fonts: PingFang SC for Chinese body/UI, JiangxiZhuokai (江西拙楷) for golden-amber textbook highlights */
+  --font-sans: "PingFang SC", "PingFang Local", "苹方", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-serif: "PingFang SC", "PingFang Local", "苹方", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-highlight: "JiangxiZhuokai", "江西拙楷", "jiangxizhuokai", "STKaiti", "KaiTi", "Kaiti SC", serif;
   --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
   --font-display: var(--font-sans);
   --font-body: var(--font-sans);
@@ -86,12 +158,17 @@
   --color-info-soft: #E6DEC9;
   --color-info-border: #BDB199;
 
-  /* Content-role surfaces */
+  /* Content-role surfaces & KaTeX math distinction */
   --color-textbook-bg: #F4ECD9;
   --color-textbook-border: #D2C09A;
-  --color-textbook-mark: #F5C76B;
-  --color-textbook-mark-underline: #DB941B;
+  --color-textbook-mark: rgba(245, 146, 26, 0.38);
+  --color-textbook-mark-top: rgba(255, 198, 66, 0.24);
+  --color-textbook-mark-border: #D97706;
+  --color-textbook-mark-underline: #D97706;
   --color-textbook-mark-ink: #1B1A17;
+  --color-math-ink: #11100C;
+  --color-math-bg: rgba(27, 26, 23, 0.052);
+  --color-math-underline: rgba(155, 142, 120, 0.58);
   --color-viewer-canvas: #E4DCC9;
   --color-dot-grid: #CBC0AA;
   --color-scrim: rgba(27, 26, 23, 0.48);
@@ -196,9 +273,14 @@
 
   --color-textbook-bg: #272116;
   --color-textbook-border: #55472D;
-  --color-textbook-mark: rgba(244, 178, 52, 0.36);
-  --color-textbook-mark-underline: rgba(245, 186, 68, 0.72);
-  --color-textbook-mark-ink: #FFF3D4;
+  --color-textbook-mark: rgba(245, 152, 34, 0.38);
+  --color-textbook-mark-top: rgba(255, 198, 72, 0.20);
+  --color-textbook-mark-border: #F59E0B;
+  --color-textbook-mark-underline: rgba(245, 186, 68, 0.78);
+  --color-textbook-mark-ink: #FFF7E6;
+  --color-math-ink: #FFF8E8;
+  --color-math-bg: rgba(241, 236, 225, 0.088);
+  --color-math-underline: rgba(241, 236, 225, 0.32);
   --color-viewer-canvas: #1A1815;
   --color-dot-grid: #CFC6B4;
   --color-scrim: rgba(8, 7, 6, 0.72);

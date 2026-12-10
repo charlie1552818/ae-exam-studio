@@ -35,6 +35,7 @@ import { RENDERED_CHAPTER_BLUEPRINTS } from '../data/blueprintHtml.generated';
 import { formatRelativeTime } from '../utils/resumeStore';
 import type { ResumeState } from '../utils/resumeStore';
 import { stripMarkdownPlain } from '../utils/markdownPlain';
+import { RichInline } from './RichExamContent';
 import { InteractiveMindMapStage } from './InteractiveMindMapStage';
 import { EmptyState, ScrollStrip, SkeletonCards, UsageTipPopover } from './UiPrimitives';
 
@@ -82,14 +83,14 @@ const MIND_MAPS: MindMapItem[] = [
     label: '第4章 差分与运放',
     file: 'ch4-mindmap.svg',
     chapterId: 'ch4',
-    caption: '第 4 章：集成运放四级架构、零漂抑制、长尾/恒流源差分放大、四种接法 Aud/Auc/KCMR 与电流源',
+    caption: '第 4 章：集成运放四级架构、零漂抑制、长尾/恒流源差分放大、四种接法 $A_{ud}$/$A_{uc}$/$K_{\\mathrm{CMR}}$ 与电流源',
   },
   {
     id: 'ch5',
     label: '第5章 负反馈',
     file: 'ch5-mindmap.svg',
     chapterId: 'ch5',
-    caption: '第 5 章：瞬时极性法、电压/电流与串/并联判别、深度负反馈估算 Auf≈1/F、阻抗变化规律与自激消振',
+    caption: '第 5 章：瞬时极性法、电压/电流与串/并联判别、深度负反馈估算 $\\dot{A}_{uf}\\approx 1/F$、阻抗变化规律与自激消振',
   },
   {
     id: 'ch6',
@@ -110,65 +111,65 @@ const MIND_MAPS: MindMapItem[] = [
     label: '第8章 功率放大',
     file: 'ch8-mindmap.svg',
     chapterId: 'ch8',
-    caption: '第 8 章：甲/乙/甲乙类效率与交越失真、双电源 OCL 与 OTL 最大输出功率、0.2Pom 单管管耗与 2VCC 选管',
+    caption: '第 8 章：甲/乙/甲乙类效率与交越失真、双电源 OCL 与 OTL 最大输出功率、$0.2\\,P_{om}$ 单管管耗与 $2\\,V_{CC}$ 选管',
   },
   {
     id: 'ch9',
     label: '第9章 直流电源',
     file: 'ch9-mindmap.svg',
     chapterId: 'ch9',
-    caption: '第 9 章：单相桥式整流（0.9U2）、电容滤波（1.2U2 / 反压 √2U2）、串联稳压电源范围与 78/79 三端稳压',
+    caption: '第 9 章：单相桥式整流（$0.9\\,U_2$）、电容滤波（$1.2\\,U_2$ / 反压 $\\sqrt{2}\\,U_2$）、串联稳压电源范围与 78/79 三端稳压',
   },
 ];
 
 const AMP_COMPARE_ROWS = [
   {
     config: '共射放大 (CE)',
-    gain: '高且反相：-βRL\'/rbe',
-    ri: '中等：Rb // rbe',
-    ro: '中等：Rc',
-    phase: '反相 (180°)',
+    gain: '高且反相：$-\\beta R\'_L / r_{be}$',
+    ri: '中等：$R_b \\parallel r_{be}$',
+    ro: '中等：$R_c$',
+    phase: '反相 ($180^\\circ$)',
     examUse: '电压电流主放大级、中间高增益级（注意饱和削底/截止削顶）',
   },
   {
     config: '共集放大 (CC / 射随)',
-    gain: '略小于 1：≈ +1',
-    ri: '极大：Rb // [rbe+(1+β)RL\']',
-    ro: '极小：Re // [(rbe+Rs\')/(1+β)]',
-    phase: '同相 (0°)',
+    gain: '略小于 $1$：$\\approx +1$',
+    ri: '极大：$R_b \\parallel [r_{be}+(1+\\beta)R\'_L]$',
+    ro: '极小：$R_e \\parallel [(r_{be}+R\'_s)/(1+\\beta)]$',
+    phase: '同相 ($0^\\circ$)',
     examUse: '高内阻信号源配低阻负载的缓冲/输入/输出隔离级',
   },
   {
     config: '共基放大 (CB)',
-    gain: '高且同相：+βRL\'/rbe',
-    ri: '极小：rbe / (1+β)',
-    ro: '中等：Rc',
-    phase: '同相 (0°)',
+    gain: '高且同相：$+\\beta R\'_L / r_{be}$',
+    ri: '极小：$r_{be} / (1+\\beta)$',
+    ro: '中等：$R_c$',
+    phase: '同相 ($0^\\circ$)',
     examUse: '高频宽带放大、共射-共基级联消除密勒效应',
   },
   {
     config: '共源放大 (CS · FET)',
-    gain: '中高反相：-gm(Rd // RL)',
-    ri: '极高：Rg3 + Rg1 // Rg2',
-    ro: '中等：Rd // rds',
-    phase: '反相 (180°)',
-    examUse: '高阻信号输入级（A卷三 FET+BJT 级联前级）',
+    gain: '中高反相：$-g_m(R_d \\parallel R_L)$',
+    ri: '极高：$R_{g3} + R_{g1} \\parallel R_{g2}$',
+    ro: '中等：$R_d \\parallel r_{ds}$',
+    phase: '反相 ($180^\\circ$)',
+    examUse: '高阻信号输入级（A 卷三 FET+BJT 级联前级）',
   },
   {
     config: '共漏放大 (CD · 源随)',
-    gain: '略小于 1：gmRL\'/(1+gmRL\')',
+    gain: '略小于 $1$：$g_m R\'_L / (1+g_m R\'_L)$',
     ri: '极高',
-    ro: '很小：Rs // (1/gm)',
-    phase: '同相 (0°)',
+    ro: '很小：$R_s \\parallel (1/g_m)$',
+    phase: '同相 ($0^\\circ$)',
     examUse: '场效应管输出缓冲、高阻阻抗变换级',
   },
 ];
 
 const FEEDBACK_COMPARE_ROWS = [
-  { name: '电压串联负反馈', sample: '采样 uo（短路 uo=0 消失）', compare: '异端电压求和（虚短）', rif: '增大 ×(1+AF)', rof: '减小 ÷(1+AF)', depth: 'Auf ≈ 1/Fuu', note: '稳定输出电压，配低内阻电压源' },
-  { name: '电压并联负反馈', sample: '采样 uo（短路 uo=0 消失）', compare: '同点电流求和（虚断）', rif: '减小 ÷(1+AF)', rof: '减小 ÷(1+AF)', depth: 'Ruf ≈ 1/Fiu', note: '稳定输出电压，配高内阻电流源' },
-  { name: '电流串联负反馈', sample: '采样 io（短路 uo=0 仍在）', compare: '异端电压求和（虚短）', rif: '增大 ×(1+AF)', rof: '增大 ×(1+AF)', depth: 'Guf ≈ 1/Fui', note: '稳定输出电流，配低内阻电压源' },
-  { name: '电流并联负反馈', sample: '采样 io（短路 uo=0 仍在）', compare: '同点电流求和（虚断）', rif: '减小 ÷(1+AF)', rof: '增大 ×(1+AF)', depth: 'Aif ≈ 1/Fii', note: '稳定输出电流，配高内阻电流源' },
+  { name: '电压串联负反馈', sample: '采样 $u_o$（短路 $u_o=0$ 消失）', compare: '异端电压求和（虚短）', rif: '增大 $\\times(1+AF)$', rof: '减小 $\\div(1+AF)$', depth: '$\\dot{A}_{uf} \\approx 1/F_{uu}$', note: '稳定输出电压，配低内阻电压源' },
+  { name: '电压并联负反馈', sample: '采样 $u_o$（短路 $u_o=0$ 消失）', compare: '同点电流求和（虚断）', rif: '减小 $\\div(1+AF)$', rof: '减小 $\\div(1+AF)$', depth: '$\\dot{R}_{uf} \\approx 1/F_{iu}$', note: '稳定输出电压，配高内阻电流源' },
+  { name: '电流串联负反馈', sample: '采样 $i_o$（短路 $u_o=0$ 仍在）', compare: '异端电压求和（虚短）', rif: '增大 $\\times(1+AF)$', rof: '增大 $\\times(1+AF)$', depth: '$\\dot{G}_{uf} \\approx 1/F_{ui}$', note: '稳定输出电流，配低内阻电压源' },
+  { name: '电流并联负反馈', sample: '采样 $i_o$（短路 $u_o=0$ 仍在）', compare: '同点电流求和（虚断）', rif: '减小 $\\div(1+AF)$', rof: '增大 $\\times(1+AF)$', depth: '$\\dot{A}_{if} \\approx 1/F_{ii}$', note: '稳定输出电流，配高内阻电流源' },
 ];
 
 interface KnowledgeFrameworkProps {
@@ -414,7 +415,7 @@ export function KnowledgeFramework({
             </button>
             {showCollectionDetails && (
               <p className="hero-panel__details">
-                完整收录 2026秋杨健老师雨课堂全部 14 节课堂讲义（278 页高清原图）+ 4 个实验课件（34 页高清排版还原）+ 本地 7 份专题拓展 PPT（149 页），共 25 份课件 461 页全部完成中文 OCR 索引、站内 PDF 逐页预览及逐页例题/随堂测验/思考题提取（117 题配 144 张无剧透高清题图与解图）；配套夏益民/杨健《模拟电子技术》第 1–9 章 Word 全文（4,531 段含 LaTeX 公式）与全部 202 道课后习题（配 143 张基于 schemdraw/matplotlib 绘制的标准矢量电路原理图与特性曲线）、历年期末与 A 卷真题解析、实验指导书、课堂笔记与错题日志，结合 10 张矢量思维导图、8 个交互原理图解与 26 套共 473 题循环刷题试卷。
+                完整收录 2026秋杨健老师雨课堂全部 14 节课堂讲义（278 页高清原图）+ 4 个实验课件（34 页高清排版还原）+ 本地 7 份专题拓展 PPT（149 页），共 25 份课件 461 页全部完成中文 OCR 索引、站内 PDF 逐页预览及逐页例题/随堂测验/思考题提取（117 题配 144 张无剧透高清题图与解图）；配套夏益民/杨健《模拟电子技术》第 1–9 章 Word 全文（4,531 段含 LaTeX 公式）与全部 202 道课后习题（配 159 张基于 schemdraw/matplotlib 绘制的标准矢量电路原理图与特性曲线）、历年期末与 A 卷真题解析、实验指导书、课堂笔记与错题日志，结合 10 张矢量思维导图、8 个交互原理图解与 29 套共 518 题循环刷题试卷。
               </p>
             )}
           </div>
@@ -602,7 +603,7 @@ export function KnowledgeFramework({
             <span className="module-card__icon">
               <ClipboardCheck size={18} aria-hidden="true" />
             </span>
-            <span className="badge num">22 道精讲</span>
+            <span className="badge num">25 道精讲</span>
           </div>
           <h3 className="module-card__title">真题精讲</h3>
           <p className="module-card__desc">分步推导、8 个交互电路实验图解与考场满分答案</p>
@@ -623,7 +624,7 @@ export function KnowledgeFramework({
             <span className="module-card__icon">
               <Layers size={18} aria-hidden="true" />
             </span>
-            <span className="badge num">26 卷 · 473 题</span>
+            <span className="badge num">29 卷 · 518 题</span>
           </div>
           <h3 className="module-card__title">在线刷题</h3>
           <p className="module-card__desc">随机选项洗牌、即时判分、错题间隔复习与走势图</p>
@@ -791,7 +792,9 @@ export function KnowledgeFramework({
         />
 
         <div className="mindmap-caption">
-          <span>{activeMap.caption}</span>
+          <span>
+            <RichInline text={activeMap.caption} />
+          </span>
           {activeMap.chapterId !== 'all' && (
             <div className="btn-group">
               <button
@@ -1040,9 +1043,9 @@ export function KnowledgeFramework({
               <thead>
                 <tr>
                   <th>放大组态</th>
-                  <th>电压增益 Au</th>
-                  <th>输入电阻 Ri</th>
-                  <th>输出电阻 Ro</th>
+                  <th><RichInline text="电压增益 $A_u$" /></th>
+                  <th><RichInline text="输入电阻 $R_i$" /></th>
+                  <th><RichInline text="输出电阻 $R_o$" /></th>
                   <th>相位关系</th>
                   <th>高频考场应用</th>
                 </tr>
@@ -1054,16 +1057,20 @@ export function KnowledgeFramework({
                       <strong>{r.config}</strong>
                     </td>
                     <td>
-                      <code className="inline-code">{r.gain}</code>
+                      <RichInline text={r.gain} />
                     </td>
                     <td>
-                      <code className="inline-code">{r.ri}</code>
+                      <RichInline text={r.ri} />
                     </td>
                     <td>
-                      <code className="inline-code">{r.ro}</code>
+                      <RichInline text={r.ro} />
                     </td>
-                    <td>{r.phase}</td>
-                    <td>{r.examUse}</td>
+                    <td>
+                      <RichInline text={r.phase} />
+                    </td>
+                    <td>
+                      <RichInline text={r.examUse} />
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -1082,8 +1089,8 @@ export function KnowledgeFramework({
                   <th>负反馈组态</th>
                   <th>输出采样判定</th>
                   <th>输入比较判定</th>
-                  <th>对 Ri 影响</th>
-                  <th>对 Ro 影响</th>
+                  <th><RichInline text="对 $R_i$ 影响" /></th>
+                  <th><RichInline text="对 $R_o$ 影响" /></th>
                   <th>深度估算</th>
                   <th>适用场景</th>
                 </tr>
@@ -1094,22 +1101,28 @@ export function KnowledgeFramework({
                     <td>
                       <strong>{r.name}</strong>
                     </td>
-                    <td>{r.sample}</td>
-                    <td>{r.compare}</td>
+                    <td>
+                      <RichInline text={r.sample} />
+                    </td>
+                    <td>
+                      <RichInline text={r.compare} />
+                    </td>
                     <td>
                       <span className={r.rif.startsWith('增大') ? 'badge badge--success' : 'badge badge--error'}>
-                        {r.rif}
+                        <RichInline text={r.rif} />
                       </span>
                     </td>
                     <td>
                       <span className={r.rof.startsWith('减小') ? 'badge badge--accent' : 'badge badge--warning'}>
-                        {r.rof}
+                        <RichInline text={r.rof} />
                       </span>
                     </td>
                     <td>
-                      <code className="inline-code num">{r.depth}</code>
+                      <RichInline text={r.depth} />
                     </td>
-                    <td>{r.note}</td>
+                    <td>
+                      <RichInline text={r.note} />
+                    </td>
                   </tr>
                 ))}
               </tbody>
