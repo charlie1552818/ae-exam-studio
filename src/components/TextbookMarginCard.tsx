@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { ArrowRight, BookOpen, Check, ChevronDown, Copy } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { ArrowRight, BookOpen, Check, ChevronDown, ChevronUp, Copy } from 'lucide-react';
+import type { UserAnnotationState } from '../types';
 import { HighlightedText } from './VerbatimLocatorBar';
 import { RichInline } from './RichExamContent';
 
@@ -14,6 +15,8 @@ export interface TextbookMarginAnchorData {
   highlight: string;
   marginNote: string;
   priorityTag?: string;
+  focusTag?: string;
+  generalNote?: string;
 }
 
 interface TextbookMarginCardProps {
@@ -22,6 +25,7 @@ interface TextbookMarginCardProps {
   isChecked: boolean;
   customNote: string;
   isSaved?: boolean;
+  indexLabel?: string;
   onToggleChecked: () => void;
   onUpdateCustomNote: (note: string) => void;
   onOpenContext: (corpusId: string, highlight?: string) => void;
@@ -37,8 +41,9 @@ function inferPriorityTag(anchor: TextbookMarginAnchorData): string {
   const mn = anchor.marginNote || '';
   if (mn.includes('公式')) return '必考公式';
   if (mn.includes('组态') || mn.includes('判别')) return '组态判别';
+  if (mn.includes('估算')) return '深度估算';
   if (mn.includes('易错') || mn.includes('排雷') || mn.includes('辨析')) return '易错排雷';
-  if (mn.includes('计算') || mn.includes('估算')) return '计算依据';
+  if (mn.includes('计算')) return '计算依据';
   if (mn.includes('实验')) return '实验实务';
   return '必背核心';
 }
@@ -49,6 +54,7 @@ export function TextbookMarginCard({
   isChecked,
   customNote,
   isSaved = false,
+  indexLabel,
   onToggleChecked,
   onUpdateCustomNote,
   onOpenContext,
@@ -105,6 +111,9 @@ export function TextbookMarginCard({
   };
 
   const showSaved = isSaved || localSaved || customNote.trim().length > 0;
+  const showGeneral =
+    Boolean(anchor.generalNote && anchor.generalNote.trim()) &&
+    anchor.generalNote!.trim() !== anchor.marginNote.trim();
 
   return (
     <div className="tmc-wrap">
@@ -116,6 +125,12 @@ export function TextbookMarginCard({
         <div className="tmc-quote">
           <div className="tmc-quote__head">
             <div className="tmc-quote__badges">
+              {indexLabel && <span className="tmc-seq-badge num">{indexLabel}</span>}
+              {anchor.focusTag && (
+                <span className="tmc-focus-chip">
+                  <RichInline text={anchor.focusTag} />
+                </span>
+              )}
               <span className="tmc-loc-chip num">{paraBadge}</span>
               <span className="tmc-priority-chip">★ {priorityLabel}</span>
             </div>
@@ -172,6 +187,13 @@ export function TextbookMarginCard({
             <RichInline text={anchor.marginNote} />
           </div>
 
+          {showGeneral && (
+            <div className="tmc-general-note">
+              <strong>教材通则：</strong>
+              <RichInline text={anchor.generalNote!} />
+            </div>
+          )}
+
           <div className="tmc-note__editor">
             <label htmlFor={`tmc-ta-${noteKey}`} className="visually-hidden">
               补充我自己的易错提醒或纸质书页码记号
@@ -209,6 +231,134 @@ export function TextbookMarginCard({
           </div>
         </aside>
       </article>
+    </div>
+  );
+}
+
+/* ==================== Multi-Concept Un-Truncated Card Group ==================== */
+interface TextbookMarginCardGroupProps {
+  anchors: TextbookMarginAnchorData[];
+  idPrefix: string;
+  userState: UserAnnotationState;
+  onToggleChecked: (key: string, aliasKey?: string) => void;
+  onUpdateCustomNote: (key: string, note: string, aliasKey?: string) => void;
+  onOpenContext: (corpusId: string, highlight?: string) => void;
+  onFinishGroupNext?: () => void;
+  finishNextLabel?: string;
+  heading?: string;
+}
+
+export function TextbookMarginCardGroup({
+  anchors,
+  idPrefix,
+  userState,
+  onToggleChecked,
+  onUpdateCustomNote,
+  onOpenContext,
+  onFinishGroupNext,
+  finishNextLabel = '勾完跳下一题',
+  heading = '带标答的课本金橙色原句与书旁批注',
+}: TextbookMarginCardGroupProps) {
+  // Default ALWAYS expand ALL anchors (zero hidden truncation!)
+  const [collapsed, setCollapsed] = useState(false);
+
+  const distinctChapters = useMemo(() => {
+    const s = new Set<string>();
+    for (const a of anchors) {
+      if (a.chapter) s.add(a.chapter);
+    }
+    return s.size;
+  }, [anchors]);
+
+  const checkedCount = useMemo(
+    () =>
+      anchors.filter((a) => {
+        const tbKey = `tb:${a.corpusId}`;
+        const localKey = `${idPrefix}:${a.corpusId}`;
+        return Boolean(userState.checkedIds[tbKey] || userState.checkedIds[localKey]);
+      }).length,
+    [anchors, idPrefix, userState.checkedIds],
+  );
+
+  if (anchors.length === 0) return null;
+
+  const canCollapse = anchors.length > 4;
+  const visibleAnchors = canCollapse && collapsed ? anchors.slice(0, 3) : anchors;
+
+  return (
+    <div className="tmc-group">
+      <div className="tmc-group__head">
+        <div className="tmc-group__title-row">
+          <strong className="tmc-group__title">{heading}</strong>
+          <span className="tmc-group__count num">
+            共 {anchors.length} 处考点 · 已勾 {checkedCount}/{anchors.length}
+          </span>
+          {distinctChapters >= 2 && (
+            <span className="tmc-cross-badge">跨 {distinctChapters} 章综合</span>
+          )}
+        </div>
+        {canCollapse && (
+          <button
+            type="button"
+            className="tmc-toggle-btn"
+            onClick={() => setCollapsed((v) => !v)}
+          >
+            {collapsed ? (
+              <>
+                <ChevronDown size={13} aria-hidden="true" />
+                <span>展开全部 {anchors.length} 处</span>
+              </>
+            ) : (
+              <>
+                <ChevronUp size={13} aria-hidden="true" />
+                <span>收起至前 3 处</span>
+              </>
+            )}
+          </button>
+        )}
+      </div>
+
+      <div className="tmc-group__list">
+        {visibleAnchors.map((anc, idx) => {
+          const tbKey = `tb:${anc.corpusId}`;
+          const localKey = `${idPrefix}:${anc.corpusId}`;
+          const domId = `tmc-${idPrefix}-${idx}`;
+          const isChecked = Boolean(userState.checkedIds[tbKey] || userState.checkedIds[localKey]);
+          const customNote = userState.customNotes[tbKey] ?? userState.customNotes[localKey] ?? '';
+          const hasNextInGroup = idx < visibleAnchors.length - 1;
+
+          return (
+            <div key={`${anc.corpusId}-${idx}`} id={domId}>
+              <TextbookMarginCard
+                anchor={anc}
+                noteKey={localKey}
+                indexLabel={anchors.length > 1 ? `考点 ${idx + 1}/${anchors.length}` : undefined}
+                isChecked={isChecked}
+                customNote={customNote}
+                onToggleChecked={() => onToggleChecked(tbKey, localKey)}
+                onUpdateCustomNote={(val) => onUpdateCustomNote(tbKey, val, localKey)}
+                onOpenContext={onOpenContext}
+                nextLabel={
+                  hasNextInGroup
+                    ? `勾完跳考点 ${idx + 2}/${anchors.length}`
+                    : onFinishGroupNext
+                      ? finishNextLabel
+                      : '标记已勾'
+                }
+                onMarkAndNext={
+                  hasNextInGroup
+                    ? () => {
+                        document
+                          .getElementById(`tmc-${idPrefix}-${idx + 1}`)
+                          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      }
+                    : onFinishGroupNext
+                }
+              />
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }

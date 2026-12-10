@@ -2322,6 +2322,105 @@
 }
 
 /* Unified Dual-Column Textbook Golden-Amber Highlight & [批] Margin Note Card (.tmc-*) */
+.tmc-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--color-border-strong);
+}
+.tmc-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.tmc-group__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tmc-group__title {
+  font-size: var(--text-14);
+  font-weight: 700;
+  color: var(--color-text);
+}
+.tmc-group__count {
+  padding: 2px 8px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-strong);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-2);
+}
+.tmc-cross-badge {
+  padding: 2px 8px;
+  background: var(--color-textbook-mark);
+  border: 1px solid var(--color-textbook-mark-underline);
+  color: var(--color-textbook-mark-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+.tmc-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tmc-toggle-btn:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+.tmc-group__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.tmc-group__list .tmc-wrap {
+  margin-top: 0;
+}
+.tmc-seq-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.tmc-focus-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-strong);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.tmc-general-note {
+  padding-top: 8px;
+  border-top: 1px dashed var(--color-border-strong);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--color-text-2);
+}
+.tmc-general-note strong {
+  color: var(--color-text);
+}
 .tmc-wrap {
   display: flex;
   flex-direction: column;

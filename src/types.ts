@@ -42,6 +42,8 @@ export interface CardAnchor extends TextbookLocator {
   highlight: string;
   marginNote: string;
   priorityTag?: string;
+  focusTag?: string;
+  generalNote?: string;
 }
 
 export interface KnowledgeCard {
@@ -110,6 +112,7 @@ export interface Problem {
   options?: McqOption[];
   steps: WalkthroughStep[];
   annotationBundle: AnnotationBundleItem[];
+  marginCards?: CardAnchor[];
   examReadyAnswer: string;
   closingRecap: {
     oneSentenceCore: string;
@@ -178,6 +181,8 @@ export interface MockQuestionAnchor {
   highlight?: string;
   marginNote?: string;
   priorityTag?: string;
+  focusTag?: string;
+  generalNote?: string;
 }
 
 export interface MockQuestionPptAnchor {
