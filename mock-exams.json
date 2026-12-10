@@ -891,7 +891,7 @@
           "highlight": "$U_{\\mathrm{BEQ}}$ 的绝对值凡硅管可取为 $0.7\\ \\mathrm{V}$，锗管可取为 $0.2\\ \\mathrm{V}$",
           "marginNote": "【电路判别】全负电位先找 $0.7\\,\\mathrm{V}$ 差值锁 b、e：$-9.3-(-10)=0.7\\,\\mathrm{V}$ 确认为硅管发射结，剩余 $0\\,\\mathrm{V}$ 为 c 极；序为 $U_{\\mathrm{C}}(0)>U_{\\mathrm{B}}(-9.3)>U_{\\mathrm{E}}(-10)$，必是 NPN 硅管。",
           "priorityTag": "电路判别",
-          "focusTag": "材料与发射结 · 硅管 0.7V 压差定位 b/e"
+          "focusTag": "材料与发射结 · 硅管 $0.7\\,\\mathrm{V}$ 压差定位 b/e"
         },
         {
           "corpusId": "tb-00615",
@@ -1184,7 +1184,7 @@
           "highlight": "$$f_{\\mathrm{L}} = \\frac{1}{2\\pi\\tau_{\\mathrm{L}}} = \\frac{1}{2\\pi(R_{\\mathrm{s}} + R_{\\mathrm{i}})C_1}$$",
           "marginNote": "【必考公式】输入高通时间常数 $\\tau_{\\mathrm{L}}=(R_{\\mathrm{s}}+R_{\\mathrm{i}})C_1$ 位于分母：欲降低下限频率 $f_{\\mathrm{L}}$ 展宽低频，须**增大耦合电容 $C$ 并增大输入电阻 $R_{\\mathrm{i}}$**，选 D。",
           "priorityTag": "必考公式",
-          "focusTag": "下限频率公式 · f_L 与 (R_s+R_i)C_1 成反比"
+          "focusTag": "下限频率公式 · $f_L$ 与 $(R_s+R_i)C_1$ 成反比"
         },
         {
           "corpusId": "tb-01308",
@@ -1571,7 +1571,7 @@
           "highlight": "乙类功率放大电路的效率较高，理论上最高效率可达 $78.5\\%$||因为在没有输入信号时，晶体管几乎没有静态电流",
           "marginNote": "【概念辨析】相对甲类（$\\theta=360^\\circ$、静态大功耗、$\\eta\\le 50\\%$），乙类静态 $I_{\\mathrm{CQ}}=0$ 使理想最高效率升至 $78.5\\%$，这是最核心优势；注意纯乙类仍有交越失真，切勿错选 D。",
           "priorityTag": "必背核心",
-          "focusTag": "乙类功放特征 · 78.5% 高效率与交越失真",
+          "focusTag": "乙类功放特征 · $78.5\\%$ 高效率与交越失真",
           "generalNote": "【名词/判断必背】乙类（B 类）：半周期导通（$\\theta=180^\\circ$），静态电流 $I_{\\mathrm{CQ}}=0$ 无静态损耗，理论最高效率 $\\frac{\\pi}{4}\\approx 78.5\\%$，但因发射结死区电压必然存在**交越失真**。"
         },
         {
@@ -1587,7 +1587,7 @@
           "highlight": "即使没有输入信号，也会有较大的静态电流，这部分电流会消耗大量的能量，使得电源提供的功率大部分都转化为晶体管的热能，最高效率仅为 $50\\%$。",
           "marginNote": "【概念辨析】与甲类（静态功耗大、理论最高效率仅 $50\\%$）对比，乙类将静态电流压至 $0$，把理想效率提升至 $78.5\\%$，这是相对甲类最核心的优点。",
           "priorityTag": "必背核心",
-          "focusTag": "对比基准 · 甲类全周期导通与 50% 效率瓶颈",
+          "focusTag": "对比基准 · 甲类全周期导通与 $50\\%$ 效率瓶颈",
           "generalNote": "【名词/判断必背】甲类（A 类）：全周期导通（$\\theta=360^\\circ$），静态电流大、静态管耗最大，优点是线性度好、失真小；变压器耦合理论最高效率 $50\\%$（阻容耦合仅 $25\\%$）。"
         }
       ],
@@ -2308,7 +2308,7 @@
           "highlight": "电容 $C_{\\mathrm{e}}$ 断开，电路的静态工作点不会有任何改变||但是交流通路不同，电容断开后电路会有明显改变",
           "marginNote": "【计算步骤】期末分压共射三问：①求 $U_{\\mathrm{BQ}}\\to I_{\\mathrm{EQ}}\\to U_{\\mathrm{CEQ}}$ 与 $r_{\\mathrm{be}}$；②有 $C_{\\mathrm{e}}$ 时别漏 $R_{\\mathrm{s}}$ 分压算 $A_{us}=\\frac{R_{\\mathrm{i}}}{R_{\\mathrm{s}}+R_{\\mathrm{i}}}A_u$；③去 $C_{\\mathrm{e}}$ 后 $Q$ 不变，分母加 $(1+\\beta)R_{\\mathrm{e}}$ 使 $|A_u|\\downarrow 0.90$、$R_{\\mathrm{i}}\\uparrow 23.1\\,\\mathrm{k}\\Omega$。",
           "priorityTag": "计算依据",
-          "focusTag": "第(3)问过渡 · 撤去 C_e 不改 Q 点但改交流通路",
+          "focusTag": "第(3)问过渡 · 撤去 $C_e$ 不改 Q 点但改交流通路",
           "generalNote": "【期末大题第一高频问】撤去 $C_{\\mathrm{e}}$ 后 $Q$ 点不变，但 $R_{\\mathrm{e}}$ 进入交流通路（P51 式 2-34/2-35）：$|\\dot{A}_u|$ 剧降为 $\\frac{\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}+(1+\\beta)R_{\\mathrm{e}}}$，$R_{\\mathrm{i}}$ 显著增大，$R_{\\mathrm{o}} = R_{\\mathrm{c}}$ 不变！"
         },
         {
@@ -2324,7 +2324,7 @@
           "highlight": "$$I_{\\mathrm{CQ}} \\approx I_{\\mathrm{EQ}} = \\frac{U_{\\mathrm{EQ}}}{R_{\\mathrm{e}}} = \\frac{U_{\\mathrm{BQ}} - U_{\\mathrm{BE}}}{R_{\\mathrm{e}}} \\approx \\frac{U_{\\mathrm{BQ}}}{R_{\\mathrm{e}}} \\tag{2-28}$$",
           "marginNote": "【计算步骤】第(1)问按分压偏置链路求解：$U_{\\mathrm{BQ}}\\approx\\frac{R_{\\mathrm{b2}}}{R_{\\mathrm{b1}}+R_{\\mathrm{b2}}}V_{\\mathrm{CC}}=2.94\\,\\mathrm{V}$，再算 $I_{\\mathrm{EQ}}=1.11\\,\\mathrm{mA}$、$I_{\\mathrm{BQ}}=22\\,\\mu\\mathrm{A}$、$U_{\\mathrm{CEQ}}=5.34\\,\\mathrm{V}$。",
           "priorityTag": "计算依据",
-          "focusTag": "第(1)问 · 分压偏置静态电流与 U_CEQ 估算"
+          "focusTag": "第(1)问 · 分压偏置静态电流与 $U_{CEQ}$ 估算"
         },
         {
           "corpusId": "tb-00862",
@@ -2339,7 +2339,7 @@
           "highlight": "$$r_{\\mathrm{be}} = r_{\\mathrm{bb'}} + (1 + \\beta)\\frac{U_{\\mathrm{T}}}{I_{\\mathrm{EQ}}} \\tag{2-23}$$",
           "marginNote": "【必考公式】第(2)问先由静态 $I_{\\mathrm{EQ}}=1.11\\,\\mathrm{mA}$ 算微变电阻：$r_{\\mathrm{be}}=200+51\\times\\frac{26}{1.11}\\approx 1.40\\,\\mathrm{k}\\Omega$，注意 $r_{\\mathrm{bb'}}$ 单位是 $\\Omega$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)问 · 晶体管微变输入电阻 r_be"
+          "focusTag": "第(2)问 · 晶体管微变输入电阻 $r_{be}$"
         },
         {
           "corpusId": "tb-00960",
@@ -2354,7 +2354,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}} \\tag{2-31}$$",
           "marginNote": "【计算步骤】有 $C_{\\mathrm{e}}$ 时 $R_{\\mathrm{e}}$ 交流短路，$A_u=-\\frac{50\\times(3.9//3.9)}{1.40}\\approx -70$，$R_{\\mathrm{i}}=R_{\\mathrm{b1}}//R_{\\mathrm{b2}}//r_{\\mathrm{be}}=1.34\\,\\mathrm{k}\\Omega$，$R_{\\mathrm{o}}=R_{\\mathrm{c}}$；求 $A_{us}$ 别漏乘 $\\frac{R_{\\mathrm{i}}}{R_{\\mathrm{s}}+R_{\\mathrm{i}}}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)问 · 有 C_e 时的 A_u、A_us、R_i、R_o"
+          "focusTag": "第(2)问 · 有 $C_e$ 时的 $A_u$、$A_{us}$、$R_i$、$R_o$"
         },
         {
           "corpusId": "tb-00972",
@@ -2369,7 +2369,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}} + (1 + \\beta)R_{\\mathrm{e}}} \\tag{2-34}$$",
           "marginNote": "【计算步骤】第(3)问撤去 $C_{\\mathrm{e}}$ 后 $R_{\\mathrm{e}}=2.1\\,\\mathrm{k}\\Omega$ 串入交流通路：分母变为 $1.40+51\\times 2.1=108.5\\,\\mathrm{k}\\Omega$，致 $A_u\\approx -0.90$、$R_{\\mathrm{i}}=120//39//108.5\\approx 23.1\\,\\mathrm{k}\\Omega$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(3)问 · 去 C_e 后 A_u 与 R_i 重算"
+          "focusTag": "第(3)问 · 去 $C_e$ 后 $A_u$ 与 $R_i$ 重算"
         },
         {
           "corpusId": "tb-02577",
@@ -2384,7 +2384,7 @@
           "highlight": "反馈信号也取自输出电流，通过反馈回路后，最终以 $R_{\\mathrm{e1}}$ 两端电压的形式叠加到输入回路中，使得净输入电压减小，因此电路引入电流串联负反馈。",
           "marginNote": "【跨章联动】用第 5 章视角看第(3)问：撤去 $C_{\\mathrm{e}}$ 使 $R_{\\mathrm{e}}$ 引入交流**电流串联负反馈**，因此增益骤降为 $-R'_{\\mathrm{L}}/R_{\\mathrm{e}}$ 量级，同时串联反馈大幅抬高输入电阻 $R_{\\mathrm{i}}$。",
           "priorityTag": "必背核心",
-          "focusTag": "跨章(第5章) · 撤去 C_e 引入交流电流串联负反馈"
+          "focusTag": "跨章(第5章) · 撤去 $C_e$ 引入交流电流串联负反馈"
         }
       ],
       "pptAnchors": [
@@ -2578,7 +2578,7 @@
           "highlight": "当二极管导通后，硅管的压降恒为$0.7\\,\\mathrm{V}$||当二极管正向偏置电压小于开启电压或外加反向电压时，电流为$0$，二极管相当于断路",
           "marginNote": "【必考公式】本题两问统一采用恒压降模型：开路压差超过 $0.7\\,\\mathrm{V}$ 即替换为 $0.7\\,\\mathrm{V}$ 恒压源，否则按断路处理，是求分段拐点与钳位电位的前提。",
           "priorityTag": "必考公式",
-          "focusTag": "模型依据 · 硅管恒压降 0.7V 替换",
+          "focusTag": "模型依据 · 硅管恒压降 $0.7\\,\\mathrm{V}$ 替换",
           "generalNote": "【电路分析口诀】四模型选型：高压选理想、常规计算选恒压降（最常用）、低压精算选折线、直流叠加微小交流选微变电阻 $r_{\\mathrm{d}} = U_{\\mathrm{T}}/I_{\\mathrm{D}}$（P12 式 1-2）。"
         },
         {
@@ -2667,7 +2667,7 @@
           "highlight": "$$U_{\\mathrm{BQ}} \\approx V_{\\mathrm{CC}} \\frac{R_{\\mathrm{b2}}}{R_{\\mathrm{b1}} + R_{\\mathrm{b2}}} \\approx 4.7\\ \\mathrm{V}$$",
           "marginNote": "【计算步骤】本题参数与教材例 2-4 同源：先判共射组态，算 $U_{\\mathrm{BQ}}$ 分子必取下偏置电阻 $R_{\\mathrm{b2}}=15\\,\\mathrm{k}\\Omega$；再求 $I_{\\mathrm{EQ}}$、$U_{\\mathrm{CEQ}}=V_{\\mathrm{CC}}-I_{\\mathrm{C}}(R_{\\mathrm{c}}+R_{\\mathrm{e}})$，最后由 $r_{\\mathrm{be}}$ 算 $A_u$（用 $R_{\\mathrm{c}}//R_{\\mathrm{L}}$）、$R_{\\mathrm{i}}$ 与 $R_{\\mathrm{o}}=R_{\\mathrm{c}}$。",
           "priorityTag": "计算依据",
-          "focusTag": "静态估算(1) · 基极分压电位 U_BQ"
+          "focusTag": "静态估算(1) · 基极分压电位 $U_{BQ}$"
         },
         {
           "corpusId": "tb-00900",
@@ -2682,7 +2682,7 @@
           "highlight": "$$I_{\\mathrm{CQ}} \\approx I_{\\mathrm{EQ}} = \\frac{U_{\\mathrm{BQ}} - U_{\\mathrm{BEQ}}}{R_{\\mathrm{e}}} = 1.33\\ \\mathrm{mA}$$",
           "marginNote": "【计算步骤】由 $U_{\\mathrm{BQ}}=2.92\\,\\mathrm{V}$ 顺推 $I_{\\mathrm{CQ}}\\approx I_{\\mathrm{EQ}}=(2.92-0.7)/1=2.22\\,\\mathrm{mA}$、$I_{\\mathrm{BQ}}=27.8\\,\\mu\\mathrm{A}$、$U_{\\mathrm{CEQ}}=15-2.22\\times(3+1)=6.12\\,\\mathrm{V}$。",
           "priorityTag": "计算依据",
-          "focusTag": "静态估算(2) · I_CQ、I_BQ 与 U_CEQ"
+          "focusTag": "静态估算(2) · $I_{CQ}$、$I_{BQ}$ 与 $U_{CEQ}$"
         },
         {
           "corpusId": "tb-00862",
@@ -2697,7 +2697,7 @@
           "highlight": "$$r_{\\mathrm{be}} = r_{\\mathrm{bb'}} + (1 + \\beta)\\frac{U_{\\mathrm{T}}}{I_{\\mathrm{EQ}}} \\tag{2-23}$$",
           "marginNote": "【必考公式】未单给 $r_{\\mathrm{bb'}}$ 时小功率硅管常取 $200\\,\\Omega$，代入 $I_{\\mathrm{EQ}}=2.22\\,\\mathrm{mA}$ 与 $\\beta=80$ 算得 $r_{\\mathrm{be}}=200+81\\times\\frac{26}{2.22}\\approx 1.15\\,\\mathrm{k}\\Omega$。",
           "priorityTag": "必考公式",
-          "focusTag": "动态前置 · 小信号输入电阻 r_be"
+          "focusTag": "动态前置 · 小信号输入电阻 $r_{be}$"
         },
         {
           "corpusId": "tb-00960",
@@ -2712,7 +2712,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}} \\tag{2-31}$$",
           "marginNote": "【必考公式】$C_{\\mathrm{e}}$ 将 $R_{\\mathrm{e}}$ 交流旁路后直接套共射基本公式：注意等效负载 $R'_{\\mathrm{L}}=R_{\\mathrm{c}}//R_{\\mathrm{L}}=1.5\\,\\mathrm{k}\\Omega$，得 $A_u=-80\\times 1.5/1.15\\approx -104$。",
           "priorityTag": "必考公式",
-          "focusTag": "动态指标(1) · 有 C_e 共射电压放大倍数 A_u"
+          "focusTag": "动态指标(1) · 有 $C_e$ 共射电压放大倍数 $A_u$"
         },
         {
           "corpusId": "tb-00963",
@@ -2727,7 +2727,7 @@
           "highlight": "$$R_{\\mathrm{i}} = R_{\\mathrm{b1}} // R_{\\mathrm{b2}} // r_{\\mathrm{be}} \\tag{2-32}$$",
           "marginNote": "【计算步骤】交流通路中上下偏置电阻均并联到地，故 $R_{\\mathrm{i}}=62//15//1.15\\approx 1.05\\,\\mathrm{k}\\Omega$；输出端受控源开路仅剩 $R_{\\mathrm{o}}=R_{\\mathrm{c}}=3\\,\\mathrm{k}\\Omega$。",
           "priorityTag": "必考公式",
-          "focusTag": "动态指标(2) · 输入电阻 R_i 与输出电阻 R_o"
+          "focusTag": "动态指标(2) · 输入电阻 $R_i$ 与输出电阻 $R_o$"
         }
       ],
       "pptAnchors": [
@@ -2785,7 +2785,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{U}_\\mathrm{i}} = \\frac{-g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{d} // R_\\mathrm{L})}{\\dot{U}_{\\mathrm{gs}}} = -g_\\mathrm{m}(R_\\mathrm{d} // R_\\mathrm{L}) \\tag{3-22}$$",
           "marginNote": "【计算步骤】两级级联必抓“后级输入阻作前级负载”：先算共射级 $R_{\\mathrm{i2}} = R_3//R_4//r_{\\mathrm{be}}$，代入共源级得 $A_{u1} = -g_{\\mathrm{m}}(R_2 // R_{\\mathrm{i2}})$，再乘 $A_{u2}$ 得正总增益；输出电阻由末级定 $R_{\\mathrm{o}} = R_5$！",
           "priorityTag": "计算依据",
-          "focusTag": "第一级增益 · 共源级 A_u1 带载 R_i2",
+          "focusTag": "第一级增益 · 共源级 $A_{u1}$ 带载 $R_{i2}$",
           "generalNote": "【必考公式+勘误】共源三指标：$\\dot{A}_u = -g_{\\mathrm{m}} R'_{\\mathrm{L}}$（若无源极旁路电容 $C_{\\mathrm{s}}$ 则分母加 $1 + g_{\\mathrm{m}} R_{\\mathrm{s}}$）、$R_{\\mathrm{i}} = R_{\\mathrm{g}}$、**$R_{\\mathrm{o}} = R_{\\mathrm{d}}$**（务必划改 P101 式 3-24 误印的 $R_{\\mathrm{g}}$！）。"
         },
         {
@@ -2801,7 +2801,7 @@
           "highlight": "$$R_{\\mathrm{i}} = R_{\\mathrm{b1}} // R_{\\mathrm{b2}} // r_{\\mathrm{be}} \\tag{2-32}$$",
           "marginNote": "【跨章关联】先算后级输入电阻作为前级交流负载：第二级为射极已旁路的分压偏置共射级，直套式(2-32)得 $R_{\\mathrm{i2}} = 90 // 10 // 0.5 \\approx 0.474\\,\\mathrm{k\\Omega}$。",
           "priorityTag": "必考公式",
-          "focusTag": "跨章(Ch2) · 求第二级共射输入阻 R_i2"
+          "focusTag": "跨章(Ch2) · 求第二级共射输入阻 $R_{i2}$"
         },
         {
           "corpusId": "tb-00960",
@@ -2816,7 +2816,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}} \\tag{2-31}$$",
           "marginNote": "【跨章关联】第二级射极电容已交流旁路，直套式(2-31)算共射电压增益：$A_{u2} = -\\dfrac{50 \\times (4 // 4)}{0.5} = -200$，切记带负号表反相。",
           "priorityTag": "计算依据",
-          "focusTag": "跨章(Ch2) · 求第二级共射增益 A_u2"
+          "focusTag": "跨章(Ch2) · 求第二级共射增益 $A_{u2}$"
         },
         {
           "corpusId": "tb-01157",
@@ -2831,7 +2831,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{\\dot{U}_{\\mathrm{o}1}}{\\dot{U}_{\\mathrm{i}}}\\frac{\\dot{U}_{\\mathrm{o}2}}{\\dot{U}_{\\mathrm{i}2}}\\cdots\\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}n}} = \\dot{A}_{u1}\\dot{A}_{u2}\\cdots\\dot{A}_{un} \\tag{2-49}$$",
           "marginNote": "【跨章关联】先算前级带载增益 $A_{u1} = -0.8 \\times (6.8 // 0.474) \\approx -0.354$，再由式(2-49)相乘得总增益 $A_u = A_{u1}A_{u2} \\approx (-0.354)\\times(-200) \\approx +70.9$，两级反相相乘转为同相！",
           "priorityTag": "必考公式",
-          "focusTag": "跨章(Ch2) · 多级级联总增益 A_u 乘积",
+          "focusTag": "跨章(Ch2) · 多级级联总增益 $A_u$ 乘积",
           "generalNote": "【多级计算铁律】$\\dot{A}_u = \\prod \\dot{A}_{uk}$、$R_{\\mathrm{i}} = R_{\\mathrm{i1}}$、$R_{\\mathrm{o}} = R_{\\mathrm{o}n}$！精读 P62 例 2-5：算 $\\dot{A}_{u1}$ 必并后级 $R_{\\mathrm{i2}}$，算末级共集 $R_{\\mathrm{o}}$ 必计前级 $R_{\\mathrm{c1}}$！"
         },
         {
@@ -2847,7 +2847,7 @@
           "highlight": "$$U_{\\mathrm{i}} = \\frac{R_{\\mathrm{i}}}{R_{\\mathrm{s}} + R_{\\mathrm{i}}} \\cdot U_{\\mathrm{s}}$$",
           "marginNote": "【跨章关联】整机输入电阻由第一级共源栅极偏置决定（$R_{\\mathrm{i}} = R_{\\mathrm{i1}}$，兆欧级高阻）；代入源内阻 $R_{\\mathrm{s}} = 10\\,\\mathrm{k\\Omega}$ 算源增益 $A_{us} = \\dfrac{R_{\\mathrm{i}}}{R_{\\mathrm{s}} + R_{\\mathrm{i}}} A_u$，因 $R_{\\mathrm{i}} \\gg R_{\\mathrm{s}}$ 几乎无衰减！",
           "priorityTag": "计算依据",
-          "focusTag": "跨章(Ch2) · 输入阻 R_i 与源内阻分压 A_us"
+          "focusTag": "跨章(Ch2) · 输入阻 $R_i$ 与源内阻分压 $A_{us}$"
         },
         {
           "corpusId": "tb-00965",
@@ -2862,7 +2862,7 @@
           "highlight": "$$R_{\\mathrm{o}} = R_{\\mathrm{c}} \\tag{2-33}$$",
           "marginNote": "【跨章关联】多级放大电路总输出电阻由末级决定（$R_{\\mathrm{o}} = R_{\\mathrm{o2}}$）：第二级为 BJT 共射级，按式(2-33)得 $R_{\\mathrm{o}} = R_5 = 4\\,\\mathrm{k\\Omega}$（不含外部负载 $R_{\\mathrm{L}}$）。",
           "priorityTag": "必考公式",
-          "focusTag": "跨章(Ch2) · 多级输出阻等于末级 R_o2"
+          "focusTag": "跨章(Ch2) · 多级输出阻等于末级 $R_{o2}$"
         }
       ],
       "pptAnchors": [
@@ -3620,7 +3620,7 @@
           "highlight": "随着温度的升高，二极管的正向特性曲线会向左移动||温度每升高$1\\,^\\circ\\mathrm{C}$，正向压降可能会减小约$2\\sim 2.5\\,\\mathrm{mV}$",
           "marginNote": "【易错排雷】二极管温漂口诀“正左移、反下移”：升温时正向导通压降 $U_{\\mathrm{D}}$ 减小（约 $-2\\sim -2.5\\,\\mathrm{mV}/^\\circ\\mathrm{C}$），同时少子剧增使反向饱和电流 $I_{\\mathrm{S}}$ 增大（每升 $10\\,^\\circ\\mathrm{C}$ 约翻倍）。",
           "priorityTag": "易错排雷",
-          "focusTag": "正向温漂 · 正向特性左移 U_D 减小",
+          "focusTag": "正向温漂 · 正向特性左移 $U_D$ 减小",
           "generalNote": "【填空/选择必背】正向压降具负温度系数（$-2\\sim -2.5\\,\\mathrm{mV}/^\\circ\\mathrm{C}$），曲线左移；与第 2 章三极管 $u_{\\mathrm{BE}}$ 的温度漂移完全同源！"
         },
         {
@@ -3636,7 +3636,7 @@
           "highlight": "随着温度的升高，二极管的反向特性曲线会向下移动||温度每升高$10\\,^\\circ\\mathrm{C}$，反向电流可能会增大一倍左右",
           "marginNote": "【易错排雷】对应题干第一问：升温加剧热激发使本征少子剧增，反向饱和电流 $I_{\\mathrm{S}}$ 显著增大（约每升 $10\\,^\\circ\\mathrm{C}$ 翻一倍），与正向压降 $U_{\\mathrm{D}}$ 减小恰好方向相反（注意教材此段“温度降低”为笔误）。",
           "priorityTag": "易错排雷",
-          "focusTag": "反向温漂 · 少子剧增致 I_S 增大",
+          "focusTag": "反向温漂 · 少子剧增致 $I_S$ 增大",
           "generalNote": "【教材勘误+高频考点】书旁必改错！原文“温度降低”为印刷笔误，应为**“温度升高”**——因少子浓度随温度剧增，每升高 $10\\,^\\circ\\mathrm{C}$ 反向饱和电流 $I_{\\mathrm{S}}$ 约翻倍。"
         }
       ],
@@ -4042,7 +4042,7 @@
           "highlight": "$$r_{\\mathrm{d}} = \\frac{U_{\\mathrm{T}}}{I_{\\mathrm{D}}} \\tag{1-2}$$",
           "marginNote": "【必考公式】秒算公式 $r_{\\mathrm{d}} = \\dfrac{U_{\\mathrm{T}}}{I_{\\mathrm{DQ}}}$，常温固定取 $U_{\\mathrm{T}} = 26\\,\\mathrm{mV}$；代入 $I_{\\mathrm{DQ}} = 2.6\\,\\mathrm{mA}$ 直接心算得 $26/2.6 = 10\\,\\Omega$，注意 $\\mathrm{mV}/\\mathrm{mA} = \\Omega$ 量纲！",
           "priorityTag": "必考公式",
-          "focusTag": "公式速算 · 动态电阻 r_d = U_T/I_D"
+          "focusTag": "公式速算 · 动态电阻 $r_d = U_T/I_D$"
         },
         {
           "corpusId": "tb-00327",
@@ -4227,7 +4227,7 @@
           "highlight": "当二极管导通后，硅管的压降恒为$0.7\\,\\mathrm{V}$",
           "marginNote": "【计算步骤】本题按硅管恒压降而非理想管计算：压差更大的 $\\mathrm{D}_2$（阴极 $0.3\\,\\mathrm{V}$）导通后叠加 $0.7\\,\\mathrm{V}$ 压降，输出钳位为 $u_{\\mathrm{o}} = 0.3 + 0.7 = 1.0\\,\\mathrm{V}$，此时 $\\mathrm{D}_1$ 承受 $-2.0\\,\\mathrm{V}$ 反压截止。",
           "priorityTag": "计算依据",
-          "focusTag": "定量计算 · 恒压降 0.7V 求输出电位",
+          "focusTag": "定量计算 · 恒压降 $0.7\\,\\mathrm{V}$ 求输出电位",
           "generalNote": "【电路分析口诀】四模型选型：高压选理想、常规计算选恒压降（最常用）、低压精算选折线、直流叠加微小交流选微变电阻 $r_{\\mathrm{d}} = U_{\\mathrm{T}}/I_{\\mathrm{D}}$（P12 式 1-2）。"
         },
         {
@@ -4318,7 +4318,7 @@
           "highlight": "稳压二极管正向偏置时，与普通二极管相似，若管子两端电压大于导通压降 $U_{\\mathrm{on}}$，则处于正向导通状态",
           "marginNote": "【电路判别】两只稳压管反向串联作双向限幅时，任一极性必为一管反向击穿（$U_{\\mathrm{Z}}$）、另一管正向导通（$0.7\\,\\mathrm{V}$），故正负限幅电平分别为 $+5.7\\,\\mathrm{V}$ 与 $-7.7\\,\\mathrm{V}$，切忌漏加 $0.7\\,\\mathrm{V}$！",
           "priorityTag": "电路判别",
-          "focusTag": "正偏支路 · 稳压管正偏按 0.7V 导通"
+          "focusTag": "正偏支路 · 稳压管正偏按 $0.7\\,\\mathrm{V}$ 导通"
         },
         {
           "corpusId": "tb-00419",
@@ -4333,7 +4333,7 @@
           "highlight": "稳定电压 $U_{\\mathrm{Z}}$ 是指稳压管在反向击穿时能够提供的稳定电压输出",
           "marginNote": "【计算步骤】反向串联稳压管在正、负两极性下交替有一管击穿稳压（$5\\,\\mathrm{V}$ 或 $7\\,\\mathrm{V}$）、另一管正向导通（$0.7\\,\\mathrm{V}$），叠加得双向非对称限幅值 $+5.7\\,\\mathrm{V}$ 与 $-7.7\\,\\mathrm{V}$。",
           "priorityTag": "必背核心",
-          "focusTag": "反偏支路 · 反向击穿稳定电压 U_Z"
+          "focusTag": "反偏支路 · 反向击穿稳定电压 $U_Z$"
         },
         {
           "corpusId": "tb-00368",
@@ -4604,7 +4604,7 @@
           "highlight": "扩散电容与PN结在正向偏置时的载流子扩散有关||扩散电容也是非线性的，并且在PN结正向偏置时起着主导作用",
           "marginNote": "【概念辨析】结电容 $C_{\\mathrm{j}} = C_{\\mathrm{b}} + C_{\\mathrm{d}}$ 分偏置记忆：正偏大量非平衡少子堆积，扩散电容 $C_{\\mathrm{d}}$ 主导；反偏无扩散电流，耗尽层宽窄变化决定势垒电容 $C_{\\mathrm{b}}$ 主导（变容管原理），均限制高频开关速度。",
           "priorityTag": "易错排雷",
-          "focusTag": "正偏主导 · 扩散电容 C_d 机理"
+          "focusTag": "正偏主导 · 扩散电容 $C_d$ 机理"
         },
         {
           "corpusId": "tb-00272",
@@ -4619,7 +4619,7 @@
           "highlight": "PN结反向偏置时，主要表现为势垒电容||势垒电容的非线性特性使其常被用于制造变容二极管等器件",
           "marginNote": "【概念辨析】补全 A 项后半句：反偏时几乎无多子注入扩散，耗尽区宽窄随反压变化产生平板电容效应，即势垒电容 $C_{\\mathrm{b}}$ 占主导（变容二极管正工作于反偏区）。",
           "priorityTag": "必背核心",
-          "focusTag": "反偏主导 · 势垒电容 C_b 与变容应用",
+          "focusTag": "反偏主导 · 势垒电容 $C_b$ 与变容应用",
           "generalNote": "【易错辨析】总结电容 $C_{\\mathrm{j}} = C_{\\mathrm{b}} + C_{\\mathrm{d}}$：反偏时势垒电容 $C_{\\mathrm{b}}$ 主导（反压越大耗尽层越宽、$C_{\\mathrm{b}}$ 越小）；正偏时扩散电容 $C_{\\mathrm{d}}$ 主导，限制高频响应。"
         },
         {
@@ -4926,7 +4926,7 @@
           "highlight": "额定功耗 $P_{\\mathrm{ZM}}$ 等于稳压管的稳定电压 $U_{\\mathrm{Z}}$ 与稳定电流 $I_{\\mathrm{Zmax}}$ 的乘积||稳压管的功耗超过此值时，稳压管会因结温过高而损坏",
           "marginNote": "【易错排雷】明确“电击穿”转变为“热击穿”的定量门槛：只要外电路限流使功耗 $U_{\\mathrm{Z}}I_{\\mathrm{Z}} \\leqslant P_{\\mathrm{ZM}}$，击穿即可逆无损；仅当失控超功耗导致结温过高才永久烧毁。",
           "priorityTag": "易错排雷",
-          "focusTag": "热击穿界限 · 超额定功耗 P_ZM 才烧毁"
+          "focusTag": "热击穿界限 · 超额定功耗 $P_{ZM}$ 才烧毁"
         }
       ],
       "pptAnchors": [
@@ -5309,7 +5309,7 @@
           "highlight": "$$I_{\\mathrm{BQ}} = \\frac{V_{\\mathrm{CC}} - U_{\\mathrm{BEQ}}}{R_{\\mathrm{b}}} \\tag{2-17}$$",
           "marginNote": "【易错排雷】针对单电源共射截止失真（$Q$ 点过低），由式(2-17) 知工程上首选**减小 $R_{\\mathrm{b}}$** 以增大 $I_{\\mathrm{BQ}}$ 抬高 $Q$ 点，切勿被教材图 2-10 处仅提增 $V_{\\mathrm{CC}}$ 误导。",
           "priorityTag": "易错排雷",
-          "focusTag": "排故依据 · 减小 R_b 增大 I_BQ 抬高 Q 点"
+          "focusTag": "排故依据 · 减小 $R_b$ 增大 $I_{BQ}$ 抬高 Q 点"
         }
       ],
       "pptAnchors": [
@@ -5379,7 +5379,7 @@
           "highlight": "$$r_{\\mathrm{be}} = r_{\\mathrm{bb'}} + (1 + \\beta)\\frac{U_{\\mathrm{T}}}{I_{\\mathrm{EQ}}} \\tag{2-23}$$",
           "marginNote": "【必考公式】常温取 $U_{\\mathrm{T}}=26\\,\\mathrm{mV}$ 直接套式(2-23)：$200+51\\times\\frac{26}{1.3}=1220\\,\\Omega=1.22\\,\\mathrm{k}\\Omega$；避坑：系数是 $1+\\beta$ 且别忘加体电阻 $r_{\\mathrm{bb'}}$（漏加错选 C）。",
           "priorityTag": "必考公式",
-          "focusTag": "必考公式 · 微变输入电阻 r_be 数值计算"
+          "focusTag": "必考公式 · 微变输入电阻 $r_{be}$ 数值计算"
         }
       ],
       "pptAnchors": [
@@ -5449,7 +5449,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}} + (1 + \\beta)R_{\\mathrm{e}}} \\tag{2-34}$$",
           "marginNote": "【电路判别】$C_{\\mathrm{e}}$ 脱焊开路不影响直流通路故 $Q$ 点完全不变；但交流负反馈电阻 $R_{\\mathrm{e}}$ 串入后，式(2-34) 分母骤增 $(1+\\beta)R_{\\mathrm{e}}$ 致 $|A_u|$ 大减，且 $R_{\\mathrm{i}}$ 显著增大、$R_{\\mathrm{o}}$ 不变。",
           "priorityTag": "必考公式",
-          "focusTag": "增益变化 · 去 C_e 后 |A_u| 大幅减小"
+          "focusTag": "增益变化 · 去 $C_e$ 后 $|A_u|$ 大幅减小"
         },
         {
           "corpusId": "tb-00966",
@@ -5464,7 +5464,7 @@
           "highlight": "如果图2-35中的电容 $C_{\\mathrm{e}}$ 断开，电路的静态工作点不会有任何改变，因为画直流通路时，电容 $C_{\\mathrm{e}}$ 就是按断开处理的",
           "marginNote": "【易错排雷】选项 B 典型坑点：$C_{\\mathrm{e}}$ 在直流通路中本就视为开路，脱焊开路对静态工作点 $Q$ 毫无影响，变化的只是交流通路。",
           "priorityTag": "易错排雷",
-          "focusTag": "静态判别 · C_e 对直流开路故 Q 点完全不变",
+          "focusTag": "静态判别 · $C_e$ 对直流开路故 Q 点完全不变",
           "generalNote": "【期末大题第一高频问】撤去 $C_{\\mathrm{e}}$ 后 $Q$ 点不变，但 $R_{\\mathrm{e}}$ 进入交流通路（P51 式 2-34/2-35）：$|\\dot{A}_u|$ 剧降为 $\\frac{\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}+(1+\\beta)R_{\\mathrm{e}}}$，$R_{\\mathrm{i}}$ 显著增大，$R_{\\mathrm{o}} = R_{\\mathrm{c}}$ 不变！"
         },
         {
@@ -5480,7 +5480,7 @@
           "highlight": "$$R'_{\\mathrm{i}} = \\frac{\\dot{U}_{\\mathrm{i}}}{\\dot{I}_{\\mathrm{b}}} = r_{\\mathrm{be}} + (1 + \\beta)R_{\\mathrm{e}}$$",
           "marginNote": "【必考公式】$C_{\\mathrm{e}}$ 脱焊后 $R_{\\mathrm{e}}$ 折算到基极被放大 $(1+\\beta)$ 倍，使基极内阻 $R'_{\\mathrm{i}}$ 剧增，整个电路输入电阻 $R_{\\mathrm{i}}=R_{\\mathrm{b1}}//R_{\\mathrm{b2}}//R'_{\\mathrm{i}}$ 显著提高。",
           "priorityTag": "必考公式",
-          "focusTag": "输入电阻 · R'_i 增至 r_be+(1+β)R_e"
+          "focusTag": "输入电阻 · $R'_i$ 增至 $r_{be}+(1+\\beta)R_e$"
         },
         {
           "corpusId": "tb-02724",
@@ -5582,7 +5582,7 @@
           "highlight": "电路的输入电阻愈大，从信号源取得的电流愈小，放大电路所得到的输入电压越接近信号源电压 $U_{\\mathrm{s}}$。",
           "marginNote": "【概念辨析】面对高内阻信号源，必须利用共集电路的高输入电阻 $R_{\\mathrm{i}}$ 减小信号源内阻 $R_{\\mathrm{s}}$ 上的分压损失，把信号电压完整送入放大级。",
           "priorityTag": "必背核心",
-          "focusTag": "输入匹配 · 高 R_i 减少高内阻信号源衰减",
+          "focusTag": "输入匹配 · 高 $R_i$ 减少高内阻信号源衰减",
           "generalNote": "【实验/计算高频】牢记 P34 式(2-11) 实测输入电阻公式 $R_{\\mathrm{i}} = \\frac{U_{\\mathrm{i}}}{U_{\\mathrm{s}} - U_{\\mathrm{i}}} R_{\\mathrm{s}}$（实验 1 必考）；若为电流源输入则反而希望 $R_{\\mathrm{i}}$ 尽量小。"
         },
         {
@@ -5598,7 +5598,7 @@
           "highlight": "电路的输出电阻愈小，负载变化时输出电压的变化愈小，放大电路的带负载能力愈强。",
           "marginNote": "【概念辨析】面对低阻负载 $R_{\\mathrm{L}}$，必须利用共集电路的低输出电阻 $R_{\\mathrm{o}}$ 避免输出电压被负载严重拉低，从而同时完成前后级阻抗变换。",
           "priorityTag": "必背核心",
-          "focusTag": "输出匹配 · 低 R_o 增强带低阻负载能力",
+          "focusTag": "输出匹配 · 低 $R_o$ 增强带低阻负载能力",
           "generalNote": "【实验/计算高频】牢记 P35 式(2-13) 双电压法测输出电阻：$R_{\\mathrm{o}} = (\\frac{U'_{\\mathrm{o}}}{U_{\\mathrm{o}}} - 1) R_{\\mathrm{L}}$（$U'_{\\mathrm{o}}$ 空载、$U_{\\mathrm{o}}$ 带载），理论定义须令 $\\dot{U}_{\\mathrm{s}} = 0,\\, R_{\\mathrm{L}} = \\infty$。"
         }
       ],
@@ -5690,7 +5690,7 @@
           "highlight": "$$R'_{\\mathrm{i}} = \\frac{\\dot{U}_{\\mathrm{i}}}{\\dot{I}_{\\mathrm{e}}} = \\frac{\\dot{I}_{\\mathrm{b}}r_{\\mathrm{be}}}{(1+\\beta)\\dot{I}_{\\mathrm{b}}} = \\frac{r_{\\mathrm{be}}}{1+\\beta}$$",
           "marginNote": "【必考公式】三组态横向对比：共集 $R_{\\mathrm{i}}$ 最大、共射适中、**共基最小**——信号从射极注入，$r_{\\mathrm{be}}$ 被缩小 $(1+\\beta)$ 倍，仅几十欧姆量级。",
           "priorityTag": "必考公式",
-          "focusTag": "输入电阻 · 共基输入电阻最小 r_be/(1+β)"
+          "focusTag": "输入电阻 · 共基输入电阻最小 $r_{be}/(1+\\beta)$"
         },
         {
           "corpusId": "tb-01039",
@@ -5859,7 +5859,7 @@
           "highlight": "式中，$U_{\\mathrm{BEQ}}$ 的绝对值凡硅管可取为 $0.7\\ \\mathrm{V}$，锗管可取为 $0.2\\ \\mathrm{V}$",
           "marginNote": "【电路判别】$-2\\,\\mathrm{V}$ 与 $-2.3\\,\\mathrm{V}$ 差值为 $0.3\\,\\mathrm{V}$ 锁定锗管 b、e 结；剩余最低电位 $-6\\,\\mathrm{V}$ 为 c 极，$U_{\\mathrm{E}}>U_{\\mathrm{B}}>U_{\\mathrm{C}}$ 确认为 PNP 锗管。",
           "priorityTag": "电路判别",
-          "focusTag": "材料判别 · 锗管发射结导通压降 0.2~0.3V"
+          "focusTag": "材料判别 · 锗管发射结导通压降 $0.2 \\sim 0.3\\,\\mathrm{V}$"
         }
       ],
       "pptAnchors": [
@@ -6118,7 +6118,7 @@
           "highlight": "$$R_{\\mathrm{o}} = R_{\\mathrm{e}} // R'_{\\mathrm{o}} = R_{\\mathrm{e}} // \\left(\\frac{r_{\\mathrm{be}} + R_{\\mathrm{b}} // R_{\\mathrm{s}}}{1 + \\beta}\\right) \\tag{2-43}$$",
           "marginNote": "【必考公式】牢记共集特有的「双向牵连」特性：由式(2-43) 知其 $R_{\\mathrm{o}}$ 含信号源内阻 $R_{\\mathrm{s}}$，$R_{\\mathrm{s}}$ 越小分子越小则 $R_{\\mathrm{o}}$ 越小（同时其 $R_{\\mathrm{i}}$ 也依赖负载 $R_{\\mathrm{L}}$，与共射迥异）。",
           "priorityTag": "必考公式",
-          "focusTag": "必考公式 · 共集输出电阻 R_o 与 R_s 的关系"
+          "focusTag": "必考公式 · 共集输出电阻 $R_o$ 与 $R_s$ 的关系"
         }
       ],
       "pptAnchors": [
@@ -6187,7 +6187,7 @@
           "highlight": "电阻 $R_{\\mathrm{c}}$ 的另一个作用是将集电极电流 $i_{\\mathrm{C}}$ 的变化转换为电压的变化，再送到放大电路的输出端",
           "marginNote": "【电路判别】$R_{\\mathrm{c}}$ 是完成「电流变化 $\\to$ 电压变化」转换的核心电阻；一旦 $R_{\\mathrm{c}}=0$ 短路，集电极直连 $+V_{\\mathrm{CC}}$（交流地），输出端被恒压源钳位，交流输出 $u_{\\mathrm{o}}\\equiv 0$！",
           "priorityTag": "电路判别",
-          "focusTag": "元件作用 · R_c 将电流变化转换为电压变化",
+          "focusTag": "元件作用 · $R_c$ 将电流变化转换为电压变化",
           "generalNote": "【识图必背】判断电路能否正常放大三查：①静态是否发正集反（有无合理偏置）；②交流信号能否畅通进出（电容极性/有无交流短路）；③ $R_{\\mathrm{c}}$ 是否缺失。"
         },
         {
@@ -6203,7 +6203,7 @@
           "highlight": "(2) 无内阻的直流电源(如 $V_{\\mathrm{CC}}$)视为短路。",
           "marginNote": "【电路判别】画交流通路立判：$+V_{\\mathrm{CC}}$ 对交流视为短路接地，一旦 $R_{\\mathrm{c}}=0$，集电极直接交流接地，输出端交流电压恒为 $u_{\\mathrm{o}}=0$。",
           "priorityTag": "电路判别",
-          "focusTag": "交流通路 · 直流电源 V_CC 对交流短路接地"
+          "focusTag": "交流通路 · 直流电源 $V_{CC}$ 对交流短路接地"
         }
       ],
       "pptAnchors": [
@@ -6272,7 +6272,7 @@
           "highlight": "晶体管工作在饱和区，即输出特性曲线上靠近纵轴的区域。此时 $i_{\\mathrm{C}} < \\beta i_{\\mathrm{B}}$",
           "marginNote": "【电路判别】静态饱和速判条件：一旦基极偏置过强使 $\\beta I_{\\mathrm{B}}>V_{\\mathrm{CC}}/R_{\\mathrm{c}}$，输出回路提供不了如此大的电流，$I_{\\mathrm{C}}$ 被限幅在饱和值而满足 $I_{\\mathrm{C}}<\\beta I_{\\mathrm{B}}$，管子必然进入**饱和区**。",
           "priorityTag": "易错排雷",
-          "focusTag": "饱和判据 · 集电极电流受限 i_C < β i_B"
+          "focusTag": "饱和判据 · 集电极电流受限 $i_C < \\beta i_B$"
         },
         {
           "corpusId": "tb-00788",
@@ -6287,7 +6287,7 @@
           "highlight": "$$U_{\\mathrm{CEQ}} = V_{\\mathrm{CC}} - I_{\\mathrm{CQ}} R_{\\mathrm{c}} \\tag{2-19}$$",
           "marginNote": "【计算步骤】将假设的放大电流 $I_{\\mathrm{C}}=\\beta I_{\\mathrm{B}}$ 代入式(2-19)：若 $\\beta I_{\\mathrm{B}}>V_{\\mathrm{CC}}/R_{\\mathrm{c}}$，算出 $U_{\\mathrm{CEQ}}<0$ 矛盾，立刻判定进入饱和区。",
           "priorityTag": "计算依据",
-          "focusTag": "输出回路验算 · β I_B > V_CC/R_c 必触底饱和"
+          "focusTag": "输出回路验算 · $\\beta$ $I_B > V_{CC}/R_c$ 必触底饱和"
         }
       ],
       "pptAnchors": [
@@ -6354,7 +6354,7 @@
           "highlight": "使 $R_{\\mathrm{e}}$ 上的电压降 $U_{\\mathrm{EQ}}(= I_{\\mathrm{EQ}} R_{\\mathrm{e}})$ 增大，这样就使 $U_{\\mathrm{BEQ}}(= U_{\\mathrm{BQ}} - U_{\\mathrm{EQ}})$ 随 $U_{\\mathrm{EQ}}$ 增大而减小",
           "marginNote": "【名词/简答核心】分压偏置稳 $Q$ 点的物理机制正是 $R_{\\mathrm{e}}$ 引入的**直流电流负反馈**：$T\\uparrow\\to I_{\\mathrm{C}}\\uparrow\\to U_{\\mathrm{E}}\\uparrow\\to U_{\\mathrm{BE}}\\downarrow\\to I_{\\mathrm{B}}\\downarrow\\to I_{\\mathrm{C}}\\downarrow$，切勿与温度补偿混淆。",
           "priorityTag": "必背核心",
-          "focusTag": "稳 Q 物理过程 · R_e 抑制温漂的负反馈链",
+          "focusTag": "稳 Q 物理过程 · $R_e$ 抑制温漂的负反馈链",
           "generalNote": "【简答压轴必背】分压偏置稳 $Q$ 点两前提（P50）：① $I_{R_2} \\gg I_{\\mathrm{BQ}}$ 恒定 $U_{\\mathrm{BQ}}$；② $U_{\\mathrm{BQ}} \\gg U_{\\mathrm{BEQ}}$；写出 $T\\uparrow \\to I_{\\mathrm{C}}\\uparrow \\to U_{\\mathrm{E}}\\uparrow \\to U_{\\mathrm{BE}}\\downarrow \\to I_{\\mathrm{B}}\\downarrow \\to I_{\\mathrm{C}}\\downarrow$ 即满分！"
         },
         {
@@ -6447,7 +6447,7 @@
           "highlight": "$r_{\\mathrm{be}}$ 只与 $Q$ 点有关，$Q$ 点愈高，$I_{\\mathrm{EQ}}$ 愈大，$r_{\\mathrm{be}}$ 愈小。",
           "marginNote": "【易错排雷】逻辑顺序切勿倒置：$h$ 参数中的核心电阻 $r_{\\mathrm{be}}$ 取决于静态电流 $I_{\\mathrm{EQ}}$，因此绝不能反过来用微变模型求 $Q$ 点，必须先直流通路求 $Q$ 再做动态分析。",
           "priorityTag": "易错排雷",
-          "focusTag": "先静后动 · r_be 本身依赖先求得的静态 I_EQ",
+          "focusTag": "先静后动 · $r_{be}$ 本身依赖先求得的静态 $I_{EQ}$",
           "generalNote": "【全书第一高频公式】紧盯上方 P45 式(2-23)：$r_{\\mathrm{be}} = r_{\\mathrm{bb'}} + (1 + \\beta)\\frac{26\\,\\mathrm{mV}}{I_{\\mathrm{EQ}}(\\mathrm{mA})}$；静态决定动态的唯一桥梁正是 $I_{\\mathrm{EQ}} \\to r_{\\mathrm{be}}$！"
         }
       ],
@@ -6509,7 +6509,7 @@
           "highlight": "共集放大电路的电压放大倍数 $0 < \\dot{A}_u < 1$，且 $\\dot{U}_{\\mathrm{o}}$ 与 $\\dot{U}_{\\mathrm{i}}$ 同相",
           "marginNote": "【易错排雷】高频反常识判断题！共集电路虽不放大电压（$A_u\\approx 1$），却具备约 $1+\\beta$ 倍的强电流放大能力，故功率增益 $A_p=A_u A_i\\gg 1$，绝非“没有功率放大作用”！",
           "priorityTag": "易错排雷",
-          "focusTag": "电压特性 · 射极跟随器 A_u 略小于 1",
+          "focusTag": "电压特性 · 射极跟随器 $A_u$ 略小于 1",
           "generalNote": "【必考公式与口诀】共集四特性：$\\dot{A}_u \\approx +1$（同相）、有电流/功率放大、$R_{\\mathrm{i}}$ 极大（把射极负载折大 $1+\\beta$ 倍）、$R_{\\mathrm{o}}$ 极小（把基极回路电阻折小 $1+\\beta$ 倍）！"
         },
         {
@@ -6648,7 +6648,7 @@
           "highlight": "其斜率为 $-\\frac{1}{(R_{\\mathrm{c}} // R_{\\mathrm{L}})}$。该交流负载线在输入电压 $u_{\\mathrm{i}} = 0\\ \\mathrm{V}$ 时，在晶体管输出特性曲线上必然通过 $Q$ 点",
           "marginNote": "【必考公式】直流负载线斜率为 $-1/R_{\\mathrm{c}}$，交流负载线过 $Q$ 点且斜率为 $-1/(R_{\\mathrm{c}}//R_{\\mathrm{L}})$；并联后阻值减小 $R_{\\mathrm{c}}//R_{\\mathrm{L}}<R_{\\mathrm{c}}$，斜率绝对值变大，故带载时交流负载线更陡。",
           "priorityTag": "必考公式",
-          "focusTag": "交流负载线 · 过 Q 点且斜率为 -1/(R_c//R_L)",
+          "focusTag": "交流负载线 · 过 Q 点且斜率为 $-1/(R_c \\parallel R_L)$",
           "generalNote": "【图解高频】交、直流负载线必交于 $Q$ 点！接入负载 $R_{\\mathrm{L}}$ 后 $R'_{\\mathrm{L}} = R_{\\mathrm{c}} // R_{\\mathrm{L}} < R_{\\mathrm{c}}$，故交流负载线比直流负载线更陡；空载时两者重合。"
         },
         {
@@ -6664,7 +6664,7 @@
           "highlight": "该直线称为输出回路直流负载线，其斜率为 $-\\frac{1}{R_{\\mathrm{c}}}$。",
           "marginNote": "【必考公式】将直、交流负载线斜率并列对比：直流斜率 $-1/R_{\\mathrm{c}}$，带载交流斜率 $-1/(R_{\\mathrm{c}}//R_{\\mathrm{L}})$；因并联电阻更小，故交流负载线必比直流负载线更陡峭。",
           "priorityTag": "必考公式",
-          "focusTag": "斜率对比 · 直流负载线斜率为 -1/R_c"
+          "focusTag": "斜率对比 · 直流负载线斜率为 $-1/R_c$"
         }
       ],
       "pptAnchors": [
@@ -7152,7 +7152,7 @@
           "highlight": "当 $u_{\\mathrm{GS}}>U_{\\mathrm{GS(th)}}$ 且 $u_{\\mathrm{DS}}>u_{\\mathrm{GS}}-U_{\\mathrm{GS(th)}}$ 时，漏极电流 $i_{\\mathrm{D}}$ 主要由 $u_{\\mathrm{GS}}$ 控制",
           "marginNote": "【必考公式】将 $u_{\\mathrm{GS}} = 4\\,\\mathrm{V}$ 与 $U_{\\mathrm{GS(th)}} = 2\\,\\mathrm{V}$ 代入恒流区条件：$u_{\\mathrm{DS}} \\geqslant u_{\\mathrm{GS}} - U_{\\mathrm{GS(th)}} = 2\\,\\mathrm{V}$，低于 $2\\,\\mathrm{V}$ 则落入可变电阻区。",
           "priorityTag": "必考公式",
-          "focusTag": "恒流判据 · u_DS >= 2V 进入恒流区"
+          "focusTag": "恒流判据 · $u_{DS} \\ge 2\\,\\mathrm{V}$ 进入恒流区"
         }
       ],
       "pptAnchors": [
@@ -7446,7 +7446,7 @@
           "highlight": "极高（由栅极偏置电阻决定，MOS 管可达 $10^{12}\\ \\Omega$）",
           "marginNote": "【电路判别】共源级交流输入电阻由外接栅极偏置网络决定：直流时因 $I_{\\mathrm{G}} = 0$，串 $R_{\\mathrm{g3}}=1\\,\\mathrm{M}\\Omega$ 零压降不改 $U_{\\mathrm{GQ}}$；交流时 $R_{\\mathrm{i}} = R_{\\mathrm{g3}} + R_{\\mathrm{g1}}//R_{\\mathrm{g2}}$，瞬间抬高输入电阻！",
           "priorityTag": "电路判别",
-          "focusTag": "交流作用 · 栅极网络抬高输入阻 R_i"
+          "focusTag": "交流作用 · 栅极网络抬高输入阻 $R_i$"
         },
         {
           "corpusId": "tb-01719",
@@ -7461,7 +7461,7 @@
           "highlight": "$$U_{\\mathrm{GSQ}} = V_{\\mathrm{DD}} \\frac{R_{\\mathrm{g2}}}{R_{\\mathrm{g1}} + R_{\\mathrm{g2}}} - I_{\\mathrm{DQ}} R_\\mathrm{s} \\tag{3-16}$$",
           "marginNote": "【电路判别】静态时因 $I_{\\mathrm{G}} = 0$，串联在分压点与栅极间的 $R_{\\mathrm{g3}} = 1\\,\\mathrm{M\\Omega}$ 无直流压降，式(3-16) 的 $U_{\\mathrm{GSQ}}$ 丝毫不变；交流通路则得 $R_{\\mathrm{i}} = R_{\\mathrm{g3}} + R_{\\mathrm{g1}}//R_{\\mathrm{g2}}$ 大幅抬高输入阻。",
           "priorityTag": "电路判别",
-          "focusTag": "直流不变 · 栅流为零不改静态 U_GQ"
+          "focusTag": "直流不变 · 栅流为零不改静态 $U_{GQ}$"
         }
       ],
       "pptAnchors": [
@@ -7745,7 +7745,7 @@
           "highlight": "栅极与沟道之间被二氧化硅绝缘层隔离，$u_{\\mathrm{GS}}$ 既可以取正值也可以取负值",
           "marginNote": "【概念辨析】唯一“可正、可零、可负”三态通吃的管型就是耗尽型 MOS 管！因其有 $\\mathrm{SiO_2}$ 绝缘层阻断栅流，绝不会像 JFET 那样发生栅-源 PN 结正偏导通。",
           "priorityTag": "必背核心",
-          "focusTag": "绝缘栅优势 · u_GS 正零负三态通吃",
+          "focusTag": "绝缘栅优势 · $u_{GS}$ 正零负三态通吃",
           "generalNote": "【六类管型必考点】对照 P92–93 表 3-1 与表 3-2 记死六条转移曲线：唯有耗尽型 MOS 的曲线横跨纵轴两侧（$u_{\\mathrm{GS}}$ 可正、可零、可负）！"
         }
       ],
@@ -7823,7 +7823,7 @@
           "highlight": "$$g_\\mathrm{m} \\approx \\frac{2}{U_{\\mathrm{GS(th)}}}\\sqrt{I_{\\mathrm{DO}} I_{\\mathrm{DQ}}} \\tag{3-21}$$",
           "marginNote": "【必考公式】由式(3-21)直接否定题干：低频跨导 $g_{\\mathrm{m}}$ 正比于 $\\sqrt{I_{\\mathrm{DQ}}}$，随静态工作点电流增大而增大，并非器件出厂固定常数。",
           "priorityTag": "必考公式",
-          "focusTag": "定量公式 · 跨导正比于根号 I_DQ"
+          "focusTag": "定量公式 · 跨导正比于根号 $I_{DQ}$"
         }
       ],
       "pptAnchors": [
@@ -11873,7 +11873,7 @@
           "highlight": "$$\nP_{\\mathrm{om}} \\approx \\frac{V_{\\mathrm{CC}}^2}{2R_{\\mathrm{L}}} \\tag{8-2}\n$$",
           "marginNote": "【必考公式】忽略 $U_{\\mathrm{CES}}$ 时双电源 OCL 最大不失真功率直套式(8-2)：$P_{\\mathrm{om}}=\\frac{12^2}{2\\times 8}=9\\,\\mathrm{W}$；分母带因子 $2$ 来自正弦有效值平方，忘除 $2$ 会错选 $18\\,\\mathrm{W}$！",
           "priorityTag": "必考公式",
-          "focusTag": "必考公式 · 忽略 U_CES 的 OCL 最大输出功率"
+          "focusTag": "必考公式 · 忽略 $U_{CES}$ 的 OCL 最大输出功率"
         }
       ],
       "pptAnchors": [
@@ -11943,7 +11943,7 @@
           "highlight": "当 $U_{\\mathrm{OM}} \\approx 0.6 V_{\\mathrm{CC}}$ 时，晶体管的功率损耗达到最大",
           "marginNote": "【易错排雷】功放管最易烧毁并非在满功率输出时！对管耗抛物线求导得极值点 $U_{\\mathrm{OM}}=\\frac{2}{\\pi}V_{\\mathrm{CC}}\\approx 0.64V_{\\mathrm{CC}}$，此时单管最大管耗 $P_{\\mathrm{TM}}=\\frac{V_{\\mathrm{CC}}^2}{\\pi^2 R_{\\mathrm{L}}}\\approx 0.2P_{\\mathrm{om}}$。",
           "priorityTag": "易错排雷",
-          "focusTag": "极值工作点 · U_OM ≈ 0.64 V_CC 时单管功耗最大",
+          "focusTag": "极值工作点 · $U_{OM} \\approx 0.64\\,V_{CC}$ 时单管功耗最大",
           "generalNote": "【选管/计算高频】极值考点：$P_{\\mathrm{T}}(U_{\\mathrm{OM}})$ 对 $U_{\\mathrm{OM}}$ 求导得驻点 $U_{\\mathrm{OM}}=\\frac{2}{\\pi}V_{\\mathrm{CC}}\\approx 0.64V_{\\mathrm{CC}}$，此时单管最大管耗 $P_{\\mathrm{TM}}=\\frac{1}{\\pi^2}\\frac{V_{\\mathrm{CC}}^2}{R_{\\mathrm{L}}}\\approx 0.2P_{\\mathrm{om}}$（两管合耗约 $0.4P_{\\mathrm{om}}$）。"
         },
         {
@@ -11959,7 +11959,7 @@
           "highlight": "$$\nP_{\\mathrm{TM}} = \\frac{2}{\\pi^2} P_{\\mathrm{om}} \\approx 0.2 P_{\\mathrm{om}} \\tag{8-7}\n$$",
           "marginNote": "【必考公式】将极值点 $U_{\\mathrm{OM}}=\\frac{2}{\\pi}V_{\\mathrm{CC}}$ 代回管耗函数得式(8-7)：单管最大管耗约等于最大不失真输出功率的 $20\\%$（$0.2 P_{\\mathrm{om}}$），此点最易热损坏。",
           "priorityTag": "必考公式",
-          "focusTag": "必背比例 · 单管最大管耗 P_TM ≈ 0.2 P_om"
+          "focusTag": "必背比例 · 单管最大管耗 $P_{TM} \\approx 0.2 P_{om}$"
         }
       ],
       "pptAnchors": [
@@ -12029,7 +12029,7 @@
           "highlight": "截止晶体管的发射极和集电极间的最大电压 $U_{\\mathrm{CEmax}} = 2V_{\\mathrm{CC}} - U_{\\mathrm{CES}}$",
           "marginNote": "【易错排雷】双电源 $\\pm 15\\,\\mathrm{V}$ OCL 选管耐压绝不是 $15\\,\\mathrm{V}$！当一管饱和将中点拉近 $+V_{\\mathrm{CC}}$ 时，另一截止管承受 $+V_{\\mathrm{CC}}$ 到 $-V_{\\mathrm{CC}}$ 共 $2V_{\\mathrm{CC}}=30\\,\\mathrm{V}$ 压差，故必选 $>30\\,\\mathrm{V}$！",
           "priorityTag": "必考公式",
-          "focusTag": "物理成因 · 一管饱和时另一截止管承压近 2V_CC",
+          "focusTag": "物理成因 · 一管饱和时另一截止管承压近 $2V_{CC}$",
           "generalNote": "【选管/计算高频】OCL 安全选管三件套（例 8-1 原型必默写）：① $P_{\\mathrm{CM}}>0.2P_{\\mathrm{om}}$（严格取 $>P_{\\mathrm{TM}}=\\frac{V_{\\mathrm{CC}}^2}{\\pi^2 R_{\\mathrm{L}}}$）；② $|U_{\\mathrm{(BR)CEO}}|>2V_{\\mathrm{CC}}$；③ $I_{\\mathrm{CM}}>\\frac{V_{\\mathrm{CC}}}{R_{\\mathrm{L}}}$。"
         },
         {
@@ -12045,7 +12045,7 @@
           "highlight": "$$\n|U_{\\mathrm{(BR)CEO}}| > 2V_{\\mathrm{CC}} \\tag{8-9}\n$$",
           "marginNote": "【必考公式】直接套用 OCL 选管耐压准则式(8-9)：双电源 $\\pm 15\\,\\mathrm{V}$ 对应 $2V_{\\mathrm{CC}}=30\\,\\mathrm{V}$，故功放管击穿电压必须大于 $30\\,\\mathrm{V}$。",
           "priorityTag": "必考公式",
-          "focusTag": "选管判据 · 击穿电压必须满足 |U_(BR)CEO| > 2V_CC"
+          "focusTag": "选管判据 · 击穿电压必须满足 $|U_{(\\mathrm{BR})\\mathrm{CEO}}| > 2\\,V_{CC}$"
         }
       ],
       "pptAnchors": [
@@ -12200,7 +12200,7 @@
           "highlight": "$$\nP_{\\mathrm{om}} \\approx \\frac{V_{\\mathrm{CC}}^2}{8R_{\\mathrm{L}}} \\tag{8-12}\n$$",
           "marginNote": "【必考公式】单电源 OTL 输出中点电位为 $V_{\\mathrm{CC}}/2$，把 OCL 公式中 $V_{\\mathrm{CC}}$ 替换为 $V_{\\mathrm{CC}}/2$ 得式(8-12)：$P_{\\mathrm{om}}=\\frac{12^2}{8\\times 8}=2.25\\,\\mathrm{W}$——同电源电压下恰为 OCL 的 $1/4$！",
           "priorityTag": "必考公式",
-          "focusTag": "必考公式 · 单电源 OTL 最大输出功率 V_CC^2/(8R_L)"
+          "focusTag": "必考公式 · 单电源 OTL 最大输出功率 $V_{CC}^2/(8R_L)$"
         },
         {
           "corpusId": "tb-04000",
@@ -12215,7 +12215,7 @@
           "highlight": "因此，在参数分析时，可将 OTL 电路的电源电压等效为 OCL 电路双电源电压的一半，即把 OCL 电路参数公式中的 $V_{\\mathrm{CC}}$ 改为 $V_{\\mathrm{CC}}/2$。",
           "marginNote": "【易错排雷】单电源 $+12\\,\\mathrm{V}$ OTL 电容端静态中点为 $6\\,\\mathrm{V}$，套式时务必以 $V_{\\mathrm{CC}}/2=6\\,\\mathrm{V}$ 替入，功率仅为同压双电源 OCL 的 $1/4$（$2.25\\,\\mathrm{W}$ 而非 $9\\,\\mathrm{W}$）。",
           "priorityTag": "易错排雷",
-          "focusTag": "等效换算 · OTL 用 V_CC/2 替代 OCL 公式中的 V_CC",
+          "focusTag": "等效换算 · OTL 用 $V_{CC}/2$ 替代 OCL 公式中的 $V_{CC}$",
           "generalNote": "【选管/计算高频】OTL 记忆一张纸全搞定：静点 $U_{\\mathrm{K}}=V_{\\mathrm{CC}}/2$，电容负半周向负载放电；公式一律 $V_{\\mathrm{CC}}\\to V_{\\mathrm{CC}}/2$：$P_{\\mathrm{om}}=\\frac{(V_{\\mathrm{CC}}/2-U_{\\mathrm{CES}})^2}{2R_{\\mathrm{L}}}$、$|U_{\\mathrm{(BR)CEO}}|>V_{\\mathrm{CC}}$、$I_{\\mathrm{CM}}>\\frac{V_{\\mathrm{CC}}}{2R_{\\mathrm{L}}}$。"
         }
       ],
@@ -13064,7 +13064,7 @@
         },
         {
           "key": "C",
-          "text": "改为 100kHz 高频正弦波"
+          "text": "改为 $100\\,\\mathrm{kHz}$ 高频正弦波"
         },
         {
           "key": "D",
@@ -13163,7 +13163,7 @@
           "highlight": "$$R_{\\mathrm{i}} = \\frac{U_{\\mathrm{i}}}{U_{\\mathrm{s}} - U_{\\mathrm{i}}} \\cdot R_{\\mathrm{s}} \\tag{2-11}$$",
           "marginNote": "【实验要点】实验 1 串联电阻法测 $R_{\\mathrm{i}}$ 必背式(2-11)：由分压关系反解即得，记防颠倒口诀「测谁谁在分子，$R_{\\mathrm{s}}$ 上压降 $U_{\\mathrm{s}}-U_{\\mathrm{i}}$ 在分母」，且须在波形不失真下读数。",
           "priorityTag": "实验实务",
-          "focusTag": "实验 1 测 R_i · 串联电阻法计算式(2-11)"
+          "focusTag": "实验 1 测 $R_i$ · 串联电阻法计算式(2-11)"
         },
         {
           "corpusId": "tb-00716",
@@ -13247,7 +13247,7 @@
           "highlight": "$$R_{\\mathrm{o}} = \\left(\\frac{U'_{\\mathrm{o}}}{U_{\\mathrm{o}}} - 1\\right) \\cdot R_{\\mathrm{L}} \\tag{2-13}$$",
           "marginNote": "【实验要点】实验 1 空载/带载法测 $R_{\\mathrm{o}}$ 核心式(2-13)：空载电压 $U_{\\mathrm{oc}}$ 必大于带载电压 $U_{\\mathrm{L}}$，故 $\\frac{U_{\\mathrm{oc}}}{U_{\\mathrm{L}}}-1>0$；测量全程保持输入 $U_{\\mathrm{i}}$ 不变且不失真。",
           "priorityTag": "实验实务",
-          "focusTag": "实验 1 测 R_o · 空载/带载电压法公式(2-13)"
+          "focusTag": "实验 1 测 $R_o$ · 空载/带载电压法公式(2-13)"
         },
         {
           "corpusId": "tb-00729",
@@ -13262,7 +13262,7 @@
           "highlight": "$$U_{\\mathrm{o}} = \\frac{R_{\\mathrm{L}}}{R_{\\mathrm{o}} + R_{\\mathrm{L}}} \\cdot U'_{\\mathrm{o}}$$",
           "marginNote": "【实验要点】利用空载电压 $U'_{\\mathrm{o}}$ 与带载电压 $U_{\\mathrm{o}}$ 的戴维南分压关系，$U'_{\\mathrm{o}}>U_{\\mathrm{o}}$ 保证 $\\frac{U'_{\\mathrm{o}}}{U_{\\mathrm{o}}}-1>0$，绝不会错选出负阻值的选项 B。",
           "priorityTag": "必考公式",
-          "focusTag": "推导原型 · 戴维南输出分压公式反解 R_o"
+          "focusTag": "推导原型 · 戴维南输出分压公式反解 $R_o$"
         }
       ],
       "pptAnchors": [
@@ -13331,7 +13331,7 @@
           "highlight": "可在 $R_{\\mathrm{e}}$ 两端并联旁路电容 $C_{\\mathrm{e}}$。只要 $C_{\\mathrm{e}}$ 容量足够大，在交流通路中即可近似视为短路，从而消除 $R_{\\mathrm{e}}$ 对电压放大倍数的不利影响",
           "marginNote": "【实验要点】实验 1 射极采用分段电阻（$R_{\\mathrm{e1}}=100\\,\\Omega$ 未旁路 + $R_{\\mathrm{e2}}=1\\,\\mathrm{k}\\Omega$ 可旁路）：接上 $C_{\\mathrm{e}}$ 将 $1\\,\\mathrm{k}\\Omega$ 交流旁路后，交流负反馈电阻大减，实测 $|A_u|$ 显著增大。",
           "priorityTag": "实验实务",
-          "focusTag": "实验 1 旁路作用 · 并联 C_e 消除 R_e2 交流负反馈",
+          "focusTag": "实验 1 旁路作用 · 并联 $C_e$ 消除 $R_{e2}$ 交流负反馈",
           "generalNote": "【简答高频】$C_{\\mathrm{e}}$ 作用标准答法：「对直流开路（保留 $R_{\\mathrm{e}}$ 直流负反馈以稳 $Q$ 点），对交流短路（旁路 $R_{\\mathrm{e}}$ 消除交流负反馈以维持高电压增益）」。"
         },
         {
@@ -13347,7 +13347,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}} + (1 + \\beta)R_{\\mathrm{e}}} \\tag{2-34}$$",
           "marginNote": "【实验要点】由式(2-34) 看清数量级变化：接上 $C_{\\mathrm{e}}$ 把 $R_{\\mathrm{e2}}=1\\,\\mathrm{k}\\Omega$ 交流旁路后，分母中 $(1+\\beta)R_{\\mathrm{e}}$ 锐减至原来的约 $1/11$，实测 $|A_u|$ 大幅飙升。",
           "priorityTag": "必考公式",
-          "focusTag": "定量依据 · 分母交流射极电阻由 1.1kΩ 降至 100Ω"
+          "focusTag": "定量依据 · 分母交流射极电阻由 $1.1\\,\\mathrm{k}\\Omega$ 降至 $100\\,\\Omega$"
         }
       ],
       "pptAnchors": [
@@ -13417,7 +13417,7 @@
           "highlight": "多级放大电路的电压增益为各级电压增益的乘积（考虑了后级作为负载对前级增益的影响）",
           "marginNote": "【实验要点】实验 2 级联核心规律：阻容隔直保两级 $Q$ 点互不干扰，但交流上后级 $R_{\\mathrm{i2}}$ 并联作前级负载会拉低 $A_{u1}$；总增益为乘积，且两级共射反相两次后总输出与输入**同相**！",
           "priorityTag": "实验实务",
-          "focusTag": "实验 2 级联规律 · 总增益乘积与后级 R_i2 负载效应"
+          "focusTag": "实验 2 级联规律 · 总增益乘积与后级 $R_{i2}$ 负载效应"
         },
         {
           "corpusId": "tb-01114",
@@ -13483,7 +13483,7 @@
         },
         {
           "key": "B",
-          "text": "将电源电压调至 0V"
+          "text": "将电源电压调至 $0\\,\\mathrm{V}$"
         },
         {
           "key": "C",
@@ -13491,7 +13491,7 @@
         },
         {
           "key": "D",
-          "text": "输入 1kHz 正弦波调至示波器呈直线"
+          "text": "输入 $1\\,\\mathrm{kHz}$ 正弦波调至示波器呈直线"
         }
       ],
       "answerMarkdown": "**正确答案：A**\n\n实验 3 课件第 1 页明确标红：「调零（保证零输入-零输出）」，之后再分别测量射极接 $R_{e1}$ 与接恒流源 $V_3$ 时的 Q 点与 $K_{\\text{CMR}}$。",
@@ -14584,7 +14584,7 @@
           "highlight": "$Q$点越高，$r_{\\mathrm{d}}$越小。",
           "marginNote": "【易错排雷】正向电压增大时，正向电流 $I_{\\mathrm{D}}$ 按指数飙升、工作点 $Q$ 上移，由 $r_{\\mathrm{d}} = U_{\\mathrm{T}}/I_{\\mathrm{D}}$ 知动态电阻显著减小而非增大，故题干错误。",
           "priorityTag": "易错排雷",
-          "focusTag": "单调结论 · Q 点越高 r_d 反而越小"
+          "focusTag": "单调结论 · Q 点越高 $r_d$ 反而越小"
         }
       ],
       "pptAnchors": [
@@ -14919,7 +14919,7 @@
           "highlight": "随着温度的升高，二极管的反向特性曲线会向下移动||温度每升高$10\\,^\\circ\\mathrm{C}$，反向电流可能会增大一倍左右",
           "marginNote": "【易错排雷】书旁务必勘误：教材该段“温度降低”系印刷笔误，实为“温度升高”！升温激发更多少子，导致反向饱和电流 $I_{\\mathrm{S}}$ 剧增（约每升 $10\\,^\\circ\\mathrm{C}$ 翻一倍），反向特性曲线向下移动。",
           "priorityTag": "易错排雷",
-          "focusTag": "反向温漂 · 升温 I_S 增大与教材勘误",
+          "focusTag": "反向温漂 · 升温 $I_S$ 增大与教材勘误",
           "generalNote": "【教材勘误+高频考点】书旁必改错！原文“温度降低”为印刷笔误，应为**“温度升高”**——因少子浓度随温度剧增，每升高 $10\\,^\\circ\\mathrm{C}$ 反向饱和电流 $I_{\\mathrm{S}}$ 约翻倍。"
         }
       ],
@@ -15140,7 +15140,7 @@
           "highlight": "当二极管施加反向电压时，反向电流非常小，并且不随反向电压的增加而增大，即二极管达到了饱和状态。这个电流称为反向饱和电流",
           "marginNote": "【计算步骤】当 $U_{\\mathrm{D}} = -2\\,\\mathrm{V}$ 时，$U_{\\mathrm{D}}/U_{\\mathrm{T}} \\approx -76.92$，指数项 $\\mathrm{e}^{-76.92} \\approx 0$，故 $I_{\\mathrm{D}} \\approx -I_{\\mathrm{S}} = -10\\,\\mathrm{pA}$；$U_{\\mathrm{D}} = 0$ 时严格得 $0\\,\\mathrm{A}$。",
           "priorityTag": "计算依据",
-          "focusTag": "反偏算例 · U_D=-2V 近似取 -I_S"
+          "focusTag": "反偏算例 · $U_D=-2\\,\\mathrm{V}$ 近似取 $-I_S$"
         },
         {
           "corpusId": "tb-00299",
@@ -15155,7 +15155,7 @@
           "highlight": "二极管的电流变化很大，但二极管两端的电压基本保持不变",
           "marginNote": "【计算步骤】$U_{\\mathrm{D}} = 0.6\\,\\mathrm{V}$ 算得 $I_{\\mathrm{D}} \\approx 105.2\\,\\mathrm{mA}$；反解 $I_{\\mathrm{D}} = 2\\,\\mathrm{A}$ 得 $U_{\\mathrm{D}} = U_{\\mathrm{T}}\\ln(I_{\\mathrm{D}}/I_{\\mathrm{S}} + 1) \\approx 0.677\\,\\mathrm{V}$，电流扩 19 倍而压降仅增 $0.077\\,\\mathrm{V}$，直观印证恒压降模型的合理性。",
           "priorityTag": "计算依据",
-          "focusTag": "正偏反解 · 大电流下压降稳守 0.68V",
+          "focusTag": "正偏反解 · 大电流下压降稳守 $0.68\\,\\mathrm{V}$",
           "generalNote": "【必考数值】牢记伏安方程 $i_{\\mathrm{D}} = I_{\\mathrm{S}}(\\mathrm{e}^{u_{\\mathrm{D}}/U_{\\mathrm{T}}} - 1)$（$U_{\\mathrm{T}} \\approx 26\\,\\mathrm{mV}$）；大题默认硅管导通压降 $0.7\\,\\mathrm{V}$，锗管 $0.2\\sim 0.3\\,\\mathrm{V}$。"
         }
       ],
@@ -15304,7 +15304,7 @@
           "highlight": "当二极管导通后，硅管的压降恒为$0.7\\,\\mathrm{V}$，锗管的压降恒为$0.2\\,\\mathrm{V}$||正向偏置电压小于开启电压或外加反向电压时，电流为$0$，二极管相当于断路",
           "marginNote": "【计算步骤】恒压降判通断铁律：先选底线为零电位、断开全部管子求开路压差 $U_{\\mathrm{AK}}$；满足 $U_{\\mathrm{AK}} > 0.7\\,\\mathrm{V}$ 才导通并代换为 $0.7\\,\\mathrm{V}$ 恒压源，多管竞争时压差最大者先通并核验余管截止！",
           "priorityTag": "计算依据",
-          "focusTag": "模型标准 · 恒压降 0.7V 与断路判据",
+          "focusTag": "模型标准 · 恒压降 $0.7\\,\\mathrm{V}$ 与断路判据",
           "generalNote": "【电路分析口诀】四模型选型：高压选理想、常规计算选恒压降（最常用）、低压精算选折线、直流叠加微小交流选微变电阻 $r_{\\mathrm{d}} = U_{\\mathrm{T}}/I_{\\mathrm{D}}$（P12 式 1-2）。"
         },
         {
@@ -15320,7 +15320,7 @@
           "highlight": "可先将二极管断开，求出其阳极与阴极之间的开路电压。在所选等效模型下，若该电压满足导通条件，则可判定二极管导通，否则判定其截止。",
           "marginNote": "【电路判别】六幅子图统一先选底线为零电位并断开二极管：图(a) $U_{\\mathrm{AK}} = +5\\,\\mathrm{V}$、图(c) $U_{\\mathrm{AK}} = +10\\,\\mathrm{V}$ 均大于 $0.7\\,\\mathrm{V}$ 而导通；图(b)(d)(e)(f) 开路电压全为负值，故全部截止。",
           "priorityTag": "电路判别",
-          "focusTag": "图(a)–(f)通法 · 断开求开路电位差 U_AK",
+          "focusTag": "图(a)–(f)通法 · 断开求开路电位差 $U_{AK}$",
           "generalNote": "【计算大题铁律】多管电路（P14 例 1-3 双向限幅、例 1-4 与门）先全断开求各管 $U_{AK}$，正向压差最大者优先导通并钳位节点电位，再核验其余管是否反偏截止！"
         },
         {
@@ -15402,7 +15402,7 @@
           "highlight": "稳定电压 $U_{\\mathrm{Z}}$ 是指稳压管在反向击穿时能够提供的稳定电压输出",
           "marginNote": "【易错排雷】双稳压管组合必背：串联分同向或反向可得 4 种稳压值（$1.4\\,\\mathrm{V}$、$6.7\\,\\mathrm{V}$、$8.7\\,\\mathrm{V}$、$14\\,\\mathrm{V}$）；并联因低电压管先导通或先击穿钳位，仅得 2 种（同向并联 $0.7\\,\\mathrm{V}$ 或 $6\\,\\mathrm{V}$，反向并联恒被钳死在 $0.7\\,\\mathrm{V}$）！",
           "priorityTag": "电路判别",
-          "focusTag": "反击穿基值 · 稳压值 U_Z 标称叠加"
+          "focusTag": "反击穿基值 · 稳压值 $U_Z$ 标称叠加"
         },
         {
           "corpusId": "tb-00411",
@@ -15611,7 +15611,7 @@
           "highlight": "$$r_{\\mathrm{d}} = \\frac{U_{\\mathrm{T}}}{I_{\\mathrm{D}}} \\tag{1-2}$$",
           "marginNote": "【必考公式】第(2)问常温 $U_{\\mathrm{T}} = 26\\,\\mathrm{mV}$，代入第(1)问 $I_{\\mathrm{DQ}} = 1.3\\,\\mathrm{mA}$ 得 $r_{\\mathrm{d}} = 20\\,\\Omega$，再算交流电流振幅 $I_{\\mathrm{dm}} = \\dfrac{50\\,\\mathrm{mV}}{20 + 1000} \\approx 49.02\\,\\mathrm{\\mu A}$、$U_{\\mathrm{om}} \\approx 49.02\\,\\mathrm{mV}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)问 · 算动态电阻 r_d 与交流振幅"
+          "focusTag": "第(2)问 · 算动态电阻 $r_d$ 与交流振幅"
         },
         {
           "corpusId": "tb-00802",
@@ -15677,7 +15677,7 @@
           "highlight": "$U_{\\mathrm{T}}$为热电压，常温下$U_{\\mathrm{T}} \\approx 26\\,\\mathrm{mV}$",
           "marginNote": "【计算步骤】三只硅管串联静态稳压 $U_{\\mathrm{O}} = 3\\times 0.7 = 2.1\\,\\mathrm{V}$；小信号分析时每只管等效为 $r_{\\mathrm{d}} = U_{\\mathrm{T}}/I_{\\mathrm{D}}$（室温 $300\\,\\mathrm{K}$ 取 $U_{\\mathrm{T}} \\approx 26\\,\\mathrm{mV}$），三管串联总动态电阻 $3r_{\\mathrm{d}}$ 与 $R$ 分压即得 $\\Delta U_{\\mathrm{O}}$！",
           "priorityTag": "计算依据",
-          "focusTag": "温度基准 · 室温 300K 热电压 U_T"
+          "focusTag": "温度基准 · 室温 300K 热电压 $U_T$"
         },
         {
           "corpusId": "tb-00320",
@@ -15692,7 +15692,7 @@
           "highlight": "此时认为二极管导通后管压降是恒定的||其横轴对应的电压典型值为$0.7\\,\\mathrm{V}$（硅管）",
           "marginNote": "【计算步骤】第(1)问三只相同硅管正向串联，$U_{\\mathrm{O}} = 3 \\times 0.7 = 2.1\\,\\mathrm{V}$；由标称电源 $V_{\\mathrm{DD}} = 10\\,\\mathrm{V}$ 算得静态电流 $I_{\\mathrm{D}} = \\dfrac{10 - 2.1}{1\\,\\mathrm{k\\Omega}} = 7.9\\,\\mathrm{mA}$。",
           "priorityTag": "计算依据",
-          "focusTag": "第(1)问 · 三管串联恒压降求 I_D 与 U_O"
+          "focusTag": "第(1)问 · 三管串联恒压降求 $I_D$ 与 $U_O$"
         },
         {
           "corpusId": "tb-00331",
@@ -15707,7 +15707,7 @@
           "highlight": "$$r_{\\mathrm{d}} = \\frac{U_{\\mathrm{T}}}{I_{\\mathrm{D}}} \\tag{1-2}$$",
           "marginNote": "【计算步骤】第(2)问单管 $r_{\\mathrm{d}} = 26\\,\\mathrm{mV}/7.9\\,\\mathrm{mA} \\approx 3.29\\,\\Omega$，三管串联总动态电阻 $3r_{\\mathrm{d}} \\approx 9.87\\,\\Omega$；当 $\\Delta V_{\\mathrm{DD}} = \\pm 1\\,\\mathrm{V}$ 时，分压得 $\\Delta U_{\\mathrm{O}} = \\dfrac{3r_{\\mathrm{d}}}{R+3r_{\\mathrm{d}}}\\Delta V_{\\mathrm{DD}} \\approx \\pm 9.78\\,\\mathrm{mV}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)问 · 3r_d 微变分压求稳压变化范围"
+          "focusTag": "第(2)问 · $3r_d$ 微变分压求稳压变化范围"
         }
       ],
       "pptAnchors": [
@@ -15778,7 +15778,7 @@
           "highlight": "通常只有在电流大于或等于$1\\,\\mathrm{mA}$时二极管才可工作在垂线区",
           "marginNote": "【计算依据】本题为正向二极管并联低压稳压：既须满足最小维持电流 $I_{\\mathrm{D}} \\geqslant 2\\,\\mathrm{mA}$ 保住 $0.7\\,\\mathrm{V}$ 恒压降，又须满足 $I_{\\mathrm{D}} \\leqslant 15\\,\\mathrm{mA}$ 防超最大整流电流。",
           "priorityTag": "计算依据",
-          "focusTag": "下限约束 · 维持恒压降 0.7V 的最小电流"
+          "focusTag": "下限约束 · 维持恒压降 $0.7\\,\\mathrm{V}$ 的最小电流"
         },
         {
           "corpusId": "tb-04355",
@@ -15793,7 +15793,7 @@
           "highlight": "$$R \\leqslant \\frac{U_{\\mathrm{Imin}} - U_{\\mathrm{Z}}}{I_{\\mathrm{Zmin}} + I_{\\mathrm{Lmax}}} \\tag{9-17}$$",
           "marginNote": "【跨章关联】套用第 9 章并联稳压最恶劣边界法（此处 $U_{\\mathrm{Z}}$ 换为 $0.7\\,\\mathrm{V}$）：最低输入 $5\\,\\mathrm{V}$ 时须有 $\\dfrac{4.3}{R} - \\dfrac{0.7}{R_{\\mathrm{L}}} \\geqslant 2\\,\\mathrm{mA}$，定出 $R \\leqslant 2.15\\,\\mathrm{k\\Omega}$ 及给定 $R$ 下的最小负载电阻。",
           "priorityTag": "深度估算",
-          "focusTag": "跨章关联(Ch9) · 低压重载定 R 上限与 R_L 下限"
+          "focusTag": "跨章关联(Ch9) · 低压重载定 R 上限与 $R_L$ 下限"
         },
         {
           "corpusId": "tb-04360",
@@ -15956,7 +15956,7 @@
           "highlight": "① 若 $I_{\\mathrm{Zmin}} \\leqslant I_{\\mathrm{Z}} \\leqslant I_{\\mathrm{Zmax}}$，则验证确实工作在稳压区，两端电压保持在稳压值 $U_{\\mathrm{Z}}$；",
           "marginNote": "【计算步骤】第(1)问 $R_{\\mathrm{L}} = 5\\,\\mathrm{k\\Omega}$ 时，算得 $I_R = 12\\,\\mathrm{mA}$、$I_{\\mathrm{L}} = 1.2\\,\\mathrm{mA}$，管流 $I_{\\mathrm{DZ}} = 10.8\\,\\mathrm{mA} \\in [5, 30]\\,\\mathrm{mA}$，确认工作在稳压区，$U_{\\mathrm{O}} = 6\\,\\mathrm{V}$。",
           "priorityTag": "计算依据",
-          "focusTag": "第(1)问轻载 · 检验电流确认 6V 稳压"
+          "focusTag": "第(1)问轻载 · 检验电流确认 $6\\,\\mathrm{V}$ 稳压"
         },
         {
           "corpusId": "tb-00438",
@@ -15971,7 +15971,7 @@
           "highlight": "假设工作在反向击穿区(即稳压区)，利用基尔霍夫定律 KCL 和 KVL 推导出在此预设条件下流经稳压二极管的电流值 $I_{\\mathrm{Z}}$。",
           "marginNote": "【计算步骤】第(2)问 $R_{\\mathrm{L}} = 500\\,\\Omega$ 得 $I_{\\mathrm{L}} = 12\\,\\mathrm{mA}$，由 KCL 与 KVL 写反解式 $U_{\\mathrm{I}} = U_{\\mathrm{Z}} + (I_{\\mathrm{L}} + I_{\\mathrm{DZ}})R$，两端分别代 $I_{\\mathrm{Z}}=5\\,\\mathrm{mA}$ 与 $I_{\\mathrm{ZM}}=30\\,\\mathrm{mA}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)问 · KCL/KVL 反推 U_I 范围"
+          "focusTag": "第(2)问 · KCL/KVL 反推 $U_I$ 范围"
         },
         {
           "corpusId": "tb-04352",
@@ -15986,7 +15986,7 @@
           "highlight": "当电网电压最低（即 $U_{\\mathrm{I}}$ 最低）且负载电流最大时，流过稳压管的电流最小",
           "marginNote": "【跨章关联】对照第 9 章稳压电路极值判据：输入最低时 $I_{\\mathrm{DZ}}$ 触下限 $5\\,\\mathrm{mA}$ 得 $U_{\\mathrm{Imin}} = 6 + 17 = 23\\,\\mathrm{V}$；输入最高时触上限 $30\\,\\mathrm{mA}$ 得 $U_{\\mathrm{Imax}} = 6 + 42 = 48\\,\\mathrm{V}$。",
           "priorityTag": "深度估算",
-          "focusTag": "跨章关联(Ch9) · 输入极值边界 23V~48V"
+          "focusTag": "跨章关联(Ch9) · 输入极值边界 $23\\,\\mathrm{V} \\sim 48\\,\\mathrm{V}$"
         }
       ],
       "pptAnchors": [
@@ -16037,7 +16037,7 @@
           "highlight": "额定功耗 $P_{\\mathrm{ZM}}$ 等于稳压管的稳定电压 $U_{\\mathrm{Z}}$ 与稳定电流 $I_{\\mathrm{Zmax}}$ 的乘积||稳压管的功耗超过此值时，稳压管会因结温过高而损坏",
           "marginNote": "【计算步骤】题眼在先由 $I_{\\mathrm{ZM}} = \\dfrac{P_{\\mathrm{ZM}}}{U_{\\mathrm{Z}}} = \\dfrac{364\\,\\mathrm{mW}}{5.6\\,\\mathrm{V}} = 65\\,\\mathrm{mA}$ 换算最大稳定电流，再因空载 $I_{\\mathrm{DZ}} = \\dfrac{U_{\\mathrm{I}} - U_{\\mathrm{Z}}}{R} \\in [I_{\\mathrm{Z}}, I_{\\mathrm{ZM}}]$ 反推出限流电阻 $R$ 的上下界！",
           "priorityTag": "必考公式",
-          "focusTag": "第一步 · 由额定功耗 P_ZM 算 I_ZM"
+          "focusTag": "第一步 · 由额定功耗 $P_{ZM}$ 算 $I_{ZM}$"
         },
         {
           "corpusId": "tb-00432",
@@ -16585,7 +16585,7 @@
           "highlight": "$R_{\\mathrm{o}}$ 是从放大电路输出端看进去的等效电阻，定义为：在负载电阻开路，信号源为零的条件下",
           "marginNote": "【概念辨析】由二端口定义：$R_{\\mathrm{i}}$ 从输入端口向右看，定义上不含信号源内阻 $R_{\\mathrm{s}}$；$R_{\\mathrm{o}}$ 断开负载 $R_{\\mathrm{L}}$ 从输出端向左看，故与 $R_{\\mathrm{L}}$ 无关（注意共集是 $R_{\\mathrm{i}}$ 含 $R_{\\mathrm{L}}$、$R_{\\mathrm{o}}$ 含 $R_{\\mathrm{s}}$）。",
           "priorityTag": "必背核心",
-          "focusTag": "后半句 · 输出电阻 R_o 断开负载故与 R_L 无关"
+          "focusTag": "后半句 · 输出电阻 $R_o$ 断开负载故与 $R_L$ 无关"
         },
         {
           "corpusId": "tb-00708",
@@ -16600,7 +16600,7 @@
           "highlight": "$R_{\\mathrm{i}}$ 是放大电路输入端看进去的等效电阻，定义为：输入电压 $\\dot{U}_{\\mathrm{i}}$ 和输入电流 $\\dot{I}_{\\mathrm{i}}$ 之比",
           "marginNote": "【概念辨析】按二端口定义：$R_{\\mathrm{i}}$ 从放大电路输入端口向右看，本身不包含信号源内阻 $R_{\\mathrm{s}}$；注意易混点——共集电路的 $R_{\\mathrm{o}}$ 虽与 $R_{\\mathrm{L}}$ 无关，却与 $R_{\\mathrm{s}}$ 有关！",
           "priorityTag": "必背核心",
-          "focusTag": "前半句 · 输入电阻 R_i 从输入端看进不含 R_s"
+          "focusTag": "前半句 · 输入电阻 $R_i$ 从输入端看进不含 $R_s$"
         }
       ],
       "pptAnchors": [
@@ -16734,7 +16734,7 @@
           "highlight": "交流电流放大系数 $\\beta$ 指集电极输出电流的变化量 $\\Delta i_{\\mathrm{C}}$ 与基极输入电流的变化量 $\\Delta i_{\\mathrm{B}}$ 之比，即 $\\beta = \\dfrac{\\Delta i_{\\mathrm{C}}}{\\Delta i_{\\mathrm{B}}}$",
           "marginNote": "【易错排雷】求交流 $\\beta$ 必用**变化量之比**：$\\beta=\\frac{(2-1)\\,\\mathrm{mA}}{(22-12)\\,\\mu\\mathrm{A}}=100$！若错拿单点直流比值 $\\frac{1000}{12}\\approx 83$ 或 $\\frac{2000}{22}\\approx 91$ 就会精准落入干扰项 A、B！",
           "priorityTag": "必考公式",
-          "focusTag": "交流 β 公式 · 集电极与基极电流变化量之比"
+          "focusTag": "交流 $\\beta$ 公式 · 集电极与基极电流变化量之比"
         },
         {
           "corpusId": "tb-00643",
@@ -17095,7 +17095,7 @@
           "highlight": "$$I_{\\mathrm{E}} = I_{\\mathrm{B}} + I_{\\mathrm{C}} \\tag{2-2}$$",
           "marginNote": "【计算步骤】由电流判电极与画符号三步法：①最大且与另两极流向相反必为 e，最小微安级为 b；②e 流出为 NPN（箭头向外）、e 流入为 PNP（箭头向内）；③由 $I_{\\mathrm{C}}=I_{\\mathrm{E}}-I_{\\mathrm{B}}$ 算 $\\beta=I_{\\mathrm{C}}/I_{\\mathrm{B}}$。",
           "priorityTag": "计算依据",
-          "focusTag": "第(1)步 · 节点电流关系 I_E = I_B + I_C"
+          "focusTag": "第(1)步 · 节点电流关系 $I_E = I_B + I_C$"
         },
         {
           "corpusId": "tb-00560",
@@ -17125,7 +17125,7 @@
           "highlight": "共射直流电流放大系数指在没有交流信号输入时，集电极输出的直流电流与基极输入的直流电流的比值，即 $\\bar{\\beta} = \\dfrac{I_{\\mathrm{C}}}{I_{\\mathrm{B}}}$。",
           "marginNote": "【计算步骤】微安级小电流必为 $I_{\\mathrm{B}}$，由 $I_{\\mathrm{C}}=I_{\\mathrm{E}}-I_{\\mathrm{B}}$ 算出 $I_{\\mathrm{C}}$（如 $0.99\\,\\mathrm{mA}$）后再除 $I_{\\mathrm{B}}$（注意统一单位）即得 $\\beta$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(3)步 · 计算电流放大系数 β = I_C / I_B"
+          "focusTag": "第(3)步 · 计算电流放大系数 $\\beta = I_C / I_B$"
         }
       ],
       "pptAnchors": [
@@ -17176,7 +17176,7 @@
           "highlight": "式中，$U_{\\mathrm{BEQ}}$ 的绝对值凡硅管可取为 $0.7\\ \\mathrm{V}$，锗管可取为 $0.2\\ \\mathrm{V}$",
           "marginNote": "【电路判别】多管电位速判口诀：先找电位差为 $0.7\\,\\mathrm{V}$（硅）或 $0.2\\sim 0.3\\,\\mathrm{V}$（锗）的一对极锁 b、e，电位悬殊的第三极必为 c；c 最高是 NPN（$V_{\\mathrm{B}}>V_{\\mathrm{E}}$），c 最低是 PNP（$V_{\\mathrm{E}}>V_{\\mathrm{B}}$）。",
           "priorityTag": "电路判别",
-          "focusTag": "材料定位 · 0.7V(硅) / 0.2V(锗) 锁定 b、e 极"
+          "focusTag": "材料定位 · $0.7\\,\\mathrm{V}$(硅) / $0.2\\,\\mathrm{V}$(锗) 锁定 b、e 极"
         },
         {
           "corpusId": "tb-00615",
@@ -17257,7 +17257,7 @@
           "highlight": "若发射结正向偏置 $u_{\\mathrm{BE}} > U_{\\mathrm{on}}$，且 $u_{\\mathrm{CE}} < u_{\\mathrm{BE}}$，则晶体管处于饱和状态",
           "marginNote": "【电路判别】逐管算发射结与集电结偏压（NPN 看 $U_{\\mathrm{BE}},U_{\\mathrm{BC}}$；PNP 看 $U_{\\mathrm{EB}},U_{\\mathrm{CB}}$）：两反截止、发正集反放大、两正饱和；特别留意图(c) 属「发反集正」的**倒置（反向偏置）状态**！",
           "priorityTag": "电路判别",
-          "focusTag": "饱和判别 · 两结均正偏 u_CE < u_BE"
+          "focusTag": "饱和判别 · 两结均正偏 $u_{CE} < u_{BE}$"
         },
         {
           "corpusId": "tb-00621",
@@ -17354,7 +17354,7 @@
           "highlight": "根据输入回路 KVL 计算 $i_{\\mathrm{B}}$，再根据 $i_{\\mathrm{C}} = \\beta i_{\\mathrm{B}}$ 计算 $i_{\\mathrm{C}}$，最后根据 $i_{\\mathrm{C}}$ 计算 $u_{\\mathrm{CE}}$",
           "marginNote": "【计算步骤】参照例 2-1 先求临界饱和电流 $I_{\\mathrm{BS}}=\\frac{V_{\\mathrm{CC}}-U_{\\mathrm{CES}}}{\\beta R_{\\mathrm{c}}}\\approx 0.24\\,\\mathrm{mA}$：$V_{\\mathrm{BB}}=0$ 截止（$u_{\\mathrm{O}}=12\\,\\mathrm{V}$）；$1\\,\\mathrm{V}$ 时 $I_{\\mathrm{B}}<I_{\\mathrm{BS}}$ 放大；$3\\,\\mathrm{V}$ 时 $I_{\\mathrm{B}}>I_{\\mathrm{BS}}$ 饱和（$u_{\\mathrm{O}}=U_{\\mathrm{CES}}$）。",
           "priorityTag": "计算依据",
-          "focusTag": "工况(2)放大 · 线性区求 I_B、I_C 与 U_CE",
+          "focusTag": "工况(2)放大 · 线性区求 $I_B$、$I_C$ 与 $U_{CE}$",
           "generalNote": "【必考三区判别】对照 P29 表 2-1 背全三态：截止（$u_{\\mathrm{BE}} \\le U_{\\mathrm{on}}$）、放大（正偏+反偏，$i_{\\mathrm{C}} = \\beta i_{\\mathrm{B}}$）、饱和（两结皆正偏，$u_{\\mathrm{CE}} < u_{\\mathrm{BE}}$ 且 $i_{\\mathrm{C}} < \\beta i_{\\mathrm{B}}$）。"
         },
         {
@@ -17370,7 +17370,7 @@
           "highlight": "(1) 计算 $u_{\\mathrm{BE}}$，若 $u_{\\mathrm{BE}} \\leqslant U_{\\mathrm{on}}$，则判断发射结是反向偏置，晶体管处于截止状态。",
           "marginNote": "【计算步骤】当 $V_{\\mathrm{BB}}=0\\,\\mathrm{V}$ 时发射结零偏小于开启电压，管子截止，$I_{\\mathrm{B}}=I_{\\mathrm{C}}=0$，集电极电阻无压降故输出电压 $u_{\\mathrm{O}}=V_{\\mathrm{CC}}=12\\,\\mathrm{V}$。",
           "priorityTag": "电路判别",
-          "focusTag": "工况(1)截止 · V_BB=0V 时发射结零偏截止"
+          "focusTag": "工况(1)截止 · $V_{BB}=0\\,\\mathrm{V}$ 时发射结零偏截止"
         },
         {
           "corpusId": "tb-00623",
@@ -17385,7 +17385,7 @@
           "highlight": "(3) 若发射结正向偏置 $u_{\\mathrm{BE}} > U_{\\mathrm{on}}$，且 $u_{\\mathrm{CE}} < u_{\\mathrm{BE}}$，则晶体管处于饱和状态，此时 $i_{\\mathrm{C}} < \\beta i_{\\mathrm{B}}$。",
           "marginNote": "【易错排雷】当 $V_{\\mathrm{BB}}=3\\,\\mathrm{V}$ 时算得 $I_{\\mathrm{B}}>I_{\\mathrm{BS}}$，若硬套 $I_{\\mathrm{C}}=\\beta I_{\\mathrm{B}}$ 会推出负 $u_{\\mathrm{O}}$；实已进入饱和态，$u_{\\mathrm{O}}=U_{\\mathrm{CES}}\\approx 0.3\\,\\mathrm{V}$（理想取 $0\\,\\mathrm{V}$）。",
           "priorityTag": "易错排雷",
-          "focusTag": "工况(3)饱和 · I_B > I_BS 时进饱和区 u_O = U_CES"
+          "focusTag": "工况(3)饱和 · $I_B > I_{BS}$ 时进饱和区 $u_O = U_{CES}$"
         },
         {
           "corpusId": "tb-00624",
@@ -17451,7 +17451,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta(R_{\\mathrm{c}} // R_{\\mathrm{L}})}{r_{\\mathrm{be}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}} \\tag{2-24}$$",
           "marginNote": "【计算步骤】逆向参数设计两步走：①由 $U_{\\mathrm{CEQ}}=6\\,\\mathrm{V}$ 倒推 $I_{\\mathrm{CQ}}\\to I_{\\mathrm{BQ}}\\to R_{\\mathrm{b}}$；②由式(2-24) 令 $\\frac{\\beta(R_{\\mathrm{c}}//R_{\\mathrm{L}})}{r_{\\mathrm{be}}}>220$ 解出最小 $R_{\\mathrm{c}}$，同时务必校验 $U_{\\mathrm{CEQ}}=V_{\\mathrm{CC}}-I_{\\mathrm{CQ}}R_{\\mathrm{c}}>U_{\\mathrm{CES}}$ 不饱和！",
           "priorityTag": "计算依据",
-          "focusTag": "第(2)问 · 由增益下限反解集电极电阻 R_c",
+          "focusTag": "第(2)问 · 由增益下限反解集电极电阻 $R_c$",
           "generalNote": "【必考公式】空载时 $R'_{\\mathrm{L}} = R_{\\mathrm{c}}$；带负载时 $R'_{\\mathrm{L}} = R_{\\mathrm{c}} // R_{\\mathrm{L}}$，$|\\dot{A}_u|$ 变小；负号代表共射放大电路输出与输入反相 $180^\\circ$！"
         },
         {
@@ -17467,7 +17467,7 @@
           "highlight": "$$U_{\\mathrm{CEQ}} = V_{\\mathrm{CC}} - I_{\\mathrm{CQ}} R_{\\mathrm{c}} \\tag{2-19}$$",
           "marginNote": "【计算步骤】第(1)问逆推第一步：由式(2-19) 得 $I_{\\mathrm{CQ}}=\\frac{12-6}{3\\,\\mathrm{k}\\Omega}=2\\,\\mathrm{mA}$，再除 $\\beta=100$ 得 $I_{\\mathrm{BQ}}=20\\,\\mu\\mathrm{A}$。",
           "priorityTag": "计算依据",
-          "focusTag": "第(1)问上 · 由 U_CEQ=6V 倒推 I_CQ 与 I_BQ"
+          "focusTag": "第(1)问上 · 由 $U_{CEQ}=6\\,\\mathrm{V}$ 倒推 $I_{CQ}$ 与 $I_{BQ}$"
         },
         {
           "corpusId": "tb-00783",
@@ -17482,7 +17482,7 @@
           "highlight": "$$I_{\\mathrm{BQ}} = \\frac{V_{\\mathrm{CC}} - U_{\\mathrm{BEQ}}}{R_{\\mathrm{b}}} \\tag{2-17}$$",
           "marginNote": "【计算步骤】第(1)问逆推第二步：取硅管 $U_{\\mathrm{BEQ}}=0.7\\,\\mathrm{V}$，由式(2-17) 反解 $R_{\\mathrm{b}}=\\frac{12-0.7}{20\\,\\mu\\mathrm{A}}=565\\,\\mathrm{k}\\Omega$（若忽略 $U_{\\mathrm{BEQ}}$ 得 $600\\,\\mathrm{k}\\Omega$）。",
           "priorityTag": "计算依据",
-          "focusTag": "第(1)问下 · 由 I_BQ 反解基极偏置电阻 R_b"
+          "focusTag": "第(1)问下 · 由 $I_{BQ}$ 反解基极偏置电阻 $R_b$"
         },
         {
           "corpusId": "tb-00878",
@@ -17497,7 +17497,7 @@
           "highlight": "式中，$R'_{\\mathrm{L}} = (R_{\\mathrm{c}} // R_{\\mathrm{L}})$，为交流负载。",
           "marginNote": "【易错排雷】第(2)问需 $|A_u|>220 \\Rightarrow R'_{\\mathrm{L}}=R_{\\mathrm{c}}//5\\,\\mathrm{k}\\Omega>2.2\\,\\mathrm{k}\\Omega$，解并联不等式得 $R_{\\mathrm{c}}>3.93\\,\\mathrm{k}\\Omega$，且必须校核 $I_{\\mathrm{CQ}}R_{\\mathrm{c}}<V_{\\mathrm{CC}}-U_{\\mathrm{CES}}$ 防静态饱和！",
           "priorityTag": "易错排雷",
-          "focusTag": "第(2)问排雷 · 交流负载为并联 R_c//R_L 并验不饱和"
+          "focusTag": "第(2)问排雷 · 交流负载为并联 $R_c \\parallel R_L$ 并验不饱和"
         }
       ],
       "pptAnchors": [
@@ -17563,7 +17563,7 @@
           "highlight": "式中，$U_{\\mathrm{BEQ}}$ 的绝对值凡硅管可取为 $0.7\\ \\mathrm{V}$，锗管可取为 $0.2\\ \\mathrm{V}$",
           "marginNote": "【易错排雷】审题紧盯「锗管 + 负电源」：取 $|U_{\\mathrm{BEQ}}|=0.2\\,\\mathrm{V}$ 算得 $I_{\\mathrm{BQ}}=32.8\\,\\mu\\mathrm{A}$、$I_{\\mathrm{CQ}}=1.97\\,\\mathrm{mA}$，管压降带负号 $U_{\\mathrm{CEQ}}=-8.07\\,\\mathrm{V}$。",
           "priorityTag": "易错排雷",
-          "focusTag": "材料排雷 · 锗管 |U_BEQ| 取 0.2V"
+          "focusTag": "材料排雷 · 锗管 $|U_{BEQ}|$ 取 $0.2\\,\\mathrm{V}$"
         },
         {
           "corpusId": "tb-00862",
@@ -17578,7 +17578,7 @@
           "highlight": "$$r_{\\mathrm{be}} = r_{\\mathrm{bb'}} + (1 + \\beta)\\frac{U_{\\mathrm{T}}}{I_{\\mathrm{EQ}}} \\tag{2-23}$$",
           "marginNote": "【必考公式】PNP 管的微变等效电路与 NPN 完全一致！代入正值 $I_{\\mathrm{EQ}}=2.00\\,\\mathrm{mA}$ 与 $r_{\\mathrm{bb'}}=300\\,\\Omega$，得 $r_{\\mathrm{be}}\\approx 1.09\\,\\mathrm{k}\\Omega$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)问前置 · 微变输入电阻 r_be 计算"
+          "focusTag": "第(2)问前置 · 微变输入电阻 $r_{be}$ 计算"
         },
         {
           "corpusId": "tb-00877",
@@ -17593,7 +17593,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta(R_{\\mathrm{c}} // R_{\\mathrm{L}})}{r_{\\mathrm{be}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}} \\tag{2-24}$$",
           "marginNote": "【计算步骤】PNP 共射交流通路依然反相带负号：$R'_{\\mathrm{L}}=2//2=1\\,\\mathrm{k}\\Omega$，代入式(2-24) 得 $\\dot{A}_u=-60\\times 1/1.09\\approx -55$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)问核心 · 共射电压放大倍数 A_u",
+          "focusTag": "第(2)问核心 · 共射电压放大倍数 $A_u$",
           "generalNote": "【必考公式】空载时 $R'_{\\mathrm{L}} = R_{\\mathrm{c}}$；带负载时 $R'_{\\mathrm{L}} = R_{\\mathrm{c}} // R_{\\mathrm{L}}$，$|\\dot{A}_u|$ 变小；负号代表共射放大电路输出与输入反相 $180^\\circ$！"
         },
         {
@@ -17609,7 +17609,7 @@
           "highlight": "$$R_{\\mathrm{i}} = R_{\\mathrm{b}} // r_{\\mathrm{be}} \\tag{2-25}$$",
           "marginNote": "【计算步骤】套式(2-25)(2-26) 得 $R_{\\mathrm{i}}=360\\,\\mathrm{k}\\Omega//1.09\\,\\mathrm{k}\\Omega\\approx 1.09\\,\\mathrm{k}\\Omega$，输出电阻 $R_{\\mathrm{o}}=R_{\\mathrm{c}}=2\\,\\mathrm{k}\\Omega$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)问阻抗 · 输入电阻 R_i 与输出电阻 R_o"
+          "focusTag": "第(2)问阻抗 · 输入电阻 $R_i$ 与输出电阻 $R_o$"
         }
       ],
       "pptAnchors": [
@@ -17660,7 +17660,7 @@
           "highlight": "最大不失真输出电压峰值 $U_{\\mathrm{op}}$ 为 $(U_{\\mathrm{CEQ}} - U_{\\mathrm{CES}})$ 和 $I_{\\mathrm{CQ}}(R_{\\mathrm{c}} // R_{\\mathrm{L}})$ 中的小者，有效值 $U_{\\mathrm{om}}$ 等于 $U_{\\mathrm{op}}$ 除以 $\\sqrt{2}$",
           "marginNote": "【计算步骤】图解大题全链条：先画直流负载线定 $Q$，再过 $Q$ 按斜率 $-1/(R_{\\mathrm{c}}//R_{\\mathrm{L}})$ 画交流负载线；比较饱和裕量 $U_{\\mathrm{CEQ}}-U_{\\mathrm{CES}}$ 与截止裕量 $I_{\\mathrm{CQ}}R'_{\\mathrm{L}}$，谁小谁先失真，改 $R_{\\mathrm{L}}$ 仅变交流斜率不动 $Q$ 点！",
           "priorityTag": "计算依据",
-          "focusTag": "第(2)-(3)问 · 最大不失真电压 U_om 与失真裕量比较"
+          "focusTag": "第(2)-(3)问 · 最大不失真电压 $U_{om}$ 与失真裕量比较"
         },
         {
           "corpusId": "tb-00779",
@@ -17722,7 +17722,7 @@
           "highlight": "① 通过增大基极电阻 $R_{\\mathrm{b}}$ 使基极电流 $I_{\\mathrm{BQ}}$ 减小，$Q$ 点下移；② 减小集电极电阻 $R_{\\mathrm{c}}$，使负载线斜率增大，$Q$ 点右移",
           "marginNote": "【易错排雷】第(4)问反向对照：$R_{\\mathrm{b}}$ 减小或 $R_{\\mathrm{c}}$ 增大均使 $Q$ 更靠饱和区、$U_{\\mathrm{om}}$ 减小；而 $R_{\\mathrm{L}}$ 增大不改 $Q$ 点仅增大截止裕量，因本题原为饱和受限，故 $U_{\\mathrm{om}}$ 保持不变！",
           "priorityTag": "电路判别",
-          "focusTag": "第(4)问 · 变动 R_b、R_c、R_L 对 Q 点与 U_om 的影响"
+          "focusTag": "第(4)问 · 变动 $R_b$、$R_c$、$R_L$ 对 Q 点与 $U_{om}$ 的影响"
         }
       ],
       "pptAnchors": [
@@ -17808,7 +17808,7 @@
           "highlight": "$$R_{\\mathrm{i}2} = R_{\\mathrm{b}2} // \\left[r_{\\mathrm{be}2} + (1+\\beta_2)(R_{\\mathrm{e}2} // R_{\\mathrm{L}})\\right]$$",
           "marginNote": "【计算步骤】第(2)问判出 $T_1$ 共射、$T_2$ 共集后，第(3)问须先写 $T_2$ 输入电阻 $R_{\\mathrm{i2}}=r_{\\mathrm{be2}}+(1+\\beta_2)(R_{\\mathrm{e2}}//R_{\\mathrm{L}})$ 作为 $T_1$ 交流负载求 $\\dot{A}_{u1}$。",
           "priorityTag": "计算依据",
-          "focusTag": "第(2)-(3)问 · 后级共集 R_i2 作前级共射等效负载"
+          "focusTag": "第(2)-(3)问 · 后级共集 $R_{i2}$ 作前级共射等效负载"
         },
         {
           "corpusId": "tb-01157",
@@ -17839,7 +17839,7 @@
           "highlight": "$$R_{\\mathrm{o}} = R_{\\mathrm{e}} // R'_{\\mathrm{o}} = R_{\\mathrm{e}} // \\left(\\frac{r_{\\mathrm{be}} + R_{\\mathrm{b}} // R_{\\mathrm{s}}}{1 + \\beta}\\right) \\tag{2-43}$$",
           "marginNote": "【易错排雷】写末级共集输出电阻 $R_{\\mathrm{o}}$ 切记带上第一级输出电阻 $R_{\\mathrm{c1}}$：将 $R_{\\mathrm{c1}}$ 当作 $T_2$ 的前级内阻代入式(2-43)，得 $R_{\\mathrm{o}}=R_{\\mathrm{e2}}//\\frac{r_{\\mathrm{be2}}+R_{\\mathrm{c1}}}{1+\\beta_2}$。",
           "priorityTag": "易错排雷",
-          "focusTag": "第(3)问输出电阻 · 前级 R_c1 折入后级共集 R_o"
+          "focusTag": "第(3)问输出电阻 · 前级 $R_{c1}$ 折入后级共集 $R_o$"
         }
       ],
       "pptAnchors": [
@@ -17890,7 +17890,7 @@
           "highlight": "交流信号从发射极输入，集电极输出，基极交流接地，是输入回路和输出回路的公共端，所以称该电路为共基极放大电路",
           "marginNote": "【计算步骤】经典 CC–CB 射极耦合宽带级联：$T_1$ 基入射出为共集、$T_2$ 基接地射入集出为共基；静态靠对称平分 $I_{R_{\\mathrm{e}}}$，动态注意 $T_1$ 负载含 $R_{\\mathrm{i2}}=\\frac{r_{\\mathrm{be2}}}{1+\\beta}$，整机同相放大且频带极宽！",
           "priorityTag": "电路判别",
-          "focusTag": "第(1)问 · T_2 共基(CB) 组态识别与交流通路"
+          "focusTag": "第(1)问 · $T_2$ 共基(CB) 组态识别与交流通路"
         },
         {
           "corpusId": "tb-00984",
@@ -17905,7 +17905,7 @@
           "highlight": "交流信号从基极输入，发射极输出。集电极交流接地，是输入回路和输出回路的公共端，所以该电路称为共集电极放大电路",
           "marginNote": "【电路判别】电源 $+6\\,\\mathrm{V}$ 与 $-6\\,\\mathrm{V}$ 交流接地后，$T_1$ 集电极交流接地、基入射出为**共集(CC)**，与 $T_2$ **共基(CB)** 构成经典 CC–CB 射极耦合宽带电路。",
           "priorityTag": "电路判别",
-          "focusTag": "第(1)问 · T_1 基入射出为共集(CC) 组态"
+          "focusTag": "第(1)问 · $T_1$ 基入射出为共集(CC) 组态"
         },
         {
           "corpusId": "tb-02056",
@@ -17935,7 +17935,7 @@
           "highlight": "$$R'_{\\mathrm{i}} = \\frac{\\dot{U}_{\\mathrm{i}}}{\\dot{I}_{\\mathrm{e}}} = \\frac{\\dot{I}_{\\mathrm{b}}r_{\\mathrm{be}}}{(1+\\beta)\\dot{I}_{\\mathrm{b}}} = \\frac{r_{\\mathrm{be}}}{1+\\beta}$$",
           "marginNote": "【计算步骤】$T_2$ 共基输入电阻 $R_{\\mathrm{i2}}=\\frac{r_{\\mathrm{be2}}}{1+\\beta}$ 与 $R_{\\mathrm{e}}$ 并联作 $T_1$ 负载；由 $R_{\\mathrm{i2}}\\ll R_{\\mathrm{e}}$ 知 $T_1$ 增益 $\\dot{A}_{u1}\\approx\\frac{1}{2}$、总输入电阻 $R_{\\mathrm{i}}\\approx 2r_{\\mathrm{be}}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(3)问核心 · T_2 共基低输入电阻作 T_1 负载"
+          "focusTag": "第(3)问核心 · $T_2$ 共基低输入电阻作 $T_1$ 负载"
         },
         {
           "corpusId": "tb-01038",
@@ -17950,7 +17950,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{\\beta\\dot{I}_{\\mathrm{b}}(R_{\\mathrm{c}} // R_{\\mathrm{L}})}{\\dot{I}_{\\mathrm{b}}r_{\\mathrm{be}}} = \\frac{\\beta(R_{\\mathrm{c}} // R_{\\mathrm{L}})}{r_{\\mathrm{be}}} \\tag{2-46}$$",
           "marginNote": "【计算步骤】第(3)问末步：$T_2$ 共基同相增益 $\\dot{A}_{u2}=\\frac{\\beta R_{\\mathrm{c}}}{r_{\\mathrm{be2}}}$，故总增益 $\\dot{A}_u=\\dot{A}_{u1}\\dot{A}_{u2}\\approx +\\frac{\\beta R_{\\mathrm{c}}}{2r_{\\mathrm{be}}}$，总输出电阻 $R_{\\mathrm{o}}=R_{\\mathrm{c}}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(3)问增益与 R_o · 共基同相放大与输出电阻 R_c"
+          "focusTag": "第(3)问增益与 $R_o$ · 共基同相放大与输出电阻 $R_c$"
         }
       ],
       "pptAnchors": [
@@ -18001,7 +18001,7 @@
           "highlight": "$$R_{\\mathrm{o}} = R_{\\mathrm{e}2} // \\frac{r_{\\mathrm{be}2} + (R_{\\mathrm{c}1} // R_{\\mathrm{b}2})}{1+\\beta_2}$$",
           "marginNote": "【计算步骤】三级 CE–CB–CC 联算要点：总 $R_{\\mathrm{i}}=R_{\\mathrm{i1}}$，总 $\\dot{A}_u=\\dot{A}_{u1}\\dot{A}_{u2}\\dot{A}_{u3}$（易错：$T_2$ 共基极低 $R_{\\mathrm{i2}}\\approx\\frac{r_{\\mathrm{be2}}}{1+\\beta}$ 会拉低 $T_1$ 增益）；算末级共集 $R_{\\mathrm{o}}$ 须把前级 $R_8$ 并入基极偏置再除以 $1+\\beta$！",
           "priorityTag": "计算依据",
-          "focusTag": "第(2)问后半 · 末级共集输出电阻 R_o 折算前级"
+          "focusTag": "第(2)问后半 · 末级共集输出电阻 $R_o$ 折算前级"
         },
         {
           "corpusId": "tb-00951",
@@ -18016,7 +18016,7 @@
           "highlight": "$$I_{\\mathrm{CQ}} \\approx I_{\\mathrm{EQ}} = \\frac{U_{\\mathrm{EQ}}}{R_{\\mathrm{e}}} = \\frac{U_{\\mathrm{BQ}} - U_{\\mathrm{BE}}}{R_{\\mathrm{e}}} \\approx \\frac{U_{\\mathrm{BQ}}}{R_{\\mathrm{e}}} \\tag{2-28}$$",
           "marginNote": "【计算步骤】阻容耦合使三级静态互不干扰：用戴维南精确直流法分别求出 $T_1、T_2、T_3$ 的 $I_{\\mathrm{EQ}}$，再由式(2-23) 依次算得 $r_{\\mathrm{be1}}、r_{\\mathrm{be2}}、r_{\\mathrm{be3}}$。",
           "priorityTag": "计算依据",
-          "focusTag": "静态前置 · 三级分压偏置各自独立求 I_EQ 与 r_be"
+          "focusTag": "静态前置 · 三级分压偏置各自独立求 $I_{EQ}$ 与 $r_{be}$"
         },
         {
           "corpusId": "tb-01044",
@@ -18031,7 +18031,7 @@
           "highlight": "$$R'_{\\mathrm{i}} = \\frac{\\dot{U}_{\\mathrm{i}}}{\\dot{I}_{\\mathrm{e}}} = \\frac{\\dot{I}_{\\mathrm{b}}r_{\\mathrm{be}}}{(1+\\beta)\\dot{I}_{\\mathrm{b}}} = \\frac{r_{\\mathrm{be}}}{1+\\beta}$$",
           "marginNote": "【易错排雷】$T_2$ 基极被 $C_4$ 交流接地为**共基(CB)**，其输入电阻 $R_{\\mathrm{i2}}=R_5//\\frac{r_{\\mathrm{be2}}}{1+\\beta_2}$ 仅十余欧姆，作 $T_1$ 负载会使 $|\\dot{A}_{u1}|$ 跌至约 $1$，切勿按空载算！",
           "priorityTag": "易错排雷",
-          "focusTag": "第(1)问关键 · 中间级共基低 R_i2 压低前级增益"
+          "focusTag": "第(1)问关键 · 中间级共基低 $R_{i2}$ 压低前级增益"
         },
         {
           "corpusId": "tb-01157",
@@ -18077,7 +18077,7 @@
           "highlight": "$$R_{\\mathrm{i}} = R_{\\mathrm{b}} // [r_{\\mathrm{be}} + (1 + \\beta)(R_{\\mathrm{L}} // R_{\\mathrm{e}})] \\tag{2-42}$$",
           "marginNote": "【计算步骤】末级 $T_3$ 为射极跟随器，按式(2-42) 算出高输入电阻 $R_{\\mathrm{i3}}$ 并联在 $T_2$ 集电极电阻 $R_8$ 上，由此求得第二级共基高增益 $\\dot{A}_{u2}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(1)问末级 · 共集 T_3 高输入电阻 R_i3 作 T_2 负载"
+          "focusTag": "第(1)问末级 · 共集 $T_3$ 高输入电阻 $R_{i3}$ 作 $T_2$ 负载"
         }
       ],
       "pptAnchors": [
@@ -18133,7 +18133,7 @@
           "highlight": "当 $f = f_{\\mathrm{H}}$ 时，增益下降 $3\\text{ dB}$，且产生 $-45^\\circ$ 相移||增益按 $-20\\text{ dB/十倍频}$ 斜率衰减",
           "marginNote": "【计算步骤】读波特图四连招：①延至 $0\\,\\mathrm{Hz}$ 平坦无 $f_{\\mathrm{L}}\\Rightarrow$ 直接耦合；②高频斜率 $-60\\,\\mathrm{dB/dec}\\Rightarrow 60/20=3$ 级；③$f=f_{\\mathrm{H1}}$ 附加相移 $3\\times(-45^\\circ)=-135^\\circ$；④三级同极点总 $f_{\\mathrm{H}}=f_{\\mathrm{H1}}\\sqrt{2^{1/3}-1}\\approx 0.51f_{\\mathrm{H1}}$！",
           "priorityTag": "计算依据",
-          "focusTag": "第(2)问 · 由 -60dB/dec 衰减斜率判 3 级结构"
+          "focusTag": "第(2)问 · 由 $-60\\,\\mathrm{dB/dec}$ 衰减斜率判 3 级结构"
         },
         {
           "corpusId": "tb-01118",
@@ -18148,7 +18148,7 @@
           "highlight": "由于直接耦合放大电路的各级之间无耦合电容或耦合变压器的“隔直”的作用",
           "marginNote": "【电路判别】第(1)问看低频端：幅频特性一直延伸到 $f=0\\,\\mathrm{Hz}$ 都维持 $60\\,\\mathrm{dB}$ 平坦、不存在下限截止频率 $f_{\\mathrm{L}}$，说明无隔直电容，必为**直接耦合**。",
           "priorityTag": "电路判别",
-          "focusTag": "第(1)问 · 延至 0Hz 平坦无 f_L 判直接耦合",
+          "focusTag": "第(1)问 · 延至 $0\\,\\mathrm{Hz}$ 平坦无 $f_L$ 判直接耦合",
           "generalNote": "【选择/简答高频】对照 P58–60 表 2-2 记三耦合：阻容（$Q$ 独立/无零漂/难集成/不通直流）、直接（通直流/易集成/$Q$ 互扰+零漂，靠第 4 章差分电路克零漂）、变压器（可阻抗变换/笨重）。"
         },
         {
@@ -18179,7 +18179,7 @@
           "highlight": "多级放大电路的通频带一定小于等于构成它的任何一级，级数越多，则 $f_{\\mathrm{L}}$ 可能越高、$f_{\\mathrm{H}}$ 可能越低，通频带越窄。",
           "marginNote": "【易错排雷】第(4)问切勿把折点 $10^4\\,\\mathrm{Hz}$ 当总 $f_{\\mathrm{H}}$！该处 3 级共降 $9\\,\\mathrm{dB}$；令单级降 $1\\,\\mathrm{dB}$ 得总 $f_{\\mathrm{H}}=f_{\\mathrm{H1}}\\sqrt{2^{1/3}-1}\\approx 5.1\\,\\mathrm{kHz}$。",
           "priorityTag": "易错排雷",
-          "focusTag": "第(4)问 · 多级级联总上限频率 f_H 窄于单级",
+          "focusTag": "第(4)问 · 多级级联总上限频率 $f_H$ 窄于单级",
           "generalNote": "【判断/选择送分题】多级级联铁律：「增益相乘变大，通频带变窄」（$f_{\\mathrm{L}}$ 升高、$f_{\\mathrm{H}}$ 降低）；P76–78 音频二级放大器正是「共射高增益 + 共集强驱动」典型工程组合！"
         }
       ],
@@ -18246,7 +18246,7 @@
           "highlight": "$$f_{\\mathrm{T}} \\approx \\beta_0 \\cdot f_\\beta$$",
           "marginNote": "【计算步骤】题给 $f_{\\beta}=0.5\\,\\mathrm{MHz}$，先由 $f_{\\mathrm{T}}\\approx\\beta_0 f_{\\beta}=50\\,\\mathrm{MHz}$，再结合 $C_{\\pi}\\approx\\frac{g_{\\mathrm{m}}}{2\\pi f_{\\mathrm{T}}}-C_{\\mu}$ 算出发射结电容。",
           "priorityTag": "必考公式",
-          "focusTag": "高频前置 · 由 f_β 换算 f_T 进而求极间电容 C_π"
+          "focusTag": "高频前置 · 由 $f_\\beta$ 换算 $f_T$ 进而求极间电容 $C_{\\pi}$"
         },
         {
           "corpusId": "tb-01267",
@@ -18261,7 +18261,7 @@
           "highlight": "$$g_{\\mathrm{m}} = \\frac{\\beta_0}{r_{\\mathrm{b'e}}} \\approx \\frac{I_{\\mathrm{EQ}}}{U_{\\mathrm{T}}} \\tag{2-68}$$",
           "marginNote": "【计算步骤】戴维南求出静态 $I_{\\mathrm{CQ}}=1.50\\,\\mathrm{mA}$ 后，套式(2-68) 得 $g_{\\mathrm{m}}\\approx 57.7\\,\\mathrm{mS}$、$r_{\\mathrm{b'e}}\\approx 1.73\\,\\mathrm{k}\\Omega$，用于计算密勒增益与中频 $\\dot{A}_{usm}$。",
           "priorityTag": "必考公式",
-          "focusTag": "混合 π 参数 · 由静态电流算跨导 g_m 与 r_b'e"
+          "focusTag": "混合 $\\pi$ 参数 · 由静态电流算跨导 $g_m$ 与 $r_{b'e}$"
         },
         {
           "corpusId": "tb-01256",
@@ -18276,7 +18276,7 @@
           "highlight": "$$C'_{\\pi} = C_{\\pi} + C'_{\\mu} \\approx C_{\\pi} + (1 + |\\dot{K}|)C_{\\mu} \\tag{2-64}$$",
           "marginNote": "【必考公式】先算空/带载中频内部增益 $|\\dot{K}|=g_{\\mathrm{m}}(R_{\\mathrm{c}}//R_{\\mathrm{L}})$，代入式(2-64) 得折合总电容 $C'_{\\pi}$，再以 $R=r_{\\mathrm{b'e}}//(r_{\\mathrm{bb'}}+R_{\\mathrm{b}}//R_{\\mathrm{s}})$ 求 $f_{\\mathrm{H}}=\\frac{1}{2\\pi R C'_{\\pi}}$。",
           "priorityTag": "必考公式",
-          "focusTag": "上限频率 · 密勒单向化 C'_π 与高频 f_H 估算",
+          "focusTag": "上限频率 · 密勒单向化 $C'_{\\pi}$ 与高频 $f_H$ 估算",
           "generalNote": "【高频核心·密勒效应】跨接输入输出的 $C_\\mu$ 折合到输入端被反相增益放大 $(1 + |\\dot{K}|)$ 倍！共射 $|\\dot{K}|$ 大故密勒效应强、高频差；共基无跨接反相电容故频带宽！"
         },
         {
@@ -18292,7 +18292,7 @@
           "highlight": "$$f_{\\mathrm{L}} = \\frac{\\omega_{\\mathrm{L}}}{2\\pi} = \\frac{1}{2\\pi\\tau} = \\frac{1}{2\\pi RC} \\tag{2-52}$$",
           "marginNote": "【易错排雷】本题输入无电容、仅输出含电容 $C=5\\,\\mu\\mathrm{F}$，其所在回路等效电阻为 $R_{\\mathrm{o}}+R_{\\mathrm{L}}=R_{\\mathrm{c}}+R_{\\mathrm{L}}=10\\,\\mathrm{k}\\Omega$，故 $f_{\\mathrm{L}}=\\frac{1}{2\\pi\\times 10\\,\\mathrm{k}\\Omega\\times 5\\,\\mu\\mathrm{F}}\\approx 3.18\\,\\mathrm{Hz}$。",
           "priorityTag": "计算依据",
-          "focusTag": "下限频率 · 输出耦合电容 C 的高通截止频率 f_L"
+          "focusTag": "下限频率 · 输出耦合电容 C 的高通截止频率 $f_L$"
         },
         {
           "corpusId": "tb-01346",
@@ -18307,7 +18307,7 @@
           "highlight": "在 $f_{\\mathrm{L}}$ 和 $f_{\\mathrm{H}}$ 之间的中频区，作一条 $20\\lg|\\dot{A}_{u\\mathrm{sm}}|$ 的水平线；从 $f=f_{\\mathrm{L}}$ 点开始，在低频区作一条斜率为 $20\\ \\mathrm{dB}/\\text{十倍频}$ 的直线折向左下方",
           "marginNote": "【计算步骤】波特图四要素标齐：中频水平线 $20\\lg|\\dot{A}_{usm}|$、两转折频率 $f_{\\mathrm{L}}$ 与 $f_{\\mathrm{H}}$、左右折线斜率 $\\pm 20\\,\\mathrm{dB/dec}$，以及相频图以 $-180^\\circ$ 为中频基准。",
           "priorityTag": "计算依据",
-          "focusTag": "绘波特图 · 折线斜率 ±20dB/dec 与转折点定位"
+          "focusTag": "绘波特图 · 折线斜率 $\\pm 20\\,\\mathrm{dB/dec}$ 与转折点定位"
         }
       ],
       "pptAnchors": [
@@ -18358,7 +18358,7 @@
           "highlight": "$$C'_{\\pi} = C_{\\pi} + C'_{\\mu} \\approx C_{\\pi} + (1 + |\\dot{K}|)C_{\\mu} \\tag{2-64}$$",
           "marginNote": "【计算步骤】对照例 2-6 四步求解：①求静态 $I_{\\mathrm{EQ}}\\to r_{\\mathrm{b'e}}、g_{\\mathrm{m}}$；②由 $C_\\pi=\\frac{g_{\\mathrm{m}}}{2\\pi f_{\\mathrm{T}}}-C_{\\mathrm{b'c}}$ 算结电容，再代式(2-64) 得密勒等效 $C'_\\pi$（$|\\dot{K}|=g_{\\mathrm{m}}R'_{\\mathrm{L}}$）；③由高低频时间常数求 $f_{\\mathrm{H}}、f_{\\mathrm{L}}$ 画波特图。",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)问 · 密勒单向化等效输入电容 C'_π",
+          "focusTag": "第(2)问 · 密勒单向化等效输入电容 $C'_{\\pi}$",
           "generalNote": "【高频核心·密勒效应】跨接输入输出的 $C_\\mu$ 折合到输入端被反相增益放大 $(1 + |\\dot{K}|)$ 倍！共射 $|\\dot{K}|$ 大故密勒效应强、高频差；共基无跨接反相电容故频带宽！"
         },
         {
@@ -18374,7 +18374,7 @@
           "highlight": "$$\\dot{A}_{usm} = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{s}}} = -\\frac{R_{\\mathrm{i}}}{R_{\\mathrm{s}} + R_{\\mathrm{i}}}pg_{\\mathrm{m}}R_{\\mathrm{c}} \\tag{2-69}$$",
           "marginNote": "【计算步骤】第(1)问先由固定偏置求 $I_{\\mathrm{EQ}}=1.83\\,\\mathrm{mA}\\to r_{\\mathrm{b'e}}、g_{\\mathrm{m}}$，再按式(2-69)（带负载时用 $R'_{\\mathrm{L}}=R_{\\mathrm{c}}//R_{\\mathrm{L}}$）算出中频源电压增益 $\\dot{A}_{usm}$。",
           "priorityTag": "计算依据",
-          "focusTag": "第(1)问 · 静态参数推导与中频源增益 A_usm"
+          "focusTag": "第(1)问 · 静态参数推导与中频源增益 $A_{usm}$"
         },
         {
           "corpusId": "tb-01358",
@@ -18389,7 +18389,7 @@
           "highlight": "$$C_{\\mathrm{b'e}} \\approx \\frac{g_{\\mathrm{m}}}{2\\pi f_{\\mathrm{T}}} - C_{\\mathrm{b'c}} \\approx 18.4\\ \\mathrm{pF}$$",
           "marginNote": "【必考公式】对照例 2-6：先用 $f_{\\mathrm{T}}=50\\,\\mathrm{MHz}$ 求出 $C_{\\mathrm{b'e}}$，再与密勒倍增项 $(1+|\\dot{K}|)C_{\\mathrm{b'c}}$ 相加才得完整 $C'_{\\pi}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)问前置 · 由特征频率 f_T 反算发射结电容 C_b'e"
+          "focusTag": "第(2)问前置 · 由特征频率 $f_T$ 反算发射结电容 $C_{b'e}$"
         },
         {
           "corpusId": "tb-01334",
@@ -18404,7 +18404,7 @@
           "highlight": "$$f_{\\mathrm{H}} = \\frac{1}{2\\pi \\tau_{\\mathrm{H}}} = \\frac{1}{2\\pi R C'_{\\pi}}$$",
           "marginNote": "【计算步骤】第(3)问高频用输入回路时间常数 $\\tau_{\\mathrm{H}}=[(R_{\\mathrm{s}}//R_{\\mathrm{b}}+r_{\\mathrm{bb'}})//r_{\\mathrm{b'e}}]C'_{\\pi}$ 求 $f_{\\mathrm{H}}$；低频分别算输入/输出耦合电容的 $f_{\\mathrm{L}i}$ 并取主导极点。",
           "priorityTag": "必考公式",
-          "focusTag": "第(3)问 · 高频 f_H 与低频 f_L 截止频率计算"
+          "focusTag": "第(3)问 · 高频 $f_H$ 与低频 $f_L$ 截止频率计算"
         },
         {
           "corpusId": "tb-01347",
@@ -18470,7 +18470,7 @@
           "highlight": "$$f_{\\mathrm{H}} = \\frac{\\omega_{\\mathrm{H}}}{2\\pi} = \\frac{1}{2\\pi\\tau} = \\frac{1}{2\\pi RC} \\tag{2-61}$$",
           "marginNote": "【计算步骤】高频忽略结电容故仅看负载电容 $C_{\\mathrm{L}}$，其等效并联电阻为 $R_{\\mathrm{c2}}//R_{\\mathrm{L}}$ 直套式(2-61) 算 $f_{\\mathrm{H}}$；低频存在 5 只耦合与旁路电容，须逐一求各支路时间常数与转折频率再合成总 $f_{\\mathrm{L}}$！",
           "priorityTag": "计算依据",
-          "focusTag": "高频求解 · 负载电容 C_L 决定的上限频率 f_H"
+          "focusTag": "高频求解 · 负载电容 $C_L$ 决定的上限频率 $f_H$"
         },
         {
           "corpusId": "tb-00951",
@@ -18485,7 +18485,7 @@
           "highlight": "$$I_{\\mathrm{CQ}} \\approx I_{\\mathrm{EQ}} = \\frac{U_{\\mathrm{EQ}}}{R_{\\mathrm{e}}} = \\frac{U_{\\mathrm{BQ}} - U_{\\mathrm{BE}}}{R_{\\mathrm{e}}} \\approx \\frac{U_{\\mathrm{BQ}}}{R_{\\mathrm{e}}} \\tag{2-28}$$",
           "marginNote": "【计算步骤】求低频 $f_{\\mathrm{L}}$ 前必须先算两级静态 $I_{\\mathrm{EQ1}}、I_{\\mathrm{EQ2}}$ 及 $r_{\\mathrm{be1}}、r_{\\mathrm{be2}}$，进而得出 $R_{\\mathrm{i1}}=1.13\\,\\mathrm{k}\\Omega$ 与 $R_{\\mathrm{i2}}=1.04\\,\\mathrm{k}\\Omega$。",
           "priorityTag": "计算依据",
-          "focusTag": "静态前置 · 两级分压偏置算 I_EQ、r_be 与 R_i"
+          "focusTag": "静态前置 · 两级分压偏置算 $I_{EQ}$、$r_{be}$ 与 $R_i$"
         },
         {
           "corpusId": "tb-01305",
@@ -18515,7 +18515,7 @@
           "highlight": "级数越多，则 $f_{\\mathrm{L}}$ 可能越高、$f_{\\mathrm{H}}$ 可能越低，通频带越窄。",
           "marginNote": "【易错排雷】算完 5 只低频电容各自的 $f_{\\mathrm{L}i}$ 后，若存在多个相近极点不可简单取最大，常用平方和根 $\\sqrt{\\sum f_{\\mathrm{L}i}^2}$ 或主导极点法合算总 $f_{\\mathrm{L}}$。",
           "priorityTag": "易错排雷",
-          "focusTag": "多极点合成 · 多级总 f_L 高于任意单电容截止频率",
+          "focusTag": "多极点合成 · 多级总 $f_L$ 高于任意单电容截止频率",
           "generalNote": "【判断/选择送分题】多级级联铁律：「增益相乘变大，通频带变窄」（$f_{\\mathrm{L}}$ 升高、$f_{\\mathrm{H}}$ 降低）；P76–78 音频二级放大器正是「共射高增益 + 共集强驱动」典型工程组合！"
         }
       ],
@@ -18592,7 +18592,7 @@
           "highlight": "结型场效应管的 $R_{\\mathrm{GS(DC)}}$ 一般为 $10^8 \\sim 10^{12}\\ \\Omega$",
           "marginNote": "【概念辨析】JFET 的高输入电阻完全依靠栅-源耗尽层反偏的极小漏电流维持；一旦加正压使 PN 结正向导通，栅流激增，输入电阻将骤降数个数量级。",
           "priorityTag": "必背核心",
-          "focusTag": "高阻结果 · 反偏结维持 10^8~10^12 欧"
+          "focusTag": "高阻结果 · 反偏结维持 $10^8 \\sim 10^{12}\\,\\Omega$"
         }
       ],
       "pptAnchors": [
@@ -18955,7 +18955,7 @@
           "highlight": "$$U_{\\mathrm{GSQ}} = V_{\\mathrm{DD}} \\frac{R_{\\mathrm{g2}}}{R_{\\mathrm{g1}} + R_{\\mathrm{g2}}} - I_{\\mathrm{DQ}} R_\\mathrm{s} \\tag{3-16}$$",
           "marginNote": "【必考公式】由式(3-16)可见，调节分压比与源极电阻 $R_{\\mathrm{s}}$ 可令 $U_{\\mathrm{GSQ}}$ 取正、取零或取负，因此分压式偏置通吃增强型、耗尽型与结型各类场效应管。",
           "priorityTag": "必考公式",
-          "focusTag": "公式佐证 · 正零负 U_GSQ 皆可配置"
+          "focusTag": "公式佐证 · 正零负 $U_{GSQ}$ 皆可配置"
         }
       ],
       "pptAnchors": [
@@ -19253,7 +19253,7 @@
           "highlight": "跨导 $g_\\mathrm{m}$ 是转移特性曲线上某一点的切线的斜率||其值由器件物理参数与工作点共同决定",
           "marginNote": "【概念辨析】除了引发削波失真外，静态工作点 $Q$ 不稳定还会使跨导 $g_{\\mathrm{m}} \\propto \\sqrt{I_{\\mathrm{DQ}}}$ 随之漂移，直接导致电压放大倍数不稳定，故题干错误。",
           "priorityTag": "必背核心",
-          "focusTag": "增益波动 · Q 点变动直接改变跨导 g_m",
+          "focusTag": "增益波动 · Q 点变动直接改变跨导 $g_m$",
           "generalNote": "【必考参数】牢记两套跨导估算式：增强型 $g_{\\mathrm{m}} = \\frac{2}{|U_{\\mathrm{GS(th)}}|}\\sqrt{I_{\\mathrm{DO}} I_{\\mathrm{DQ}}}$（P101 式 3-21）；JFET/耗尽型 $g_{\\mathrm{m}} = \\frac{2}{|U_{\\mathrm{GS(off)}}|}\\sqrt{I_{\\mathrm{DSS}} I_{\\mathrm{DQ}}}$。"
         }
       ],
@@ -19635,7 +19635,7 @@
           "highlight": "$$g_\\mathrm{m} \\approx \\frac{2}{U_{\\mathrm{GS(th)}}}\\sqrt{I_{\\mathrm{DO}} I_{\\mathrm{DQ}}} \\tag{3-21}$$",
           "marginNote": "【必考公式】无论增强型式(3-21)还是 JFET 的 $g_{\\mathrm{m}} = \\dfrac{2}{|U_{\\mathrm{GS(off)}}|}\\sqrt{I_{\\mathrm{DSS}}I_{\\mathrm{DQ}}}$，低频跨导均满足 $g_{\\mathrm{m}} \\propto \\sqrt{I_{\\mathrm{DQ}}}$，故 $I_{\\mathrm{D}}$ 从 $2\\,\\mathrm{mA}$ 增至 $3\\,\\mathrm{mA}$ 时 $g_{\\mathrm{m}}$ 增为 $\\sqrt{1.5}$ 倍！",
           "priorityTag": "必考公式",
-          "focusTag": "跨导公式 · 跨导随 I_DQ 增大而增大"
+          "focusTag": "跨导公式 · 跨导随 $I_{DQ}$ 增大而增大"
         }
       ],
       "pptAnchors": [
@@ -19777,7 +19777,7 @@
           "highlight": "栅-源电容（$C_{\\mathrm{GS}}$）：栅极与源极之间的寄生电容，影响输入阻抗与高频响应",
           "marginNote": "【易错排雷】输入电阻与输入电容大小别记反！MOS 管 $\\mathrm{SiO_2}$ 介质极薄形成较大平板电容，而 JFET 栅-沟道间为较宽的反偏 PN 结耗尽层，势垒电容更小，故三类管中 JFET 输入电容最小！",
           "priorityTag": "易错排雷",
-          "focusTag": "寄生电容 · 栅源输入电容 C_GS"
+          "focusTag": "寄生电容 · 栅源输入电容 $C_{GS}$"
         },
         {
           "corpusId": "tb-01551",
@@ -20074,7 +20074,7 @@
           "highlight": "$u_{\\mathrm{GD}}=u_{\\mathrm{GS}}-u_{\\mathrm{DS}}$||称 $u_{\\mathrm{GD}}=U_{\\mathrm{GS(off)}}$ 为预夹断条件",
           "marginNote": "【电路判别】N 沟道恒流必有 $V_{\\mathrm{d}} > V_{\\mathrm{s}}$，按 $(\\mathrm{g,s,d})$ 查极性：$(4,8,12)$ 为 N-JFET/N-DMOS；$(8,4,12)$ 为 N-EMOS/N-DMOS；$(12,4,8)$ 仅可能为高阈值 N-EMOS！",
           "priorityTag": "电路判别",
-          "focusTag": "电压关系 · 预夹断 u_GD 判据通法",
+          "focusTag": "电压关系 · 预夹断 $u_{GD}$ 判据通法",
           "generalNote": "【选择/计算必背】预夹断条件 $u_{\\mathrm{GD}} = U_{\\mathrm{GS(off)}}$ 等价于 $u_{\\mathrm{DS}} = u_{\\mathrm{GS}} - U_{\\mathrm{GS(off)}}$；预夹断最先发生在靠近**漏极 d**一侧（该侧反压最大、沟道呈楔形）。"
         },
         {
@@ -20188,7 +20188,7 @@
           "highlight": "在 $u_{\\mathrm{GS}}$ 达到开启电压 $U_{\\mathrm{GS(th)}}$ 之前，即使界面处电子浓度有所增加，但仍不足以形成连接源极和漏极的连续导电通道",
           "marginNote": "【电路判别】由题图(b)读出 $U_{\\mathrm{GS(th)}} \\approx 5\\,\\mathrm{V}$：当 $u_{\\mathrm{i}} = u_{\\mathrm{GS}} = 4\\,\\mathrm{V} < 5\\,\\mathrm{V}$ 时无导电沟道，$i_{\\mathrm{D}} \\approx 0$、$u_{\\mathrm{DS}} = 12\\,\\mathrm{V}$，处于夹断（截止）区。",
           "priorityTag": "电路判别",
-          "focusTag": "工况① 4V · 未达开启电压处于夹断区",
+          "focusTag": "工况① $4\\,\\mathrm{V}$ · 未达开启电压处于夹断区",
           "generalNote": "【恒流条件必背】N 沟道增强型 MOS 恒流放大双条件：① $u_{\\mathrm{GS}} > U_{\\mathrm{GS(th)}}$（开启建沟道）；② $u_{\\mathrm{DS}} \\ge u_{\\mathrm{GS}} - U_{\\mathrm{GS(th)}}$（即 $u_{\\mathrm{GD}} \\le U_{\\mathrm{GS(th)}}$，预夹断）！"
         },
         {
@@ -20204,7 +20204,7 @@
           "highlight": "当 $u_{\\mathrm{GS}}>U_{\\mathrm{GS(th)}}$ 且 $u_{\\mathrm{DS}}>u_{\\mathrm{GS}}-U_{\\mathrm{GS(th)}}$ 时，漏极电流 $i_{\\mathrm{D}}$ 主要由 $u_{\\mathrm{GS}}$ 控制",
           "marginNote": "【计算步骤】当 $u_{\\mathrm{i}} = 8\\,\\mathrm{V}$ 时，恒流段 $i_{\\mathrm{D}} \\approx 0.6\\,\\mathrm{mA}$，代入负载线得 $u_{\\mathrm{DS}} = 12 - 0.6 \\times 3.3 \\approx 10.0\\,\\mathrm{V} > 8 - 5 = 3\\,\\mathrm{V}$，交点位于恒流区。",
           "priorityTag": "计算依据",
-          "focusTag": "工况② 8V · 交点在平坦段处于恒流区"
+          "focusTag": "工况② $8\\,\\mathrm{V}$ · 交点在平坦段处于恒流区"
         },
         {
           "corpusId": "tb-01558",
@@ -20219,7 +20219,7 @@
           "highlight": "当 $u_{\\mathrm{GS}}>U_{\\mathrm{GS(th)}}$ 且 $0<u_{\\mathrm{DS}}<u_{\\mathrm{GS}}-U_{\\mathrm{GS(th)}}$ 时，漏极电流 $i_{\\mathrm{D}}$ 主要由 $u_{\\mathrm{DS}}$ 控制，此时MOS管工作在可变电阻区",
           "marginNote": "【易错排雷】$u_{\\mathrm{i}} = 12\\,\\mathrm{V}$ 曲线恒流电流（约 $4.0\\,\\mathrm{mA}$）高于负载线纵轴最大截距 $12/3.3 \\approx 3.64\\,\\mathrm{mA}$，交点必被压入左侧上升斜线区（$u_{\\mathrm{DS}} < 7\\,\\mathrm{V}$），即进入可变电阻区。",
           "priorityTag": "易错排雷",
-          "focusTag": "工况③ 12V · 受限于截距落入可变电阻区"
+          "focusTag": "工况③ $12\\,\\mathrm{V}$ · 受限于截距落入可变电阻区"
         }
       ],
       "pptAnchors": [
@@ -20399,7 +20399,7 @@
           "highlight": "漏极电阻 $R_\\mathrm{d}$ 则将电流的变化转换为电压的变化，实现电压放大作用||输入回路和漏极 $\\mathrm{d}$、源极 $\\mathrm{s}$ 构成的输出回路共用源极",
           "marginNote": "【电路判别】图(b) 原本漏极直连 $+V_{\\mathrm{DD}}$、输出取自源极属于共漏且电容把输出对交流短路；按题干“保留共源接法”须在漏极串 $R_{\\mathrm{d}}$ 并改为漏极经电容 $C_2$ 输出。",
           "priorityTag": "组态判别",
-          "focusTag": "图(b)组态修正 · 漏极串 R_d 恢复共源输出"
+          "focusTag": "图(b)组态修正 · 漏极串 $R_d$ 恢复共源输出"
         },
         {
           "corpusId": "tb-00979",
@@ -20481,7 +20481,7 @@
           "highlight": "$$U_{\\mathrm{DSQ}} = V_{\\mathrm{DD}} - I_{\\mathrm{DQ}} (R_\\mathrm{D} + R_\\mathrm{s}) \\tag{3-14}$$",
           "marginNote": "【计算步骤】由自偏线 $u_{\\mathrm{GS}} = -2i_{\\mathrm{D}}$ 交转移曲线得 $U_{\\mathrm{GSQ}} = -2\\,\\mathrm{V}, I_{\\mathrm{DQ}} = 1\\,\\mathrm{mA}$，再代式(3-14)得 $U_{\\mathrm{DSQ}} = 10 - 1 \\times (5+2) = 3\\,\\mathrm{V} > 2\\,\\mathrm{V}$，确在恒流区。",
           "priorityTag": "计算依据",
-          "focusTag": "第(1)问输出 · 直流负载线求 U_DSQ = 3V"
+          "focusTag": "第(1)问输出 · 直流负载线求 $U_{DSQ} = 3\\,\\mathrm{V}$"
         },
         {
           "corpusId": "tb-01746",
@@ -20496,7 +20496,7 @@
           "highlight": "图中 FET 的 $g_\\mathrm{m}$ 可在求解电路的 $Q$ 点时由 $g_\\mathrm{m} \\approx 2\\sqrt{I_{\\mathrm{DO}} I_{\\mathrm{DQ}}} / |U_{\\mathrm{GS(off)}}|$ 求出",
           "marginNote": "【必考公式】JFET 用 $I_{\\mathrm{DSS}}$ 代换公式中 $I_{\\mathrm{DO}}$，代入 $I_{\\mathrm{DSS}} = 4\\,\\mathrm{mA}, I_{\\mathrm{DQ}} = 1\\,\\mathrm{mA}, |U_{\\mathrm{GS(off)}}| = 4\\,\\mathrm{V}$ 算得 $g_{\\mathrm{m}} = 2\\sqrt{4 \\times 1}/4 = 1.0\\,\\mathrm{mS}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)问跨导 · Q 点计算低频跨导 g_m"
+          "focusTag": "第(2)问跨导 · Q 点计算低频跨导 $g_m$"
         },
         {
           "corpusId": "tb-01749",
@@ -20511,7 +20511,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{U}_\\mathrm{i}} = \\frac{-g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{d} // R_\\mathrm{L})}{\\dot{U}_{\\mathrm{gs}}} = -g_\\mathrm{m}(R_\\mathrm{d} // R_\\mathrm{L}) \\tag{3-22}$$",
           "marginNote": "【计算步骤】本题源极电阻 $R_{\\mathrm{s}}$ 已被 $C_3$ 旁路且输出端空载（无 $R_{\\mathrm{L}}$），式(3-22)简化为 $\\dot{A}_u = -g_{\\mathrm{m}}R_{\\mathrm{d}} = -1.0\\,\\mathrm{mS} \\times 5\\,\\mathrm{k\\Omega} = -5$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)问增益 · 空载共源增益 A_u = -5",
+          "focusTag": "第(2)问增益 · 空载共源增益 $A_u = -5$",
           "generalNote": "【必考公式+勘误】共源三指标：$\\dot{A}_u = -g_{\\mathrm{m}} R'_{\\mathrm{L}}$（若无源极旁路电容 $C_{\\mathrm{s}}$ 则分母加 $1 + g_{\\mathrm{m}} R_{\\mathrm{s}}$）、$R_{\\mathrm{i}} = R_{\\mathrm{g}}$、**$R_{\\mathrm{o}} = R_{\\mathrm{d}}$**（务必划改 P101 式 3-24 误印的 $R_{\\mathrm{g}}$！）。"
         },
         {
@@ -20527,7 +20527,7 @@
           "highlight": "$$R_\\mathrm{i} = \\frac{\\dot{U}_\\mathrm{i}}{\\dot{i}_\\mathrm{i}} = R_\\mathrm{g} \\tag{3-23}$$",
           "marginNote": "【计算步骤】因栅-源交流开路，由式(3-23)直接读出 $R_{\\mathrm{i}} = R_{\\mathrm{g}} = 1\\,\\mathrm{M\\Omega}$；忽略 $r_{\\mathrm{ds}}$ 时共源输出电阻为 $R_{\\mathrm{o}} = R_{\\mathrm{d}} = 5\\,\\mathrm{k\\Omega}$。",
           "priorityTag": "电路判别",
-          "focusTag": "第(2)问阻抗 · 输入阻 1MΩ 与输出阻 5kΩ"
+          "focusTag": "第(2)问阻抗 · 输入阻 $1\\,\\mathrm{M}\\Omega$ 与输出阻 $5\\,\\mathrm{k}\\Omega$"
         }
       ],
       "pptAnchors": [
@@ -20593,7 +20593,7 @@
           "highlight": "$$U_{\\mathrm{DSQ}} = V_{\\mathrm{DD}} - I_{\\mathrm{DQ}} (R_\\mathrm{d} + R_\\mathrm{s}) \\tag{3-17}$$",
           "marginNote": "【计算步骤】由图解读出 $I_{\\mathrm{DQ}} \\approx 0.58\\,\\mathrm{mA}, U_{\\mathrm{GSQ}} \\approx -1.55\\,\\mathrm{V}$ 后，代式(3-17)得 $U_{\\mathrm{DSQ}} = 18 - 0.58 \\times (10+10) \\approx 6.4\\,\\mathrm{V} > 1.45\\,\\mathrm{V}$，确认在恒流区。",
           "priorityTag": "计算依据",
-          "focusTag": "第(1)问输出 · 计算 U_DSQ 并校验恒流区"
+          "focusTag": "第(1)问输出 · 计算 $U_{DSQ}$ 并校验恒流区"
         },
         {
           "corpusId": "tb-01749",
@@ -20624,7 +20624,7 @@
           "highlight": "$$R_\\mathrm{i} = \\frac{\\dot{U}_\\mathrm{i}}{\\dot{i}_\\mathrm{i}} = R_\\mathrm{g} \\tag{3-23}$$",
           "marginNote": "【电路判别】本题采用三电阻高阻偏置结构，交流输入电阻为 $R_{\\mathrm{i}} = R_{\\mathrm{g2}} + (R_{\\mathrm{g3}} // R_{\\mathrm{g1}}) = 2.2\\,\\mathrm{M\\Omega} + 47.3\\,\\mathrm{k\\Omega} \\approx 2.25\\,\\mathrm{M\\Omega}$；输出电阻 $R_{\\mathrm{o}} = R_{\\mathrm{d}} = 10\\,\\mathrm{k\\Omega}$。",
           "priorityTag": "电路判别",
-          "focusTag": "第(2)问阻抗 · 三电阻高阻 R_i 与 R_o"
+          "focusTag": "第(2)问阻抗 · 三电阻高阻 $R_i$ 与 $R_o$"
         }
       ],
       "pptAnchors": [
@@ -20691,7 +20691,7 @@
           "highlight": "$$R_\\mathrm{i} = R_\\mathrm{g} \\tag{3-26}$$",
           "marginNote": "【必考公式】因场效应管低频栅源间近似开路，交流输入电流仅流过栅极接地电阻 $R_{\\mathrm{g}}$，由式(3-26)直接得 $R_{\\mathrm{i}} = R_{\\mathrm{g}} = 1.1\\,\\mathrm{M\\Omega}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第二步 · 源极跟随器输入电阻 R_i"
+          "focusTag": "第二步 · 源极跟随器输入电阻 $R_i$"
         },
         {
           "corpusId": "tb-01763",
@@ -20706,7 +20706,7 @@
           "highlight": "$$R_\\mathrm{o} = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{I}_\\mathrm{o}} = R_\\mathrm{s} // \\frac{1}{g_\\mathrm{m}} \\tag{3-27}$$",
           "marginNote": "【必考公式】先求 $1/g_{\\mathrm{m}} = 1/(0.9\\,\\mathrm{mS}) = \\dfrac{10}{9}\\,\\mathrm{k\\Omega}$，再代入式(3-27)与 $R_{\\mathrm{s}} = 10\\,\\mathrm{k\\Omega}$ 并联，恰好整除得 $R_{\\mathrm{o}} = 1.0\\,\\mathrm{k\\Omega}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第三步 · 源极跟随器低输出阻 1kΩ"
+          "focusTag": "第三步 · 源极跟随器低输出阻 $1\\,\\mathrm{k}\\Omega$"
         }
       ],
       "pptAnchors": [
@@ -20772,7 +20772,7 @@
           "highlight": "$$I_{\\mathrm{DQ}} = I_{\\mathrm{DSS}} \\left(1 - \\frac{U_{\\mathrm{GSQ}}}{U_{\\mathrm{GS(off)}}}\\right)^2 \\tag{3-13}$$",
           "marginNote": "【计算步骤】先算分压点 $U_{\\mathrm{GQ}} = 3.0\\,\\mathrm{V}$ 得 $U_{\\mathrm{GSQ}} = 3 - 2I_{\\mathrm{DQ}}$，代入式(3-13)化简为 $2I_{\\mathrm{DQ}}^2 - 13I_{\\mathrm{DQ}} + 18 = 0$，解得合理根 $I_{\\mathrm{DQ}} = 2.0\\,\\mathrm{mA}, U_{\\mathrm{GSQ}} = -1.0\\,\\mathrm{V}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(1)问联立 · 平方律与分压方程求 I_DQ"
+          "focusTag": "第(1)问联立 · 平方律与分压方程求 $I_{DQ}$"
         },
         {
           "corpusId": "tb-01746",
@@ -20787,7 +20787,7 @@
           "highlight": "图中 FET 的 $g_\\mathrm{m}$ 可在求解电路的 $Q$ 点时由 $g_\\mathrm{m} \\approx 2\\sqrt{I_{\\mathrm{DO}} I_{\\mathrm{DQ}}} / |U_{\\mathrm{GS(off)}}|$ 求出",
           "marginNote": "【计算步骤】将 $I_{\\mathrm{DSS}} = 4.5\\,\\mathrm{mA}, I_{\\mathrm{DQ}} = 2.0\\,\\mathrm{mA}, |U_{\\mathrm{GS(off)}}| = 3\\,\\mathrm{V}$ 代入得 $g_{\\mathrm{m}} = \\dfrac{2\\sqrt{4.5 \\times 2.0}}{3} = 2.0\\,\\mathrm{mS}$。",
           "priorityTag": "计算依据",
-          "focusTag": "第(2)问跨导 · 解析计算 Q 点跨导 2mS"
+          "focusTag": "第(2)问跨导 · 解析计算 Q 点跨导 $2\\,\\mathrm{mS}$"
         },
         {
           "corpusId": "tb-01749",
@@ -20818,7 +20818,7 @@
           "highlight": "$$R_\\mathrm{i} = \\frac{\\dot{U}_\\mathrm{i}}{\\dot{i}_\\mathrm{i}} = R_\\mathrm{g} \\tag{3-23}$$",
           "marginNote": "【计算步骤】三电阻隔离分压网络使 $R_{\\mathrm{i}} = R_3 + (R_1 // R_2) = 2\\,\\mathrm{M\\Omega} + (500 // 100)\\,\\mathrm{k\\Omega} \\approx 2.08\\,\\mathrm{M\\Omega}$；输出电阻 $R_{\\mathrm{o}} = R_{\\mathrm{d}} = 4\\,\\mathrm{k\\Omega}$。",
           "priorityTag": "电路判别",
-          "focusTag": "第(2)问阻抗 · 三电阻高阻 R_i 与 R_o"
+          "focusTag": "第(2)问阻抗 · 三电阻高阻 $R_i$ 与 $R_o$"
         }
       ],
       "pptAnchors": [
@@ -20869,7 +20869,7 @@
           "highlight": "$$R_\\mathrm{o} = \\left.\\frac{\\dot{U}_\\mathrm{o}}{\\dot{I}_\\mathrm{o}}\\right|_{\\dot{U}_\\mathrm{i}=0,\\ R_\\mathrm{L}=\\infty} = R_\\mathrm{g} \\tag{3-24}$$",
           "marginNote": "【易错排雷】纠错式(3-24)笔误：共源输出电阻应为 $R_{\\mathrm{o}} = R_{\\mathrm{d}}$（非 $R_{\\mathrm{g}}$！）本题源极接地，$U_{\\mathrm{GSQ}}$ 由分压比直定，$R_{\\mathrm{i}} = R_{\\mathrm{g1}}//R_{\\mathrm{g2}}$、$\\dot{A}_u = -g_{\\mathrm{m}}(R_{\\mathrm{d}}//R_{\\mathrm{L}})$。",
           "priorityTag": "易错排雷",
-          "focusTag": "输出阻勘误 · 共源 R_o = R_d 纠错式(3-24)"
+          "focusTag": "输出阻勘误 · 共源 $R_o = R_d$ 纠错式(3-24)"
         },
         {
           "corpusId": "tb-01719",
@@ -20884,7 +20884,7 @@
           "highlight": "$$U_{\\mathrm{GSQ}} = V_{\\mathrm{DD}} \\frac{R_{\\mathrm{g2}}}{R_{\\mathrm{g1}} + R_{\\mathrm{g2}}} - I_{\\mathrm{DQ}} R_\\mathrm{s} \\tag{3-16}$$",
           "marginNote": "【计算步骤】本题源极直接接地（$R_{\\mathrm{s}} = 0$），式(3-16)简化为 $U_{\\mathrm{GSQ}} = 12 \\times \\dfrac{1}{1+1} = 6.0\\,\\mathrm{V}$，查转移曲线得 $I_{\\mathrm{DQ}}$ 后算 $U_{\\mathrm{DSQ}} = 12 - 3I_{\\mathrm{DQ}}$（注意原书遗漏了题图 b）。",
           "priorityTag": "计算依据",
-          "focusTag": "静态工作点 · 源极接地等值分压直定 6V"
+          "focusTag": "静态工作点 · 源极接地等值分压直定 $6\\,\\mathrm{V}$"
         },
         {
           "corpusId": "tb-01749",
@@ -20899,7 +20899,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{U}_\\mathrm{i}} = \\frac{-g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{d} // R_\\mathrm{L})}{\\dot{U}_{\\mathrm{gs}}} = -g_\\mathrm{m}(R_\\mathrm{d} // R_\\mathrm{L}) \\tag{3-22}$$",
           "marginNote": "【计算步骤】由转移特性 $Q$ 点切线斜率读出跨导 $g_{\\mathrm{m}}$，带入 $R_{\\mathrm{d}} // R_{\\mathrm{L}} = 3 // 3 = 1.5\\,\\mathrm{k\\Omega}$，得确定解析式 $\\dot{A}_u = -1.5g_{\\mathrm{m}}$（$g_{\\mathrm{m}}$ 取 $\\mathrm{mS}$）。",
           "priorityTag": "必考公式",
-          "focusTag": "动态增益 · 切线跨导与带载 A_u = -1.5g_m",
+          "focusTag": "动态增益 · 切线跨导与带载 $A_u = -1.5g_m$",
           "generalNote": "【必考公式+勘误】共源三指标：$\\dot{A}_u = -g_{\\mathrm{m}} R'_{\\mathrm{L}}$（若无源极旁路电容 $C_{\\mathrm{s}}$ 则分母加 $1 + g_{\\mathrm{m}} R_{\\mathrm{s}}$）、$R_{\\mathrm{i}} = R_{\\mathrm{g}}$、**$R_{\\mathrm{o}} = R_{\\mathrm{d}}$**（务必划改 P101 式 3-24 误印的 $R_{\\mathrm{g}}$！）。"
         },
         {
@@ -20915,7 +20915,7 @@
           "highlight": "$$R_\\mathrm{i} = \\frac{\\dot{U}_\\mathrm{i}}{\\dot{i}_\\mathrm{i}} = R_\\mathrm{g} \\tag{3-23}$$",
           "marginNote": "【电路判别】本题栅极未串隔离电阻，交流通路中两分压电阻直接并联至交流地，因此 $R_{\\mathrm{i}} = R_{\\mathrm{g1}} // R_{\\mathrm{g2}} = 1\\,\\mathrm{M\\Omega} // 1\\,\\mathrm{M\\Omega} = 500\\,\\mathrm{k\\Omega}$。",
           "priorityTag": "电路判别",
-          "focusTag": "输入电阻 · 无隔离阻取分压并联 500kΩ"
+          "focusTag": "输入电阻 · 无隔离阻取分压并联 $500\\,\\mathrm{k}\\Omega$"
         }
       ],
       "pptAnchors": [
@@ -20971,7 +20971,7 @@
           "highlight": "分析输出电阻时，应将输入信号短路，负载电阻 $R_\\mathrm{L}$ 断路，输出端加交流电压 $\\dot{U}_\\mathrm{o}$",
           "marginNote": "【计算步骤】带载共漏极两处易混点要分清：算增益 $\\dot{A}_u = \\dfrac{g_{\\mathrm{m}}R'_{\\mathrm{L}}}{1+g_{\\mathrm{m}}R'_{\\mathrm{L}}}$ 必须带负载取 $R'_{\\mathrm{L}} = R_{\\mathrm{s}}//R_{\\mathrm{L}}$；而算输出电阻 $R_{\\mathrm{o}} = R_{\\mathrm{s}}//\\dfrac{1}{g_{\\mathrm{m}}}$ 时必须断开 $R_{\\mathrm{L}}$！",
           "priorityTag": "计算依据",
-          "focusTag": "输出阻排雷 · R_L 开路法推 R_o 不含 R_L"
+          "focusTag": "输出阻排雷 · $R_L$ 开路法推 $R_o$ 不含 $R_L$"
         },
         {
           "corpusId": "tb-01758",
@@ -20986,7 +20986,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{s} // R_\\mathrm{L})}{\\dot{U}_{\\mathrm{gs}} + g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{s} // R_\\mathrm{L})} = \\frac{g_\\mathrm{m}(R_\\mathrm{s} // R_\\mathrm{L})}{1 + g_\\mathrm{m}(R_\\mathrm{s} // R_\\mathrm{L})} \\tag{3-25}$$",
           "marginNote": "【计算步骤】先算交流源极等效负载 $R'_{\\mathrm{L}} = 3 // 10 \\approx 2.308\\,\\mathrm{k\\Omega}$，代入式(3-25)得 $\\dot{A}_u = \\dfrac{2 \\times 2.308}{1 + 2 \\times 2.308} \\approx 0.822$，同相且略小于 1。",
           "priorityTag": "必考公式",
-          "focusTag": "电压增益 · 带载 R'_L = R_s//R_L 得 0.822",
+          "focusTag": "电压增益 · 带载 $R'_L = R_s \\parallel R_L$ 得 0.822",
           "generalNote": "【必考公式】共漏（源极跟随器）三指标：$0 < \\dot{A}_u < 1$ 同相跟随、$R_{\\mathrm{i}} = R_{\\mathrm{g}}$（高输入阻缓冲）、$R_{\\mathrm{o}} = R_{\\mathrm{s}} // \\frac{1}{g_{\\mathrm{m}}}$（见下方 P102 式 3-27，低输出阻强驱动！）。"
         },
         {
@@ -21002,7 +21002,7 @@
           "highlight": "$$R_\\mathrm{i} = R_\\mathrm{g} \\tag{3-26}$$",
           "marginNote": "【电路判别】共漏电路栅极采用 $R_{\\mathrm{g1}} = 2\\,\\mathrm{M\\Omega}$ 与 $R_{\\mathrm{g2}} = 0.5\\,\\mathrm{M\\Omega}$ 分压偏置，由式(3-26)推广得 $R_{\\mathrm{i}} = R_{\\mathrm{g1}} // R_{\\mathrm{g2}} = 400\\,\\mathrm{k\\Omega}$。",
           "priorityTag": "电路判别",
-          "focusTag": "输入电阻 · 栅极分压并联得 400kΩ"
+          "focusTag": "输入电阻 · 栅极分压并联得 $400\\,\\mathrm{k}\\Omega$"
         },
         {
           "corpusId": "tb-01763",
@@ -21017,7 +21017,7 @@
           "highlight": "$$R_\\mathrm{o} = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{I}_\\mathrm{o}} = R_\\mathrm{s} // \\frac{1}{g_\\mathrm{m}} \\tag{3-27}$$",
           "marginNote": "【计算步骤】按式(3-27)断开 $R_{\\mathrm{L}}$ 计算：$1/g_{\\mathrm{m}} = 1/(2\\,\\mathrm{mS}) = 500\\,\\Omega$，故 $R_{\\mathrm{o}} = 3\\,\\mathrm{k\\Omega} // 0.5\\,\\mathrm{k\\Omega} \\approx 428.6\\,\\Omega$，彰显强带载能力。",
           "priorityTag": "必考公式",
-          "focusTag": "输出阻计算 · 并联 1/g_m 得 428.6Ω"
+          "focusTag": "输出阻计算 · 并联 $1/g_m$ 得 $428.6\\,\\Omega$"
         }
       ],
       "pptAnchors": [
@@ -21083,7 +21083,7 @@
           "highlight": "$$\\dot{A}_{um} = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{U}_\\mathrm{i}} = -g_\\mathrm{m}(R_\\mathrm{d} // R_\\mathrm{L}) \\tag{3-32}$$",
           "marginNote": "【计算步骤】先由式(3-32)算纯放大倍数 $-5 \\times (10//3.3) \\approx -12.41$，再乘输入源内阻分压比 $\\dfrac{R_{\\mathrm{g}}}{R_{\\mathrm{src}}+R_{\\mathrm{g}}} = \\dfrac{1}{3}$ 得 $\\dot{A}_{u\\mathrm{sm}} \\approx -4.14$。",
           "priorityTag": "计算依据",
-          "focusTag": "第(1)步中频 · 源内阻分压求 A_usm = -4.14"
+          "focusTag": "第(1)步中频 · 源内阻分压求 $A_{usm} = -4.14$"
         },
         {
           "corpusId": "tb-01773",
@@ -21098,7 +21098,7 @@
           "highlight": "$$C'_{\\mathrm{gs}} = C_{\\mathrm{gs}} + (1 - \\dot{K}) C_{\\mathrm{gd}} \\quad (\\dot{K} \\approx -g_\\mathrm{m} R'_\\mathrm{L}) \\tag{3-28}$$",
           "marginNote": "【必考公式】注意式(3-28)中 $\\dot{K}$ 须取栅源至漏源的本级增益 $-g_{\\mathrm{m}}R'_{\\mathrm{L}} \\approx -12.41$（不含源内阻衰减！），代入得 $C'_{\\mathrm{gs}} = 5 + (1 + 12.41) \\times 5 \\approx 72.0\\,\\mathrm{pF}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)步密勒 · 单向化等效输入电容 72pF"
+          "focusTag": "第(2)步密勒 · 单向化等效输入电容 $72\\,\\mathrm{pF}$"
         },
         {
           "corpusId": "tb-01828",
@@ -21113,7 +21113,7 @@
           "highlight": "$$f_\\mathrm{H} = \\frac{1}{2\\pi\\tau} = \\frac{1}{2\\pi R_\\mathrm{g} C'_{\\mathrm{gs}}} \\tag{3-35}$$",
           "marginNote": "【计算步骤】含信号源内阻时式(3-35)中电阻取 $R'_{\\mathrm{in}} = R_{\\mathrm{src}} // R_{\\mathrm{g}} = 2 // 1 \\approx 666.7\\,\\Omega$，代入得 $f_{\\mathrm{H}} = \\dfrac{1}{2\\pi \\times 666.7 \\times 72\\,\\mathrm{pF}} \\approx 3.31\\,\\mathrm{MHz}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)步高频 · 戴维南电阻求上限频率 3.31MHz"
+          "focusTag": "第(2)步高频 · 戴维南电阻求上限频率 $3.31\\,\\mathrm{MHz}$"
         },
         {
           "corpusId": "tb-01822",
@@ -21128,7 +21128,7 @@
           "highlight": "$$f_\\mathrm{L} = \\frac{1}{2\\pi\\tau} = \\frac{1}{2\\pi(R_\\mathrm{d} + R_\\mathrm{L})C} \\tag{3-33}$$",
           "marginNote": "【深度估算】按勘误 $C_1=C_2=C_{\\mathrm{s}}=10\\,\\mathrm{\\mu F}$ 分算三个极点：$C_1$ 见 $R_{\\mathrm{src}}+R_{\\mathrm{g}}$ 得 $5.31\\,\\mathrm{Hz}$，$C_2$ 由式(3-33)得 $1.20\\,\\mathrm{Hz}$，源极 $C_{\\mathrm{s}}$ 见低阻 $R_{\\mathrm{s}}//(1/g_{\\mathrm{m}}) = 166.7\\,\\Omega$ 得 $95.5\\,\\mathrm{Hz}$ 主导总 $f_{\\mathrm{L}} \\approx 95.6\\,\\mathrm{Hz}$。",
           "priorityTag": "深度估算",
-          "focusTag": "第(3)步低频 · 三电容分算与 C_s 主极点 f_L"
+          "focusTag": "第(3)步低频 · 三电容分算与 $C_s$ 主极点 $f_L$"
         }
       ],
       "pptAnchors": [
@@ -21184,7 +21184,7 @@
           "highlight": "$$C'_{\\mathrm{gs}} = C_{\\mathrm{gs}} + (1 - \\dot{K}) C_{\\mathrm{gd}} \\quad (\\dot{K} \\approx -g_\\mathrm{m} R'_\\mathrm{L}) \\tag{3-28}$$",
           "marginNote": "【计算步骤】压轴四步：①分压求 $U_{\\mathrm{GSQ}}$ 与 $g_{\\mathrm{m}} = 2K_{\\mathrm{n}}(U_{\\mathrm{GSQ}} - U_{\\mathrm{GS(th)}})$；②求 $\\dot{A}_{u\\mathrm{sm}}$（别漏 $R_{\\mathrm{i}}$ 分压）；③按式(3-28)算密勒电容 $C'_{\\mathrm{gs}}$；④用 $R_{\\mathrm{i}}//R_{\\mathrm{g1}}//R_{\\mathrm{g2}}$ 求 $f_{\\mathrm{H}}$！",
           "priorityTag": "必考公式",
-          "focusTag": "第(3)步密勒 · 等效输入电容 C'_gs 计算"
+          "focusTag": "第(3)步密勒 · 等效输入电容 $C'_{gs}$ 计算"
         },
         {
           "corpusId": "tb-01577",
@@ -21214,7 +21214,7 @@
           "highlight": "$g_\\mathrm{m}$ 是 $U_{\\mathrm{DS}} = U_{\\mathrm{DSQ}}$ 那条转移特性曲线上 $Q$ 点处的导数，即以 $Q$ 点为切点的切线斜率",
           "marginNote": "【计算步骤】对式(3-6)求导得 $g_{\\mathrm{m}} = 2K_{\\mathrm{n}}(U_{\\mathrm{GSQ}} - U_{\\mathrm{GS(th)}})$，代入数据得 $g_{\\mathrm{m}} = 2 \\times 0.8 \\times 0.7105 \\approx 1.137\\,\\mathrm{mS}$。",
           "priorityTag": "计算依据",
-          "focusTag": "第(1)步跨导 · 平方律求导算 g_m = 1.137mS"
+          "focusTag": "第(1)步跨导 · 平方律求导算 $g_m = 1.137\\,\\mathrm{mS}$"
         },
         {
           "corpusId": "tb-01817",
@@ -21229,7 +21229,7 @@
           "highlight": "$$\\dot{A}_{um} = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{U}_\\mathrm{i}} = -g_\\mathrm{m}(R_\\mathrm{d} // R_\\mathrm{L}) \\tag{3-32}$$",
           "marginNote": "【计算步骤】$R_{\\mathrm{g}} = 75//39 \\approx 25.66\\,\\mathrm{k\\Omega}$，$R'_{\\mathrm{L}} = 5.1//5.1 = 2.55\\,\\mathrm{k\\Omega}$；本级增益 $\\dot{K} = -g_{\\mathrm{m}}R'_{\\mathrm{L}} \\approx -2.90$，乘源内阻分压 $\\dfrac{25.66}{2+25.66}$ 得 $\\dot{A}_{u\\mathrm{sm}} \\approx -2.69$。",
           "priorityTag": "计算依据",
-          "focusTag": "第(2)步中频 · 源内阻分压求 A_usm = -2.69"
+          "focusTag": "第(2)步中频 · 源内阻分压求 $A_{usm} = -2.69$"
         },
         {
           "corpusId": "tb-01828",
@@ -21244,7 +21244,7 @@
           "highlight": "$$f_\\mathrm{H} = \\frac{1}{2\\pi\\tau} = \\frac{1}{2\\pi R_\\mathrm{g} C'_{\\mathrm{gs}}} \\tag{3-35}$$",
           "marginNote": "【计算步骤】计入输入内阻后等效电阻 $R'_{\\mathrm{in}} = R_{\\mathrm{i}} // R_{\\mathrm{g}} = 2 // 25.66 \\approx 1.855\\,\\mathrm{k\\Omega}$，搭配密勒电容 $C'_{\\mathrm{gs}} \\approx 2.56\\,\\mathrm{pF}$ 代入式(3-35)得 $f_{\\mathrm{H}} \\approx 33.5\\,\\mathrm{MHz}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(3)步高频 · 戴维南电阻求 f_H = 33.5MHz"
+          "focusTag": "第(3)步高频 · 戴维南电阻求 $f_H = 33.5\\,\\mathrm{MHz}$"
         }
       ],
       "pptAnchors": [
@@ -27524,7 +27524,7 @@
           "page": "P175",
           "searchPrefix": "$$\\dot{A}\\dot{F} = -1 \\rig",
           "fullText": "$$\\dot{A}\\dot{F} = -1 \\rightarrow \\begin{cases} |\\dot{A}\\dot{F}| = -1 & \\text{幅值平衡条件} \\\\ \\varphi_A + \\varphi_F = (2n+1)\\pi \\ (n=0,1,2,\\cdots) & \\text{相位平衡条件} \\end{cases} \\tag{5-45}$$",
-          "highlight": "\\dot{A}\\dot{F} = -1||\\varphi_A + \\varphi_F = (2n+1)\\pi",
+          "highlight": "$$\\dot{A}\\dot{F} = -1 \\rightarrow \\begin{cases} |\\dot{A}\\dot{F}| = -1 & \\text{幅值平衡条件} \\\\ \\varphi_A + \\varphi_F = (2n+1)\\pi \\ (n=0,1,2,\\cdots) & \\text{相位平衡条件} \\end{cases} \\tag{5-45}$$",
           "marginNote": "【必考公式】跨章对比 5.5 节：负反馈放大器按相减定义，环路自激条件写作 $\\dot{A}\\dot{F}=-1$，即 $|\\dot{A}\\dot{F}|=1$（起振 $>1$）且附加相移 $(2n+1)\\pi$。",
           "priorityTag": "必考公式",
           "focusTag": "跨章 Ch5 · 负反馈放大电路自激振荡条件 $\\dot{A}\\dot{F}=-1$"
@@ -28679,7 +28679,7 @@
           "highlight": "$$\nU_{\\mathrm{OM}} = 2 \\frac{V_{\\mathrm{CC}}}{\\pi} \\approx 0.6 V_{\\mathrm{CC}}\n$$",
           "marginNote": "【易错排雷】反直觉判断必考！乙类 OCL 管耗 $P_{\\mathrm{T}}$ 是关于 $U_{\\mathrm{OM}}$ 的开口向下抛物线，在 $U_{\\mathrm{OM}}=\\frac{2}{\\pi}V_{\\mathrm{CC}}$ 达极大值；此后继续增大输出功率，效率攀升而管耗反而**减小**，故题干错误！",
           "priorityTag": "易错排雷",
-          "focusTag": "极值工作点 · U_OM = 2V_CC/π 时单管管耗最大"
+          "focusTag": "极值工作点 · $U_{OM} = 2\\,V_{CC}$/$\\pi$ 时单管管耗最大"
         },
         {
           "corpusId": "tb-03953",
@@ -28691,7 +28691,7 @@
           "page": "P253",
           "searchPrefix": "$$\\begin{aligned}P_{\\mathr",
           "fullText": "$$\n\\begin{aligned}\nP_{\\mathrm{T}} &= \\frac{1}{2\\pi} \\int_0^{2\\pi} u_{\\mathrm{CE1}} i_{\\mathrm{C1}} \\, \\mathrm{d}(\\omega t) = \\frac{1}{2\\pi} \\int_0^\\pi (V_{\\mathrm{CC}} - u_{\\mathrm{O}}) \\frac{u_{\\mathrm{O}}}{R_{\\mathrm{L}}} \\, \\mathrm{d}(\\omega t) \\\\\n&= \\frac{1}{2\\pi} \\int_0^\\pi (V_{\\mathrm{CC}} - U_{\\mathrm{OM}}\\sin\\omega t) \\frac{U_{\\mathrm{OM}}\\sin\\omega t}{R_{\\mathrm{L}}} \\, \\mathrm{d}(\\omega t) = \\frac{1}{R_{\\mathrm{L}}} \\left( \\frac{V_{\\mathrm{CC}} U_{\\mathrm{OM}}}{\\pi} - \\frac{U_{\\mathrm{OM}}^2}{4} \\right)\n\\end{aligned}\n$$",
-          "highlight": "= \\frac{1}{R_{\\mathrm{L}}} \\left( \\frac{V_{\\mathrm{CC}} U_{\\mathrm{OM}}}{\\pi} - \\frac{U_{\\mathrm{OM}}^2}{4} \\right)",
+          "highlight": "$$\n\\begin{aligned}\nP_{\\mathrm{T}} &= \\frac{1}{2\\pi} \\int_0^{2\\pi} u_{\\mathrm{CE1}} i_{\\mathrm{C1}} \\, \\mathrm{d}(\\omega t) = \\frac{1}{2\\pi} \\int_0^\\pi (V_{\\mathrm{CC}} - u_{\\mathrm{O}}) \\frac{u_{\\mathrm{O}}}{R_{\\mathrm{L}}} \\, \\mathrm{d}(\\omega t) \\\\\n&= \\frac{1}{2\\pi} \\int_0^\\pi (V_{\\mathrm{CC}} - U_{\\mathrm{OM}}\\sin\\omega t) \\frac{U_{\\mathrm{OM}}\\sin\\omega t}{R_{\\mathrm{L}}} \\, \\mathrm{d}(\\omega t) = \\frac{1}{R_{\\mathrm{L}}} \\left( \\frac{V_{\\mathrm{CC}} U_{\\mathrm{OM}}}{\\pi} - \\frac{U_{\\mathrm{OM}}^2}{4} \\right)\n\\end{aligned}\n$$",
           "marginNote": "【易错排雷】由管耗抛物线表达式一目了然：$U_{\\mathrm{OM}}$ 超过 $\\frac{2}{\\pi}V_{\\mathrm{CC}}\\approx 0.64 V_{\\mathrm{CC}}$ 后，输出功率继续增大但单管功耗反而下降，故题干说法错误。",
           "priorityTag": "必考公式",
           "focusTag": "函数形态 · 管耗为关于输出幅值的开口向下抛物线"
@@ -28763,7 +28763,7 @@
           "highlight": "在输出信号不失真的情况下，负载上能够获得的最大功率称为最大不失真输出功率 $P_{\\mathrm{om}}$。",
           "marginNote": "【跨章联动】对照第 2 章原始定义：$P_{\\mathrm{om}}$ 明确限定在「基本不失真」与「负载上获得的交流平均功率」双重前提下，题干表述完全正确。",
           "priorityTag": "必背核心",
-          "focusTag": "跨章(第2章) · 最大不失真输出功率 P_om 准确定义"
+          "focusTag": "跨章(第2章) · 最大不失真输出功率 $P_{om}$ 准确定义"
         }
       ],
       "pptAnchors": [],
@@ -28817,7 +28817,7 @@
           "highlight": "忽略饱和管压降 $U_{\\mathrm{CES}}$，$P_{\\mathrm{TM}} \\approx 0.2 P_{\\mathrm{om}}$，考虑留有一定的余量，应使",
           "marginNote": "【易错排雷】OCL 单管最大管耗远小于输出功率！当 $P_{\\mathrm{om}}=1\\,\\mathrm{W}$ 时，单管峰值损耗仅 $P_{\\mathrm{TM}}\\approx 0.2P_{\\mathrm{om}}=0.2\\,\\mathrm{W}$，故只需选 $P_{\\mathrm{CM}}>0.2\\,\\mathrm{W}$ 即可，不必大于 $1\\,\\mathrm{W}$！",
           "priorityTag": "易错排雷",
-          "focusTag": "管耗比例 · 单管最大功耗仅约 0.2 P_om"
+          "focusTag": "管耗比例 · 单管最大功耗仅约 0.2 $P_{om}$"
         },
         {
           "corpusId": "tb-03966",
@@ -28832,7 +28832,7 @@
           "highlight": "$$\nP_{\\mathrm{CM}} > 0.2 P_{\\mathrm{om}} \\tag{8-8}\n$$",
           "marginNote": "【必考公式】直接对照选管第一条件式(8-8)：当 $P_{\\mathrm{om}}=1\\,\\mathrm{W}$ 时只需 $P_{\\mathrm{CM}}>0.2\\,\\mathrm{W}$ 即可安全工作，无需大于 $1\\,\\mathrm{W}$，故判断错误。",
           "priorityTag": "必考公式",
-          "focusTag": "选管判据 · 耗散功率只需满足 P_CM > 0.2 P_om"
+          "focusTag": "选管判据 · 耗散功率只需满足 $P_{CM} > 0.2 P_{om}$"
         }
       ],
       "pptAnchors": [],
@@ -28890,7 +28890,7 @@
           "highlight": "电流通过二极管产生正向压降，这个压降会使晶体管的基极与发射极之间获得一个略大于导通电压的正向偏置电压，让晶体管在静态时处于微导通状态",
           "marginNote": "【电路判别】在互补推挽电路两管基极间看到串联二极管 $\\mathrm{D}_1、\\mathrm{D}_2$，立刻锁定其核心功能：提供约 $2U_{\\mathrm{D}}$ 正向静态偏压使两管进入**甲乙类微导通**，专治过零区**交越失真**！",
           "priorityTag": "电路判别",
-          "focusTag": "二极管偏置 · D_1、D_2 建甲乙类微导通消交越失真"
+          "focusTag": "二极管偏置 · $D_1$、$D_2$ 建甲乙类微导通消交越失真"
         },
         {
           "corpusId": "tb-03911",
@@ -28964,7 +28964,7 @@
           "highlight": "由于两个晶体管完全对称，正负电源大小相等||且输出端的静态工作电压为零，此时电路不消耗功率。",
           "marginNote": "【电路判别】双电源 $\\pm V_{\\mathrm{CC}}$ 对称 OCL 静态发射极中点电位必为 $U_{\\mathrm{EQ}}=0\\,\\mathrm{V}$，从而保证静态下负载 $R_{\\mathrm{L}}$ 无直流流过、无需输出大电容（对比单电源 OTL 中点电位为 $V_{\\mathrm{CC}}/2$）。",
           "priorityTag": "电路判别",
-          "focusTag": "静态中点 · 双电源对称 OCL 输出静态电位为 0V",
+          "focusTag": "静态中点 · 双电源对称 OCL 输出静态电位为 $0\\,\\mathrm{V}$",
           "generalNote": "【电路分析口诀】OCL（Output Capacitor Less）两管均为共集电极射随器：正半周 $+V_{\\mathrm{CC}}\\to\\mathrm{T}_1\\to R_{\\mathrm{L}}$，负半周 $R_{\\mathrm{L}}\\to\\mathrm{T}_2\\to -V_{\\mathrm{CC}}$，对称合成完整波形，静态 $U_{\\mathrm{OQ}}=0\\ \\mathrm{V}$。"
         }
       ],
@@ -29023,7 +29023,7 @@
           "highlight": "$$\nP_{\\mathrm{om}} = \\frac{U_{\\mathrm{om}}^2}{R_{\\mathrm{L}}} = \\frac{(V_{\\mathrm{CC}} - U_{\\mathrm{CES}})^2}{2R_{\\mathrm{L}}} \\tag{8-1}\n$$",
           "marginNote": "【易错排雷】题干明示 $|U_{\\mathrm{CES}}|=3\\,\\mathrm{V}$ 绝不可忽略！先扣压降得不失真幅值 $15-3=12\\,\\mathrm{V}$，再代式(8-1) 得 $P_{\\mathrm{om}}=\\frac{12^2}{2\\times 8}=9\\,\\mathrm{W}$（忘除 2 错选 B，忘减 $U_{\\mathrm{CES}}$ 偏大）。",
           "priorityTag": "必考公式",
-          "focusTag": "必考公式 · 计入 U_CES 的 OCL 最大功率式(8-1)"
+          "focusTag": "必考公式 · 计入 $U_{CES}$ 的 OCL 最大功率式(8-1)"
         },
         {
           "corpusId": "tb-03950",
@@ -29038,7 +29038,7 @@
           "highlight": "由于大功率管的饱和管压降为 $2\\sim 3\\text{ V}$，一般情况下不能忽略饱和管压降。",
           "marginNote": "【易错排雷】大功率管 $|U_{\\mathrm{CES}}|=3\\,\\mathrm{V}$ 占比高达 $20\\%$，绝不能忽略！扣除后最大幅值降为 $12\\,\\mathrm{V}$，功率从 $14.1\\,\\mathrm{W}$ 锐减至精确的 $9\\,\\mathrm{W}$。",
           "priorityTag": "易错排雷",
-          "focusTag": "大管排雷 · 大功率管饱和压降 2~3V 不可忽略",
+          "focusTag": "大管排雷 · 大功率管饱和压降 $2 \\sim 3\\,\\mathrm{V}$ 不可忽略",
           "generalNote": "【易错辨析】效率与输出幅度成正比 $\\eta=\\frac{\\pi}{4}\\frac{U_{\\mathrm{OM}}}{V_{\\mathrm{CC}}}$；计入 $U_{\\mathrm{CES}}$ 时最大效率修正为 $\\eta_{\\max}=\\frac{\\pi}{4}\\cdot\\frac{V_{\\mathrm{CC}}-U_{\\mathrm{CES}}}{V_{\\mathrm{CC}}}$（如例 8-1 降为 $74.1\\%$）。"
         }
       ],
@@ -29099,7 +29099,7 @@
           "highlight": "输出端的静态工作电压为零，此时电路不消耗功率。",
           "marginNote": "【计算步骤】第(1)问以中点 $U_{\\mathrm{EQ}}=0\\,\\mathrm{V}$ 为锚点：上臂 NPN 达林顿过两结得 $U_{\\mathrm{B1}}=+1.4\\,\\mathrm{V}$，下臂 PNP+NPN 准互补仅过一结得 $U_{\\mathrm{B3}}=-0.7\\,\\mathrm{V}$。",
           "priorityTag": "电路判别",
-          "focusTag": "第(1)问起点 · 对称双电源 OCL 中点 U_EQ = 0V",
+          "focusTag": "第(1)问起点 · 对称双电源 OCL 中点 $U_{EQ} = 0\\,\\mathrm{V}$",
           "generalNote": "【电路分析口诀】OCL（Output Capacitor Less）两管均为共集电极射随器：正半周 $+V_{\\mathrm{CC}}\\to\\mathrm{T}_1\\to R_{\\mathrm{L}}$，负半周 $R_{\\mathrm{L}}\\to\\mathrm{T}_2\\to -V_{\\mathrm{CC}}$，对称合成完整波形，静态 $U_{\\mathrm{OQ}}=0\\ \\mathrm{V}$。"
         },
         {
@@ -29115,7 +29115,7 @@
           "highlight": "推动级是位于前置放大级和功率放大级之间的一个电路单元，其主要作用是将前置放大级送来的信号进行进一步放大和功率提升",
           "marginNote": "【计算步骤】第(2)问 $T_5$ 为共射推动级，射极接 $-18\\,\\mathrm{V}$ 故 $U_{\\mathrm{B5}}=-17.3\\,\\mathrm{V}\\approx u_{\\mathrm{I}}$；忽略功放管基流时 $I_{\\mathrm{C5}}\\approx I_{R2}=(18-1.4)/10\\,\\mathrm{k}\\Omega=1.66\\,\\mathrm{mA}$。",
           "priorityTag": "必背核心",
-          "focusTag": "第(2)问 · 推动级 T_5 集电极电流与静态输入电位",
+          "focusTag": "第(2)问 · 推动级 $T_5$ 集电极电流与静态输入电位",
           "generalNote": "【电路分析口诀】大功率管 $\\beta$ 偏低，工程中通过推动级 + 准互补复合管提升电流增益（复合管管型由第一只驱动管决定），并可在单电源 OTL 中加电容自举电路防止正半周顶部削波。"
         },
         {
@@ -29131,7 +29131,7 @@
           "highlight": "电阻 $R_1$、$R_2$ 的作用主要是限流和调节偏置电流。合理选择电阻的阻值，可以控制流过二极管和晶体管的电流，确保晶体管工作在合适的静态工作点",
           "marginNote": "【电路判别】第(3)问若 $i_{\\mathrm{B1}}>i_{\\mathrm{B3}}$ 说明上臂偏置偏大、中点电位有抬升趋势，需增大 $T_5$ 集电极电流（如减小 $R_2$ 或适当调小 $R_3$）拉低中点使两臂静态电流对称。",
           "priorityTag": "电路判别",
-          "focusTag": "第(3)问 · 调节偏置电阻 R_3 / R_2 平衡静态基流"
+          "focusTag": "第(3)问 · 调节偏置电阻 $R_3 / R_2$ 平衡静态基流"
         }
       ],
       "pptAnchors": [],
@@ -29178,7 +29178,7 @@
           "highlight": "正半周信号输入时输出电容两端电压被充电至 $V_{\\mathrm{CC}}/2$||把 OCL 电路参数公式中的 $V_{\\mathrm{CC}}$ 改为 $V_{\\mathrm{CC}}/2$",
           "marginNote": "【计算步骤】单电源 OTL 必先定中点 $U_D=\\frac{1}{2}V_{\\mathrm{CC}}=10\\,\\mathrm{V}$，顺发射结推 $U_A=0.7\\,\\mathrm{V}、U_B=9.3\\,\\mathrm{V}、U_C=11.4\\,\\mathrm{V}$；反求最小 $V_{\\mathrm{CC}}$ 紧盯条件 $|U_{\\mathrm{CE}}|\\ge 3\\,\\mathrm{V}$，代 $\\frac{(V_{\\mathrm{CC}}/2-3)^2}{2R_{\\mathrm{L}}}\\ge 1.5\\,\\mathrm{W}$ 解下限！",
           "priorityTag": "计算依据",
-          "focusTag": "第(1)问起点 · 单电源 OTL 输出中点电位为 V_CC/2",
+          "focusTag": "第(1)问起点 · 单电源 OTL 输出中点电位为 $V_{CC}/2$",
           "generalNote": "【选管/计算高频】OTL 记忆一张纸全搞定：静点 $U_{\\mathrm{K}}=V_{\\mathrm{CC}}/2$，电容负半周向负载放电；公式一律 $V_{\\mathrm{CC}}\\to V_{\\mathrm{CC}}/2$：$P_{\\mathrm{om}}=\\frac{(V_{\\mathrm{CC}}/2-U_{\\mathrm{CES}})^2}{2R_{\\mathrm{L}}}$、$|U_{\\mathrm{(BR)CEO}}|>V_{\\mathrm{CC}}$、$I_{\\mathrm{CM}}>\\frac{V_{\\mathrm{CC}}}{2R_{\\mathrm{L}}}$。"
         },
         {
@@ -29209,7 +29209,7 @@
           "highlight": "$$\nP_{\\mathrm{om}} = \\frac{U_{\\mathrm{om}}^2}{R_{\\mathrm{L}}} = \\frac{\\left(\\dfrac{U_{\\mathrm{OM}}}{\\sqrt{2}}\\right)^2}{R_{\\mathrm{L}}} = \\frac{U_{\\mathrm{OM}}^2}{2R_{\\mathrm{L}}} = \\frac{\\left(\\dfrac{V_{\\mathrm{CC}}}{2} - U_{\\mathrm{CES}}\\right)^2}{2R_{\\mathrm{L}}} \\tag{8-11}\n$$",
           "marginNote": "【计算步骤】第(2)问审清管压降下限取 $|U_{\\mathrm{CE}}|\\ge 3\\,\\mathrm{V}$ 替入式(8-11)：由 $\\frac{(V_{\\mathrm{CC}}/2 - 3)^2}{2R_{\\mathrm{L}}}\\ge 1.5\\,\\mathrm{W}$ 解出 $V_{\\mathrm{CC}}\\ge 2(3+\\sqrt{3R_{\\mathrm{L}}})$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(2)问反解 · 由 OTL 功率式(8-11)反推最小电源 V_CC"
+          "focusTag": "第(2)问反解 · 由 OTL 功率式(8-11)反推最小电源 $V_{CC}$"
         }
       ],
       "pptAnchors": [],
@@ -29251,7 +29251,7 @@
           "highlight": "合理选择电阻的阻值，可以控制流过二极管和晶体管的电流，确保晶体管工作在合适的静态工作点，这样既能够消除交越失真，又不产生过大的静态功耗",
           "marginNote": "【电路判别】$T_5$ 与 $R_2、R_3$ 组成 **$U_{\\mathrm{BE}}$ 倍增恒压偏置电路**，$U_{\\mathrm{CE5}}\\approx(1+\\frac{R_2}{R_3})U_{\\mathrm{BE5}}$，一举两得：既为 4 结复合输出级提供可调甲乙类偏压消交越失真，又共散热片作**温度补偿**；调 $R_2$ 直接改 $U_{\\mathrm{B1B4}}$ 与静态电流。",
           "priorityTag": "电路判别",
-          "focusTag": "第(2)问 · 调节 R_2 改变偏置压降与静态电流"
+          "focusTag": "第(2)问 · 调节 $R_2$ 改变偏置压降与静态电流"
         },
         {
           "corpusId": "tb-03915",
@@ -29266,7 +29266,7 @@
           "highlight": "消除交越失真方法的本质是设置合理的静态工作点，让晶体管在静态时处于微导通的状态。常见的方法有采用二极管偏置、恒流源偏置电路和集成偏置电路等。",
           "marginNote": "【名词/简答核心】$T_5$ 与 $R_2、R_3$ 组成 $U_{\\mathrm{BE}}$ 倍增恒压偏置电路（$U_{\\mathrm{CE5}}\\approx(1+\\frac{R_2}{R_3})U_{\\mathrm{BE5}}$），为上下四结提供微导通偏压以消除交越失真。",
           "priorityTag": "必背核心",
-          "focusTag": "第(1)问上 · U_BE 倍增恒压偏置消除交越失真",
+          "focusTag": "第(1)问上 · $U_{BE}$ 倍增恒压偏置消除交越失真",
           "generalNote": "【简答核心】消交越失真电路三法：二极管偏置（$U_{\\mathrm{B1B2}}=U_{\\mathrm{D1}}+U_{\\mathrm{D2}}=U_{\\mathrm{BE1}}+U_{\\mathrm{EB2}}$）、$U_{\\mathrm{BE}}$ 倍增器（可调压降）与恒流源偏置；二极管与功放管同材且紧密热耦合还能起温度补偿作用。"
         },
         {
@@ -29282,7 +29282,7 @@
           "highlight": "$u_{\\mathrm{BE}}$ 具有负温度系数，当温度升高 $1\\,^\\circ\\mathrm{C}$ 时，若 $i_{\\mathrm{B}}$ 不变，则 $u_{\\mathrm{BE}}$ 减小 $2\\sim 2.5\\,\\mathrm{mV}$",
           "marginNote": "【跨章联动】结合第 2 章 $u_{\\mathrm{BE}}$ 负温度系数：升温时 $U_{\\mathrm{BE5}}$ 下降，使 $U_{\\mathrm{CE5}}$ 按倍数同步降低，抵消功放管发射结压降减小导致的静态电流热失控。",
           "priorityTag": "必背核心",
-          "focusTag": "跨章(第2章) · 第(1)问下 T_5 紧贴散热片实现温度补偿",
+          "focusTag": "跨章(第2章) · 第(1)问下 $T_5$ 紧贴散热片实现温度补偿",
           "generalNote": "【填空/选择必背】记住“升温三变”第一变：输入特性左移（$u_{\\mathrm{BE}}$ 负温度系数），若外加偏压不变则基极电流 $i_{\\mathrm{B}}$ 增大。"
         }
       ],
@@ -29340,7 +29340,7 @@
           "highlight": "电阻 $R_1$、$R_2$ 的作用主要是限流和调节偏置电流。",
           "marginNote": "【电路判别】第(1)问精准区分两电阻分工：调整 $R_1$ 可上下平移基极电位使静态输出中点 $u_{\\mathrm{O}}=0\\,\\mathrm{V}$；调整 $R_2$ 则主要调节两管基极间压差与静态电流。",
           "priorityTag": "电路判别",
-          "focusTag": "第(1)问 · 调 R_1 校中点零电位、调 R_2 校微导通"
+          "focusTag": "第(1)问 · 调 $R_1$ 校中点零电位、调 $R_2$ 校微导通"
         },
         {
           "corpusId": "tb-03916",
@@ -29370,7 +29370,7 @@
           "highlight": "由式(2-41)可知，共集放大电路的电压放大倍数 $0 < \\dot{A}_u < 1$||所以 $\\dot{A}_u \\approx 1$，即输出电压约等于输入电压",
           "marginNote": "【跨章联动】互补输出级实质是射极跟随器（$A_u\\approx 1$）：输入有效值 $10\\,\\mathrm{V}$ 对应峰值 $14.14\\,\\mathrm{V}<15\\,\\mathrm{V}$ 未满幅，直接算 $P_{\\mathrm{o}}=10^2/8=12.5\\,\\mathrm{W}$ 而非 $15^2/16$！",
           "priorityTag": "易错排雷",
-          "focusTag": "跨章(第2章) · 第(3)问射随器 A_u≈1 判定未削波",
+          "focusTag": "跨章(第2章) · 第(3)问射随器 $A_u \\approx 1$ 判定未削波",
           "generalNote": "【必考公式与口诀】共集四特性：$\\dot{A}_u \\approx +1$（同相）、有电流/功率放大、$R_{\\mathrm{i}}$ 极大（把射极负载折大 $1+\\beta$ 倍）、$R_{\\mathrm{o}}$ 极小（把基极回路电阻折小 $1+\\beta$ 倍）！"
         }
       ],
@@ -29413,7 +29413,7 @@
           "highlight": "$$\n\\eta = \\frac{P_{\\mathrm{om}}}{P_{\\mathrm{V}}} = \\frac{\\pi}{4} \\cdot \\frac{V_{\\mathrm{CC}} - U_{\\mathrm{CES}}}{V_{\\mathrm{CC}}} \\tag{8-3}\n$$",
           "marginNote": "【易错排雷】发射极串入均流电阻 $R_4=R_5=0.5\\,\\Omega$ 时切忌硬套式(8-1)(8-3)！总峰值 $13\\,\\mathrm{V}$ 由 $R_4$ 与 $R_{\\mathrm{L}}$ 分压，负载仅得 $U_{\\mathrm{OM}}=13\\times\\frac{8}{8.5}\\approx 12.24\\,\\mathrm{V}$，效率同样要再乘分压比 $\\frac{R_{\\mathrm{L}}}{R_4+R_{\\mathrm{L}}}$！",
           "priorityTag": "易错排雷",
-          "focusTag": "第(3)问排雷 · 射极电阻分压后重算效率 η"
+          "focusTag": "第(3)问排雷 · 射极电阻分压后重算效率 $\\eta$"
         },
         {
           "corpusId": "tb-03931",
@@ -29428,7 +29428,7 @@
           "highlight": "$$\nU_{\\mathrm{om}} = \\frac{U_{\\mathrm{OM}}}{\\sqrt{2}} = \\frac{V_{\\mathrm{CC}} - U_{\\mathrm{CES}}}{\\sqrt{2}}\n$$",
           "marginNote": "【易错排雷】因射极串有均流电阻 $R_4=0.5\\,\\Omega$，负载峰值需乘分压比：$U_{\\mathrm{OM}}=(15-2)\\times\\frac{8}{8+0.5}=12.24\\,\\mathrm{V}$，再除 $\\sqrt{2}$ 得最大不失真有效值 $8.65\\,\\mathrm{V}$。",
           "priorityTag": "易错排雷",
-          "focusTag": "第(1)问 · R_4 与 R_L 分压后再除以 √2 求有效值"
+          "focusTag": "第(1)问 · $R_4$ 与 $R_L$ 分压后再除以 √2 求有效值"
         },
         {
           "corpusId": "tb-03940",
@@ -29458,7 +29458,7 @@
           "highlight": "$$\nP_{\\mathrm{om}} = \\frac{U_{\\mathrm{om}}^2}{R_{\\mathrm{L}}} = \\frac{(V_{\\mathrm{CC}} - U_{\\mathrm{CES}})^2}{2R_{\\mathrm{L}}} \\tag{8-1}\n$$",
           "marginNote": "【计算步骤】第(3)问由实际负载有效值算 $P_{\\mathrm{om}}=8.65^2/8\\approx 9.36\\,\\mathrm{W}$；电源供给功率 $P_{\\mathrm{V}}=\\frac{2}{\\pi}V_{\\mathrm{CC}}I_{\\mathrm{Lm}}=14.61\\,\\mathrm{W}$，故效率降至 $64.1\\%$。",
           "priorityTag": "计算依据",
-          "focusTag": "第(3)问前半 · 由负载实际峰值算最大输出功率 P_om"
+          "focusTag": "第(3)问前半 · 由负载实际峰值算最大输出功率 $P_{om}$"
         }
       ],
       "pptAnchors": [],
@@ -29500,7 +29500,7 @@
           "highlight": "$$\nP_{\\mathrm{TM}} = \\frac{1}{\\pi^2} \\frac{V_{\\mathrm{CC}}^2}{R_{\\mathrm{L}}} \\tag{8-6}\n$$",
           "marginNote": "【计算步骤】标准 OCL 计算三步：①计 $|U_{\\mathrm{CES}}|=2\\,\\mathrm{V}$ 得 $U_{\\mathrm{OM}}=14\\,\\mathrm{V}\\to P_{\\mathrm{om}}=24.5\\,\\mathrm{W}$、$\\eta=\\frac{\\pi}{4}\\frac{14}{16}\\approx 68.7\\%$；②单管最大管耗套精确式(8-6) 得 $\\frac{16^2}{4\\pi^2}\\approx 6.48\\,\\mathrm{W}$；③射随满功率输入有效值约 $U_{\\mathrm{OM}}/\\sqrt{2}$。",
           "priorityTag": "计算依据",
-          "focusTag": "第(2)问 · 单管最大耗散功率 P_TM 式(8-6)"
+          "focusTag": "第(2)问 · 单管最大耗散功率 $P_{TM}$ 式(8-6)"
         },
         {
           "corpusId": "tb-03935",
@@ -29515,7 +29515,7 @@
           "highlight": "$$\nP_{\\mathrm{om}} = \\frac{U_{\\mathrm{om}}^2}{R_{\\mathrm{L}}} = \\frac{(V_{\\mathrm{CC}} - U_{\\mathrm{CES}})^2}{2R_{\\mathrm{L}}} \\tag{8-1}\n$$",
           "marginNote": "【计算步骤】第(1)问先扣 $|U_{\\mathrm{CES}}|=2\\,\\mathrm{V}$ 得 $U_{\\mathrm{OM}}=14\\,\\mathrm{V}$，代入式(8-1) 算得 $P_{\\mathrm{om}}=14^2/(2\\times 4)=24.5\\,\\mathrm{W}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(1)问上 · 计入 U_CES 求最大输出功率 P_om"
+          "focusTag": "第(1)问上 · 计入 $U_{CES}$ 求最大输出功率 $P_{om}$"
         },
         {
           "corpusId": "tb-03946",
@@ -29530,7 +29530,7 @@
           "highlight": "$$\n\\eta = \\frac{P_{\\mathrm{om}}}{P_{\\mathrm{V}}} = \\frac{\\pi}{4} \\cdot \\frac{V_{\\mathrm{CC}} - U_{\\mathrm{CES}}}{V_{\\mathrm{CC}}} \\tag{8-3}\n$$",
           "marginNote": "【必考公式】直接代入式(8-3)：$\\eta=\\frac{\\pi}{4}\\cdot\\frac{16-2}{16}\\approx 68.7\\%$；与忽略管压降时的 $78.5\\%$ 差距近 $10\\%$，务必计入 $U_{\\mathrm{CES}}$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(1)问下 · 计入 U_CES 求最高转换效率 η"
+          "focusTag": "第(1)问下 · 计入 $U_{CES}$ 求最高转换效率 $\\eta$"
         },
         {
           "corpusId": "tb-03931",
@@ -29602,7 +29602,7 @@
           "highlight": "反馈信号取自输出电压，并且反馈信号为电流量，与输入电流求差后得到净输入电流，因此电路引入电压并联负反馈。",
           "marginNote": "【跨章联动】第(1)问接第 5 章判法：$R_2$ 从负载输出端取样（输出短地反馈归零→电压反馈）并接回运放反相输入节点（并联叠加），瞬时极性验得**电压并联负反馈**。",
           "priorityTag": "电路判别",
-          "focusTag": "跨章(第5章) · 第(1)问判别 R_2 为电压并联负反馈"
+          "focusTag": "跨章(第5章) · 第(1)问判别 $R_2$ 为电压并联负反馈"
         },
         {
           "corpusId": "tb-02961",
@@ -29617,7 +29617,7 @@
           "highlight": "$$u_{\\mathrm{O}} = -\\frac{R_{\\mathrm{f}}}{R}u_{\\mathrm{I}} \\tag{6-1}$$",
           "marginNote": "【跨章联动】第(2)问理想运放处于深度负反馈线性区，由第 6 章反相比例式(6-1) 秒得闭环电压增益 $A_{uf}=-R_2/R_1=-100/10=-10$。",
           "priorityTag": "必考公式",
-          "focusTag": "跨章(第6章) · 第(2)问反相比例闭环增益 -R_2/R_1"
+          "focusTag": "跨章(第6章) · 第(2)问反相比例闭环增益 $-R_2/R_1$"
         },
         {
           "corpusId": "tb-03944",
@@ -29632,7 +29632,7 @@
           "highlight": "$$\nP_{\\mathrm{V}} = \\frac{2}{\\pi} \\cdot \\frac{V_{\\mathrm{CC}} - U_{\\mathrm{CES}}}{R_{\\mathrm{L}}} \\cdot V_{\\mathrm{CC}}\n$$",
           "marginNote": "【易错排雷】第(3)问 $u_{\\mathrm{I}}=\\sin\\omega t\\,\\mathrm{V}\\Rightarrow U_{\\mathrm{OM}}=10\\,\\mathrm{V}<12\\,\\mathrm{V}$ 未满幅！将上式分子的 $V_{\\mathrm{CC}}-U_{\\mathrm{CES}}$ 替换为实际幅值 $U_{\\mathrm{OM}}=10\\,\\mathrm{V}$ 再算 $P_{\\mathrm{V}}$、$P_{\\mathrm{O}}$ 与 $\\eta=\\frac{\\pi}{4}\\frac{10}{12}\\approx 65.4\\%$。",
           "priorityTag": "计算依据",
-          "focusTag": "第(3)问 · 未满幅一般式算 P_O、P_V 与效率 η"
+          "focusTag": "第(3)问 · 未满幅一般式算 $P_O$、$P_V$ 与效率 $\\eta$"
         }
       ],
       "pptAnchors": [],
@@ -31900,7 +31900,7 @@
           "highlight": "PN结的结电容$C_{\\mathrm{j}}$是势垒电容$C_{\\mathrm{b}}$与扩散电容$C_{\\mathrm{d}}$之和",
           "marginNote": "【概念辨析】物理链条必须写全：结电容 $C_{\\mathrm{j}} = C_{\\mathrm{b}} + C_{\\mathrm{d}}$ 并联于 PN 结两端，高频下容抗 $X_C = \\dfrac{1}{2\\pi f C_{\\mathrm{j}}}$ 骤降，反偏时信号也会经 $C_{\\mathrm{j}}$ 旁路导通，失去单向导电性。",
           "priorityTag": "必背核心",
-          "focusTag": "电容并联 · 总结电容 C_j = C_b + C_d"
+          "focusTag": "电容并联 · 总结电容 $C_j = C_b + C_d$"
         },
         {
           "corpusId": "tb-00284",
@@ -31979,7 +31979,7 @@
           "highlight": "二极管的折线模型适用于既考虑二极管的导通电压，又考虑二极管的动态电阻的情况||若$V_1$为$1\\,\\mathrm{V}$，$V_2$为$0.1\\,\\mathrm{V}$，应采用折线模型",
           "marginNote": "【电路判别】模型选型看电源电压量级：$V \\gg U_{\\mathrm{on}}$ 用理想模型；常规中压（几伏以上）用恒压降模型；当 $V = 1\\,\\mathrm{V}$ 仅略高于 $0.7\\,\\mathrm{V}$ 时，净压差极小，必须改用含体电阻的折线模型减小误差！",
           "priorityTag": "电路判别",
-          "focusTag": "本题选型 · 1V 低压须用折线模型"
+          "focusTag": "本题选型 · $1\\,\\mathrm{V}$ 低压须用折线模型"
         },
         {
           "corpusId": "tb-00335",
@@ -31994,7 +31994,7 @@
           "highlight": "二极管的理想模型适用于电源电压远比二极管的正向管压降大的情况。",
           "marginNote": "【易错排雷】排除模型 1：本题供电仅 $V = 1\\,\\mathrm{V}$，若用理想模型忽略约 $0.7\\,\\mathrm{V}$ 管压降，相对误差高达 $70\\%$，完全不可接受。",
           "priorityTag": "易错排雷",
-          "focusTag": "排除理想模型 · 仅适电源远超 0.7V"
+          "focusTag": "排除理想模型 · 仅适电源远超 $0.7\\,\\mathrm{V}$"
         },
         {
           "corpusId": "tb-00341",
@@ -32009,7 +32009,7 @@
           "highlight": "二极管的恒压降模型适用于二极管的电流$i_{\\mathrm{D}}$近似等于或大于$1\\,\\mathrm{mA}$的情况。",
           "marginNote": "【电路判别】排除模型 2：$V = 1\\,\\mathrm{V}$ 仅略高于 $U_{\\mathrm{on}}$，留给外电路的净压差仅 $0.3\\sim 0.5\\,\\mathrm{V}$，与管压降随电流的变化量可比拟，必须采用同时计及开启电压与斜率电阻的折线模型。",
           "priorityTag": "电路判别",
-          "focusTag": "排除恒压降 · 1V 净压差过小需计入内阻"
+          "focusTag": "排除恒压降 · $1\\,\\mathrm{V}$ 净压差过小需计入内阻"
         }
       ],
       "pptAnchors": [
@@ -32080,7 +32080,7 @@
           "highlight": "将恒压降模型的垂线改为倾斜的，得到二极管的折线模型||用一个电压源和一个电阻的串联来等效",
           "marginNote": "【概念辨析】区分大小写下标：$r_{\\mathrm{D}}$ 是折线模型中固定斜率倒数（大信号静态常数）；$r_{\\mathrm{d}} \\approx \\dfrac{U_{\\mathrm{T}}}{I_{\\mathrm{D}}}$ 是 $Q$ 点切线斜率倒数（小信号动态电阻），随 $Q$ 点升降而变，故二者大小取决于 $Q$ 点位置！",
           "priorityTag": "易错排雷",
-          "focusTag": "大信号参数 · 折线模型固定电阻 r_D"
+          "focusTag": "大信号参数 · 折线模型固定电阻 $r_D$"
         },
         {
           "corpusId": "tb-00331",
@@ -32095,7 +32095,7 @@
           "highlight": "$$r_{\\mathrm{d}} = \\frac{U_{\\mathrm{T}}}{I_{\\mathrm{D}}} \\tag{1-2}$$",
           "marginNote": "【必考公式】先排除把动静态说反的 A 项：$r_{\\mathrm{D}}$ 是折线模型固定斜率倒数（大信号静态常数），而 $r_{\\mathrm{d}} = U_{\\mathrm{T}}/I_{\\mathrm{D}}$ 是微变小信号动态电阻。",
           "priorityTag": "必考公式",
-          "focusTag": "小信号参数 · 微变动态电阻 r_d 公式"
+          "focusTag": "小信号参数 · 微变动态电阻 $r_d$ 公式"
         },
         {
           "corpusId": "tb-00332",
@@ -32195,7 +32195,7 @@
           "highlight": "当二极管导通后，硅管的压降恒为$0.7\\,\\mathrm{V}$",
           "marginNote": "【计算步骤】导通后以 $0.7\\,\\mathrm{V}$ 恒压源替换二极管，沿右侧 $-2\\,\\mathrm{V}$ 支路列 KVL 得 $U_{\\mathrm{O3}} = -2 + 0.7 = -1.3\\,\\mathrm{V}$，切勿误算成 $+2 - 0.7 = 1.3\\,\\mathrm{V}$！",
           "priorityTag": "计算依据",
-          "focusTag": "第二步求解 · 恒压降 0.7V 列 KVL",
+          "focusTag": "第二步求解 · 恒压降 $0.7\\,\\mathrm{V}$ 列 KVL",
           "generalNote": "【电路分析口诀】四模型选型：高压选理想、常规计算选恒压降（最常用）、低压精算选折线、直流叠加微小交流选微变电阻 $r_{\\mathrm{d}} = U_{\\mathrm{T}}/I_{\\mathrm{D}}$（P12 式 1-2）。"
         }
       ],
@@ -32227,19 +32227,19 @@
       "options": [
         {
           "key": "A",
-          "text": "2.7V"
+          "text": "$2.7\\,\\mathrm{V}$"
         },
         {
           "key": "B",
-          "text": "-2V"
+          "text": "$-2\\,\\mathrm{V}$"
         },
         {
           "key": "C",
-          "text": "0V"
+          "text": "$0\\,\\mathrm{V}$"
         },
         {
           "key": "D",
-          "text": "2V"
+          "text": "$2\\,\\mathrm{V}$"
         },
         {
           "key": "E",
@@ -32353,7 +32353,7 @@
           "highlight": "对于含有多个二极管的电路，通常采用假设-检验法||最后检验计算结果是否与原假设一致",
           "marginNote": "【电路判别】$\\mathrm{D}_2$（压差 $4\\,\\mathrm{V}$）优先导通把公共阳极拉低至 $-1.3\\,\\mathrm{V}$ 后，务必补做一致性检验：$\\mathrm{D}_1$ 端压 $u_{\\mathrm{D1}} = -1.3 - 0 = -1.3\\,\\mathrm{V} < 0$，确证 $\\mathrm{D}_1$ 截止。",
           "priorityTag": "电路判别",
-          "focusTag": "反偏检验 · 假设检验法确认 D_1 截止",
+          "focusTag": "反偏检验 · 假设检验法确认 $D_1$ 截止",
           "generalNote": "【计算大题铁律】多管电路（P14 例 1-3 双向限幅、例 1-4 与门）先全断开求各管 $U_{AK}$，正向压差最大者优先导通并钳位节点电位，再核验其余管是否反偏截止！"
         },
         {
@@ -32436,7 +32436,7 @@
           "highlight": "假设断开两个二极管，选择$u_{\\mathrm{I}}$负极为参考零电位，分析可得二极管$\\mathrm{D}_1$的阳极电位$V_{\\text{阳}} = u_{\\mathrm{I}}$，阴极电位$V_{\\text{阴}} = 3\\,\\mathrm{V}$",
           "marginNote": "【电路判别】与教材例 1-3 完全同源：先全断开得两管开路电压 $u_{\\mathrm{VD1}} = u_{\\mathrm{I}} - 3\\,\\mathrm{V}$ 与 $u_{\\mathrm{VD2}} = -2\\,\\mathrm{V} - u_{\\mathrm{I}}$，再令其等于 $0.7\\,\\mathrm{V}$ 找出上下拐点。",
           "priorityTag": "电路判别",
-          "focusTag": "第一步 · 断开两管写出含 u_I 开路压差"
+          "focusTag": "第一步 · 断开两管写出含 $u_I$ 开路压差"
         },
         {
           "corpusId": "tb-00365",
@@ -32451,7 +32451,7 @@
           "highlight": "① 当$u_{\\mathrm{I}} \\ge 3.7\\,\\mathrm{V}$时，二极管$\\mathrm{D}_1$导通，$\\mathrm{D}_2$截止，$u_{\\mathrm{O}} = 3.7\\,\\mathrm{V}$。",
           "marginNote": "【计算步骤】上限幅段 $u_{\\mathrm{I}} \\geqslant 3.7\\,\\mathrm{V}$ 时 $\\mathrm{VD}_1$ 导通将输出钳死在 $3 + 0.7 = 3.7\\,\\mathrm{V}$；下限幅段 $u_{\\mathrm{I}} \\leqslant -2.7\\,\\mathrm{V}$ 时同理 $\\mathrm{VD}_2$ 导通钳位在 $-2.7\\,\\mathrm{V}$。",
           "priorityTag": "计算依据",
-          "focusTag": "上限区 · u_I >= 3.7V 时 VD_1 导通钳位"
+          "focusTag": "上限区 · $u_I \\ge 3.7\\,\\mathrm{V}$ 时 $\\mathrm{VD}_{1}$ 导通钳位"
         },
         {
           "corpusId": "tb-00367",
@@ -32537,7 +32537,7 @@
           "highlight": "当二极管导通后，硅管的压降恒为$0.7\\,\\mathrm{V}$",
           "marginNote": "【计算步骤】令交流小信号 $u_{\\mathrm{i}} = 0$ 求静态分量：供电 $V = 5\\,\\mathrm{V}$ 采用大信号恒压降模型得 $U_R = 5 - 0.7 = 4.3\\,\\mathrm{V}$、$I_{\\mathrm{D}} = 4.3/R$，为动态分析确立 $Q$ 点。",
           "priorityTag": "计算依据",
-          "focusTag": "直流静态 · 恒压降模型求 U_R 与 I_D",
+          "focusTag": "直流静态 · 恒压降模型求 $U_R$ 与 $I_D$",
           "generalNote": "【电路分析口诀】四模型选型：高压选理想、常规计算选恒压降（最常用）、低压精算选折线、直流叠加微小交流选微变电阻 $r_{\\mathrm{d}} = U_{\\mathrm{T}}/I_{\\mathrm{D}}$（P12 式 1-2）。"
         },
         {
@@ -32553,7 +32553,7 @@
           "highlight": "$$r_{\\mathrm{d}} = \\frac{U_{\\mathrm{T}}}{I_{\\mathrm{D}}} \\tag{1-2}$$",
           "marginNote": "【必考公式】令 $V = 0$（直流源短路）求动态分量：$U_{\\mathrm{im}} = 1\\,\\mathrm{mV} \\ll U_{\\mathrm{T}}$ 满足小信号条件，二极管等效为 $r_{\\mathrm{d}}$，交流分压 $u_r = \\dfrac{R}{R+r_{\\mathrm{d}}}u_{\\mathrm{i}}$ 驮载于 $4.3\\,\\mathrm{V}$ 直流上。",
           "priorityTag": "必考公式",
-          "focusTag": "交流动态 · 微变电阻 r_d 分压与叠加前提"
+          "focusTag": "交流动态 · 微变电阻 $r_d$ 分压与叠加前提"
         }
       ],
       "pptAnchors": [
@@ -32703,7 +32703,7 @@
           "highlight": "小于最小稳定电流 $I_{\\mathrm{Zmin}}$，说明假设不成立，稳压管工作在反向截止区，输出电压 $U_{\\mathrm{O}}$ 取决于 $R$ 和 $R_{\\mathrm{L}}$ 对输入电压 $U_{\\mathrm{I}}$ 的分压",
           "marginNote": "【计算步骤】当 $U_{\\mathrm{I}} = 10\\,\\mathrm{V}$ 与 $15\\,\\mathrm{V}$ 时，算得 $I_{\\mathrm{Z}} = -8\\,\\mathrm{mA}$ 与 $-3\\,\\mathrm{mA}$ 均小于 $5\\,\\mathrm{mA}$，管子截止开路，按分压比 $\\dfrac{500}{1500} = \\dfrac{1}{3}$ 分别得 $U_{\\mathrm{O}} \\approx 3.33\\,\\mathrm{V}$ 与 $5\\,\\mathrm{V}$。",
           "priorityTag": "计算依据",
-          "focusTag": "10V/15V 工况 · 管流不足转截止分压"
+          "focusTag": "$10\\,\\mathrm{V}/15\\,\\mathrm{V}$ 工况 · 管流不足转截止分压"
         },
         {
           "corpusId": "tb-00439",
@@ -32718,7 +32718,7 @@
           "highlight": "① 若 $I_{\\mathrm{Zmin}} \\leqslant I_{\\mathrm{Z}} \\leqslant I_{\\mathrm{Zmax}}$，则验证确实工作在稳压区，两端电压保持在稳压值 $U_{\\mathrm{Z}}$；",
           "marginNote": "【计算步骤】当 $U_{\\mathrm{I}} = 35\\,\\mathrm{V}$ 时，$I_R = 29\\,\\mathrm{mA}$、$I_{\\mathrm{L}} = 12\\,\\mathrm{mA}$，净管流 $I_{\\mathrm{Z}} = 17\\,\\mathrm{mA} \\in [5, 25]\\,\\mathrm{mA}$，验证稳压成立，$U_{\\mathrm{O}} = U_{\\mathrm{Z}} = 6\\,\\mathrm{V}$。",
           "priorityTag": "电路判别",
-          "focusTag": "35V 工况 · 电流合格锁定输出 6V"
+          "focusTag": "$35\\,\\mathrm{V}$ 工况 · 电流合格锁定输出 $6\\,\\mathrm{V}$"
         }
       ],
       "pptAnchors": [
@@ -32786,7 +32786,7 @@
           "highlight": "若 $I_{\\mathrm{Z}} > I_{\\mathrm{Zmax}}$，稳压二极管被烧毁",
           "marginNote": "【易错排雷】稳压电路最危险工况即输入最高且负载开路（$I_{\\mathrm{L}}=0$）！此时限流电阻总电流 $I_R = \\dfrac{35-6}{1\\,\\mathrm{k}\\Omega} = 29\\,\\mathrm{mA}$ 全部灌入稳压管，超过 $I_{\\mathrm{Zmax}}=25\\,\\mathrm{mA}$，管子必然过流烧毁！",
           "priorityTag": "易错排雷",
-          "focusTag": "故障结论 · 管流超 I_Zmax 烧毁"
+          "focusTag": "故障结论 · 管流超 $I_{Zmax}$ 烧毁"
         },
         {
           "corpusId": "tb-04344",
@@ -32971,7 +32971,7 @@
           "highlight": "其核心原理在于微小基极电流变化通过电流放大系数 $\\beta$ 引发集电极电流显著变化，借助集电极电阻将电流变化转换为电压变化，最终实现信号放大。",
           "marginNote": "【名词/简答核心】完整演进三环：正偏 PN 结感知输入 $\\to$ CCCS($\\beta I_{\\mathrm{i}}$) 实现电流受控放大 $\\to$ 外接电阻 $R_{\\mathrm{c}}$ 将受控电流转为放大的输出电压。",
           "priorityTag": "必背核心",
-          "focusTag": "电压放大转换 · 借集电极电阻 R_c 将电流转为电压"
+          "focusTag": "电压放大转换 · 借集电极电阻 $R_c$ 将电流转为电压"
         }
       ],
       "pptAnchors": [
@@ -33071,7 +33071,7 @@
           "highlight": "$$I_{\\mathrm{E}} = I_{\\mathrm{B}} + I_{\\mathrm{C}} \\tag{2-2}$$",
           "marginNote": "【必考公式】选项 C 正确依据：由发射极流出、基极与集电极流入的参考方向，按 KCL 恒满足式(2-2)。",
           "priorityTag": "必考公式",
-          "focusTag": "选项 C 依据 · 基尔霍夫电流分配 I_E = I_B + I_C"
+          "focusTag": "选项 C 依据 · 基尔霍夫电流分配 $I_E = I_B + I_C$"
         },
         {
           "corpusId": "tb-00556",
@@ -33173,7 +33173,7 @@
           "highlight": "发射结正偏且集电结反偏，即 $u_{\\mathrm{BE}} > U_{\\mathrm{on}}$，且 $u_{\\mathrm{CE}} \\geqslant u_{\\mathrm{BE}}$ 时，晶体管工作在放大区",
           "marginNote": "【易错排雷】放大导通和饱和导通都要求发射结正偏（A 对）；而 $U_{\\mathrm{C}}>U_{\\mathrm{B}}>U_{\\mathrm{E}}$ 对应集电结反偏，是**放大条件**而非饱和条件（C 错）。",
           "priorityTag": "电路判别",
-          "focusTag": "选项 A/C 依据 · 导通必发射结正偏；U_C>U_B>U_E 为放大"
+          "focusTag": "选项 A/C 依据 · 导通必发射结正偏；$U_C>U_B>U_E$ 为放大"
         },
         {
           "corpusId": "tb-00618",
@@ -33243,7 +33243,7 @@
           "highlight": "当 $u_{\\mathrm{CE}}$ 增大时，曲线将右移||在基区参与复合运动的非平衡少子随 $u_{\\mathrm{CE}}$ 的增大(即集电结反向电压的增大)而减小",
           "marginNote": "【名词/简答核心】输入特性三问答题骨架：①输入端即正偏发射结故呈 PN 结指数特性；②$u_{\\mathrm{CE}}\\uparrow\\Rightarrow$ 集电结收集增强、基区复合减小 $\\Rightarrow$ 同 $u_{\\mathrm{BE}}$ 下 $i_{\\mathrm{B}}\\downarrow$（右移）；③$u_{\\mathrm{CE}}\\ge 1\\,\\mathrm{V}$ 已充分收集，曲线近乎重合。",
           "priorityTag": "必背核心",
-          "focusTag": "第2问 · u_CE 增大使集电结收集增强、曲线右移"
+          "focusTag": "第2问 · $u_{CE}$ 增大使集电结收集增强、曲线右移"
         },
         {
           "corpusId": "tb-00585",
@@ -33273,7 +33273,7 @@
           "highlight": "因此，$u_{\\mathrm{CE}}$ 超过一定数值后，曲线不再明显右移而基本重合。对于小功率管，可以用 $u_{\\mathrm{CE}}$ 大于 $1\\,\\mathrm{V}$ 的任何一条曲线来近似",
           "marginNote": "【名词/简答核心】回答第 3 问：$u_{\\mathrm{CE}}\\ge 1\\,\\mathrm{V}$ 后集电结反偏电场已足够强，到达基区的电子几乎全被收集，再增 $u_{\\mathrm{CE}}$ 复合电流不变，故曲线基本重合。",
           "priorityTag": "必背核心",
-          "focusTag": "第3问 · u_CE > 1V 后电子几全收集、曲线重合"
+          "focusTag": "第3问 · $u_{CE} > 1\\,\\mathrm{V}$ 后电子几全收集、曲线重合"
         }
       ],
       "pptAnchors": [
@@ -33339,7 +33339,7 @@
           "highlight": "发射结、集电结正偏，即 $u_{\\mathrm{BE}} > U_{\\mathrm{on}}$，$u_{\\mathrm{CE}} < u_{\\mathrm{BE}}$ 时，晶体管工作在饱和区，即输出特性曲线上靠近纵轴的区域。此时 $i_{\\mathrm{C}} < \\beta i_{\\mathrm{B}}$。",
           "marginNote": "【名词/简答核心】回答第 1 问：$u_{\\mathrm{CE}}<u_{\\mathrm{BE}}$ 时集电结正偏、缺乏收集电场，$u_{\\mathrm{CE}}$ 从 $0$ 增大迅速削弱正偏并转为反偏，使收集电流 $i_{\\mathrm{C}}$ 急剧爬升。",
           "priorityTag": "必背核心",
-          "focusTag": "第1问 · 饱和区集电结亦正偏致 i_C 随 u_CE 陡增"
+          "focusTag": "第1问 · 饱和区集电结亦正偏致 $i_C$ 随 $u_{CE}$ 陡增"
         },
         {
           "corpusId": "tb-00651",
@@ -33354,7 +33354,7 @@
           "highlight": "交流电流放大系数 $\\beta$ 指集电极输出电流的变化量 $\\Delta i_{\\mathrm{C}}$ 与基极输入电流的变化量 $\\Delta i_{\\mathrm{B}}$ 之比||近似分析中可认为 $\\beta \\approx \\bar{\\beta}$。",
           "marginNote": "【名词/简答核心】回答第 3 问：实际管 $\\beta$ 随 $I_{\\mathrm{C}}、T、u_{\\mathrm{CE}}$ 变化；理想管满足输出特性水平等间距且穿透电流 $I_{\\mathrm{CEO}}=0$，此时严格有 $\\beta=\\bar{\\beta}$ 为常数。",
           "priorityTag": "必背核心",
-          "focusTag": "第3问 · β 并非严格常数及理想管 β = β̄ 条件"
+          "focusTag": "第3问 · $\\beta$ 并非严格常数及理想管 $\\beta = \\beta$̄ 条件"
         }
       ],
       "pptAnchors": [
@@ -33491,7 +33491,7 @@
           "highlight": "$U_{\\mathrm{BEQ}}$ 的绝对值凡硅管可取为 $0.7\\ \\mathrm{V}$，锗管可取为 $0.2\\ \\mathrm{V}$",
           "marginNote": "【电路判别】电位全正别下意识判 NPN！排大小 $12<14.8<15$，居中 $14.8\\,\\mathrm{V}$ 为 b 极；与 $15\\,\\mathrm{V}$ 差 $0.2\\,\\mathrm{V}$ 定 e 极且为**锗管**；$u_{\\mathrm{e}}(15)>u_{\\mathrm{b}}(14.8)>u_{\\mathrm{c}}(12)$，故为 **PNP 型**（上中下 `c、e、b`）。",
           "priorityTag": "电路判别",
-          "focusTag": "材料定位 · 0.2V 压差锁定 e 极与锗管"
+          "focusTag": "材料定位 · $0.2\\,\\mathrm{V}$ 压差锁定 e 极与锗管"
         },
         {
           "corpusId": "tb-00615",
@@ -33506,7 +33506,7 @@
           "highlight": "发射结正向偏置($u_{\\mathrm{BE}} > U_{\\mathrm{on}}$)；集电结反向偏置($u_{\\mathrm{BC}} < 0$)",
           "marginNote": "【易错排雷】三端全正（$12、14.8、15\\,\\mathrm{V}$）千万别直觉判 NPN！先居中锁 $14.8\\,\\mathrm{V}$ 为 b 极，再验 $u_{\\mathrm{e}}(15)>u_{\\mathrm{b}}(14.8)>u_{\\mathrm{c}}(12)$ 满足 PNP「发正集反」，确认为 PNP 锗管。",
           "priorityTag": "易错排雷",
-          "focusTag": "管型排雷 · 全正电位序 u_e > u_b > u_c 实为 PNP"
+          "focusTag": "管型排雷 · 全正电位序 $u_e > u_b > u_c$ 实为 PNP"
         }
       ],
       "pptAnchors": [
@@ -33574,7 +33574,7 @@
           "highlight": "发射结正向偏置($u_{\\mathrm{BE}} > U_{\\mathrm{on}}$)；集电结反向偏置($u_{\\mathrm{BC}} < 0$)",
           "marginNote": "【电路判别】三步速判 $T_4$：①居中 $12\\,\\mathrm{V}$（上端）为 b；②$|12.7-12|=0.7\\,\\mathrm{V}$ 定中端为 e 且是硅管，下端 $0\\,\\mathrm{V}$ 为 c（上中下 `bec`）；③$u_{\\mathrm{e}}(12.7)>u_{\\mathrm{b}}(12)>u_{\\mathrm{c}}(0)$ 满足 PNP 放大条件，选 A。",
           "priorityTag": "电路判别",
-          "focusTag": "管型判别 · u_e(12.7) > u_b(12) > u_c(0) 为 PNP"
+          "focusTag": "管型判别 · $u_e$(12.7) > $u_b$(12) > $u_c$(0) 为 PNP"
         },
         {
           "corpusId": "tb-00784",
@@ -33589,7 +33589,7 @@
           "highlight": "式中，$U_{\\mathrm{BEQ}}$ 的绝对值凡硅管可取为 $0.7\\ \\mathrm{V}$，锗管可取为 $0.2\\ \\mathrm{V}$",
           "marginNote": "【电路判别】居中 $12\\,\\mathrm{V}$ 为 b 极，与中端 $12.7\\,\\mathrm{V}$ 差 $0.7\\,\\mathrm{V}$ 锁定硅管及 e 极，余下 $0\\,\\mathrm{V}$ 为 c 极，上中下依次 `bec`。",
           "priorityTag": "电路判别",
-          "focusTag": "材料定位 · 0.7V 压差锁定硅管与 b/e 极"
+          "focusTag": "材料定位 · $0.7\\,\\mathrm{V}$ 压差锁定硅管与 b/e 极"
         }
       ],
       "pptAnchors": [
@@ -33664,7 +33664,7 @@
           "highlight": "再用 $|U_{\\mathrm{BEQ}}| = 0.7\\ \\mathrm{V}$(或 $0.2\\ \\mathrm{V}$)",
           "marginNote": "【易错排雷】经典双解多选陷阱！居中 $12\\,\\mathrm{V}$ 为 b，它与另两极差值**同时命中 $0.7\\,\\mathrm{V}$ 与 $0.2\\,\\mathrm{V}$**：视作硅管得 `bec`/PNP（A），视作锗管得 `bce`/NPN（D），切记两解俱全防漏选！",
           "priorityTag": "易错排雷",
-          "focusTag": "双解陷阱 · 0.7V(硅) 与 0.2V(锗) 同时成立"
+          "focusTag": "双解陷阱 · $0.7\\,\\mathrm{V}$(硅) 与 $0.2\\,\\mathrm{V}$(锗) 同时成立"
         },
         {
           "corpusId": "tb-00615",
@@ -33734,7 +33734,7 @@
           "highlight": "集电极的平均功耗为 $P_{\\mathrm{C}} \\approx i_{\\mathrm{C}} u_{\\mathrm{CE}}$，必须满足 $P_{\\mathrm{C}} \\leqslant P_{\\mathrm{CM}}$",
           "marginNote": "【计算步骤】由输出特性图读极限参数四步：①过损耗双曲线交点乘积得 $P_{\\mathrm{CM}}=i_{\\mathrm{C}}u_{\\mathrm{CE}}=27\\,\\mathrm{mW}$；②右端陡升击穿线读 $U_{(\\mathrm{BR})\\mathrm{CEO}}=25\\,\\mathrm{V}$；③按课件口径取 $u_{\\mathrm{CE}}=1\\,\\mathrm{V}$ 估 $I_{\\mathrm{CM}}$；④曲线间距 $\\Delta i_{\\mathrm{C}}/\\Delta i_{\\mathrm{B}}$ 得 $\\beta$。",
           "priorityTag": "计算依据",
-          "focusTag": "参数(1) · 由过损耗双曲线交点读算 P_CM",
+          "focusTag": "参数(1) · 由过损耗双曲线交点读算 $P_{CM}$",
           "generalNote": "【极限参数高频】三大极限参数必背：$I_{\\mathrm{CM}}$（$\\beta$ 明显下降的电流上限）、$P_{\\mathrm{CM}}$（双曲线过热边界）、$U_{(\\mathrm{BR})\\mathrm{CEO}}$（且满足 $U_{(\\mathrm{BR})\\mathrm{CBO}} > U_{(\\mathrm{BR})\\mathrm{CEO}} > U_{(\\mathrm{BR})\\mathrm{EBO}}$）。"
         },
         {
@@ -33750,7 +33750,7 @@
           "highlight": "$\\beta$ 值下降到一定值(为额定值的 $1/2$ 或 $2/3$)时，所对应的集电极电流 $i_{\\mathrm{C}}$ 即为 $I_{\\mathrm{CM}}$。",
           "marginNote": "【计算步骤】若图上未单独画水平限流线，按课件约定取放大区左边界 $u_{\\mathrm{CE}}=1\\,\\mathrm{V}$ 与功率双曲线交点估算 $I_{\\mathrm{CM}}=P_{\\mathrm{CM}}/1\\,\\mathrm{V}=27\\,\\mathrm{mA}$。",
           "priorityTag": "计算依据",
-          "focusTag": "参数(2) · 最大集电极允许电流 I_CM 读法"
+          "focusTag": "参数(2) · 最大集电极允许电流 $I_{CM}$ 读法"
         },
         {
           "corpusId": "tb-00671",
@@ -33765,7 +33765,7 @@
           "highlight": "为了使晶体管安全工作，$u_{\\mathrm{CE}}$ 不能超过 $U_{(\\mathrm{BR})\\mathrm{CEO}}$。",
           "marginNote": "【计算步骤】看输出特性曲线最右端电流几乎垂直陡升处对应的横坐标，即得击穿电压 $U_{(\\mathrm{BR})\\mathrm{CEO}}=25\\,\\mathrm{V}$。",
           "priorityTag": "计算依据",
-          "focusTag": "参数(3) · 反向击穿电压 U_(BR)CEO 读法"
+          "focusTag": "参数(3) · 反向击穿电压 $U_{(\\mathrm{BR})\\mathrm{CEO}}$ 读法"
         },
         {
           "corpusId": "tb-00651",
@@ -33780,7 +33780,7 @@
           "highlight": "交流电流放大系数 $\\beta$ 指集电极输出电流的变化量 $\\Delta i_{\\mathrm{C}}$ 与基极输入电流的变化量 $\\Delta i_{\\mathrm{B}}$ 之比",
           "marginNote": "【计算步骤】在放大区平坦段任取两条相邻 $I_{\\mathrm{B}}$ 曲线读出同一 $u_{\\mathrm{CE}}$ 下的 $\\Delta i_{\\mathrm{C}}$ 与 $\\Delta i_{\\mathrm{B}}$，作比得 $\\beta=100$。",
           "priorityTag": "计算依据",
-          "focusTag": "参数(4) · 放大区水平段曲线间距求 β"
+          "focusTag": "参数(4) · 放大区水平段曲线间距求 $\\beta$"
         }
       ],
       "pptAnchors": [
@@ -33831,7 +33831,7 @@
           "highlight": "微小基极电流变化通过电流放大系数 $\\beta$ 引发集电极电流显著变化，借助集电极电阻将电流变化转换为电压变化",
           "marginNote": "【名词/简答核心】搭共射实现电压放大三要诀：BJT 管芯只做电流放大（$i_{\\mathrm{c}}=\\beta i_{\\mathrm{b}}$），必须靠 $V_{\\mathrm{BB}}、R_{\\mathrm{b}}$ 设静态让交流进得去，靠 $V_{\\mathrm{CC}}、R_{\\mathrm{c}}$ 把 $\\Delta i_{\\mathrm{C}}$ 变成反相输出电压 $\\Delta u_{\\mathrm{CE}}=-\\Delta i_{\\mathrm{C}}R_{\\mathrm{c}}$！",
           "priorityTag": "必背核心",
-          "focusTag": "核心机理 · 管芯电流放大 + R_c 电流转电压"
+          "focusTag": "核心机理 · 管芯电流放大 + $R_c$ 电流转电压"
         },
         {
           "corpusId": "tb-00752",
@@ -33846,7 +33846,7 @@
           "highlight": "直流电源 $V_{\\mathrm{CC}}$ 通过电阻 $R_{\\mathrm{b}}$ 给 BJT 的发射结提供正偏电压||电阻 $R_{\\mathrm{c}}$ 的另一个作用是将集电极电流 $i_{\\mathrm{C}}$ 的变化转换为电压的变化",
           "marginNote": "【名词/简答核心】搭电路三关缺一不可：①直流偏置保放大区；②交流源串联进基极回路“进得去”（切忌与直流源并联被短路）；③集电极串 $R_{\\mathrm{c}}$ 让电压变化“出得来”。",
           "priorityTag": "必背核心",
-          "focusTag": "元件分工 · R_b/V_BB 保进得去，R_c/V_CC 保出得来",
+          "focusTag": "元件分工 · $R_b/V_{BB}$ 保进得去，$R_c/V_{CC}$ 保出得来",
           "generalNote": "【识图必背】判断电路能否正常放大三查：①静态是否发正集反（有无合理偏置）；②交流信号能否畅通进出（电容极性/有无交流短路）；③ $R_{\\mathrm{c}}$ 是否缺失。"
         },
         {
@@ -33945,7 +33945,7 @@
           "highlight": "$r_{\\mathrm{be}}$ 只与 $Q$ 点有关，$Q$ 点愈高，$I_{\\mathrm{EQ}}$ 愈大，$r_{\\mathrm{be}}$ 愈小。",
           "marginNote": "【名词/简答核心】“首谈 $Q$ 点”第二原因：微变参数 $r_{\\mathrm{be}}$ 直接由静态电流 $I_{\\mathrm{EQ}}$ 决定，继而影响 $A_u、R_{\\mathrm{i}}、U_{\\mathrm{om}}$ 等全部动态指标，故分析必遵循先静后动。",
           "priorityTag": "必考公式",
-          "focusTag": "理由(2) · 静态电流 I_EQ 直接决定微变电阻 r_be",
+          "focusTag": "理由(2) · 静态电流 $I_{EQ}$ 直接决定微变电阻 $r_{be}$",
           "generalNote": "【全书第一高频公式】紧盯上方 P45 式(2-23)：$r_{\\mathrm{be}} = r_{\\mathrm{bb'}} + (1 + \\beta)\\frac{26\\,\\mathrm{mV}}{I_{\\mathrm{EQ}}(\\mathrm{mA})}$；静态决定动态的唯一桥梁正是 $I_{\\mathrm{EQ}} \\to r_{\\mathrm{be}}$！"
         }
       ],
@@ -34014,7 +34014,7 @@
           "highlight": "$C_2$ 的“隔直通交”作用，使得在负载上得到的电压 $u_{\\mathrm{o}}$ 就是被放大的交流信号，$u_{\\mathrm{o}}$ 与 $u_{\\mathrm{i}}$ 的相位相反",
           "marginNote": "【电路判别】一眼区分 $u_{\\mathrm{CE}}$ 与 $u_{\\mathrm{o}}$ 波形：共射决定输出交流必与 $u_{\\mathrm{i}}$ **反相**；驮在正直流 $U_{\\mathrm{CEQ}}$ 上的图 B 是 $u_{\\mathrm{CE}}$，经输出隔直电容去掉直流、绕零轴摆动的图 C 才是最终 $u_{\\mathrm{o}}$！",
           "priorityTag": "电路判别",
-          "focusTag": "波形判别 · 隔直电容去掉直流得反相纯交流 u_o"
+          "focusTag": "波形判别 · 隔直电容去掉直流得反相纯交流 $u_o$"
         },
         {
           "corpusId": "tb-00756",
@@ -34029,7 +34029,7 @@
           "highlight": "由于 $R_{\\mathrm{c}}$ 上的电压增大时，管压降 $u_{\\mathrm{CE}}$ 必然减小；$R_{\\mathrm{c}}$ 上的电压减小时，$u_{\\mathrm{CE}}$ 必然增",
           "marginNote": "【电路判别】共射反相机理秒排同相图 A：管压降 $u_{\\mathrm{CE}}$ 是驮在正直流 $U_{\\mathrm{CEQ}}$ 上的反相正弦波（图 B），再经输出隔直电容去直流得图 C。",
           "priorityTag": "电路判别",
-          "focusTag": "反相机理 · i_C 增大致 R_c 压降增大、u_CE 减小"
+          "focusTag": "反相机理 · $i_C$ 增大致 $R_c$ 压降增大、$u_{CE}$ 减小"
         }
       ],
       "pptAnchors": [
@@ -34114,7 +34114,7 @@
           "highlight": "两级阻容耦合放大电路的特点是各级放大电路的静态工作点相互独立",
           "marginNote": "【名词/简答核心】直接耦合的新痛点是 $R_{\\mathrm{b1}}$ 衰减交流且负载带直流 $U_{\\mathrm{CEQ}}$；升级加隔直电容 $C_1、C_2$ 构成阻容耦合，既无交流衰减又使负载无直流且 $Q$ 点独立。",
           "priorityTag": "必背核心",
-          "focusTag": "步骤(2)升级阻容耦合 · 消除 R_b1 分压衰减与负载直流"
+          "focusTag": "步骤(2)升级阻容耦合 · 消除 $R_{b1}$ 分压衰减与负载直流"
         }
       ],
       "pptAnchors": [
@@ -34300,7 +34300,7 @@
           "highlight": "无内阻的直流电源(如 $V_{\\mathrm{CC}}$)视为短路",
           "marginNote": "【电路判别】查“交流进得去否”先画交流通路（$+V_{\\mathrm{CC}}$ 交流接地）：①$C_2$ 跨接基极与 $+V_{\\mathrm{CC}}$ 直接把输入交流短路到地，须拆除；②稳压管击穿后动态电阻极小也会钳死基极交流电位，须改下偏置电阻 $R_2$。",
           "priorityTag": "电路判别",
-          "focusTag": "故障(1) · C_2 经交流地 +V_CC 把输入交流短路"
+          "focusTag": "故障(1) · $C_2$ 经交流地 $+V_{CC}$ 把输入交流短路"
         },
         {
           "corpusId": "tb-00422",
@@ -34315,7 +34315,7 @@
           "highlight": "动态电阻越小，电流变化时电压的变化越小，稳压管稳压效果越好。",
           "marginNote": "【跨章联动】回顾第 1 章稳压管特性：稳压管击穿稳压时动态电阻 $r_Z$ 极小，在交流通路中会把基极电位死死钳位到交流地，导致输入交流信号根本进不去！",
           "priorityTag": "电路判别",
-          "focusTag": "跨章(第1章) · 故障(2)稳压管低动态电阻 r_Z 钳死基极",
+          "focusTag": "跨章(第1章) · 故障(2)稳压管低动态电阻 $r_Z$ 钳死基极",
           "generalNote": "【选择高频】书旁汇总四大参数：$U_{\\mathrm{Z}}$、$I_{\\mathrm{Zmin}}$、$P_{\\mathrm{ZM}} = U_{\\mathrm{Z}} I_{\\mathrm{Zmax}}$、$r_{\\mathrm{Z}} = \\Delta U_{\\mathrm{Z}}/\\Delta I_{\\mathrm{Z}}$；记住 $r_{\\mathrm{Z}}$ 越小曲线越陡、稳压效果越好。"
         },
         {
@@ -34331,7 +34331,7 @@
           "highlight": "分压式偏置共射放大电路如图2-35所示，它是一种典型的利用负反馈技术稳定静态工作点的放大电路。",
           "marginNote": "【电路判别】完整改错方案：①断路拆除旁路电容 $C_2$；②把稳压管 $\\mathrm{D}_Z$ 替换为下偏置电阻 $R_2$，构成标准分压式稳定 $Q$ 点共射放大电路。",
           "priorityTag": "必背核心",
-          "focusTag": "改进方案 · 拆除 C_2 并将稳压管换为下偏置电阻"
+          "focusTag": "改进方案 · 拆除 $C_2$ 并将稳压管换为下偏置电阻"
         }
       ],
       "pptAnchors": [
@@ -34412,7 +34412,7 @@
           "highlight": "输入的音频信号通过耦合电容 $C_1$ 隔绝直流分量后，送至晶体管 $T_1$ 的基极",
           "marginNote": "【实验要点】在 $u_{\\mathrm{I}}$ 与基极间串入隔直电容 $C_1$（或将 $u_{\\mathrm{I}}$ 串入偏置支路）；若用电解电容，因 PNP 静态 $U_{\\mathrm{BQ}}<0$，须左正右负。",
           "priorityTag": "实验实务",
-          "focusTag": "改进方案 · 输入支路串入隔直耦合电容 C_1"
+          "focusTag": "改进方案 · 输入支路串入隔直耦合电容 $C_1$"
         }
       ],
       "pptAnchors": [
@@ -34463,7 +34463,7 @@
           "highlight": "直流电源 $V_{\\mathrm{CC}}$ 通过电阻 $R_{\\mathrm{c}}$||将集电极电流 $i_{\\mathrm{C}}$ 的变化转换为电压的变化",
           "marginNote": "【电路判别】查“交流出得来否”：集电极未串 $R_{\\mathrm{c}}$ 而直连 $+V_{\\mathrm{CC}}$ 时，输出电位被恒压源死钳在 $+V_{\\mathrm{CC}}$（交流接地），$\\Delta u_{\\mathrm{o}}\\equiv 0$！改法：集电极串 $R_{\\mathrm{c}}$（共射）或改从射极 $R_{\\mathrm{e}}$ 输出（共集）。",
           "priorityTag": "电路判别",
-          "focusTag": "故障根源 · 缺 R_c 导致电流变化无法转为电压变化",
+          "focusTag": "故障根源 · 缺 $R_c$ 导致电流变化无法转为电压变化",
           "generalNote": "【识图必背】判断电路能否正常放大三查：①静态是否发正集反（有无合理偏置）；②交流信号能否畅通进出（电容极性/有无交流短路）；③ $R_{\\mathrm{c}}$ 是否缺失。"
         },
         {
@@ -34479,7 +34479,7 @@
           "highlight": "(2) 无内阻的直流电源(如 $V_{\\mathrm{CC}}$)视为短路。",
           "marginNote": "【电路判别】在交流通路中 $+V_{\\mathrm{CC}}$ 等效交流地，集电极直接连电源就等于输出端对交流短地，故 $\\Delta u_{\\mathrm{o}}\\equiv 0$（交流信号“出不来”）。",
           "priorityTag": "电路判别",
-          "focusTag": "交流验证 · +V_CC 对交流短路使集电极输出恒为零"
+          "focusTag": "交流验证 · $+V_{CC}$ 对交流短路使集电极输出恒为零"
         },
         {
           "corpusId": "tb-00984",
@@ -34560,7 +34560,7 @@
           "highlight": "发射结正向偏置($u_{\\mathrm{BE}} > U_{\\mathrm{on}}$)；集电结反向偏置($u_{\\mathrm{BC}} < 0$)",
           "marginNote": "【电路判别】设计 PNP 共射最简方案：发射极接地、b 与 c 经 $R_{\\mathrm{b}}、R_{\\mathrm{c}}$ 接负电源 $-V_{\\mathrm{CC}}$，自然满足 $0 > U_{\\mathrm{BQ}} > U_{\\mathrm{CQ}}$。",
           "priorityTag": "电路判别",
-          "focusTag": "偏置极性 · PNP 放大区满足 U_E > U_B > U_C"
+          "focusTag": "偏置极性 · PNP 放大区满足 $U_E > U_B > U_C$"
         },
         {
           "corpusId": "tb-00758",
@@ -34667,7 +34667,7 @@
           "highlight": "管子的基极电流、集电极电流及集电极与发射极之间的电压分别记作 $I_{\\mathrm{BQ}}$、$I_{\\mathrm{CQ}}$ 和 $U_{\\mathrm{CEQ}}$",
           "marginNote": "【易错排雷】元件排错四步全检：NPN 配 $+V_{\\mathrm{CC}}$ 电源无误；$C_2$ 将基极交流旁路到 $+V_{\\mathrm{CC}}$（交流地）必须断路（F）；电解电容按静态正电位判极性，$C_1$ 应右正左负（B）、$C_3$ 应左正右负（G），$C_{\\mathrm{e}}$ 上正下负无误！",
           "priorityTag": "易错排雷",
-          "focusTag": "选项 B/G 依据 · 按静态直流电位判 C_1、C_3 反接",
+          "focusTag": "选项 B/G 依据 · 按静态直流电位判 $C_1$、$C_3$ 反接",
           "generalNote": "【计算第一步】固定偏置估算三公式（P38–39）：$I_{\\mathrm{BQ}} = (V_{\\mathrm{CC}} - U_{\\mathrm{BEQ}})/R_{\\mathrm{b}}$、$I_{\\mathrm{CQ}} = \\bar{\\beta} I_{\\mathrm{BQ}}$、$U_{\\mathrm{CEQ}} = V_{\\mathrm{CC}} - I_{\\mathrm{CQ}} R_{\\mathrm{c}}$；画交流通路则是大电容短路、$V_{\\mathrm{CC}}$ 接地。"
         },
         {
@@ -34683,7 +34683,7 @@
           "highlight": "(2) 无内阻的直流电源(如 $V_{\\mathrm{CC}}$)视为短路。",
           "marginNote": "【易错排雷】选项 F 关键：$+V_{\\mathrm{CC}}$ 是交流地，$C_2$ 跨在基极与 $+V_{\\mathrm{CC}}$ 之间直接把输入交流短地，故 $C_2$ 必须断路拆除（绝非短路或反接）。",
           "priorityTag": "易错排雷",
-          "focusTag": "选项 F 依据 · C_2 接基极至 +V_CC 把交流旁路须断路"
+          "focusTag": "选项 F 依据 · $C_2$ 接基极至 $+V_{CC}$ 把交流旁路须断路"
         },
         {
           "corpusId": "tb-00615",
@@ -34698,7 +34698,7 @@
           "highlight": "发射结正向偏置($u_{\\mathrm{BE}} > U_{\\mathrm{on}}$)；集电结反向偏置($u_{\\mathrm{BC}} < 0$)",
           "marginNote": "【电路判别】图中发射极箭头朝外为 NPN 管，配 $+V_{\\mathrm{CC}}$ 正电源天然满足 $U_{\\mathrm{CQ}}>U_{\\mathrm{BQ}}>U_{\\mathrm{EQ}}>0$，且 $C_{\\mathrm{e}}$ 上正下负无误，排除 I、J。",
           "priorityTag": "电路判别",
-          "focusTag": "选项 J 排雷 · NPN 配正电源 +V_CC 偏置极性无误"
+          "focusTag": "选项 J 排雷 · NPN 配正电源 $+V_{CC}$ 偏置极性无误"
         }
       ],
       "pptAnchors": [
@@ -34754,7 +34754,7 @@
           "highlight": "输出回路直流负载线，其斜率为 $-\\frac{1}{R_{\\mathrm{c}}}$||与横轴的交点为 $N$ 点，对应的坐标值为 $(V_{\\mathrm{CC}}, 0)$",
           "marginNote": "【电路判别】$Q\\to Q'$ 同时要求 $I_{\\mathrm{CQ}}'>I_{\\mathrm{CQ}}$ 且 $U_{\\mathrm{CEQ}}'>U_{\\mathrm{CEQ}}$，单改一个元件绝对到不了！必须组合调节：①输入回路减小 $R_{\\mathrm{b}}$ 或增 $V_{\\mathrm{BB}}$ 抬高 $I_{\\mathrm{BQ}}$；②输出回路增 $V_{\\mathrm{CC}}$（右平移）或减 $R_{\\mathrm{c}}$（绕 $V_{\\mathrm{CC}}$ 变陡）。",
           "priorityTag": "计算依据",
-          "focusTag": "输出回路调节 · 减小 R_c 或增大 V_CC 移动直流负载线"
+          "focusTag": "输出回路调节 · 减小 $R_c$ 或增大 $V_{CC}$ 移动直流负载线"
         },
         {
           "corpusId": "tb-00783",
@@ -34769,7 +34769,7 @@
           "highlight": "$$I_{\\mathrm{BQ}} = \\frac{V_{\\mathrm{CC}} - U_{\\mathrm{BEQ}}}{R_{\\mathrm{b}}} \\tag{2-17}$$",
           "marginNote": "【易错排雷】目标点 $Q'$ 既在更高 $I_{\\mathrm{B}}$ 曲线上（$I_{\\mathrm{CQ}}'>I_{\\mathrm{CQ}}$）又在原负载线右上方（$U_{\\mathrm{CEQ}}'>U_{\\mathrm{CEQ}}$），单调任一元件都无法到达，必须输入、输出回路组合调节！",
           "priorityTag": "计算依据",
-          "focusTag": "输入回路配合 · 减小 R_b 或增 V_BB 抬高 I_BQ"
+          "focusTag": "输入回路配合 · 减小 $R_b$ 或增 $V_{BB}$ 抬高 $I_{BQ}$"
         }
       ],
       "pptAnchors": [
@@ -34820,7 +34820,7 @@
           "highlight": "$$U_{\\mathrm{CEQ}} = V_{\\mathrm{CC}} - I_{\\mathrm{CQ}} R_{\\mathrm{c}} \\tag{2-19}$$",
           "marginNote": "【计算步骤】静态估算三步验真法：①$I_{\\mathrm{BQ}}=\\frac{5-0.7}{43\\,\\mathrm{k}\\Omega}=0.1\\,\\mathrm{mA}$；②假设放大得 $I_{\\mathrm{CQ}}=10\\,\\mathrm{mA}$、代式(2-19) 得 $U_{\\mathrm{CEQ}}=12-10\\times 1=2\\,\\mathrm{V}$；③验算 $U_{\\mathrm{CEQ}}>U_{\\mathrm{BEQ}}$ 假设成立，确为放大态！",
           "priorityTag": "计算依据",
-          "focusTag": "第2空 · 算 U_CEQ = 2V 并验放大区假设成立"
+          "focusTag": "第2空 · 算 $U_{CEQ} = 2\\,\\mathrm{V}$ 并验放大区假设成立"
         },
         {
           "corpusId": "tb-00783",
@@ -34835,7 +34835,7 @@
           "highlight": "$$I_{\\mathrm{BQ}} = \\frac{V_{\\mathrm{CC}} - U_{\\mathrm{BEQ}}}{R_{\\mathrm{b}}} \\tag{2-17}$$",
           "marginNote": "【计算步骤】本题双电源基极回路：$I_{\\mathrm{BQ}}=\\frac{5-0.7}{43\\,\\mathrm{k}\\Omega}=0.1\\,\\mathrm{mA}$，假设放大得 $I_{\\mathrm{CQ}}=100\\times 0.1=10\\,\\mathrm{mA}$；验 $U_{\\mathrm{CEQ}}=2\\,\\mathrm{V}>0.7\\,\\mathrm{V}$ 成立。",
           "priorityTag": "计算依据",
-          "focusTag": "第1空 · 估算静态基流 I_BQ 与集电极电流 I_CQ"
+          "focusTag": "第1空 · 估算静态基流 $I_{BQ}$ 与集电极电流 $I_{CQ}$"
         }
       ],
       "pptAnchors": [
@@ -34886,7 +34886,7 @@
           "highlight": "$i_{\\mathrm{C}} < \\beta i_{\\mathrm{B}}$，$i_{\\mathrm{C}}$ 不再受 $i_{\\mathrm{B}}$ 控制",
           "marginNote": "【易错排雷】算静态绝不能省略状态校验！按放大算得 $U_{\\mathrm{CEQ}}=12-10\\times 1.5=-3\\,\\mathrm{V}<U_{\\mathrm{CES}}$ 立即判定**饱和**，此时 $I_{\\mathrm{C}}=\\beta I_{\\mathrm{B}}$ 失效，须取 $U_{\\mathrm{CEQ}}=U_{\\mathrm{CES}}=0.5\\,\\mathrm{V}$ 反算 $I_{\\mathrm{CQ}}=\\frac{12-0.5}{1.5}\\approx 7.67\\,\\mathrm{mA}$！",
           "priorityTag": "易错排雷",
-          "focusTag": "饱和判定 · R_c 增至 1.5kΩ 致饱和，i_C < β i_B"
+          "focusTag": "饱和判定 · $R_c$ 增至 $1.5\\,\\mathrm{k}\\Omega$ 致饱和，$i_C < \\beta i_B$"
         },
         {
           "corpusId": "tb-00788",
@@ -34901,7 +34901,7 @@
           "highlight": "$$U_{\\mathrm{CEQ}} = V_{\\mathrm{CC}} - I_{\\mathrm{CQ}} R_{\\mathrm{c}} \\tag{2-19}$$",
           "marginNote": "【计算步骤】先假设放大算出 $U_{\\mathrm{CEQ}}=12-10\\times 1.5=-3\\,\\mathrm{V}<0.5\\,\\mathrm{V}$ 立即判定饱和；锁定 $U_{\\mathrm{CEQ}}=0.5\\,\\mathrm{V}$ 代回式(2-19) 得 $I_{\\mathrm{CQ}}=(12-0.5)/1.5\\approx 7.67\\,\\mathrm{mA}$。",
           "priorityTag": "计算依据",
-          "focusTag": "两空重算 · 由 U_CEQ=U_CES=0.5V 反算饱和电流 I_CQ"
+          "focusTag": "两空重算 · 由 $U_{CEQ}=U_{CES}=0.5\\,\\mathrm{V}$ 反算饱和电流 $I_{CQ}$"
         }
       ],
       "pptAnchors": [
@@ -34952,7 +34952,7 @@
           "highlight": "可见 $h_{\\mathrm{re}}$ 和 $h_{\\mathrm{oe}}$ 都很小，所以可以忽略它们的影响，即将图2-27中受控电压源短路处理，输出电阻断路处理",
           "marginNote": "【名词/简答核心】简化 $h$ 模型两忽略条件必背：①内反馈 $h_{\\mathrm{re}}\\approx 10^{-4}\\sim 10^{-3}$，当 $|\\dot{A}_u|\\ll 1/h_{\\mathrm{re}}$ 时受控压源短路；②输出电阻 $r_{\\mathrm{ce}}=1/h_{\\mathrm{oe}}$ 达数十 $\\mathrm{k}\\Omega$，当 $R'_{\\mathrm{L}}\\ll r_{\\mathrm{ce}}$ 时输出电导开路！",
           "priorityTag": "必背核心",
-          "focusTag": "简化处理 · 忽略 h_re 短路与 h_oe 开路的依据",
+          "focusTag": "简化处理 · 忽略 $h_{re}$ 短路与 $h_{oe}$ 开路的依据",
           "generalNote": "【画等效电路必考】简化 $H$ 参数模型仅两个元件：b-e 间电阻 $r_{\\mathrm{be}}$ + c-e 间受控电流源 $\\beta \\dot{I}_{\\mathrm{b}}$（由 c 指向 e，与 $\\dot{I}_{\\mathrm{b}}$ 共同流向 e 极）。"
         },
         {
@@ -34968,7 +34968,7 @@
           "highlight": "$$h_{\\mathrm{e}} = \\begin{bmatrix} h_{\\mathrm{ie}} & h_{\\mathrm{re}} \\\\ h_{\\mathrm{fe}} & h_{\\mathrm{oe}} \\end{bmatrix} = \\begin{bmatrix} 10^3\\ \\mathrm{\\Omega} & 10^{-3} \\sim 10^{-4} \\\\ 10^2 & 10^{-5}\\ \\mathrm{S} \\end{bmatrix}$$",
           "marginNote": "【名词/简答核心】定量忽略条件：①$|\\dot{A}_u|\\ll 1/h_{\\mathrm{re}}$ 时 $|h_{\\mathrm{re}}\\dot{U}_{\\mathrm{ce}}|\\ll|\\dot{U}_{\\mathrm{be}}|$，受控压源短路；②$R'_{\\mathrm{L}}\\ll r_{\\mathrm{ce}}=1/h_{\\mathrm{oe}}(\\sim 100\\,\\mathrm{k}\\Omega)$ 时输出电导开路。",
           "priorityTag": "必背核心",
-          "focusTag": "量级判据 · h_re ~ 10^-4 与 h_oe ~ 10^-5 S 数值条件"
+          "focusTag": "量级判据 · $h_{re} \\sim 10^{-4}$ 与 $h_{oe} \\sim 10^{-5}\\,\\mathrm{S}$ 数值条件"
         },
         {
           "corpusId": "tb-00854",
@@ -35060,7 +35060,7 @@
           "highlight": "$$R_{\\mathrm{i}} = R_{\\mathrm{b}} // r_{\\mathrm{be}} \\tag{2-25}$$",
           "marginNote": "【易错排雷】切忌死背式(2-25)！先画交流通路看串并联：$R_{\\mathrm{b2}}$ 接基极与 $+V_{\\mathrm{CC}}$（交流地）故与 $r_{\\mathrm{be}}$ **并联**，而 $R_{\\mathrm{b1}}$ **串联**在输入端与基极间，因此 $R_{\\mathrm{i}}=R_{\\mathrm{b1}}+(R_{\\mathrm{b2}}//r_{\\mathrm{be}})$，选 C！",
           "priorityTag": "电路判别",
-          "focusTag": "易错对比 · 不可死背 R_b//r_be，须看清串并联"
+          "focusTag": "易错对比 · 不可死背 $R_b \\parallel r_{be}$，须看清串并联"
         },
         {
           "corpusId": "tb-00802",
@@ -35075,7 +35075,7 @@
           "highlight": "(2) 无内阻的直流电源(如 $V_{\\mathrm{CC}}$)视为短路。",
           "marginNote": "【电路判别】画交流通路立见真相：$+V_{\\mathrm{CC}}$ 交流接地使 $R_{\\mathrm{b2}}$ 与 $r_{\\mathrm{be}}$ 并联，输入端又串联了 $R_{\\mathrm{b1}}$，故 $R_{\\mathrm{i}}=R_{\\mathrm{b1}}+(R_{\\mathrm{b2}}//r_{\\mathrm{be}})$，选 C。",
           "priorityTag": "电路判别",
-          "focusTag": "交流通路 · +V_CC 短地致 R_b2//r_be 再与 R_b1 串联"
+          "focusTag": "交流通路 · $+V_{CC}$ 短地致 $R_{b2} \\parallel r_{be}$ 再与 $R_{b1}$ 串联"
         }
       ],
       "pptAnchors": [
@@ -35150,7 +35150,7 @@
           "highlight": "令输入信号源短路，即 $\\dot{U}_{\\mathrm{s}} = 0$||由于 $\\dot{U}_{\\mathrm{s}} = 0$，$\\dot{U}_{\\mathrm{i}} = 0$，$\\dot{I}_{\\mathrm{b}} = 0$",
           "marginNote": "【电路判别】共射简化模型无输出到输入的反馈支路：令 $\\dot{U}_{\\mathrm{i}}=0$ 直接得 $\\dot{I}_{\\mathrm{b}}=0$、受控源 $\\beta\\dot{I}_{\\mathrm{b}}=0$ 开路，仅剩 $R_{\\mathrm{c}}$ 接输出端与地，故 $R_{\\mathrm{o}}=R_{\\mathrm{c}}$（切勿误套共集的 $1+\\beta$ 折算公式）。",
           "priorityTag": "必考公式",
-          "focusTag": "加压求流法 · 令 U_i=0 得受控源开路、R_o = R_c",
+          "focusTag": "加压求流法 · 令 $U_i=0$ 得受控源开路、$R_o = R_c$",
           "generalNote": "【推导核心】受控源 $\\beta \\dot{I}_{\\mathrm{b}} = 0$ 等效开路，故共射输出电阻 $R_{\\mathrm{o}} = R_{\\mathrm{c}}$（P47 式 2-26），输入电阻 $R_{\\mathrm{i}} = R_{\\mathrm{b}} // r_{\\mathrm{be}}$（分压偏置为 $R_{\\mathrm{b1}} // R_{\\mathrm{b2}} // r_{\\mathrm{be}}$）。"
         }
       ],
@@ -35205,7 +35205,7 @@
           "highlight": "式中，$R'_{\\mathrm{L}} = (R_{\\mathrm{c}} // R_{\\mathrm{L}})$，为交流负载。负号表示输出电压与输入电压相反",
           "marginNote": "【计算步骤】共射静动态全流程：①静态算 $I_{\\mathrm{BQ}}\\to I_{\\mathrm{CQ}}\\to U_{\\mathrm{CEQ}}$；②画微变等效（$C_1、C_2、+V_{\\mathrm{CC}}$ 交流短路）；③由 $R'_{\\mathrm{L}}=R_{\\mathrm{c}}//R_{\\mathrm{L}}=1.5\\,\\mathrm{k}\\Omega$ 算 $\\dot{A}_u=-120$，再乘分压比 $\\frac{R_{\\mathrm{i}}}{R_{\\mathrm{s}}+R_{\\mathrm{i}}}$ 求 $\\dot{A}_{us}$！",
           "priorityTag": "计算依据",
-          "focusTag": "第3步核心 · 等效负载 R'_L = R_c//R_L 与增益 A_u"
+          "focusTag": "第3步核心 · 等效负载 $R'_L = R_c \\parallel R_L$ 与增益 $A_u$"
         },
         {
           "corpusId": "tb-00783",
@@ -35220,7 +35220,7 @@
           "highlight": "$$I_{\\mathrm{BQ}} = \\frac{V_{\\mathrm{CC}} - U_{\\mathrm{BEQ}}}{R_{\\mathrm{b}}} \\tag{2-17}$$",
           "marginNote": "【计算步骤】第 1 步忽略（或计 $0.7\\,\\mathrm{V}$）算得 $I_{\\mathrm{BQ}}\\approx 20\\,\\mu\\mathrm{A}$、$I_{\\mathrm{CQ}}=1.6\\,\\mathrm{mA}$、$U_{\\mathrm{CEQ}}=7.2\\,\\mathrm{V}$（放大区）。",
           "priorityTag": "计算依据",
-          "focusTag": "第1步静态 · 固定偏置估算 I_BQ、I_CQ 与 U_CEQ"
+          "focusTag": "第1步静态 · 固定偏置估算 $I_{BQ}$、$I_{CQ}$ 与 $U_{CEQ}$"
         },
         {
           "corpusId": "tb-00865",
@@ -35250,7 +35250,7 @@
           "highlight": "$$R_{\\mathrm{i}} = R_{\\mathrm{b}} // r_{\\mathrm{be}} \\tag{2-25}$$",
           "marginNote": "【计算步骤】输入电阻 $R_{\\mathrm{i}}=600\\,\\mathrm{k}\\Omega//1\\,\\mathrm{k}\\Omega\\approx 1\\,\\mathrm{k}\\Omega$（绝不包含 $R_{\\mathrm{s}}$）；输出电阻 $R_{\\mathrm{o}}=R_{\\mathrm{c}}=3\\,\\mathrm{k}\\Omega$。",
           "priorityTag": "必考公式",
-          "focusTag": "第3步阻抗 · 输入电阻 R_i 与输出电阻 R_o"
+          "focusTag": "第3步阻抗 · 输入电阻 $R_i$ 与输出电阻 $R_o$"
         },
         {
           "corpusId": "tb-01283",
@@ -35265,7 +35265,7 @@
           "highlight": "$$\\dot{U}_{\\mathrm{i}} = \\frac{R_{\\mathrm{i}}}{R_{\\mathrm{s}} + R_{\\mathrm{i}}}\\dot{U}_{\\mathrm{s}}$$",
           "marginNote": "【必考公式】已知 $R_{\\mathrm{s}}=1\\,\\mathrm{k}\\Omega$，务必用分压比折算源电压增益：$\\dot{A}_{us}=\\frac{R_{\\mathrm{i}}}{R_{\\mathrm{s}}+R_{\\mathrm{i}}}\\dot{A}_u=\\frac{1}{1+1}\\times(-120)=-60$。",
           "priorityTag": "必考公式",
-          "focusTag": "第3步源增益 · 计入信号源内阻 R_s 分压算 A_us"
+          "focusTag": "第3步源增益 · 计入信号源内阻 $R_s$ 分压算 $A_{us}$"
         }
       ],
       "pptAnchors": [
@@ -35316,7 +35316,7 @@
           "highlight": "当负载 $R_{\\mathrm{L}} = 3\\ \\mathrm{k\\Omega}$ 时，利用戴维南定理对输出回路进行等效变换，得出等效电源和等效的集电极电阻",
           "marginNote": "【易错排雷】对照例 2-3 分清三工况：①空载 $U_{\\mathrm{CEQ}}=6\\,\\mathrm{V}$ 先饱和（$5.3/\\sqrt{2}$）；②**直接耦合** $R_{\\mathrm{L}}$ 分直流使 $Q$ 降到 $3\\,\\mathrm{V}$ 仍先饱和（$2.3/\\sqrt{2}$）；③**阻容耦合** $Q$ 不动、截止裕量缩为 $I_{\\mathrm{CQ}}R'_{\\mathrm{L}}=3\\,\\mathrm{V}$，改先**截止失真**（$3/\\sqrt{2}$）！",
           "priorityTag": "易错排雷",
-          "focusTag": "工况(2)直接耦合 · 戴维南等效使 Q' 降至 3V"
+          "focusTag": "工况(2)直接耦合 · 戴维南等效使 $Q'$ 降至 $3\\,\\mathrm{V}$"
         },
         {
           "corpusId": "tb-00822",
@@ -35413,7 +35413,7 @@
           "highlight": "$$R'_{\\mathrm{i}} = \\frac{\\dot{U}_{\\mathrm{i}}}{\\dot{I}_{\\mathrm{b}}} = r_{\\mathrm{be}} + (1 + \\beta)R_{\\mathrm{e}}$$",
           "marginNote": "【名词/简答核心】去掉 $C_{\\mathrm{e}}$ 保留交流负反馈 $R_{\\mathrm{e}}$ 的**利弊全答**——弊：$|A_u|$ 大幅下降；利：①$A_u\\approx -R'_{\\mathrm{L}}/R_{\\mathrm{e}}$ 增益稳定（几乎脱离 $\\beta$）；②$R_{\\mathrm{i}}$ 因 $(1+\\beta)R_{\\mathrm{e}}$ 显著增大；③展宽频带、减小失真（$R_{\\mathrm{o}}=R_{\\mathrm{c}}$ 不变）。",
           "priorityTag": "必背核心",
-          "focusTag": "输入电阻对比 · 去 C_e 后 R'_i 增至 r_be+(1+β)R_e"
+          "focusTag": "输入电阻对比 · 去 $C_e$ 后 $R'_i$ 增至 $r_{be}+(1+\\beta)R_e$"
         },
         {
           "corpusId": "tb-00972",
@@ -35428,7 +35428,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}} + (1 + \\beta)R_{\\mathrm{e}}} \\tag{2-34}$$",
           "marginNote": "【必考公式】去掉 $C_{\\mathrm{e}}$ 的主要「弊端」：$|A_u|$ 大幅下降；当 $(1+\\beta)R_{\\mathrm{e}}\\gg r_{\\mathrm{be}}$ 时 $A_u\\approx -R'_{\\mathrm{L}}/R_{\\mathrm{e}}$，而 $R_{\\mathrm{o}}$ 仍保持 $R_{\\mathrm{c}}$ 不变。",
           "priorityTag": "必考公式",
-          "focusTag": "增益对比(弊) · 去 C_e 后 |A_u| 大幅降至约 R'_L/R_e"
+          "focusTag": "增益对比(弊) · 去 $C_e$ 后 $|A_u|$ 大幅降至约 $R'_L/R_e$"
         },
         {
           "corpusId": "tb-02669",
@@ -35510,7 +35510,7 @@
           "highlight": "$$U_{\\mathrm{BQ}} \\approx \\frac{R_{\\mathrm{b1}}}{R_{\\mathrm{b1}} + R_{\\mathrm{b2}}} V_{\\mathrm{CC}}$$",
           "marginNote": "【电路判别】升温抑制 $I_{\\mathrm{CQ}}\\uparrow$ 必须让基极分压 $U_{\\mathrm{BQ}}$ **下降**！盯紧分压公式：下偏置 $R_{\\mathrm{b1}}$ 须升温阻值减小（**NTC 负温度系数**），上偏置 $R_{\\mathrm{b2}}$ 须升温阻值增大（**PTC 正温度系数**）。",
           "priorityTag": "电路判别",
-          "focusTag": "分压公式 · 升温须降低基极电位 U_BQ 以抑温漂"
+          "focusTag": "分压公式 · 升温须降低基极电位 $U_{BQ}$ 以抑温漂"
         },
         {
           "corpusId": "tb-00927",
@@ -35525,7 +35525,7 @@
           "highlight": "使用温度补偿方法稳定静态工作点，必须在电路中采用对温度敏感的器件，如二极管、热敏电阻等。",
           "marginNote": "【电路判别】紧扣 $U_{\\mathrm{BQ}}\\approx\\frac{R_{\\mathrm{b1}}}{R_{\\mathrm{b1}}+R_{\\mathrm{b2}}}V_{\\mathrm{CC}}$：要让升温时 $U_{\\mathrm{BQ}}\\downarrow$，分子 $R_{\\mathrm{b1}}$ 须升温变小（**NTC**），分母 $R_{\\mathrm{b2}}$ 须升温变大（**PTC**）。",
           "priorityTag": "必背核心",
-          "focusTag": "补偿选型 · 下偏置 R_b1 选 NTC，上偏置 R_b2 选 PTC"
+          "focusTag": "补偿选型 · 下偏置 $R_{b1}$ 选 NTC，上偏置 $R_{b2}$ 选 PTC"
         },
         {
           "corpusId": "tb-00922",
@@ -35540,7 +35540,7 @@
           "highlight": "温度的升高或降低，主要反映在晶体管集电极电流的增大或减小上，在输出特性上表现出静态工作点向饱和区移动",
           "marginNote": "【概念辨析】明确补偿方向的前提：温度升高三因素叠加全使 $I_{\\mathrm{CQ}}\\uparrow$，故热敏电阻必须产生反向作用，借拉低 $U_{\\mathrm{BQ}}\\to U_{\\mathrm{BEQ}}\\downarrow\\to I_{\\mathrm{BQ}}\\downarrow$ 抵消温漂。",
           "priorityTag": "必背核心",
-          "focusTag": "温漂根源 · 升温使 I_CQ 增大并向饱和区漂移"
+          "focusTag": "温漂根源 · 升温使 $I_{CQ}$ 增大并向饱和区漂移"
         }
       ],
       "pptAnchors": [
@@ -35621,7 +35621,7 @@
           "highlight": "直流通路中引入了反馈，而交流通路中并无引入反馈，故图 5-2(a)所示电路仅引入了直流反馈。",
           "marginNote": "【跨章联动】本题与教材图 5-2 完全同构！中点电容 $C_2$ 对直流开路（保直流负反馈稳 $Q$ 点）、对交流短路到地（切断交流负反馈保高增益）。",
           "priorityTag": "电路判别",
-          "focusTag": "跨章(第5章) · 电容 C_2 旁路交流使之仅留直流负反馈"
+          "focusTag": "跨章(第5章) · 电容 $C_2$ 旁路交流使之仅留直流负反馈"
         }
       ],
       "pptAnchors": [
@@ -35689,7 +35689,7 @@
           "highlight": "$$I_{\\mathrm{BQ}} = \\frac{V_{\\mathrm{CC}} - U_{\\mathrm{BEQ}}}{R_{\\mathrm{b}}} \\tag{2-17}$$",
           "marginNote": "【易错排雷】火眼金睛盯死 $R_2$ 上端节点！本题 $R_2$ 连在 $+V_{\\mathrm{CC}}$ 而非集电极 c，直流通路中 $R_1+R_2$ 只是普通固定偏置电阻 $R_{\\mathrm{b}}$（同式 2-17），集电极电位无法反馈到基极，故**无稳 $Q$ 措施**，选 A！",
           "priorityTag": "易错排雷",
-          "focusTag": "节点排雷 · R_2 接 +V_CC 实为普通固定偏置电路"
+          "focusTag": "节点排雷 · $R_2$ 接 $+V_{CC}$ 实为普通固定偏置电路"
         },
         {
           "corpusId": "tb-02492",
@@ -35758,7 +35758,7 @@
           "highlight": "当温度升高时，一方面 $I_{\\mathrm{C}}$ 增大，另一方面 $I_{\\mathrm{D}}$ 增大导致 $I_{\\mathrm{B}}$ 减小，因而 $I_{\\mathrm{C}}$ 随之减小",
           "marginNote": "【电路判别】与教材图 2-34 完全对应！反向偏置二极管直接感受升温、反向饱和电流 $I_{\\mathrm{S}}$ 剧增分走基极电流（$I_{\\mathrm{BQ}}=I_{R_{\\mathrm{b}}}-I_{\\mathrm{S}}\\downarrow$），属**温度补偿**而非直流负反馈（未引回输出量）。",
           "priorityTag": "必背核心",
-          "focusTag": "补偿机理 · 反偏二极管分流 I_S 抑制 I_CQ 上升",
+          "focusTag": "补偿机理 · 反偏二极管分流 $I_S$ 抑制 $I_{CQ}$ 上升",
           "generalNote": "【识图高频】温度补偿电路特征：基极偏置回路引入反向二极管（分流 $I_{\\mathrm{B}}$）或正向二极管/负温度系数热敏电阻（降低 $U_{\\mathrm{BQ}}$），常与直流负反馈一起考识别！"
         },
         {
@@ -35774,7 +35774,7 @@
           "highlight": "一般来说，温度每升高$10\\,^\\circ\\mathrm{C}$，反向电流可能会增大一倍左右。",
           "marginNote": "【跨章联动】接续第 1 章二极管反向温漂特性：升温时反偏二极管 $I_{\\mathrm{S}}$ 指数剧增，从恒定支路电流 $I_{R_{\\mathrm{b}}}$ 中分走更多电流，压低 $I_{\\mathrm{BQ}}=I_{R_{\\mathrm{b}}}-I_{\\mathrm{S}}$ 稳住 $Q$ 点。",
           "priorityTag": "必背核心",
-          "focusTag": "跨章(第1章) · 温度每升 10℃ 二极管反向电流倍增",
+          "focusTag": "跨章(第1章) · 温度每升 $10\\,^\\circ\\mathrm{C}$ 二极管反向电流倍增",
           "generalNote": "【教材勘误+高频考点】书旁必改错！原文“温度降低”为印刷笔误，应为**“温度升高”**——因少子浓度随温度剧增，每升高 $10\\,^\\circ\\mathrm{C}$ 反向饱和电流 $I_{\\mathrm{S}}$ 约翻倍。"
         }
       ],
@@ -35858,7 +35858,7 @@
           "highlight": "当环境温度上升时，$I_{\\mathrm{CQ}}$、$I_{\\mathrm{EQ}}$ 都将增大，使 $R_{\\mathrm{e}}$ 上的电压降 $U_{\\mathrm{EQ}}(= I_{\\mathrm{EQ}} R_{\\mathrm{e}})$ 增大，这样就使 $U_{\\mathrm{BEQ}}(= U_{\\mathrm{BQ}} - U_{\\mathrm{EQ}})$ 随 $U_{\\mathrm{EQ}}$ 增大而减小",
           "marginNote": "【电路判别】一眼认出第一重稳定机制：发射极串接 $R_{\\mathrm{e}}$ 构成分压式直流电流负反馈。",
           "priorityTag": "电路判别",
-          "focusTag": "机制(1) · 射极电阻 R_e 引入直流负反馈稳 Q 点",
+          "focusTag": "机制(1) · 射极电阻 $R_e$ 引入直流负反馈稳 Q 点",
           "generalNote": "【简答压轴必背】分压偏置稳 $Q$ 点两前提（P50）：① $I_{R_2} \\gg I_{\\mathrm{BQ}}$ 恒定 $U_{\\mathrm{BQ}}$；② $U_{\\mathrm{BQ}} \\gg U_{\\mathrm{BEQ}}$；写出 $T\\uparrow \\to I_{\\mathrm{C}}\\uparrow \\to U_{\\mathrm{E}}\\uparrow \\to U_{\\mathrm{BE}}\\downarrow \\to I_{\\mathrm{B}}\\downarrow \\to I_{\\mathrm{C}}\\downarrow$ 即满分！"
         },
         {
@@ -35929,7 +35929,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{(1 + \\beta)(R_{\\mathrm{L}} // R_{\\mathrm{e}})}{r_{\\mathrm{be}} + (1 + \\beta)(R_{\\mathrm{L}} // R_{\\mathrm{e}})} \\tag{2-41}$$",
           "marginNote": "【概念辨析】毫不矛盾！$0.7\\,\\mathrm{V}$ 是静态直流电位差 $U_{\\mathrm{BEQ}}$；而式(2-41) 中的 $\\dot{U}_{\\mathrm{o}}\\approx\\dot{U}_{\\mathrm{i}}$ 描述的是**交流小信号变化量**（$\\Delta u_{\\mathrm{BE}}=i_{\\mathrm{b}}r_{\\mathrm{be}}$ 仅毫伏级，绝大部分交流变化量都跟随输出在 $R_{\\mathrm{e}}$ 上）。",
           "priorityTag": "易错排雷",
-          "focusTag": "交流增益 · 共集交流小信号满足 U_o ≈ U_i"
+          "focusTag": "交流增益 · 共集交流小信号满足 $U_o \\approx U_i$"
         },
         {
           "corpusId": "tb-00798",
@@ -35944,7 +35944,7 @@
           "highlight": "晶体管各个电极的电流及电极之间的电压将在静态值的基础上叠加交流分量，放大电路处于动态工作状态。",
           "marginNote": "【概念辨析】解惑关键：静态下基极确比射极高 $U_{\\mathrm{BEQ}}\\approx 0.7\\,\\mathrm{V}$；但电压放大倍数描述的是叠加在静态之上的**交流变化量之比** $\\Delta u_{\\mathrm{O}}/\\Delta u_{\\mathrm{I}}\\approx 1$，两者并不矛盾！",
           "priorityTag": "必背核心",
-          "focusTag": "概念纠偏 · 区分静态直流压差 0.7V 与交流叠加变化量"
+          "focusTag": "概念纠偏 · 区分静态直流压差 $0.7\\,\\mathrm{V}$ 与交流叠加变化量"
         }
       ],
       "pptAnchors": [
@@ -35995,7 +35995,7 @@
           "highlight": "$$U_{\\mathrm{CEQ}} = V_{\\mathrm{CC}} - I_{\\mathrm{EQ}} R_{\\mathrm{e}} \\tag{2-40}$$",
           "marginNote": "【易错排雷】共集串 $R_{\\mathrm{c}}$ 两问：①**改直流**——$I_{\\mathrm{EQ}}$ 不变但 $U_{\\mathrm{CEQ}}$ 降为 $V_{\\mathrm{CC}}-I_{\\mathrm{EQ}}(R_{\\mathrm{c}}+R_{\\mathrm{e}})$，过大易饱和；②**不改交流**——放大区内 $R_{\\mathrm{c}}$ 仅串于理想受控流源 $\\beta\\dot{I}_{\\mathrm{b}}$ 支路，$\\dot{A}_u、R_{\\mathrm{i}}、R_{\\mathrm{o}}$ 全不变！",
           "priorityTag": "易错排雷",
-          "focusTag": "第1问直流 · 串 R_c 降低 U_CEQ、缩小动态范围"
+          "focusTag": "第1问直流 · 串 $R_c$ 降低 $U_{CEQ}$、缩小动态范围"
         },
         {
           "corpusId": "tb-00953",
@@ -36010,7 +36010,7 @@
           "highlight": "$$U_{\\mathrm{CEQ}} = V_{\\mathrm{CC}} - I_{\\mathrm{CQ}} R_{\\mathrm{c}} - I_{\\mathrm{EQ}} R_{\\mathrm{e}} \\approx V_{\\mathrm{CC}} - I_{\\mathrm{CQ}}(R_{\\mathrm{c}} + R_{\\mathrm{e}}) \\tag{2-30}$$",
           "marginNote": "【计算步骤】第 1 问直流通路：只要仍在放大区，$I_{\\mathrm{BQ}}、I_{\\mathrm{EQ}}$ 基本不变，但 $R_{\\mathrm{c}}$ 吃掉压降 $I_{\\mathrm{CQ}}R_{\\mathrm{c}}$ 使 $U_{\\mathrm{CEQ}}$ 减小，若 $R_{\\mathrm{c}}$ 过大将逼入饱和区。",
           "priorityTag": "计算依据",
-          "focusTag": "直流方程 · U_CEQ 降为 V_CC - I_EQ(R_c + R_e)"
+          "focusTag": "直流方程 · $U_{CEQ}$ 降为 $V_{CC} - I_{EQ}(R_c + R_e)$"
         },
         {
           "corpusId": "tb-01002",
@@ -36025,7 +36025,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{(1 + \\beta)(R_{\\mathrm{L}} // R_{\\mathrm{e}})}{r_{\\mathrm{be}} + (1 + \\beta)(R_{\\mathrm{L}} // R_{\\mathrm{e}})} \\tag{2-41}$$",
           "marginNote": "【易错排雷】第 2 问核心结论：简化 $h$ 模型中 $R_{\\mathrm{c}}$ 仅与理想受控电流源 $\\beta\\dot{I}_{\\mathrm{b}}$ 串联后接交流地，不影响任何节点电流与发射极电压，故 $\\dot{A}_u、R_{\\mathrm{i}}、R_{\\mathrm{o}}$ 完全不变！",
           "priorityTag": "易错排雷",
-          "focusTag": "第2问交流 · 简化模型中 R_c 串受控源对动态指标无影响"
+          "focusTag": "第2问交流 · 简化模型中 $R_c$ 串受控源对动态指标无影响"
         }
       ],
       "pptAnchors": [
@@ -36093,7 +36093,7 @@
           "highlight": "与共射放大电路的输入电阻相比，共集放大电路的输入电阻要大得多||共集放大电路的输入电阻与其所带的负载 $R_{\\mathrm{L}}$ 有关",
           "marginNote": "【电路判别】两级组态选型拆指标：①首级须达 $100\\sim 200\\,\\mathrm{k}\\Omega$ 高输入电阻 $\\Rightarrow$ 必选**共集**（将后级 $1\\sim 2\\,\\mathrm{k}\\Omega$ 折大 $1+\\beta$ 倍）；②次级须补足 $|A_u|\\ge 150$ 高电压增益 $\\Rightarrow$ 配**共射**，故选共集+共射（C）。",
           "priorityTag": "电路判别",
-          "focusTag": "输入级选型 · 共集将后级 R_i2 折大 (1+β) 倍达百千欧"
+          "focusTag": "输入级选型 · 共集将后级 $R_{i2}$ 折大 $(1+\\beta)$ 倍达百千欧"
         },
         {
           "corpusId": "tb-01108",
@@ -36179,7 +36179,7 @@
           "highlight": "与其他接法相比，共基放大电路的输入电阻较小，这是共基放大电路的特点之一",
           "marginNote": "【易错排雷】重磅陷阱在 C（共射+共基）！共基极低 $R_{\\mathrm{i2}}\\approx\\frac{r_{\\mathrm{be}}}{1+\\beta}$ 作第一级共射负载会把 $|A_{u1}|$ 压至约 $1$，总增益仅相当单级（优势是宽带）；欲达 $3000$ 倍以上且 $R_{\\mathrm{i}}$ 中等必选**共射+共射**（A）！",
           "priorityTag": "易错排雷",
-          "focusTag": "陷阱 C 排雷 · 共基低 R_i2 压垮第一级共射增益"
+          "focusTag": "陷阱 C 排雷 · 共基低 $R_{i2}$ 压垮第一级共射增益"
         },
         {
           "corpusId": "tb-01157",
@@ -36264,7 +36264,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}} + (1 + \\beta)R_{\\mathrm{e}}} \\tag{2-34}$$",
           "marginNote": "【计算步骤】图(a) 基入集出 $u_{\\mathrm{O1}}$ 为无旁路 $R_{\\mathrm{e}}$ 的共射电路：空载 $\\dot{A}_{u1}=-\\frac{\\beta R_{\\mathrm{c}}}{r_{\\mathrm{be}}+(1+\\beta)R_{\\mathrm{e}}}$，$R_{\\mathrm{i}}=R_{\\mathrm{b}}//[r_{\\mathrm{be}}+(1+\\beta)R_{\\mathrm{e}}]$，$R_{\\mathrm{o1}}=R_{\\mathrm{c}}$。",
           "priorityTag": "计算依据",
-          "focusTag": "图(a)上端 u_O1 · 带射极电阻 R_e 的共射反相输出"
+          "focusTag": "图(a)上端 $u_{O1}$ · 带射极电阻 $R_e$ 的共射反相输出"
         },
         {
           "corpusId": "tb-01002",
@@ -36279,7 +36279,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{(1 + \\beta)(R_{\\mathrm{L}} // R_{\\mathrm{e}})}{r_{\\mathrm{be}} + (1 + \\beta)(R_{\\mathrm{L}} // R_{\\mathrm{e}})} \\tag{2-41}$$",
           "marginNote": "【电路判别】图(a) 基入射出 $u_{\\mathrm{O2}}$ 为共集电路：空载 $\\dot{A}_{u2}\\approx +1$，$R_{\\mathrm{o2}}=R_{\\mathrm{e}}//\\frac{r_{\\mathrm{be}}+R_{\\mathrm{b}}//R_{\\mathrm{s}}}{1+\\beta}$；当 $R_{\\mathrm{c}}=R_{\\mathrm{e}}$ 时即构成经典单管**倒相电路**。",
           "priorityTag": "计算依据",
-          "focusTag": "图(a)下端 u_O2 · 共集同相输出与倒相器应用"
+          "focusTag": "图(a)下端 $u_{O2}$ · 共集同相输出与倒相器应用"
         },
         {
           "corpusId": "tb-00946",
@@ -36310,7 +36310,7 @@
           "highlight": "$$R'_{\\mathrm{i}} = \\frac{\\dot{U}_{\\mathrm{i}}}{\\dot{I}_{\\mathrm{e}}} = \\frac{\\dot{I}_{\\mathrm{b}}r_{\\mathrm{be}}}{(1+\\beta)\\dot{I}_{\\mathrm{b}}} = \\frac{r_{\\mathrm{be}}}{1+\\beta}$$",
           "marginNote": "【必考公式】图(b) 基极交流接地、射入集出为共基电路：输入电阻 $R_{\\mathrm{i}}=R_{\\mathrm{e}}//\\frac{r_{\\mathrm{be}}}{1+\\beta}$（极小），输出电阻 $R_{\\mathrm{o}}=R_{\\mathrm{c}}$。",
           "priorityTag": "必考公式",
-          "focusTag": "图(b)阻抗 · 共基最小输入电阻与输出电阻 R_c"
+          "focusTag": "图(b)阻抗 · 共基最小输入电阻与输出电阻 $R_c$"
         }
       ],
       "pptAnchors": [
@@ -36366,7 +36366,7 @@
           "highlight": "基极电流 $i_{\\mathrm{B}} \\approx 0$，集电极电流 $i_{\\mathrm{C}} \\approx 0$；晶体管无放大作用，等效为开路",
           "marginNote": "【概念辨析】BJT 开关双态模型：$u_{\\mathrm{i}}=0\\,\\mathrm{V}$ 截止等效**断开开关**（$u_{\\mathrm{O}}=5\\,\\mathrm{V}$）；$u_{\\mathrm{i}}=5\\,\\mathrm{V}$ 时 $I_{\\mathrm{B}}=100\\,\\mu\\mathrm{A}=5I_{\\mathrm{BS}}$ 深度饱和等效**闭合开关**（$u_{\\mathrm{O}}\\approx 0.2\\,\\mathrm{V}$）；模电作电子开关、数电即**反相器（非门）**！",
           "priorityTag": "电路判别",
-          "focusTag": "逻辑 0 状态 · u_i=0V 截止等效断开开关"
+          "focusTag": "逻辑 0 状态 · $u_i=0\\,\\mathrm{V}$ 截止等效断开开关"
         },
         {
           "corpusId": "tb-00619",
@@ -36381,7 +36381,7 @@
           "highlight": "$i_{\\mathrm{C}} < \\beta i_{\\mathrm{B}}$，$i_{\\mathrm{C}}$ 不再受 $i_{\\mathrm{B}}$ 控制",
           "marginNote": "【计算步骤】当 $u_{\\mathrm{i}}=5\\,\\mathrm{V}$ 时，$I_{\\mathrm{B}}=(5-0.7)/43\\,\\mathrm{k}\\Omega=0.1\\,\\mathrm{mA}\\gg I_{\\mathrm{BS}}\\approx 0.02\\,\\mathrm{mA}$，管子深度饱和、c-e 等效闭合开关，$u_{\\mathrm{O}}=U_{\\mathrm{CES}}\\approx 0.2\\,\\mathrm{V}$（逻辑 0）。",
           "priorityTag": "电路判别",
-          "focusTag": "逻辑 1 状态 · u_i=5V 深度饱和等效闭合开关"
+          "focusTag": "逻辑 1 状态 · $u_i=5\\,\\mathrm{V}$ 深度饱和等效闭合开关"
         },
         {
           "corpusId": "tb-00563",
@@ -37298,7 +37298,7 @@
           "highlight": "$$R_\\mathrm{i} = \\frac{\\dot{U}_\\mathrm{i}}{\\dot{i}_\\mathrm{i}} = R_\\mathrm{g} \\tag{3-23}$$",
           "marginNote": "【电路判别】经典工程巧思：$R_{\\mathrm{g3}}$ 应取大值（几百 $\\mathrm{k}\\Omega$ 至数 $\\mathrm{M}\\Omega$）——因静态栅流 $I_{\\mathrm{GQ}} \\approx 0$，它零压降不干扰分压点 $Q$ 点；交流时却以 $R_{\\mathrm{i}} = R_{\\mathrm{g3}} + R_{\\mathrm{g1}}//R_{\\mathrm{g2}}$ 隔离分压网，保住高输入阻！",
           "priorityTag": "电路判别",
-          "focusTag": "交流作用 · 串大阻 R_g3 显著抬高 R_i"
+          "focusTag": "交流作用 · 串大阻 $R_{g3}$ 显著抬高 $R_i$"
         },
         {
           "corpusId": "tb-01719",
@@ -37313,7 +37313,7 @@
           "highlight": "$$U_{\\mathrm{GSQ}} = V_{\\mathrm{DD}} \\frac{R_{\\mathrm{g2}}}{R_{\\mathrm{g1}} + R_{\\mathrm{g2}}} - I_{\\mathrm{DQ}} R_\\mathrm{s} \\tag{3-16}$$",
           "marginNote": "【概念辨析】答题须点明交直流解耦之妙：直流下因 $I_{\\mathrm{GQ}} \\approx 0$，$R_{\\mathrm{g3}}$ 上无直流压降，栅极静态电位完全等于分压点 A 电位，式(3-16) 静态工作点丝毫不受影响。",
           "priorityTag": "必背核心",
-          "focusTag": "直流不变 · 静态栅流为零不改 U_GQ"
+          "focusTag": "直流不变 · 静态栅流为零不改 $U_{GQ}$"
         },
         {
           "corpusId": "tb-01680",
@@ -37328,7 +37328,7 @@
           "highlight": "极高（由栅极偏置电阻决定，MOS 管可达 $10^{12}\\ \\Omega$）",
           "marginNote": "【实验要点】不加 $R_{\\mathrm{g3}}$ 时输入阻被分压网络拉低至 $R_{\\mathrm{g1}}//R_{\\mathrm{g2}}$；串入大阻值 $R_{\\mathrm{g3}}$（几百 $\\mathrm{k\\Omega}$ 至数 $\\mathrm{M\\Omega}$）后 $R_{\\mathrm{i}} = R_{\\mathrm{g3}} + R_{\\mathrm{g1}}//R_{\\mathrm{g2}}$，保住 FET 高阻优势。",
           "priorityTag": "实验实务",
-          "focusTag": "工程取值 · 取数百 kΩ 至数 MΩ 保高阻"
+          "focusTag": "工程取值 · 取数百 k$\\Omega$ 至数 M$\\Omega$ 保高阻"
         }
       ],
       "pptAnchors": [
@@ -37416,7 +37416,7 @@
           "highlight": "$$U_{\\mathrm{GSQ}} = V_{\\mathrm{DD}} \\frac{R_{\\mathrm{g2}}}{R_{\\mathrm{g1}} + R_{\\mathrm{g2}}} - I_{\\mathrm{DQ}} R_\\mathrm{s} \\tag{3-16}$$",
           "marginNote": "【必考公式】由式(3-16)直观验证全选 A、B、C：令 $U_{\\mathrm{GQ}} < I_{\\mathrm{DQ}}R_{\\mathrm{s}}$ 得负偏压适 N-JFET 与 N-DMOS（且可用更大 $R_{\\mathrm{s}}$ 稳 $Q$ 点）；令 $U_{\\mathrm{GQ}} - I_{\\mathrm{DQ}}R_{\\mathrm{s}} > U_{\\mathrm{GS(th)}}$ 适 N-EMOS。",
           "priorityTag": "必考公式",
-          "focusTag": "全管通吃 · 调节分压与 R_s 可得正零负栅压"
+          "focusTag": "全管通吃 · 调节分压与 $R_s$ 可得正零负栅压"
         }
       ],
       "pptAnchors": [
@@ -37480,7 +37480,7 @@
           "highlight": "压控电流源的电流 $\\dot{I} = g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}$||跨导 $g_\\mathrm{m}$ 表征了栅-源电压对漏极电流的控制能力",
           "marginNote": "【计算步骤】串在栅极通路的 $R_{\\mathrm{g}}=5\\,\\mathrm{k}\\Omega$ 是防坑题眼：因 $\\dot{I}_{\\mathrm{g}}=0$ 其上无交流压降，故 $\\dot{U}_{\\mathrm{gs}}=\\dot{U}_{\\mathrm{i}}$、$\\dot{A}_u = -g_{\\mathrm{m}}R_{\\mathrm{d}} = -60$ 不受 $R_{\\mathrm{g}}$ 影响！对照共射级：$g_{\\mathrm{m}}$ 对应 $\\beta/r_{\\mathrm{be}}$，但共源 $R_{\\mathrm{i}}$ 极高。",
           "priorityTag": "计算依据",
-          "focusTag": "微变建模 · 压控电流源与串联 R_g 防坑",
+          "focusTag": "微变建模 · 压控电流源与串联 $R_g$ 防坑",
           "generalNote": "【画微变等效必背】FET 小信号模型最简洁：g-s 间开路（$r_{\\mathrm{gs}} \\to \\infty$），d-s 间画受控电流源 $g_{\\mathrm{m}} \\dot{U}_{\\mathrm{gs}}$（由 d 指向 s）并联 $r_{\\mathrm{ds}}$（题未给时可忽略）。"
         },
         {
@@ -37496,7 +37496,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{U}_\\mathrm{i}} = \\frac{-g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{d} // R_\\mathrm{L})}{\\dot{U}_{\\mathrm{gs}}} = -g_\\mathrm{m}(R_\\mathrm{d} // R_\\mathrm{L}) \\tag{3-22}$$",
           "marginNote": "【计算步骤】空载（无 $R_{\\mathrm{L}}$）代入 $g_{\\mathrm{m}} = 20\\,\\mathrm{mS}, R_{\\mathrm{d}} = 3\\,\\mathrm{k\\Omega}$ 得 $\\dot{A}_u = -g_{\\mathrm{m}}R_{\\mathrm{d}} = -60$，输出电阻 $R_{\\mathrm{o}} = R_{\\mathrm{d}} = 3\\,\\mathrm{k\\Omega}$。",
           "priorityTag": "必考公式",
-          "focusTag": "动态计算 · 求共源增益 -60 与 R_o = 3kΩ",
+          "focusTag": "动态计算 · 求共源增益 -60 与 $R_o = 3\\,\\mathrm{k}\\Omega$",
           "generalNote": "【必考公式+勘误】共源三指标：$\\dot{A}_u = -g_{\\mathrm{m}} R'_{\\mathrm{L}}$（若无源极旁路电容 $C_{\\mathrm{s}}$ 则分母加 $1 + g_{\\mathrm{m}} R_{\\mathrm{s}}$）、$R_{\\mathrm{i}} = R_{\\mathrm{g}}$、**$R_{\\mathrm{o}} = R_{\\mathrm{d}}$**（务必划改 P101 式 3-24 误印的 $R_{\\mathrm{g}}$！）。"
         },
         {
@@ -37512,7 +37512,7 @@
           "highlight": "在低频小信号条件下，场效应管的栅极电流几乎为零。因此，输入回路（栅极与源极之间）只在栅-源电压 $u_{\\mathrm{GS}}$ 存在时才可以等效为开路。",
           "marginNote": "【易错排雷】本题串联 $R_{\\mathrm{g}} = 5\\,\\mathrm{k\\Omega}$ 是经典干扰项！因栅极交流开路（$\\dot{I}_{\\mathrm{g}} = 0$），$R_{\\mathrm{g}}$ 上无压降故 $\\dot{U}_{\\mathrm{gs}} = \\dot{U}_{\\mathrm{i}}$ 不衰减增益，且 $R_{\\mathrm{i}} = \\infty$。",
           "priorityTag": "易错排雷",
-          "focusTag": "防坑机理 · 栅源开路致 R_i 无穷且 R_g 零压降"
+          "focusTag": "防坑机理 · 栅源开路致 $R_i$ 无穷且 $R_g$ 零压降"
         },
         {
           "corpusId": "tb-00877",
@@ -37617,7 +37617,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{s} // R_\\mathrm{L})}{\\dot{U}_{\\mathrm{gs}} + g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{s} // R_\\mathrm{L})} = \\frac{g_\\mathrm{m}(R_\\mathrm{s} // R_\\mathrm{L})}{1 + g_\\mathrm{m}(R_\\mathrm{s} // R_\\mathrm{L})} \\tag{3-25}$$",
           "marginNote": "【计算步骤】第(1)问空载代入 $g_{\\mathrm{m}} = 20\\,\\mathrm{mS}, R_{\\mathrm{s}} = 3\\,\\mathrm{k\\Omega}$ 得 $\\dot{A}_u = \\dfrac{60}{1 + 60} \\approx 0.984$（同相电压跟随），且因 $\\dot{I}_{\\mathrm{g}} = 0$ 得 $R_{\\mathrm{i}} = \\infty$。",
           "priorityTag": "必考公式",
-          "focusTag": "第(1)问 · 共漏跟随增益 0.984 与 R_i 无穷",
+          "focusTag": "第(1)问 · 共漏跟随增益 0.984 与 $R_i$ 无穷",
           "generalNote": "【必考公式】共漏（源极跟随器）三指标：$0 < \\dot{A}_u < 1$ 同相跟随、$R_{\\mathrm{i}} = R_{\\mathrm{g}}$（高输入阻缓冲）、$R_{\\mathrm{o}} = R_{\\mathrm{s}} // \\frac{1}{g_{\\mathrm{m}}}$（见下方 P102 式 3-27，低输出阻强驱动！）。"
         },
         {
@@ -37633,7 +37633,7 @@
           "highlight": "$$R_\\mathrm{o} = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{I}_\\mathrm{o}} = R_\\mathrm{s} // \\frac{1}{g_\\mathrm{m}} \\tag{3-27}$$",
           "marginNote": "【计算步骤】代入 $1/g_{\\mathrm{m}} = 50\\,\\Omega$ 与 $R_{\\mathrm{s}} = 3000\\,\\Omega$ 并联得 $R_{\\mathrm{o}} = \\dfrac{3000}{61} \\approx 49.18\\,\\Omega$；且因输入开路，该输出电阻完全不受信号源内阻影响。",
           "priorityTag": "计算依据",
-          "focusTag": "第(2)问结果 · 输出阻 49.18Ω 且免疫源内阻"
+          "focusTag": "第(2)问结果 · 输出阻 $49.18\\,\\Omega$ 且免疫源内阻"
         },
         {
           "corpusId": "tb-01010",
@@ -41549,7 +41549,7 @@
           "highlight": "在信号源 $U_{\\mathrm{s}}$ 与放大电路输入端之间串联一个已知阻值的电阻 $R_{\\mathrm{s}}$",
           "marginNote": "【实验要点】实验 1 接线切换必考：测 $R_{\\mathrm{i}}$ 由 B 点串 $R_{\\mathrm{s}}$ 输入，按 $\\frac{U_{\\mathrm{i}}}{U_{\\mathrm{s}}-U_{\\mathrm{i}}}R_{\\mathrm{s}}$ 算；测 $R_{\\mathrm{o}}$ 改 A 点直入（**去 $R_{\\mathrm{s}}$ 保 $U_{\\mathrm{i}}$ 恒定**），按 $(\\frac{U_{\\mathrm{oc}}}{U_{\\mathrm{L}}}-1)R_{\\mathrm{L}}$ 算；接 $C_{\\mathrm{e}}$ 后射极仍留 $R_{\\mathrm{e1}}=100\\,\\Omega$！",
           "priorityTag": "实验实务",
-          "focusTag": "第(1)问接线 · 串联电阻法测输入电阻 R_i 方案"
+          "focusTag": "第(1)问接线 · 串联电阻法测输入电阻 $R_i$ 方案"
         },
         {
           "corpusId": "tb-00718",
@@ -41564,7 +41564,7 @@
           "highlight": "$$R_{\\mathrm{i}} = \\frac{U_{\\mathrm{i}}}{U_{\\mathrm{s}} - U_{\\mathrm{i}}} \\cdot R_{\\mathrm{s}} \\tag{2-11}$$",
           "marginNote": "【实验要点】信号源从 B 点经板载 $R_{\\mathrm{s}}$ 进 A 点，在示波器监视不失真下测 B、A 两点电压 $U_{\\mathrm{s}}、U_{\\mathrm{i}}$，直接代入式(2-11) 算 $R_{\\mathrm{i}}$。",
           "priorityTag": "实验实务",
-          "focusTag": "第(1)问公式 · 由 B/A 两点电压计算 R_i"
+          "focusTag": "第(1)问公式 · 由 B/A 两点电压计算 $R_i$"
         },
         {
           "corpusId": "tb-00731",
@@ -41579,7 +41579,7 @@
           "highlight": "$$R_{\\mathrm{o}} = \\left(\\frac{U'_{\\mathrm{o}}}{U_{\\mathrm{o}}} - 1\\right) \\cdot R_{\\mathrm{L}} \\tag{2-13}$$",
           "marginNote": "【实验要点】第(2)问务必把信号源改接 **A 点**（去掉 $R_{\\mathrm{s}}$ 避免分压干扰、维持 $U_{\\mathrm{i}}$ 恒定），先后测断开与接入 $R_{\\mathrm{L}}=2.4\\,\\mathrm{k}\\Omega$ 的输出电压代入式(2-13)。",
           "priorityTag": "实验实务",
-          "focusTag": "第(2)问 · 改由 A 点直入测空载/带载求 R_o"
+          "focusTag": "第(2)问 · 改由 A 点直入测空载/带载求 $R_o$"
         },
         {
           "corpusId": "tb-00951",
@@ -41594,7 +41594,7 @@
           "highlight": "$$I_{\\mathrm{CQ}} \\approx I_{\\mathrm{EQ}} = \\frac{U_{\\mathrm{EQ}}}{R_{\\mathrm{e}}} = \\frac{U_{\\mathrm{BQ}} - U_{\\mathrm{BE}}}{R_{\\mathrm{e}}} \\approx \\frac{U_{\\mathrm{BQ}}}{R_{\\mathrm{e}}} \\tag{2-28}$$",
           "marginNote": "【计算步骤】第(3)问静态用总射极电阻 $R_{\\mathrm{e1}}+R_{\\mathrm{e2}}=1.1\\,\\mathrm{k}\\Omega$ 算得 $U_{\\mathrm{BQ}}=2.44\\,\\mathrm{V}$、$I_{\\mathrm{EQ}}=1.58\\,\\mathrm{mA}$、$r_{\\mathrm{be}}\\approx 1.86\\,\\mathrm{k}\\Omega$。",
           "priorityTag": "计算依据",
-          "focusTag": "第(3)问静态 · 由总射极电阻 R_e1+R_e2 估算 Q 点"
+          "focusTag": "第(3)问静态 · 由总射极电阻 $R_{e1}+R_{e2}$ 估算 Q 点"
         },
         {
           "corpusId": "tb-00976",
@@ -41609,7 +41609,7 @@
           "highlight": "$$R'_{\\mathrm{i}} = \\frac{\\dot{U}_{\\mathrm{i}}}{\\dot{I}_{\\mathrm{b}}} = r_{\\mathrm{be}} + (1 + \\beta)R_{\\mathrm{e}}$$",
           "marginNote": "【易错排雷】实验 1 极易算错理论 $R_{\\mathrm{i}}$：$C_{\\mathrm{e}}$ 仅旁路 $R_{\\mathrm{e2}}$，还留着未旁路的 $R_{\\mathrm{e1}}=100\\,\\Omega$，故必须算 $R_{\\mathrm{i}}=R_{\\mathrm{b1}}//R_{\\mathrm{b2}}//[r_{\\mathrm{be}}+(1+\\beta)R_{\\mathrm{e1}}]$，而 $R_{\\mathrm{o}}=R_{\\mathrm{c}}$！",
           "priorityTag": "易错排雷",
-          "focusTag": "第(3)问排雷 · 接入 C_e 后仍留 R_e1=100Ω 计入 R_i"
+          "focusTag": "第(3)问排雷 · 接入 $C_e$ 后仍留 $R_{e1}=100\\,\\Omega$ 计入 $R_i$"
         }
       ],
       "pptAnchors": [
@@ -41660,7 +41660,7 @@
           "highlight": "$$\\dot{U}_{\\mathrm{i}} = \\dot{I}_{\\mathrm{b}} r_{\\mathrm{be}} + (1 + \\beta)\\dot{I}_{\\mathrm{b}} R_{\\mathrm{e}}$$",
           "marginNote": "【实验要点】实验 1 断开 $C_{\\mathrm{e}}$ 思考题答全四项：$Q$ 点与 $r_{\\mathrm{be}}$ 不变；交流射极电阻由 $100\\,\\Omega$ 暴增至 $1.1\\,\\mathrm{k}\\Omega$，使 $|A_u|$ 大幅骤降、$R_{\\mathrm{i}}=R_{\\mathrm{b1}}//R_{\\mathrm{b2}}//[r_{\\mathrm{be}}+(1+\\beta)R_{\\mathrm{e}}]$ 显著增大、$R_{\\mathrm{o}}=R_{\\mathrm{c}}=2.4\\,\\mathrm{k}\\Omega$ 不变。",
           "priorityTag": "实验实务",
-          "focusTag": "交流通路剧变 · 断开 C_e 使 R_e2 串入输入回路"
+          "focusTag": "交流通路剧变 · 断开 $C_e$ 使 $R_{e2}$ 串入输入回路"
         },
         {
           "corpusId": "tb-00966",
@@ -41675,7 +41675,7 @@
           "highlight": "如果图2-35中的电容 $C_{\\mathrm{e}}$ 断开，电路的静态工作点不会有任何改变",
           "marginNote": "【实验要点】思考题作答第一步必先交代：$C_{\\mathrm{e}}$ 对直流本来开路，故断开 $C_{\\mathrm{e}}$ 后 $I_{\\mathrm{CQ}}、U_{\\mathrm{CEQ}}、r_{\\mathrm{be}}$ 全部保持不变。",
           "priorityTag": "实验实务",
-          "focusTag": "静态前提 · 断开 C_e 不影响直流 Q 点与 r_be",
+          "focusTag": "静态前提 · 断开 $C_e$ 不影响直流 Q 点与 $r_{be}$",
           "generalNote": "【期末大题第一高频问】撤去 $C_{\\mathrm{e}}$ 后 $Q$ 点不变，但 $R_{\\mathrm{e}}$ 进入交流通路（P51 式 2-34/2-35）：$|\\dot{A}_u|$ 剧降为 $\\frac{\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}+(1+\\beta)R_{\\mathrm{e}}}$，$R_{\\mathrm{i}}$ 显著增大，$R_{\\mathrm{o}} = R_{\\mathrm{c}}$ 不变！"
         },
         {
@@ -41691,7 +41691,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}} + (1 + \\beta)R_{\\mathrm{e}}} \\tag{2-34}$$",
           "marginNote": "【计算步骤】交流射极电阻由 $100\\,\\Omega$ 增至 $1.1\\,\\mathrm{k}\\Omega$，分母由 $12.1\\,\\mathrm{k}\\Omega$ 飙至 $113.1\\,\\mathrm{k}\\Omega$：$|A_u|$ 降至约 $1/10$，$R_{\\mathrm{i}}$ 由 $5.34\\,\\mathrm{k}\\Omega$ 升至 $8.81\\,\\mathrm{k}\\Omega$，$R_{\\mathrm{o}}=R_{\\mathrm{c}}$ 不变。",
           "priorityTag": "必考公式",
-          "focusTag": "动态三指标 · |A_u| 剧降约 10 倍、R_i 增大、R_o 不变"
+          "focusTag": "动态三指标 · $|A_u|$ 剧降约 10 倍、$R_i$ 增大、$R_o$ 不变"
         },
         {
           "corpusId": "tb-02577",
@@ -41772,7 +41772,7 @@
           "highlight": "两级阻容耦合放大电路的特点是各级放大电路的静态工作点相互独立",
           "marginNote": "【实验要点】不可去掉 $C_2$！若直连，$T_1$ 高电位 $U_{\\mathrm{CQ1}}\\approx 10.2\\,\\mathrm{V}$ 直接灌入 $T_2$ 基极（原 $2.8\\,\\mathrm{V}$），两级 $Q$ 点瞬间崩坏、$T_2$ 深度饱和甚至烧管。",
           "priorityTag": "实验实务",
-          "focusTag": "第(1)问排故 · 去掉 C_2 破坏 Q 点致 T_2 饱和烧毁"
+          "focusTag": "第(1)问排故 · 去掉 $C_2$ 破坏 Q 点致 $T_2$ 饱和烧毁"
         },
         {
           "corpusId": "tb-01377",
@@ -41803,7 +41803,7 @@
           "highlight": "$$\\dot{A}_{u1} = \\frac{\\dot{U}_{\\mathrm{o}1}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\dot{I}_{\\mathrm{b}1}\\beta_1(R_{\\mathrm{c}1} // R_{\\mathrm{i}2})}{\\dot{I}_{\\mathrm{b}1}r_{\\mathrm{be}1}} = -\\frac{\\beta_1(R_{\\mathrm{c}1} // R_{\\mathrm{i}2})}{r_{\\mathrm{be}1}}$$",
           "marginNote": "【实验要点】接 $R_{\\mathrm{L}}=2\\,\\mathrm{k}\\Omega$ 不影响共射第二级输入电阻 $R_{\\mathrm{i2}}$，故第一级 $A_{u1}$ 不变；而第二级交流负载由 $2\\,\\mathrm{k}\\Omega$ 降为 $2//2=1\\,\\mathrm{k}\\Omega$，故 $A_{u2}$ 与总 $A_u$ 均减半！",
           "priorityTag": "计算依据",
-          "focusTag": "第(3)问带载 · A_u1 不变，A_u2 与总 A_u 减半"
+          "focusTag": "第(3)问带载 · $A_{u1}$ 不变，$A_{u2}$ 与总 $A_u$ 减半"
         }
       ],
       "pptAnchors": [
@@ -41854,7 +41854,7 @@
           "highlight": "$C_3$ 用于旁路 $R_4$ 的交流信号，维持该级对交流输入信号的电压增益",
           "marginNote": "【实验要点】实验 2 改板设计：保 $Q$ 点不变且只并联，须在第一级未旁路 $R_{\\mathrm{e1}}(200\\,\\Omega)$ 两端并“隔直电容 $C_x$ 串 $R_x$”（不改次级防降 $R_{\\mathrm{i2}}$ 牵连 $A_{u1}$）；验算增益用峰峰值比 $\\frac{u_{\\mathrm{o,max}}-u_{\\mathrm{o,min}}}{u_{\\mathrm{i,max}}-u_{\\mathrm{i,min}}}$ 并核对最值对称无削波！",
           "priorityTag": "实验实务",
-          "focusTag": "改板策略 · 局部旁路 R_e1 提升增益且保持 Q 点不变"
+          "focusTag": "改板策略 · 局部旁路 $R_{e1}$ 提升增益且保持 Q 点不变"
         },
         {
           "corpusId": "tb-00972",
@@ -41869,7 +41869,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}} + (1 + \\beta)R_{\\mathrm{e}}} \\tag{2-34}$$",
           "marginNote": "【实验要点】受限「只能并联且不改 $Q$ 点」：在第一级未旁路 $R_{\\mathrm{e1}}=200\\,\\Omega$ 两端并接「隔直电容 $C_x$ 串电阻 $R_x$」，按式(2-34)令交流分母缩为原来的 $2/3$ 即可精确求出 $R_x$。",
           "priorityTag": "计算依据",
-          "focusTag": "定量设计 · 并联 C_x+R_x 支路令分母缩小为 1/1.5"
+          "focusTag": "定量设计 · 并联 $C_x+R_x$ 支路令分母缩小为 $1/1.5$"
         },
         {
           "corpusId": "tb-01157",
@@ -41884,7 +41884,7 @@
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{\\dot{U}_{\\mathrm{o}1}}{\\dot{U}_{\\mathrm{i}}}\\frac{\\dot{U}_{\\mathrm{o}2}}{\\dot{U}_{\\mathrm{i}2}}\\cdots\\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}n}} = \\dot{A}_{u1}\\dot{A}_{u2}\\cdots\\dot{A}_{un} \\tag{2-49}$$",
           "marginNote": "【实验要点】优先改第一级 $R_{\\mathrm{e1}}$ 而不改次级 $R_{\\mathrm{e2}}$（改次级会拉低 $R_{\\mathrm{i2}}$ 拖累 $A_{u1}$），使 $|A_{u1}|$ 增至 $1.5$ 倍即等比例转化为总 $A_u$ 增至 $1.5$ 倍，并用波形峰峰值无失真校核。",
           "priorityTag": "实验实务",
-          "focusTag": "选级优势与验证 · 改第一级不牵连 R_i2 与 A_u2",
+          "focusTag": "选级优势与验证 · 改第一级不牵连 $R_{i2}$ 与 $A_{u2}$",
           "generalNote": "【多级计算铁律】$\\dot{A}_u = \\prod \\dot{A}_{uk}$、$R_{\\mathrm{i}} = R_{\\mathrm{i1}}$、$R_{\\mathrm{o}} = R_{\\mathrm{o}n}$！精读 P62 例 2-5：算 $\\dot{A}_{u1}$ 必并后级 $R_{\\mathrm{i2}}$，算末级共集 $R_{\\mathrm{o}}$ 必计前级 $R_{\\mathrm{c1}}$！"
         },
         {
