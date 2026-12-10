@@ -23,6 +23,7 @@ import {
 import type { Chapter, Problem, UserAnnotationState } from '../types';
 import { DiagramRenderer } from './InteractiveDiagrams';
 import { LocatorBar, VerbatimCitationBlock } from './VerbatimLocatorBar';
+import { TextbookMarginCard } from './TextbookMarginCard';
 import { RichExamContent, RichInline, stripMarkdownPlain } from './RichExamContent';
 import { parsePptRefChips } from '../utils/pptRefParser';
 import { buildShuffledOptions, getSessionShuffleSalt } from '../utils/optionShuffle';
@@ -54,7 +55,8 @@ interface Props {
   onSelectChapter: (chId: string) => void;
   onSelectProblem: (pid: string) => void;
   onChangeStudyMode: (mode: 'practice' | 'guided' | 'blind') => void;
-  onToggleChecked: (key: string) => void;
+  onToggleChecked: (key: string, aliasKey?: string) => void;
+  onUpdateCustomNote: (key: string, note: string, aliasKey?: string) => void;
   onToggleSolved: (pid: string) => void;
   onPracticeMcqPick: (pid: string, label: string, isCorrect: boolean) => void;
   onPracticeDraftChange: (pid: string, draft: string) => void;
@@ -91,6 +93,7 @@ export function ProblemWalkthrough({
   onSelectProblem,
   onChangeStudyMode,
   onToggleChecked,
+  onUpdateCustomNote,
   onToggleSolved,
   onPracticeMcqPick,
   onPracticeDraftChange,
@@ -984,6 +987,109 @@ export function ProblemWalkthrough({
 
                           <RichExamContent markdown={activeProblem.examReadyAnswer} />
                         </div>
+
+                        {/* Verbatim Textbook Golden-Amber Highlight & [批] Margin Note Cards */}
+                        {(() => {
+                          const seen = new Set<string>();
+                          const pairs: Array<{
+                            corpusId: string;
+                            page: string;
+                            paraIndex: number;
+                            section: string;
+                            chapter: string;
+                            searchPrefix: string;
+                            fullText: string;
+                            highlight: string;
+                            marginNote: string;
+                          }> = [];
+                          for (const st of activeProblem.steps) {
+                            for (const c of st.citations) {
+                              if (!c.corpusId || seen.has(c.corpusId) || !c.fullText) continue;
+                              seen.add(c.corpusId);
+                              pairs.push({
+                                corpusId: c.corpusId,
+                                page: c.page,
+                                paraIndex: c.paraIndex,
+                                section: c.section,
+                                chapter: c.chapter,
+                                searchPrefix: c.searchPrefix,
+                                fullText: c.fullText,
+                                highlight: c.quote || c.searchPrefix,
+                                marginNote: st.marginNote,
+                              });
+                            }
+                          }
+                          if (pairs.length === 0 && activeProblem.options) {
+                            for (const opt of activeProblem.options) {
+                              for (const c of opt.citations) {
+                                if (!c.corpusId || seen.has(c.corpusId) || !c.fullText) continue;
+                                seen.add(c.corpusId);
+                                pairs.push({
+                                  corpusId: c.corpusId,
+                                  page: c.page,
+                                  paraIndex: c.paraIndex,
+                                  section: c.section,
+                                  chapter: c.chapter,
+                                  searchPrefix: c.searchPrefix,
+                                  fullText: c.fullText,
+                                  highlight: c.quote || c.searchPrefix,
+                                  marginNote: opt.marginNote,
+                                });
+                              }
+                            }
+                          }
+                          if (pairs.length === 0) return null;
+                          const hasNextProb = activeIndex < visibleProblems.length - 1;
+                          return (
+                            <div className="folio-stack" style={{ marginTop: 'var(--space-3)' }}>
+                              {pairs.map((anc, pIdx) => {
+                                const tbKey = `tb:${anc.corpusId}`;
+                                const pNoteKey = `prob:${activeProblem.id}:${anc.corpusId}`;
+                                const isChecked = Boolean(
+                                  userState.checkedIds[tbKey] || userState.checkedIds[pNoteKey],
+                                );
+                                const customNote =
+                                  userState.customNotes[tbKey] ?? userState.customNotes[pNoteKey] ?? '';
+                                const hasNextCard = pIdx < pairs.length - 1;
+                                return (
+                                  <div key={anc.corpusId} id={`prob-tmc-${pIdx}`}>
+                                    <TextbookMarginCard
+                                      sectionHeading={pIdx === 0 ? '带标答的课本金橙色原句与书旁批注' : undefined}
+                                      anchor={anc}
+                                      noteKey={pNoteKey}
+                                      isChecked={isChecked}
+                                      customNote={customNote}
+                                      onToggleChecked={() => onToggleChecked(tbKey, pNoteKey)}
+                                      onUpdateCustomNote={(val) => onUpdateCustomNote(tbKey, val, pNoteKey)}
+                                      onOpenContext={onOpenContext}
+                                      nextLabel={
+                                        hasNextCard
+                                          ? '勾完跳下一处'
+                                          : hasNextProb
+                                            ? '勾完跳下一题'
+                                            : '标记已勾'
+                                      }
+                                      onMarkAndNext={
+                                        hasNextCard
+                                          ? () => {
+                                              document
+                                                .getElementById(`prob-tmc-${pIdx + 1}`)
+                                                ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                            }
+                                          : hasNextProb
+                                            ? () => {
+                                                onSelectProblem(visibleProblems[activeIndex + 1].id);
+                                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                                              }
+                                            : undefined
+                                      }
+                                    />
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          );
+                        })()}
 
                         <div className="recap-grid">
                           <div className="recap-item">

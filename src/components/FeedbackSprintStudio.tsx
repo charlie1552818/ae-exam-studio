@@ -26,6 +26,7 @@ import type {
 } from '../types';
 import type { StudyCardSummary, StudyProblemSummary } from '../data/studyIndex.generated';
 import { RichInline } from './RichExamContent';
+import { TextbookMarginCard, type TextbookMarginAnchorData } from './TextbookMarginCard';
 
 type SprintSubTab = 'guide' | 'drill' | 'calc' | 'practice';
 
@@ -35,6 +36,9 @@ interface FeedbackSprintStudioProps {
   userState: UserAnnotationState;
   mockPractice: MockPracticeState;
   mockDataset: MockExamDataset | null;
+  onToggleChecked: (key: string, aliasKey?: string) => void;
+  onUpdateCustomNote: (key: string, note: string, aliasKey?: string) => void;
+  onOpenContext: (corpusId: string, highlight?: string) => void;
   onJumpToPaper: (paperId: number, questionIdx?: number) => void;
   onJumpToChapterQuiz: (chapterId: string) => void;
   onJumpToCard: (cardId: string) => void;
@@ -220,6 +224,7 @@ interface DrillCircuit {
   shortTest: string;
   gainFormula: string;
   pitfall: string;
+  textbookAnchor: TextbookMarginAnchorData;
 }
 
 const DRILL_CIRCUITS: DrillCircuit[] = [
@@ -235,6 +240,17 @@ const DRILL_CIRCUITS: DrillCircuit[] = [
     shortTest: '令 $\\dot{U}_o = 0$（输出短路接地），反馈支路右端电位为 0，反馈消失 → 电压反馈；$u_i$ 在 $b_1$、$u_f$ 在 $e_1$（异端）→ 串联反馈。',
     gainFormula: '$\\dot{A}_{uf} \\approx 1 + \\dfrac{R_f}{R_{e1}}$（与 $R_L$ 无关）',
     pitfall: '注意 $C_f$（及 $C_3$）阻断直流，故该级间反馈为**仅交流**电压串联负反馈；$R_{e1}$ 自身另有本级直流负反馈。',
+    textbookAnchor: {
+      corpusId: 'tb-02529',
+      page: 'P154',
+      paraIndex: 76,
+      section: '5.2 反馈的分类与判断方法',
+      searchPrefix: '在串联反馈中，反馈信号与输入信号以电压形式在输入回路',
+      fullText: '在串联反馈中，反馈信号与输入信号以电压形式在输入回路中串联叠加，串联反馈会提高电路的输入阻抗，适用于需要高输入阻抗的场景。',
+      highlight: '反馈信号与输入信号以电压形式在输入回路中串联叠加，串联反馈会提高电路的输入阻抗',
+      priorityTag: '组态判别',
+      marginNote: '【组态判别】两级共射把输出经 $C_f,R_f$ 接回 $e_1$：输入在 $b_1$、反馈在 $e_1$（异端电压求和→串联），$R_{if}$ 增大、$R_{of}$ 减小；因有 $C_f$ 仅交流反馈，深度估算 $\\dot{A}_{uf}\\approx 1+R_f/R_{e1}$。',
+    },
   },
   {
     id: 'fb_sp_02',
@@ -248,6 +264,17 @@ const DRILL_CIRCUITS: DrillCircuit[] = [
     shortTest: '令 $\\dot{U}_o=0$，反馈支路接地无反馈电流 → 电压反馈；$R_1$ 与 $R_f$ 汇于同一节点 $A_{1-}$ → 并联反馈；全电路直耦 → 交、直流。',
     gainFormula: '$\\dot{A}_{uf} \\approx -\\dfrac{R_f}{R_1}$',
     pitfall: '两级运放先逐级看接在 `+` 还是 `-` 端，$A_2$ 接 `+` 端为同相，故总开环只反相一次。',
+    textbookAnchor: {
+      corpusId: 'tb-02530',
+      page: 'P154',
+      paraIndex: 77,
+      section: '5.2 反馈的分类与判断方法',
+      searchPrefix: '在并联反馈中，反馈信号与输入信号在输入节点上以电流形',
+      fullText: '在并联反馈中，反馈信号与输入信号在输入节点上以电流形式并联叠加，并联反馈会降低电路的输入阻抗，适用于需要低输入阻抗的场景。',
+      highlight: '反馈信号与输入信号在输入节点上以电流形式并联叠加，并联反馈会降低电路的输入阻抗',
+      priorityTag: '组态判别',
+      marginNote: '【组态判别】本题 $R_1$ 与 $R_f$ 汇于同一节点 $A_{1-}$（同点电流求和→并联），令 $\\dot{U}_o=0$ 反馈消失→电压反馈；两级直耦故为交直流电压并联负反馈，$R_{if}, R_{of}$ 均减小，$\\dot{A}_{uf}\\approx -R_f/R_1$。',
+    },
   },
   {
     id: 'fb_sp_03',
@@ -261,6 +288,17 @@ const DRILL_CIRCUITS: DrillCircuit[] = [
     shortTest: '令 $\\dot{U}_o = 0$（短接 $R_L$ 使 $c_1$ 交流接地），$i_e \\approx i_c = i_o$ 仍流过 $R_e$ 产生 $u_f = i_e R_e$，反馈不消失 → 电流反馈！',
     gainFormula: '$\\dot{G}_{uf} \\approx \\dfrac{1}{R_e} \\;\\Longrightarrow\\; \\dot{A}_{uf} = \\dfrac{\\dot{U}_o}{\\dot{U}_i} \\approx -\\dfrac{R_L}{R_e}$',
     pitfall: '易漏负号！$b_1(+)\\to c_1(-)$，故集电极输出 $\\dot{U}_o$ 与输入 $\\dot{U}_i$ **反相**，闭环电压增益必带负号！',
+    textbookAnchor: {
+      corpusId: 'tb-02543',
+      page: 'P155',
+      paraIndex: 90,
+      section: '5.2 反馈的分类与判断方法',
+      searchPrefix: '电压反馈与电流反馈的区别在于基本放大电路的输出回路与',
+      fullText: '电压反馈与电流反馈的区别在于基本放大电路的输出回路与反馈网络的连接方式不同。负反馈放大电路的反馈量不是取自输出电压就是取自输出电流，因此，只需令反馈放大电路的输出电压 $u_{\\mathrm{O}}$ 为零，即将输出电压短接到地，若反馈信号也随之变为零，则说明电路中引入了电压反馈；若反馈信号仍然存在，则说明电路中引入了电流反馈。',
+      highlight: '将输出电压短接到地，若反馈信号也随之变为零，则说明电路中引入了电压反馈||若反馈信号仍然存在，则说明电路中引入了电流反馈',
+      priorityTag: '必背核心',
+      marginNote: '【输出短路法】本题短接集电极负载 $R_L$（令 $u_o=0$），发射极电流 $i_e\\approx i_c$ 仍流过 $R_e$ 并送回 $A_{1-}$，反馈仍在→电流串联负反馈！估算 $\\dot{A}_{uf}=-R_L/R_e$ 千万别漏负号。',
+    },
   },
   {
     id: 'fb_sp_04',
@@ -274,6 +312,17 @@ const DRILL_CIRCUITS: DrillCircuit[] = [
     shortTest: '短接 $R_L$ 令 $\\dot{U}_o=0$ 时，$i_e\\approx i_c$ 仍经 $R_e$ 与 $R_f$ 分流反馈 → 电流反馈；输入与反馈汇于 $A_{1-}$ 同一点 → 并联反馈。',
     gainFormula: '$\\dot{A}_{uf} \\approx +\\left(1 + \\dfrac{R_f}{R_e}\\right)\\dfrac{R_L}{R_1}$（注意为正号！）',
     pitfall: '计算极易搞反符号！因 $A_1$ 反相 + $T_1$ 共射反相，两次反相使最终 $\\dot{U}_o$ 与 $\\dot{U}_i$ **同相**。',
+    textbookAnchor: {
+      corpusId: 'tb-02647',
+      page: 'P165',
+      paraIndex: 194,
+      section: '5.3 深度负反馈放大电路',
+      searchPrefix: '（2）当电路中引入电流负反馈时，输出量为电流，在计算',
+      fullText: '（2）当电路中引入电流负反馈时，输出量为电流，在计算电压放大倍数时需将输出电流转换为输出电压。输出电压 $\\dot{U}_{\\mathrm{o}} = \\dot{I}_{\\mathrm{o}} R_{\\mathrm{L}}\'$，其中 $R_{\\mathrm{L}}\'$ 为输出端所接的总负载，可能由单电阻，或多个电阻的串、并联构成。电流负反馈中，$\\dot{I}_{\\mathrm{o}}$ 常取自于输出级晶体管的集电极电流或发射极电流，而非负载上的电流。',
+      highlight: '当电路中引入电流负反馈时，输出量为电流，在计算电压放大倍数时需将输出电流转换为输出电压||输出电压 $\\dot{U}_{\\mathrm{o}} = \\dot{I}_{\\mathrm{o}} R_{\\mathrm{L}}\'$',
+      priorityTag: '深度估算',
+      marginNote: '【电流并联必背】先由虚地求分流比 $i_e\\approx -(1+R_f/R_e)i_f$，再由 $u_o=-i_c R_L$ 换算电压，两次反相得正号：$\\dot{A}_{uf}\\approx +(1+R_f/R_e)R_L/R_1$。',
+    },
   },
   {
     id: 'fb_sp_05',
@@ -287,6 +336,17 @@ const DRILL_CIRCUITS: DrillCircuit[] = [
     shortTest: '令 $\\dot{U}_o=0$ 反馈消失 → 电压反馈；异端接 $b_1, e_1$ → 串联反馈；因 3 级反相变成**正反馈**（$1+AF < 1$，阻抗变化方向与负反馈相反！）。',
     gainFormula: '形成正反馈无法使用深度负反馈公式 $1/F$，易饱和或自激！',
     pitfall: '考场高频翻车题：绝不能看到“接 $e_1$”就不数反相次数！要改负反馈须改接 $b_1$ 或将 $T_3$ 改为射极跟随器。',
+    textbookAnchor: {
+      corpusId: 'tb-02506',
+      page: 'P152',
+      paraIndex: 53,
+      section: '5.2 反馈的分类与判断方法',
+      searchPrefix: '（4）对比反馈信号与输入信号的极性，观察反馈信号是削',
+      fullText: '（4）对比反馈信号与输入信号的极性，观察反馈信号是削弱了还是增强了净输入信号。如果反馈信号削弱了净输入信号，则为负反馈；如果反馈信号增强了净输入信号，则为正反馈。',
+      highlight: '如果反馈信号削弱了净输入信号，则为负反馈；如果反馈信号增强了净输入信号，则为正反馈。',
+      priorityTag: '易错排雷',
+      marginNote: '【正反馈高危陷阱】三级共射共反相 3 次（$b_1+\\to c_1-\\to c_2+\\to c_3-$），把 $c_3(-)$ 接回 $e_1$ 会使 $u_{be1}=u_{b1}-u_{e1}$ 增大→交流电压串联**正反馈**！绝不能背“接 $e_1$ 就是负反馈”。',
+    },
   },
   {
     id: 'fb_sp_06',
@@ -300,6 +360,17 @@ const DRILL_CIRCUITS: DrillCircuit[] = [
     shortTest: '交流通路中 $e_1$ 直接接地，$R_f$ 回送的交流电流全部经 $C_{e1}$ 入地，完全无法作用到输入回路 → **无交流级间反馈**，交流 $R_{if}, R_{of}$ 不变！',
     gainFormula: '直流稳 Q 点，交流开环工作（仅 $R_f$ 作为 $T_2$ 交流并联负载影响开环增益）',
     pitfall: '每年期末都有大量同学漏看 $C_{e1}$ 写成“交、直流负反馈”！看到射极旁路电容立刻警惕“只直不交”。',
+    textbookAnchor: {
+      corpusId: 'tb-02489',
+      page: 'P150',
+      paraIndex: 36,
+      section: '5.2 反馈的分类与判断方法',
+      searchPrefix: '根据反馈信号的性质和作用频率范围，反馈可以分为直流反',
+      fullText: '根据反馈信号的性质和作用频率范围，反馈可以分为直流反馈和交流反馈。直流反馈通过直流通路中的反馈网络实现，主要作用于电路的直流或低频信号，即反馈量含有直流量，用于稳定电路的静态工作点（如偏置电压、偏置电流等），减少温度变化或元件参数漂移对电路的影响，常见于放大器的偏置电路和稳压电源中。交流反馈通过交流通路中的反馈网络发挥作用，主要作用于高频或交流信号，即反馈量含有交流量，用于改善电路的动态性能，如控制增益、减少失真、扩展带宽以及优化输入和输出阻抗，广泛应用于音频放大器、射频电路和振荡器等场合。直流反馈和交流反馈可以单独使用，也可以结合使用，以实现电路在直流和交流特性上的全面优化。',
+      highlight: '直流反馈通过直流通路中的反馈网络实现，主要作用于电路的直流或低频信号，即反馈量含有直流量，用于稳定电路的静态工作点||交流反馈通过交流通路中的反馈网络发挥作用',
+      priorityTag: '易错排雷',
+      marginNote: '【只直不交陷阱】$C_{e1}$ 对直流开路、对交流短路！故 $R_f$ 仅在直流通路起稳 Q 点作用，交流通路中 $e_1$ 直接接地（$u_{e1}\\equiv 0$），无交流级间反馈、不改变 $R_{if}/R_{of}$。',
+    },
   },
   {
     id: 'fb_sp_07',
@@ -313,6 +384,17 @@ const DRILL_CIRCUITS: DrillCircuit[] = [
     shortTest: '令 $\\dot{U}_o=0$ 反馈消失 → 电压反馈；**输入信号与反馈信号同接 $e_1$ 节点** → 并联反馈（不是串联！）；有 $C_f$ → 交流。',
     gainFormula: '$\\dot{A}_{usf} = \\dfrac{\\dot{U}_o}{\\dot{U}_s} \\approx -\\dfrac{R_f}{R_s}$',
     pitfall: '双重反直觉陷阱：① 共基极 $e\\to c$ 同相；② 输入也在 $e_1$，所以反馈接 $e_1$ 反而是**并联反馈**！',
+    textbookAnchor: {
+      corpusId: 'tb-02521',
+      page: 'P153',
+      paraIndex: 68,
+      section: '5.2 反馈的分类与判断方法',
+      searchPrefix: '在由晶体管构成的基本放大电路中，共射放大电路以基极为',
+      fullText: '在由晶体管构成的基本放大电路中，共射放大电路以基极为输入端、集电极为输出端，输入与输出相位相反；共集放大电路以基极为输入端、发射极为输出端，输入与输出相位相同；共基放大电路以发射极为输入端、集电极为输出端，输入与输出相位亦相同。',
+      highlight: '共射放大电路以基极为输入端、集电极为输出端，输入与输出相位相反||共基放大电路以发射极为输入端、集电极为输出端，输入与输出相位亦相同',
+      priorityTag: '必背核心',
+      marginNote: '【共基双重陷阱】$T_1$ 为共基输入（$e_1\\to c_1$ 同相！），且输入 $\\dot{U}_s$ 与反馈 $R_f$ 同接 $e_1$ 节点→**交流电压并联负反馈**！深度估算 $\\dot{A}_{usf}\\approx -R_f/R_s$。',
+    },
   },
   {
     id: 'fb_sp_08',
@@ -326,6 +408,17 @@ const DRILL_CIRCUITS: DrillCircuit[] = [
     shortTest: '短接集电极负载 $R_L$（$\\dot{U}_o=0$），$i_{e2}\\approx i_{c2}$ 仍流过 $R_{e2}$ 产生反馈 → 电流反馈；输入与反馈汇于 $g_1$ → 并联反馈。',
     gainFormula: '$\\dot{A}_{uf} \\approx +\\left(1 + \\dfrac{R_f}{R_{e2}}\\right)\\dfrac{R_L}{R_1}$',
     pitfall: '场效应管共源极 $g\\to d$ 与 BJT 共射 $b\\to c$ 一样都是**反相**；因为有 $C_f$，所以仅交流反馈。',
+    textbookAnchor: {
+      corpusId: 'tb-02646',
+      page: 'P165',
+      paraIndex: 193,
+      section: '5.3 深度负反馈放大电路',
+      searchPrefix: '（1）当电路中引入并联负反馈时，输入量为电流，在计算',
+      fullText: '（1）当电路中引入并联负反馈时，输入量为电流，在计算电压放大倍数时需将输入电流转换为信号源电压，可认为信号源电压 $\\dot{U}_{\\mathrm{s}} = \\dot{I}_{\\mathrm{s}} R_{\\mathrm{s}} \\approx \\dot{I}_{\\mathrm{f}} R_{\\mathrm{s}}$。并联负反馈适用于恒流源或内阻 $R_{\\mathrm{s}}$ 很大、近似为恒流源的恒压源。',
+      highlight: '当电路中引入并联负反馈时，输入量为电流，在计算电压放大倍数时需将输入电流转换为信号源电压||$\\dot{U}_{\\mathrm{s}} = \\dot{I}_{\\mathrm{s}} R_{\\mathrm{s}} \\approx \\dot{I}_{\\mathrm{f}} R_{\\mathrm{s}}$',
+      priorityTag: '深度估算',
+      marginNote: '【FET+BJT 电流并联】$g_1\\to d_1$ 反相、$b_2\\to e_2$ 同相、$b_2\\to c_2$ 反相；先用 $i_f\\approx u_i/R_1$ 与射极分流求 $i_{c2}$，再乘 $R_L$ 且两次反相取正号：$\\dot{A}_{uf}\\approx +(1+R_f/R_{e2})R_L/R_1$。',
+    },
   },
 ];
 
@@ -378,6 +471,9 @@ export function FeedbackSprintStudio({
   userState,
   mockPractice,
   mockDataset,
+  onToggleChecked,
+  onUpdateCustomNote,
+  onOpenContext,
   onJumpToPaper,
   onJumpToChapterQuiz,
   onJumpToCard,
@@ -1103,6 +1199,32 @@ export function FeedbackSprintStudio({
                 )}
               </div>
             </div>
+
+            {isCurChecked && (() => {
+              const tbKey = `tb:${curDrill.textbookAnchor.corpusId}`;
+              const drillNoteKey = `drill:${curDrill.id}`;
+              const isChecked = Boolean(userState.checkedIds[tbKey] || userState.checkedIds[drillNoteKey]);
+              const customNote = userState.customNotes[tbKey] ?? userState.customNotes[drillNoteKey] ?? '';
+              const hasNext = drillIdx < DRILL_CIRCUITS.length - 1;
+              return (
+                <TextbookMarginCard
+                  sectionHeading="带标答的课本金橙色原句与书旁批注"
+                  anchor={curDrill.textbookAnchor}
+                  noteKey={drillNoteKey}
+                  isChecked={isChecked}
+                  customNote={customNote}
+                  onToggleChecked={() => onToggleChecked(tbKey, drillNoteKey)}
+                  onUpdateCustomNote={(val) => onUpdateCustomNote(tbKey, val, drillNoteKey)}
+                  onOpenContext={onOpenContext}
+                  nextLabel={hasNext ? '勾完跳下一关' : '标记已勾'}
+                  onMarkAndNext={
+                    hasNext
+                      ? () => setDrillIdx((i) => Math.min(DRILL_CIRCUITS.length - 1, i + 1))
+                      : undefined
+                  }
+                />
+              );
+            })()}
           </div>
         </div>
       )}

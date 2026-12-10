@@ -632,23 +632,26 @@ export default function App() {
     }
   }, [activeView, mockDataset, mockLoading, mockError, fetchMockExams]);
 
-  // Handlers for annotations & problems
+  // Handlers for annotations & problems (supports optional aliasKey for cross-view textbook sync)
   const handleToggleChecked = useCallback(
-    (key: string) => {
-      setUserState((prev) => ({
-        ...prev,
-        checkedIds: { ...prev.checkedIds, [key]: !prev.checkedIds[key] },
-      }));
+    (key: string, aliasKey?: string) => {
+      setUserState((prev) => {
+        const nextVal = !(prev.checkedIds[key] || (aliasKey ? prev.checkedIds[aliasKey] : false));
+        const nextChecked = { ...prev.checkedIds, [key]: nextVal };
+        if (aliasKey) nextChecked[aliasKey] = nextVal;
+        return { ...prev, checkedIds: nextChecked };
+      });
       bumpBackupCounter();
     },
     [bumpBackupCounter],
   );
 
-  const handleUpdateCustomNote = useCallback((key: string, note: string) => {
-    setUserState((prev) => ({
-      ...prev,
-      customNotes: { ...prev.customNotes, [key]: note },
-    }));
+  const handleUpdateCustomNote = useCallback((key: string, note: string, aliasKey?: string) => {
+    setUserState((prev) => {
+      const nextNotes = { ...prev.customNotes, [key]: note };
+      if (aliasKey) nextNotes[aliasKey] = note;
+      return { ...prev, customNotes: nextNotes };
+    });
   }, []);
 
   const handleToggleSolved = useCallback((pid: string) => {
@@ -1644,6 +1647,9 @@ export default function App() {
                 userState={userState}
                 mockPractice={mockPractice}
                 mockDataset={mockDataset}
+                onToggleChecked={handleToggleChecked}
+                onUpdateCustomNote={handleUpdateCustomNote}
+                onOpenContext={handleOpenContext}
                 onJumpToPaper={handleJumpToPaper}
                 onJumpToChapterQuiz={handleJumpToChapterQuiz}
                 onJumpToCard={handleJumpToCard}
@@ -1686,6 +1692,7 @@ export default function App() {
                   onSelectProblem={setSelectedProblemId}
                   onChangeStudyMode={setStudyMode}
                   onToggleChecked={handleToggleChecked}
+                  onUpdateCustomNote={handleUpdateCustomNote}
                   onToggleSolved={handleToggleSolved}
                   onPracticeMcqPick={handlePracticeMcqPick}
                   onPracticeDraftChange={handlePracticeDraftChange}
@@ -1710,6 +1717,9 @@ export default function App() {
                 initialQuestionIdx={mockSeedQuestionIdx}
                 initialTab={mockSeedTab}
                 initialJumpNonce={mockJumpNonce}
+                userState={userState}
+                onToggleChecked={handleToggleChecked}
+                onUpdateCustomNote={handleUpdateCustomNote}
                 practiceState={mockPractice}
                 srsState={srsState}
                 resumeState={resumeState}

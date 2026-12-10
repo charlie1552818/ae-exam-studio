@@ -41,6 +41,7 @@ import type {
   MockPracticeState,
   MockQuestion,
   MockQuestionType,
+  UserAnnotationState,
 } from '../types';
 import type { SrsStateMap } from '../utils/srsStore';
 import { formatSrsStatus, isSrsDue } from '../utils/srsStore';
@@ -49,6 +50,7 @@ import { expandSearchQuery, scoreSmartText } from '../utils/smartSearch';
 import { buildShuffledOptions, getSessionShuffleSalt } from '../utils/optionShuffle';
 import { RichExamContent, RichInline } from './RichExamContent';
 import { DiagramRenderer } from './InteractiveDiagrams';
+import { TextbookMarginCard } from './TextbookMarginCard';
 import {
   EmptyState,
   MobileSheet,
@@ -291,6 +293,9 @@ interface MockExamBankProps {
   initialQuestionIdx?: number;
   initialTab?: BankTab;
   initialJumpNonce?: number;
+  userState: UserAnnotationState;
+  onToggleChecked: (key: string, aliasKey?: string) => void;
+  onUpdateCustomNote: (key: string, note: string, aliasKey?: string) => void;
   practiceState: MockPracticeState;
   srsState: SrsStateMap;
   resumeState: ResumeState;
@@ -345,6 +350,9 @@ export function MockExamBank({
   initialQuestionIdx,
   initialTab,
   initialJumpNonce,
+  userState,
+  onToggleChecked,
+  onUpdateCustomNote,
   practiceState,
   srsState,
   resumeState,
@@ -1959,6 +1967,49 @@ export function MockExamBank({
                           )}
                         </div>
                         <RichExamContent markdown={currentQ.answerMarkdown} />
+                        {currentQ.anchors
+                          .filter((a) => Boolean(a.fullText && a.marginNote))
+                          .slice(0, 1)
+                          .map((anc) => {
+                            const tbKey = `tb:${anc.corpusId}`;
+                            const qNoteKey = `q:${currentQ.dedupeKey}:${anc.corpusId}`;
+                            const isChecked = Boolean(userState.checkedIds[tbKey] || userState.checkedIds[qNoteKey]);
+                            const customNote =
+                              userState.customNotes[tbKey] ?? userState.customNotes[qNoteKey] ?? '';
+                            const hasNextQ = safeIndex < activeQuestions.length - 1;
+                            return (
+                              <TextbookMarginCard
+                                key={anc.corpusId}
+                                sectionHeading="带标答的课本金橙色原句与书旁批注"
+                                anchor={{
+                                  corpusId: anc.corpusId,
+                                  page: anc.page,
+                                  paraIndex: anc.paraIndex,
+                                  section: anc.section,
+                                  chapter: anc.chapter,
+                                  searchPrefix: anc.searchPrefix,
+                                  fullText: anc.fullText!,
+                                  highlight: anc.highlight || anc.searchPrefix,
+                                  marginNote: anc.marginNote!,
+                                  priorityTag: anc.priorityTag,
+                                }}
+                                noteKey={qNoteKey}
+                                isChecked={isChecked}
+                                customNote={customNote}
+                                onToggleChecked={() => onToggleChecked(tbKey, qNoteKey)}
+                                onUpdateCustomNote={(val) => onUpdateCustomNote(tbKey, val, qNoteKey)}
+                                onOpenContext={onOpenContext}
+                                nextLabel={hasNextQ ? '勾完跳下一题' : '标记已勾'}
+                                onMarkAndNext={
+                                  hasNextQ
+                                    ? () => {
+                                        setCurIndex((i) => Math.min(activeQuestions.length - 1, i + 1));
+                                      }
+                                    : undefined
+                                }
+                              />
+                            );
+                          })}
                       </div>
                     );
                   })()}
@@ -2313,6 +2364,40 @@ export function MockExamBank({
                   )}
                   <div className="role-card role-card--guide" style={{ marginTop: 'var(--space-2)' }}>
                     <RichExamContent markdown={q.answerMarkdown} />
+                    {q.anchors
+                      .filter((a) => Boolean(a.fullText && a.marginNote))
+                      .slice(0, 1)
+                      .map((anc) => {
+                        const tbKey = `tb:${anc.corpusId}`;
+                        const qNoteKey = `q:${q.dedupeKey}:${anc.corpusId}`;
+                        const isChecked = Boolean(userState.checkedIds[tbKey] || userState.checkedIds[qNoteKey]);
+                        const customNote =
+                          userState.customNotes[tbKey] ?? userState.customNotes[qNoteKey] ?? '';
+                        return (
+                          <TextbookMarginCard
+                            key={anc.corpusId}
+                            sectionHeading="教材原文金橙色定位与书旁批注"
+                            anchor={{
+                              corpusId: anc.corpusId,
+                              page: anc.page,
+                              paraIndex: anc.paraIndex,
+                              section: anc.section,
+                              chapter: anc.chapter,
+                              searchPrefix: anc.searchPrefix,
+                              fullText: anc.fullText!,
+                              highlight: anc.highlight || anc.searchPrefix,
+                              marginNote: anc.marginNote!,
+                              priorityTag: anc.priorityTag,
+                            }}
+                            noteKey={`browse-${qNoteKey}`}
+                            isChecked={isChecked}
+                            customNote={customNote}
+                            onToggleChecked={() => onToggleChecked(tbKey, qNoteKey)}
+                            onUpdateCustomNote={(val) => onUpdateCustomNote(tbKey, val, qNoteKey)}
+                            onOpenContext={onOpenContext}
+                          />
+                        );
+                      })}
                   </div>
                 </article>
               ))}

@@ -41,6 +41,7 @@ export interface CardAnchor extends TextbookLocator {
   fullText: string;
   highlight: string;
   marginNote: string;
+  priorityTag?: string;
 }
 
 export interface KnowledgeCard {
@@ -167,10 +168,16 @@ export type MockQuestionType = '单选题' | '多选题' | '判断题' | '填空
 export interface MockQuestionAnchor {
   corpusId: string;
   sourceKind: SourceKind;
+  docFile?: string;
+  paraIndex?: number;
   chapter: string;
   section: string;
   page: string;
   searchPrefix: string;
+  fullText?: string;
+  highlight?: string;
+  marginNote?: string;
+  priorityTag?: string;
 }
 
 export interface MockQuestionPptAnchor {

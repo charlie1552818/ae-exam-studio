@@ -132,7 +132,8 @@
           "searchPrefix": "温度在绝对零度以上时，本征半导体（如硅、锗）共价键中",
           "fullText": "温度在绝对零度以上时，本征半导体（如硅、锗）共价键中的价电子可能因热运动获得足够多能量，从而挣脱共价键的束缚成为自由电子，这一过程称为本征激发。值得注意的是，本征激发总是成对地产生自由电子和空穴。",
           "highlight": "挣脱共价键的束缚成为自由电子，这一过程称为本征激发||本征激发总是成对地产生自由电子和空穴",
-          "marginNote": "【名词/判断必背】本征半导体含自由电子与空穴两种载流子，成对产生且浓度恒相等（$n_{\\mathrm{i}} = p_{\\mathrm{i}}$）；温度升高时本征激发加剧、导电性增强。"
+          "marginNote": "【名词/判断必背】本征半导体含自由电子与空穴两种载流子，成对产生且浓度恒相等（$n_{\\mathrm{i}} = p_{\\mathrm{i}}$）；温度升高时本征激发加剧、导电性增强。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00245",
@@ -146,7 +147,8 @@
           "searchPrefix": "N型半导体是在本征半导体（如纯净的硅晶体）中掺入少量",
           "fullText": "N型半导体是在本征半导体（如纯净的硅晶体）中掺入少量杂质原子（通常是五价元素，如磷、砷、锑等）而形成的。这种杂质原子最外层有5个电子，在与4个相邻硅原子构成共价键时，会多出一个电子，这个电子不受原子核的束缚，可以在半导体中自由移动。由于杂质原子可以提供电子，故称为施主杂质。由于在N型半导体中掺入施主杂质只增加自由电子，并不产生新的空穴，所以N型半导体中自由电子数量多于空穴数量，自由电子为多数载流子（简称多子），空穴为少数载流子（简称少子）。N型半导体主要靠自由电子导电，掺入的杂质越多，自由电子的浓度就越高，导电性能也就越强。",
           "highlight": "通常是五价元素，如磷、砷、锑等||自由电子为多数载流子（简称多子），空穴为少数载流子（简称少子）",
-          "marginNote": "【选择高频】书旁对照记 P 型：掺三价受主杂质（硼/铝/镓），多子为空穴、少子为自由电子；两种杂质半导体宏观均电中性，少子浓度对温度极敏感！"
+          "marginNote": "【选择高频】书旁对照记 P 型：掺三价受主杂质（硼/铝/镓），多子为空穴、少子为自由电子；两种杂质半导体宏观均电中性，少子浓度对温度极敏感！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00252",
@@ -160,7 +162,8 @@
           "searchPrefix": "如图1-4(a)所示，P型半导体（P区）和N型半导体",
           "fullText": "如图1-4(a)所示，P型半导体（P区）和N型半导体（N区）结合后，N区中自由电子为多子，空穴为少子，而P区中空穴为多子，自由电子为少子，在两种半导体的交界处就出现了电子和空穴的浓度差。由于自由电子和空穴存在浓度差，N区的自由电子向P区扩散，P区的空穴向N区扩散，扩散到P区的自由电子与空穴复合，而扩散到N区的空穴与自由电子复合，所以在交界面附近多子的浓度下降，P区一侧失去空穴，留下了带负电的杂质离子，N区一侧失去电子，留下了带正电的杂质离子。开路状态时，半导体中的离子不能任意移动，因此不参与导电。这些不能移动的带电离子在P区和N区交界面附近就形成了空间电荷区（也称为耗尽区或耗尽层），如图1-4(b)所示。空间电荷区的薄厚和掺杂物浓度有关。",
           "highlight": "P区一侧失去空穴，留下了带负电的杂质离子，N区一侧失去电子，留下了带正电的杂质离子||这些不能移动的带电离子在P区和N区交界面附近就形成了空间电荷区（也称为耗尽区或耗尽层）",
-          "marginNote": "【简答核心】PN 结形成三步写书旁：浓度差→多子扩散→形成空间电荷区与内电场（方向由 N 指向 P）→阻多子扩散、促少子漂移→动态平衡。"
+          "marginNote": "【简答核心】PN 结形成三步写书旁：浓度差→多子扩散→形成空间电荷区与内电场（方向由 N 指向 P）→阻多子扩散、促少子漂移→动态平衡。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00260",
@@ -174,7 +177,8 @@
           "searchPrefix": "如图1-5(a)所示，PN结加正向电压（也称PN结正",
           "fullText": "如图1-5(a)所示，PN结加正向电压（也称PN结正向偏置或正偏）即指P区接外加电源的正极、N区接负极。此时，外加电压形成的外电场会打破PN结的平衡状态，使P区中的空穴和N区中的自由电子都向耗尽区移动。当P区空穴进入耗尽区后，会中和一部分原来的负离子，使P区的空间电荷量减少。同时，N区的自由电子进入耗尽区后，也会中和部分正离子，使N区的空间电荷量减少，最终使得耗尽区厚度变薄，使扩散运动加剧，漂移运动减弱。由于电源的作用，扩散运动将源源不断地进行，从而形成正向电流，此时PN结导通。",
           "highlight": "P区接外加电源的正极、N区接负极||最终使得耗尽区厚度变薄，使扩散运动加剧，漂移运动减弱",
-          "marginNote": "【判断必考】正偏口诀：「P 正 N 负、耗尽层变窄、多子扩散成大电流」；反偏（P 负 N 正）相反：「耗尽层变宽、内电场加强、仅少子漂移成极小反向电流」。"
+          "marginNote": "【判断必考】正偏口诀：「P 正 N 负、耗尽层变窄、多子扩散成大电流」；反偏（P 负 N 正）相反：「耗尽层变宽、内电场加强、仅少子漂移成极小反向电流」。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00272",
@@ -188,7 +192,8 @@
           "searchPrefix": "PN结反向偏置时，主要表现为势垒电容，此时，反向电压",
           "fullText": "PN结反向偏置时，主要表现为势垒电容，此时，反向电压增加会使耗尽区变宽，相当于对电容充电；反向电压减小则使耗尽区变窄，相当于电容放电。势垒电容的非线性特性使其常被用于制造变容二极管等器件。",
           "highlight": "PN结反向偏置时，主要表现为势垒电容||势垒电容的非线性特性使其常被用于制造变容二极管等器件",
-          "marginNote": "【易错辨析】总结电容 $C_{\\mathrm{j}} = C_{\\mathrm{b}} + C_{\\mathrm{d}}$：反偏时势垒电容 $C_{\\mathrm{b}}$ 主导（反压越大耗尽层越宽、$C_{\\mathrm{b}}$ 越小）；正偏时扩散电容 $C_{\\mathrm{d}}$ 主导，限制高频响应。"
+          "marginNote": "【易错辨析】总结电容 $C_{\\mathrm{j}} = C_{\\mathrm{b}} + C_{\\mathrm{d}}$：反偏时势垒电容 $C_{\\mathrm{b}}$ 主导（反压越大耗尽层越宽、$C_{\\mathrm{b}}$ 越小）；正偏时扩散电容 $C_{\\mathrm{d}}$ 主导，限制高频响应。",
+          "priorityTag": "易错排雷"
         }
       ],
       "linkedProblems": [
@@ -224,7 +229,8 @@
           "searchPrefix": "图1-12中坐标轴右侧曲线表示二极管的正向特性。从图",
           "fullText": "图1-12中坐标轴右侧曲线表示二极管的正向特性。从图中可以看出，施加在二极管上的正向电压较小时，正向电流非常小，几乎为零。只有当二极管两端的电压超过某个值（$U_{\\mathrm{on}}$）时，正向电流才显著增大。这个电压称为开启电压或导通电压，它与二极管的材料有关。通常，硅二极管的导通电压约为$0.7\\,\\mathrm{V}$，而锗二极管的导通电压约为$0.2\\,\\mathrm{V}$。当正向电压超过导通电压后，随着电压的增加，正向电流将迅速增大，形成基本上呈指数曲线的电流与电压关系。从正向特性曲线可以看出，二极管的电流变化很大，但二极管两端的电压基本保持不变。",
           "highlight": "只有当二极管两端的电压超过某个值（$U_{\\mathrm{on}}$）时，正向电流才显著增大||硅二极管的导通电压约为$0.7\\,\\mathrm{V}$，而锗二极管的导通电压约为$0.2\\,\\mathrm{V}$",
-          "marginNote": "【必考数值】牢记伏安方程 $i_{\\mathrm{D}} = I_{\\mathrm{S}}(\\mathrm{e}^{u_{\\mathrm{D}}/U_{\\mathrm{T}}} - 1)$（$U_{\\mathrm{T}} \\approx 26\\,\\mathrm{mV}$）；大题默认硅管导通压降 $0.7\\,\\mathrm{V}$，锗管 $0.2\\sim 0.3\\,\\mathrm{V}$。"
+          "marginNote": "【必考数值】牢记伏安方程 $i_{\\mathrm{D}} = I_{\\mathrm{S}}(\\mathrm{e}^{u_{\\mathrm{D}}/U_{\\mathrm{T}}} - 1)$（$U_{\\mathrm{T}} \\approx 26\\,\\mathrm{mV}$）；大题默认硅管导通压降 $0.7\\,\\mathrm{V}$，锗管 $0.2\\sim 0.3\\,\\mathrm{V}$。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00305",
@@ -238,7 +244,8 @@
           "searchPrefix": "如图1-13所示，随着温度的升高，二极管的正向特性曲",
           "fullText": "如图1-13所示，随着温度的升高，二极管的正向特性曲线会向左移动。这意味着在相同的正向电流下，温度升高，所需的正向电压会降低。具体来说，温度每升高$1\\,^\\circ\\mathrm{C}$，正向压降可能会减小约$2\\sim 2.5\\,\\mathrm{mV}$。这种变化是因为温度升高，二极管内部载流子的运动加剧，从而更容易形成电流。",
           "highlight": "随着温度的升高，二极管的正向特性曲线会向左移动||温度每升高$1\\,^\\circ\\mathrm{C}$，正向压降可能会减小约$2\\sim 2.5\\,\\mathrm{mV}$",
-          "marginNote": "【填空/选择必背】正向压降具负温度系数（$-2\\sim -2.5\\,\\mathrm{mV}/^\\circ\\mathrm{C}$），曲线左移；与第 2 章三极管 $u_{\\mathrm{BE}}$ 的温度漂移完全同源！"
+          "marginNote": "【填空/选择必背】正向压降具负温度系数（$-2\\sim -2.5\\,\\mathrm{mV}/^\\circ\\mathrm{C}$），曲线左移；与第 2 章三极管 $u_{\\mathrm{BE}}$ 的温度漂移完全同源！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00308",
@@ -252,7 +259,8 @@
           "searchPrefix": "与正向特性相反，随着温度的升高，二极管的反向特性曲线",
           "fullText": "与正向特性相反，随着温度的升高，二极管的反向特性曲线会向下移动。这意味着在相同的反向电压下，温度降低，反向电流会增大。一般来说，温度每升高$10\\,^\\circ\\mathrm{C}$，反向电流可能会增大一倍左右。这种变化是因为温度升高，二极管内部本征载流子的浓度增加，从而增加了反向漏电流。",
           "highlight": "随着温度的升高，二极管的反向特性曲线会向下移动||温度每升高$10\\,^\\circ\\mathrm{C}$，反向电流可能会增大一倍左右",
-          "marginNote": "【教材勘误+高频考点】书旁必改错！原文“温度降低”为印刷笔误，应为**“温度升高”**——因少子浓度随温度剧增，每升高 $10\\,^\\circ\\mathrm{C}$ 反向饱和电流 $I_{\\mathrm{S}}$ 约翻倍。"
+          "marginNote": "【教材勘误+高频考点】书旁必改错！原文“温度降低”为印刷笔误，应为**“温度升高”**——因少子浓度随温度剧增，每升高 $10\\,^\\circ\\mathrm{C}$ 反向饱和电流 $I_{\\mathrm{S}}$ 约翻倍。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00342",
@@ -266,7 +274,8 @@
           "searchPrefix": "当二极管导通后，硅管的压降恒为$0.7\\,\\math",
           "fullText": "当二极管导通后，硅管的压降恒为$0.7\\,\\mathrm{V}$，锗管的压降恒为$0.2\\,\\mathrm{V}$。当二极管正向偏置电压小于开启电压或外加反向电压时，电流为$0$，二极管相当于断路。",
           "highlight": "当二极管导通后，硅管的压降恒为$0.7\\,\\mathrm{V}$，锗管的压降恒为$0.2\\,\\mathrm{V}$||当二极管正向偏置电压小于开启电压或外加反向电压时，电流为$0$，二极管相当于断路",
-          "marginNote": "【电路分析口诀】四模型选型：高压选理想、常规计算选恒压降（最常用）、低压精算选折线、直流叠加微小交流选微变电阻 $r_{\\mathrm{d}} = U_{\\mathrm{T}}/I_{\\mathrm{D}}$（P12 式 1-2）。"
+          "marginNote": "【电路分析口诀】四模型选型：高压选理想、常规计算选恒压降（最常用）、低压精算选折线、直流叠加微小交流选微变电阻 $r_{\\mathrm{d}} = U_{\\mathrm{T}}/I_{\\mathrm{D}}$（P12 式 1-2）。",
+          "priorityTag": "计算依据"
         },
         {
           "corpusId": "tb-00353",
@@ -280,7 +289,8 @@
           "searchPrefix": "（2）判断二极管的工作状态。对于仅含一个二极管的电路",
           "fullText": "（2）判断二极管的工作状态。对于仅含一个二极管的电路，可先将二极管断开，求出其阳极与阴极之间的开路电压。在所选等效模型下，若该电压满足导通条件，则可判定二极管导通，否则判定其截止。对于含有多个二极管的电路，通常采用假设-检验法：先对各二极管的工作状态作出假设；再将导通的二极管用相应导通模型代替，将截止的二极管视为开路，求解电路；最后检验计算结果是否与原假设一致，若不一致，则应重新假设并再次分析。",
           "highlight": "可先将二极管断开，求出其阳极与阴极之间的开路电压||对于含有多个二极管的电路，通常采用假设-检验法",
-          "marginNote": "【计算大题铁律】多管电路（P14 例 1-3 双向限幅、例 1-4 与门）先全断开求各管 $U_{AK}$，正向压差最大者优先导通并钳位节点电位，再核验其余管是否反偏截止！"
+          "marginNote": "【计算大题铁律】多管电路（P14 例 1-3 双向限幅、例 1-4 与门）先全断开求各管 $U_{AK}$，正向压差最大者优先导通并钳位节点电位，再核验其余管是否反偏截止！",
+          "priorityTag": "计算依据"
         }
       ],
       "linkedProblems": [
@@ -316,7 +326,8 @@
           "searchPrefix": "稳压二极管(稳压管)，又名齐纳二极管，是一种特殊的二",
           "fullText": "稳压二极管(稳压管)，又名齐纳二极管，是一种特殊的二极管，其工作原理基于 PN 结的反向击穿特性，二极管工作在反向击穿状态，流过它的电流可在很大范围内变化而它两端电压基本不变。稳压管主要被用作电压基准元件或稳压器使用。图 1-22 为稳压二极管的图形符号。",
           "highlight": "二极管工作在反向击穿状态，流过它的电流可在很大范围内变化而它两端电压基本不变",
-          "marginNote": "【名词/选择必考】稳压管正常工作区是“反向击穿区”（绝非反偏截止区！），电流大幅变化而端压恒定在 $U_{\\mathrm{Z}}$；正向偏置时按普通硅管 $0.7\\,\\mathrm{V}$ 处理。"
+          "marginNote": "【名词/选择必考】稳压管正常工作区是“反向击穿区”（绝非反偏截止区！），电流大幅变化而端压恒定在 $U_{\\mathrm{Z}}$；正向偏置时按普通硅管 $0.7\\,\\mathrm{V}$ 处理。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00422",
@@ -330,7 +341,8 @@
           "searchPrefix": "(4) 动态电阻 $r_{\\mathrm{Z}}$。",
           "fullText": "(4) 动态电阻 $r_{\\mathrm{Z}}$。动态电阻 $r_{\\mathrm{Z}}$ 是指稳压管工作在稳压区时，其两端电压变化量与流过它的电流变化量之比。动态电阻越小，电流变化时电压的变化越小，稳压管稳压效果越好。对于同一只稳压管，工作电流越大，动态电阻 $r_{\\mathrm{Z}}$ 越小。",
           "highlight": "动态电阻越小，电流变化时电压的变化越小，稳压管稳压效果越好||工作电流越大，动态电阻 $r_{\\mathrm{Z}}$ 越小",
-          "marginNote": "【选择高频】书旁汇总四大参数：$U_{\\mathrm{Z}}$、$I_{\\mathrm{Zmin}}$、$P_{\\mathrm{ZM}} = U_{\\mathrm{Z}} I_{\\mathrm{Zmax}}$、$r_{\\mathrm{Z}} = \\Delta U_{\\mathrm{Z}}/\\Delta I_{\\mathrm{Z}}$；记住 $r_{\\mathrm{Z}}$ 越小曲线越陡、稳压效果越好。"
+          "marginNote": "【选择高频】书旁汇总四大参数：$U_{\\mathrm{Z}}$、$I_{\\mathrm{Zmin}}$、$P_{\\mathrm{ZM}} = U_{\\mathrm{Z}} I_{\\mathrm{Zmax}}$、$r_{\\mathrm{Z}} = \\Delta U_{\\mathrm{Z}}/\\Delta I_{\\mathrm{Z}}$；记住 $r_{\\mathrm{Z}}$ 越小曲线越陡、稳压效果越好。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00423",
@@ -344,7 +356,8 @@
           "searchPrefix": "(5) 温度系数 $\\alpha$。温度系数 $\\a",
           "fullText": "(5) 温度系数 $\\alpha$。温度系数 $\\alpha$ 表示温度变化 $1\\,^\\circ\\mathrm{C}$ 所引起稳压管两端电压的变化量。稳定电压小于 $4\\,\\mathrm{V}$ 的稳压管具有负温度系数(属于齐纳击穿)，即温度升高时稳定电压下降；稳定电压大于 $7\\,\\mathrm{V}$ 的稳压管具有正温度系数(属于雪崩击穿)，即温度升高时稳定电压上升；而稳定电压在 $4\\,\\mathrm{V}$ 到 $7\\,\\mathrm{V}$ 之间的稳压管，温度系数非常小，近似为零(齐纳击穿和雪崩击穿均有)。",
           "highlight": "稳定电压小于 $4\\,\\mathrm{V}$ 的稳压管具有负温度系数(属于齐纳击穿)||稳定电压大于 $7\\,\\mathrm{V}$ 的稳压管具有正温度系数(属于雪崩击穿)",
-          "marginNote": "【易错辨析】击穿机理与温漂速记口诀：「低齐负、高雪正、$4\\sim 7\\,\\mathrm{V}$ 零温漂」，设计高稳压基准源优先选用 $5\\sim 6\\,\\mathrm{V}$ 稳压管。"
+          "marginNote": "【易错辨析】击穿机理与温漂速记口诀：「低齐负、高雪正、$4\\sim 7\\,\\mathrm{V}$ 零温漂」，设计高稳压基准源优先选用 $5\\sim 6\\,\\mathrm{V}$ 稳压管。",
+          "priorityTag": "易错排雷"
         },
         {
           "corpusId": "tb-00432",
@@ -358,7 +371,8 @@
           "searchPrefix": "由于稳压管的反向电流小于 $I_{\\mathrm{Z",
           "fullText": "由于稳压管的反向电流小于 $I_{\\mathrm{Zmin}}$ 时不稳压，大于 $I_{\\mathrm{Zmax}}$ 时会因超过额定功耗而损坏。为了控制电流大小，电路中需要在稳压二极管前串联一个限流电阻 $R$。只有在电阻取值合适时，稳压管才能安全稳定地工作于稳压区间。",
           "highlight": "小于 $I_{\\mathrm{Zmin}}$ 时不稳压，大于 $I_{\\mathrm{Zmax}}$ 时会因超过额定功耗而损坏||需要在稳压二极管前串联一个限流电阻 $R$",
-          "marginNote": "【计算核心】配合 P17 例 1-5 练熟三态检验：先设 $U_{\\mathrm{O}} = U_{\\mathrm{Z}}$ 算 $I_{\\mathrm{Z}} = \\frac{U_{\\mathrm{I}} - U_{\\mathrm{Z}}}{R} - \\frac{U_{\\mathrm{Z}}}{R_{\\mathrm{L}}}$；若 $I_{\\mathrm{Z}} < I_{\\mathrm{Zmin}}$ 则退出稳压按电阻分压算 $U_{\\mathrm{O}}$；若 $I_{\\mathrm{Z}} > I_{\\mathrm{Zmax}}$ 则烧毁！"
+          "marginNote": "【计算核心】配合 P17 例 1-5 练熟三态检验：先设 $U_{\\mathrm{O}} = U_{\\mathrm{Z}}$ 算 $I_{\\mathrm{Z}} = \\frac{U_{\\mathrm{I}} - U_{\\mathrm{Z}}}{R} - \\frac{U_{\\mathrm{Z}}}{R_{\\mathrm{L}}}$；若 $I_{\\mathrm{Z}} < I_{\\mathrm{Zmin}}$ 则退出稳压按电阻分压算 $U_{\\mathrm{O}}$；若 $I_{\\mathrm{Z}} > I_{\\mathrm{Zmax}}$ 则烧毁！",
+          "priorityTag": "计算依据"
         }
       ],
       "linkedProblems": [
@@ -393,7 +407,8 @@
           "searchPrefix": "发光二极管(Light Emitting Diode",
           "fullText": "发光二极管(Light Emitting Diode, LED)是一类基于半导体 PN 结电致发光效应的光电子器件。图 1-25 所示为发光二极管的图形符号。发光二极管发光原理的核心在于 PN 结内电子与空穴的辐射复合，即当外加正向电压时，导带中的电子与价带中的空穴复合，多余的能量以光子形式释放，从而产生光(通常为可见光)。LED 具有发光效率高、响应速度快、寿命长、能耗低以及单色性好等核心优势，广泛应用于照明、显示、信号指示等多个领域，且因其高效节能的特点，成为现代电子产品中不可或缺的一部分。",
           "highlight": "发光原理的核心在于 PN 结内电子与空穴的辐射复合||当外加正向电压时，导带中的电子与价带中的空穴复合，多余的能量以光子形式释放",
-          "marginNote": "【选择必背】LED 必须工作在“正向导通区”（图形符号箭头向外射出）；典型导通压降约 $1.5\\sim 3\\,\\mathrm{V}$，远高于普通硅管 $0.7\\,\\mathrm{V}$。"
+          "marginNote": "【选择必背】LED 必须工作在“正向导通区”（图形符号箭头向外射出）；典型导通压降约 $1.5\\sim 3\\,\\mathrm{V}$，远高于普通硅管 $0.7\\,\\mathrm{V}$。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00460",
@@ -407,7 +422,8 @@
           "searchPrefix": "光电二极管是一种能将光能转换为电能的半导体器件，图 ",
           "fullText": "光电二极管是一种能将光能转换为电能的半导体器件，图 1-26 为光电二极管的图形符号，它的结构与普通二极管类似，但它的 PN 结能够通过透明管壳接收外部光照。在反向偏置状态下，光电二极管的反向电流随光照强度的增加而增大，其原因是光照可以激发出耗尽区更多的载流子，从而增大了二极管的反向饱和电流。其特点为响应度高、光能转化效率高、暗电流小，目前广泛应用于通信、检测、控制、医疗等多个领域。",
           "highlight": "在反向偏置状态下，光电二极管的反向电流随光照强度的增加而增大||光照可以激发出耗尽区更多的载流子，从而增大了二极管的反向饱和电流",
-          "marginNote": "【选择高频】光电二极管工作在“反向偏置区”（图形符号箭头向内射入）；无光照时微小反向电流称“暗电流”，光照越强光电流越大。"
+          "marginNote": "【选择高频】光电二极管工作在“反向偏置区”（图形符号箭头向内射入）；无光照时微小反向电流称“暗电流”，光照越强光电流越大。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00469",
@@ -421,7 +437,8 @@
           "searchPrefix": "(1) 在输入信号的正半周期，二极管 $\\mathr",
           "fullText": "(1) 在输入信号的正半周期，二极管 $\\mathrm{D}_1$ 导通，$\\mathrm{D}_2$ 截止，电源通过 $\\mathrm{D}_1$ 对电容 $C_1$ 充电，充电回路为：输入正端 $\\to C_1 \\to \\mathrm{D}_1 \\to$ 输入负端。忽略二极管正向导通压降，稳态下 $C_1$ 被充至输入电压的峰值 $U_{\\mathrm{m}}$，该电压在后续周期中可近似保持不变(电容充放电时间常数远大于输入电压周期)。此阶段 $\\mathrm{D}_2$ 截止，$C_2$ 无充电回路，仅通过负载微弱放电，输出电压近似为 $C_2$ 原有端电压，未达到峰值。",
           "highlight": "在输入信号的正半周期，二极管 $\\mathrm{D}_1$ 导通，$\\mathrm{D}_2$ 截止||稳态下 $C_1$ 被充至输入电压的峰值 $U_{\\mathrm{m}}$",
-          "marginNote": "【电路分析口诀】倍压整流第一拍：正半周 $\\mathrm{D}_1$ 通、$\\mathrm{D}_2$ 断，$C_1$ 充至输入峰值 $U_{\\mathrm{m}}$（储能备下一拍与电源顺向串联）。"
+          "marginNote": "【电路分析口诀】倍压整流第一拍：正半周 $\\mathrm{D}_1$ 通、$\\mathrm{D}_2$ 断，$C_1$ 充至输入峰值 $U_{\\mathrm{m}}$（储能备下一拍与电源顺向串联）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00470",
@@ -435,7 +452,8 @@
           "searchPrefix": "(2) 在输入信号的负半周期，二极管 $\\mathr",
           "fullText": "(2) 在输入信号的负半周期，二极管 $\\mathrm{D}_1$ 截止，$\\mathrm{D}_2$ 导通。此时输入电压与 $C_1$ 已充得的电压 $U_{\\mathrm{m}}$ 顺向叠加，共同对电容 $C_2$ 充电，充电回路为：输入负端 $\\to C_2 \\to \\mathrm{D}_2 \\to C_1 \\to$ 输入正端。忽略二极管正向导通压降，稳态下 $C_2$ 被充至两个峰值电压之和，即 $U_{C_2} = 2U_{\\mathrm{m}}$，电容两端电压极性为上正下负。",
           "highlight": "输入电压与 $C_1$ 已充得的电压 $U_{\\mathrm{m}}$ 顺向叠加，共同对电容 $C_2$ 充电||稳态下 $C_2$ 被充至两个峰值电压之和，即 $U_{C_2} = 2U_{\\mathrm{m}}$",
-          "marginNote": "【原理核心】倍压整流第二拍：负半周电源与 $C_1$ 串联叠加经 $\\mathrm{D}_2$ 给 $C_2$ 充电至 $2U_{\\mathrm{m}}$；仅适合轻载，负载过重会导致放电加快、纹波增大、电压跌落。"
+          "marginNote": "【原理核心】倍压整流第二拍：负半周电源与 $C_1$ 串联叠加经 $\\mathrm{D}_2$ 给 $C_2$ 充电至 $2U_{\\mathrm{m}}$；仅适合轻载，负载过重会导致放电加快、纹波增大、电压跌落。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -471,7 +489,8 @@
           "searchPrefix": "晶体三极管中有两种带有不同极性电荷的载流子参与导电，",
           "fullText": "晶体三极管中有两种带有不同极性电荷的载流子参与导电，故它也称为双极型晶体管(BJT)，又称半导体三极管，以下简称晶体管。",
           "highlight": "有两种带有不同极性电荷的载流子参与导电，故它也称为双极型晶体管(BJT)",
-          "marginNote": "【概念辨析】对比第 3 章场效应管（单极型、电压控制）：BJT 靠电子和空穴两种载流子导电，属于“双极型、电流控制型”器件。"
+          "marginNote": "【概念辨析】对比第 3 章场效应管（单极型、电压控制）：BJT 靠电子和空穴两种载流子导电，属于“双极型、电流控制型”器件。",
+          "priorityTag": "易错排雷"
         },
         {
           "corpusId": "tb-00554",
@@ -485,7 +504,8 @@
           "searchPrefix": "基区的宽度通常只有微米量级，且掺杂浓度较低，以保证载",
           "fullText": "基区的宽度通常只有微米量级，且掺杂浓度较低，以保证载流子能够顺利通过基区而不被大量复合。",
           "highlight": "基区的宽度通常只有微米量级，且掺杂浓度较低，以保证载流子能够顺利通过基区而不被大量复合",
-          "marginNote": "【简答必背】放大三大内部条件写书旁：①发射区高掺杂（强注入）；②基区极薄低掺杂（少复合）；③集电区面积大低掺杂（强收集）→ e、c 结构不对称，不可互换使用！"
+          "marginNote": "【简答必背】放大三大内部条件写书旁：①发射区高掺杂（强注入）；②基区极薄低掺杂（少复合）；③集电区面积大低掺杂（强收集）→ e、c 结构不对称，不可互换使用！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00568",
@@ -499,7 +519,8 @@
           "searchPrefix": "注入基区的电子，一部分与基区中的多子(空穴)复合，形",
           "fullText": "注入基区的电子，一部分与基区中的多子(空穴)复合，形成基极电流 $I_{\\mathrm{BN}}$；绝大部分电子(由于基区很薄且掺杂浓度低)在扩散过程中到达集电结边缘，并被集电结强大的反向电场迅速拉入集电区，形成受控的集电极电流 $I_{\\mathrm{CN}}$。由此可见，基极电流 $I_{\\mathrm{B}}$ 由三部分构成：基区复合电流 $I_{\\mathrm{BN}}$、基区空穴扩散电流 $I_{\\mathrm{EP}}$ 以及集电结反向饱和电流 $I_{\\mathrm{CBO}}$(方向由基极流出)，即",
           "highlight": "一部分与基区中的多子(空穴)复合，形成基极电流 $I_{\\mathrm{BN}}$||被集电结强大的反向电场迅速拉入集电区，形成受控的集电极电流 $I_{\\mathrm{CN}}$",
-          "marginNote": "【物理机理】放大三步口诀：「发区注入（正偏）→基区扩散与极少复合（$I_{\\mathrm{B}}$）→集电结反偏强电场拉走收集（$I_{\\mathrm{C}}$）」。"
+          "marginNote": "【物理机理】放大三步口诀：「发区注入（正偏）→基区扩散与极少复合（$I_{\\mathrm{B}}$）→集电结反偏强电场拉走收集（$I_{\\mathrm{C}}$）」。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00579",
@@ -513,7 +534,8 @@
           "searchPrefix": "此时集电极电流明显增大，而且电流的大小主要取决于发射",
           "fullText": "此时集电极电流明显增大，而且电流的大小主要取决于发射区注入载流子的多少，也就是 $I_{\\mathrm{E}}$ 的大小。增大发射结正偏电压 $u_{\\mathrm{BE}}$，会导致 $I_{\\mathrm{E}}$ 显著增加，进而使 $I_{\\mathrm{C}}$ 随之增大。定义共发射极直流电流放大系数 $\\bar{\\beta} = I_{\\mathrm{CN}}/I_{\\mathrm{B}}$，在忽略 $I_{\\mathrm{CBO}}$ 和 $I_{\\mathrm{EP}}$ 时，可得 $I_{\\mathrm{C}} \\approx \\bar{\\beta} I_{\\mathrm{B}}$ 的关系。该关系清晰地展现了基极电流 $I_{\\mathrm{B}}$ 对集电极电流 $I_{\\mathrm{C}}$ 的控制作用，以及集电极电流对基极电流的放大作用。",
           "highlight": "定义共发射极直流电流放大系数 $\\bar{\\beta} = I_{\\mathrm{CN}}/I_{\\mathrm{B}}$||可得 $I_{\\mathrm{C}} \\approx \\bar{\\beta} I_{\\mathrm{B}}$ 的关系",
-          "marginNote": "【必考公式】书旁补全核心三式：$I_{\\mathrm{E}} = I_{\\mathrm{B}} + I_{\\mathrm{C}}$，$I_{\\mathrm{C}} = \\bar{\\beta} I_{\\mathrm{B}} + I_{\\mathrm{CEO}}$，$I_{\\mathrm{CEO}} = (1 + \\bar{\\beta}) I_{\\mathrm{CBO}}$（见 P30–P32）。"
+          "marginNote": "【必考公式】书旁补全核心三式：$I_{\\mathrm{E}} = I_{\\mathrm{B}} + I_{\\mathrm{C}}$，$I_{\\mathrm{C}} = \\bar{\\beta} I_{\\mathrm{B}} + I_{\\mathrm{CEO}}$，$I_{\\mathrm{CEO}} = (1 + \\bar{\\beta}) I_{\\mathrm{CBO}}$（见 P30–P32）。",
+          "priorityTag": "必考公式"
         }
       ],
       "linkedProblems": [
@@ -548,7 +570,8 @@
           "searchPrefix": "与二极管的伏安特性相类似，当温度升高时，晶体管的输入",
           "fullText": "与二极管的伏安特性相类似，当温度升高时，晶体管的输入特性曲线将左移，如图 2-4 所示，反之将右移。$u_{\\mathrm{BE}}$ 具有负温度系数，当温度升高 $1\\,^\\circ\\mathrm{C}$ 时，若 $i_{\\mathrm{B}}$ 不变，则 $u_{\\mathrm{BE}}$ 减小 $2\\sim 2.5\\,\\mathrm{mV}$；反之，$u_{\\mathrm{BE}}$ 将增大。换言之，若 $u_{\\mathrm{BE}}$ 不变，则当温度升高时，$i_{\\mathrm{B}}$ 将增大；反之 $i_{\\mathrm{B}}$ 减小。",
           "highlight": "当温度升高时，晶体管的输入特性曲线将左移||当温度升高 $1\\,^\\circ\\mathrm{C}$ 时，若 $i_{\\mathrm{B}}$ 不变，则 $u_{\\mathrm{BE}}$ 减小 $2\\sim 2.5\\,\\mathrm{mV}$",
-          "marginNote": "【填空/选择必背】记住“升温三变”第一变：输入特性左移（$u_{\\mathrm{BE}}$ 负温度系数），若外加偏压不变则基极电流 $i_{\\mathrm{B}}$ 增大。"
+          "marginNote": "【填空/选择必背】记住“升温三变”第一变：输入特性左移（$u_{\\mathrm{BE}}$ 负温度系数），若外加偏压不变则基极电流 $i_{\\mathrm{B}}$ 增大。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00622",
@@ -562,7 +585,8 @@
           "searchPrefix": "(2) 若发射结正向偏置 $u_{\\mathrm{B",
           "fullText": "(2) 若发射结正向偏置 $u_{\\mathrm{BE}} > U_{\\mathrm{on}}$，且 $u_{\\mathrm{CE}} \\geqslant u_{\\mathrm{BE}}$，则晶体管处于放大状态。根据输入回路 KVL 计算 $i_{\\mathrm{B}}$，再根据 $i_{\\mathrm{C}} = \\beta i_{\\mathrm{B}}$ 计算 $i_{\\mathrm{C}}$，最后根据 $i_{\\mathrm{C}}$ 计算 $u_{\\mathrm{CE}}$。",
           "highlight": "若发射结正向偏置 $u_{\\mathrm{BE}} > U_{\\mathrm{on}}$，且 $u_{\\mathrm{CE}} \\geqslant u_{\\mathrm{BE}}$，则晶体管处于放大状态",
-          "marginNote": "【必考三区判别】对照 P29 表 2-1 背全三态：截止（$u_{\\mathrm{BE}} \\le U_{\\mathrm{on}}$）、放大（正偏+反偏，$i_{\\mathrm{C}} = \\beta i_{\\mathrm{B}}$）、饱和（两结皆正偏，$u_{\\mathrm{CE}} < u_{\\mathrm{BE}}$ 且 $i_{\\mathrm{C}} < \\beta i_{\\mathrm{B}}$）。"
+          "marginNote": "【必考三区判别】对照 P29 表 2-1 背全三态：截止（$u_{\\mathrm{BE}} \\le U_{\\mathrm{on}}$）、放大（正偏+反偏，$i_{\\mathrm{C}} = \\beta i_{\\mathrm{B}}$）、饱和（两结皆正偏，$u_{\\mathrm{CE}} < u_{\\mathrm{BE}}$ 且 $i_{\\mathrm{C}} < \\beta i_{\\mathrm{B}}$）。",
+          "priorityTag": "组态判别"
         },
         {
           "corpusId": "tb-00664",
@@ -576,7 +600,8 @@
           "searchPrefix": "在规定的散热条件下，晶体管集电结允许耗散的最大平均功",
           "fullText": "在规定的散热条件下，晶体管集电结允许耗散的最大平均功率称为 $P_{\\mathrm{CM}}$。集电极的平均功耗为 $P_{\\mathrm{C}} \\approx i_{\\mathrm{C}} u_{\\mathrm{CE}}$，必须满足 $P_{\\mathrm{C}} \\leqslant P_{\\mathrm{CM}}$。$P_{\\mathrm{CM}}$ 的大小与最高结温和环境温度及 BJT 的散热条件有关。",
           "highlight": "集电极的平均功耗为 $P_{\\mathrm{C}} \\approx i_{\\mathrm{C}} u_{\\mathrm{CE}}$，必须满足 $P_{\\mathrm{C}} \\leqslant P_{\\mathrm{CM}}$",
-          "marginNote": "【极限参数高频】三大极限参数必背：$I_{\\mathrm{CM}}$（$\\beta$ 明显下降的电流上限）、$P_{\\mathrm{CM}}$（双曲线过热边界）、$U_{(\\mathrm{BR})\\mathrm{CEO}}$（且满足 $U_{(\\mathrm{BR})\\mathrm{CBO}} > U_{(\\mathrm{BR})\\mathrm{CEO}} > U_{(\\mathrm{BR})\\mathrm{EBO}}$）。"
+          "marginNote": "【极限参数高频】三大极限参数必背：$I_{\\mathrm{CM}}$（$\\beta$ 明显下降的电流上限）、$P_{\\mathrm{CM}}$（双曲线过热边界）、$U_{(\\mathrm{BR})\\mathrm{CEO}}$（且满足 $U_{(\\mathrm{BR})\\mathrm{CBO}} > U_{(\\mathrm{BR})\\mathrm{CEO}} > U_{(\\mathrm{BR})\\mathrm{EBO}}$）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00675",
@@ -590,7 +615,8 @@
           "searchPrefix": "晶体管的 $\\beta$ 值随温度升高而增大，其变化",
           "fullText": "晶体管的 $\\beta$ 值随温度升高而增大，其变化规律为：每增加 $1\\,^\\circ\\mathrm{C}$，$\\beta$ 值增大 $0.5\\%\\sim 1\\%$。在输出特性曲线上表现为温度上升，曲线上移。",
           "highlight": "每增加 $1\\,^\\circ\\mathrm{C}$，$\\beta$ 值增大 $0.5\\%\\sim 1\\%$||在输出特性曲线上表现为温度上升，曲线上移",
-          "marginNote": "【温度数据必背】记准三个定量值：$T\\uparrow 1\\,^\\circ\\mathrm{C} \\Rightarrow u_{\\mathrm{BE}}\\downarrow 2\\sim 2.5\\,\\mathrm{mV}$、$\\beta\\uparrow 0.5\\%\\sim 1\\%$；$T\\uparrow 10\\,^\\circ\\mathrm{C} \\Rightarrow I_{\\mathrm{CBO}}$ 约翻倍。"
+          "marginNote": "【温度数据必背】记准三个定量值：$T\\uparrow 1\\,^\\circ\\mathrm{C} \\Rightarrow u_{\\mathrm{BE}}\\downarrow 2\\sim 2.5\\,\\mathrm{mV}$、$\\beta\\uparrow 0.5\\%\\sim 1\\%$；$T\\uparrow 10\\,^\\circ\\mathrm{C} \\Rightarrow I_{\\mathrm{CBO}}$ 约翻倍。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00682",
@@ -604,7 +630,8 @@
           "searchPrefix": "由于有 $I_{\\mathrm{CEO}} = (1",
           "fullText": "由于有 $I_{\\mathrm{CEO}} = (1 + \\beta) I_{\\mathrm{CBO}}$ 的关系，所以 $I_{\\mathrm{CEO}}$ 受温度的影响更大一些。因为硅管的 $I_{\\mathrm{CBO}}$ 及 $I_{\\mathrm{CEO}}$ 本来就比锗管的小得多，所以 $I_{\\mathrm{CBO}}$ 及 $I_{\\mathrm{CEO}}$ 受温度变化而改变时，对硅管性能的影响比锗管要小。",
           "highlight": "由于有 $I_{\\mathrm{CEO}} = (1 + \\beta) I_{\\mathrm{CBO}}$ 的关系，所以 $I_{\\mathrm{CEO}}$ 受温度的影响更大一些||对硅管性能的影响比锗管要小",
-          "marginNote": "【名词/判断高频】看下标记“O=Open（开路）”：$I_{\\mathrm{CBO}}$（e 开路）、$I_{\\mathrm{CEO}}$（b 开路，穿透电流）；硅管 $I_{\\mathrm{CEO}}$ 极小，温度稳定性远胜锗管！"
+          "marginNote": "【名词/判断高频】看下标记“O=Open（开路）”：$I_{\\mathrm{CBO}}$（e 开路）、$I_{\\mathrm{CEO}}$（b 开路，穿透电流）；硅管 $I_{\\mathrm{CEO}}$ 极小，温度稳定性远胜锗管！",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -639,7 +666,8 @@
           "searchPrefix": "放大是电子电路中的核心功能。电子电路通过有源器件(如",
           "fullText": "放大是电子电路中的核心功能。电子电路通过有源器件(如晶体管、运算放大器等)将输入信号的幅度、电流或功率进行可控增强，同时保持信号的波形与信息完整性。这一过程便是放大，它并非创造能量，而是依赖外部电源提供的能量，将输入信号的能量形式转换为更大的输出信号能量。例如，电压放大通过提升信号幅度驱动负载，电流放大增强控制能力，功率放大则兼顾电压与电流以实现能量转换。放大的基本条件包括有源器件具备能量转换能力、外部电源提供能量支持，以及器件工作在线性区以避免失真。",
           "highlight": "它并非创造能量，而是依赖外部电源提供的能量，将输入信号的能量形式转换为更大的输出信号能量||有源器件具备能量转换能力、外部电源提供能量支持，以及器件工作在线性区以避免失真",
-          "marginNote": "【简答/判断核心】放大的本质是“以小控大的能量转换”；变压器虽能升压但无源、不能放大功率，因此不是放大电路！"
+          "marginNote": "【简答/判断核心】放大的本质是“以小控大的能量转换”；变压器虽能升压但无源、不能放大功率，因此不是放大电路！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00710",
@@ -653,7 +681,8 @@
           "searchPrefix": "电路的输入电阻愈大，从信号源取得的电流愈小，放大电路",
           "fullText": "电路的输入电阻愈大，从信号源取得的电流愈小，放大电路所得到的输入电压越接近信号源电压 $U_{\\mathrm{s}}$。",
           "highlight": "电路的输入电阻愈大，从信号源取得的电流愈小，放大电路所得到的输入电压越接近信号源电压 $U_{\\mathrm{s}}$",
-          "marginNote": "【实验/计算高频】牢记 P34 式(2-11) 实测输入电阻公式 $R_{\\mathrm{i}} = \\frac{U_{\\mathrm{i}}}{U_{\\mathrm{s}} - U_{\\mathrm{i}}} R_{\\mathrm{s}}$（实验 1 必考）；若为电流源输入则反而希望 $R_{\\mathrm{i}}$ 尽量小。"
+          "marginNote": "【实验/计算高频】牢记 P34 式(2-11) 实测输入电阻公式 $R_{\\mathrm{i}} = \\frac{U_{\\mathrm{i}}}{U_{\\mathrm{s}} - U_{\\mathrm{i}}} R_{\\mathrm{s}}$（实验 1 必考）；若为电流源输入则反而希望 $R_{\\mathrm{i}}$ 尽量小。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-00723",
@@ -667,7 +696,8 @@
           "searchPrefix": "电路的输出电阻愈小，负载变化时输出电压的变化愈小，放",
           "fullText": "电路的输出电阻愈小，负载变化时输出电压的变化愈小，放大电路的带负载能力愈强。",
           "highlight": "电路的输出电阻愈小，负载变化时输出电压的变化愈小，放大电路的带负载能力愈强",
-          "marginNote": "【实验/计算高频】牢记 P35 式(2-13) 双电压法测输出电阻：$R_{\\mathrm{o}} = (\\frac{U'_{\\mathrm{o}}}{U_{\\mathrm{o}}} - 1) R_{\\mathrm{L}}$（$U'_{\\mathrm{o}}$ 空载、$U_{\\mathrm{o}}$ 带载），理论定义须令 $\\dot{U}_{\\mathrm{s}} = 0,\\, R_{\\mathrm{L}} = \\infty$。"
+          "marginNote": "【实验/计算高频】牢记 P35 式(2-13) 双电压法测输出电阻：$R_{\\mathrm{o}} = (\\frac{U'_{\\mathrm{o}}}{U_{\\mathrm{o}}} - 1) R_{\\mathrm{L}}$（$U'_{\\mathrm{o}}$ 空载、$U_{\\mathrm{o}}$ 带载），理论定义须令 $\\dot{U}_{\\mathrm{s}} = 0,\\, R_{\\mathrm{L}} = \\infty$。",
+          "priorityTag": "实验实务"
         },
         {
           "corpusId": "tb-00735",
@@ -681,7 +711,8 @@
           "searchPrefix": "由图2-9所示曲线可见，在低频区时，$|\\dot{A",
           "fullText": "由图2-9所示曲线可见，在低频区时，$|\\dot{A}_u|$ 随 $f$ 的增大而增大；在高频区时，$|\\dot{A}_u|$ 随 $f$ 的增大而减小；在中频区时，$|\\dot{A}_{um}|$ 基本上不随信号频率的改变而改变，这时的放大倍数记作 $\\dot{A}_{um}$。当 $|\\dot{A}_{um}|$ 降低到 $\\frac{|\\dot{A}_{um}|}{\\sqrt{2}}$ 时，对应的两个工作频率称为放大电路的下限截止频率 $f_{\\mathrm{L}}$ 和上限截止频率 $f_{\\mathrm{H}}$。放大电路的通频带(带宽)$f_{\\mathrm{BW}}$ 等于 $f_{\\mathrm{H}}$ 与 $f_{\\mathrm{L}}$ 之差，即",
           "highlight": "当 $|\\dot{A}_{um}|$ 降低到 $\\frac{|\\dot{A}_{um}|}{\\sqrt{2}}$ 时，对应的两个工作频率称为放大电路的下限截止频率 $f_{\\mathrm{L}}$ 和上限截止频率 $f_{\\mathrm{H}}$||通频带(带宽)$f_{\\mathrm{BW}}$ 等于 $f_{\\mathrm{H}}$ 与 $f_{\\mathrm{L}}$ 之差",
-          "marginNote": "【必考定义】$1/\\sqrt{2} \\approx 0.707$ 对应输出功率减半（$-3\\,\\mathrm{dB}$）；通频带 $f_{\\mathrm{BW}} = f_{\\mathrm{H}} - f_{\\mathrm{L}} \\approx f_{\\mathrm{H}}$（$f_{\\mathrm{H}} \\gg f_{\\mathrm{L}}$ 时）；低频因耦合/旁路电容衰减，高频因极间电容衰减。"
+          "marginNote": "【必考定义】$1/\\sqrt{2} \\approx 0.707$ 对应输出功率减半（$-3\\,\\mathrm{dB}$）；通频带 $f_{\\mathrm{BW}} = f_{\\mathrm{H}} - f_{\\mathrm{L}} \\approx f_{\\mathrm{H}}$（$f_{\\mathrm{H}} \\gg f_{\\mathrm{L}}$ 时）；低频因耦合/旁路电容衰减，高频因极间电容衰减。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -717,7 +748,8 @@
           "searchPrefix": "其工作原理为：当没有输入激励 $u_{\\mathrm",
           "fullText": "其工作原理为：当没有输入激励 $u_{\\mathrm{s}}$ 时，直流电源 $V_{\\mathrm{CC}}$ 通过电阻 $R_{\\mathrm{b}}$ 给 BJT 的发射结提供正偏电压，并产生基极直流电流 $I_{\\mathrm{B}}$(常称为偏流)。当在输入端加上输入激励 $u_{\\mathrm{s}}$ 时，直流电源 $V_{\\mathrm{CC}}$ 通过电阻 $R_{\\mathrm{c}}$，并与 $u_{\\mathrm{s}}$ 和 $R_{\\mathrm{b}}$ 配合，给集电结提供反偏电压，使 BJT 工作于放大状态。电阻 $R_{\\mathrm{c}}$ 的另一个作用是将集电极电流 $i_{\\mathrm{C}}$ 的变化转换为电压的变化，再送到放大电路的输出端。$u_{\\mathrm{s}}$ 是待放大的时变输入信号，加在基极与发射极之间的输入回路中，输出信号从集电极-发射极间取出，发射极是输入回路与输出回路的共同端，所以该电路称为共发射极放大电路，简称为共射放大电路。",
           "highlight": "电阻 $R_{\\mathrm{c}}$ 的另一个作用是将集电极电流 $i_{\\mathrm{C}}$ 的变化转换为电压的变化||发射极是输入回路与输出回路的共同端，所以该电路称为共发射极放大电路",
-          "marginNote": "【识图必背】判断电路能否正常放大三查：①静态是否发正集反（有无合理偏置）；②交流信号能否畅通进出（电容极性/有无交流短路）；③ $R_{\\mathrm{c}}$ 是否缺失。"
+          "marginNote": "【识图必背】判断电路能否正常放大三查：①静态是否发正集反（有无合理偏置）；②交流信号能否畅通进出（电容极性/有无交流短路）；③ $R_{\\mathrm{c}}$ 是否缺失。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00761",
@@ -731,7 +763,8 @@
           "searchPrefix": "当放大电路的输入信号为零($u_{\\mathrm{i",
           "fullText": "当放大电路的输入信号为零($u_{\\mathrm{i}} = 0\\ \\mathrm{V}$)时，电路中晶体管各个电极的电流及电极之间的电压都是大小和方向不变的直流信号，这时的工作状态称为静态。这时管子的基极电流、集电极电流及集电极与发射极之间的电压分别记作 $I_{\\mathrm{BQ}}$、$I_{\\mathrm{CQ}}$ 和 $U_{\\mathrm{CEQ}}$，它们的数值称为静态工作点(也称为 $Q$ 点)值。静态分析就是要求出静态工作点的值。由于电容器对直流如同开路，所以可以画出将各个电容器开路后放大电路的等效电路，即直流通路，用来分析放大电路的静态。本小节以图2-10所示的 NPN 型共射放大电路为例，对其直流通路进行静态分析。",
           "highlight": "管子的基极电流、集电极电流及集电极与发射极之间的电压分别记作 $I_{\\mathrm{BQ}}$、$I_{\\mathrm{CQ}}$ 和 $U_{\\mathrm{CEQ}}$||将各个电容器开路后放大电路的等效电路，即直流通路",
-          "marginNote": "【计算第一步】固定偏置估算三公式（P38–39）：$I_{\\mathrm{BQ}} = (V_{\\mathrm{CC}} - U_{\\mathrm{BEQ}})/R_{\\mathrm{b}}$、$I_{\\mathrm{CQ}} = \\bar{\\beta} I_{\\mathrm{BQ}}$、$U_{\\mathrm{CEQ}} = V_{\\mathrm{CC}} - I_{\\mathrm{CQ}} R_{\\mathrm{c}}$；画交流通路则是大电容短路、$V_{\\mathrm{CC}}$ 接地。"
+          "marginNote": "【计算第一步】固定偏置估算三公式（P38–39）：$I_{\\mathrm{BQ}} = (V_{\\mathrm{CC}} - U_{\\mathrm{BEQ}})/R_{\\mathrm{b}}$、$I_{\\mathrm{CQ}} = \\bar{\\beta} I_{\\mathrm{BQ}}$、$U_{\\mathrm{CEQ}} = V_{\\mathrm{CC}} - I_{\\mathrm{CQ}} R_{\\mathrm{c}}$；画交流通路则是大电容短路、$V_{\\mathrm{CC}}$ 接地。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-00812",
@@ -745,7 +778,8 @@
           "searchPrefix": "其斜率为 $-\\frac{1}{(R_{\\mathr",
           "fullText": "其斜率为 $-\\frac{1}{(R_{\\mathrm{c}} // R_{\\mathrm{L}})}$。该交流负载线在输入电压 $u_{\\mathrm{i}} = 0\\ \\mathrm{V}$ 时，在晶体管输出特性曲线上必然通过 $Q$ 点。在晶体管的输出特性曲线中，由 $i_{\\mathrm{C}}$ 可画出 $u_{\\mathrm{CE}}$ 波形，如图2-18所示，当 $i_{\\mathrm{C}}$ 减小时，$u_{\\mathrm{CE}}$ 增大；当 $i_{\\mathrm{C}}$ 增大时，$u_{\\mathrm{CE}}$ 减小。从图2-17与图2-18中可见，当 $u_{\\mathrm{i}}$ 为正半周时，$u_{\\mathrm{ce}}$ 为负半周，$u_{\\mathrm{o}}$ 也为负半周。这说明了共射极放大电路的 $u_{\\mathrm{o}}$ 与 $u_{\\mathrm{i}}$ 的相位相反。",
           "highlight": "其斜率为 $-\\frac{1}{(R_{\\mathrm{c}} // R_{\\mathrm{L}})}$。该交流负载线在输入电压 $u_{\\mathrm{i}} = 0\\ \\mathrm{V}$ 时，在晶体管输出特性曲线上必然通过 $Q$ 点||说明了共射极放大电路的 $u_{\\mathrm{o}}$ 与 $u_{\\mathrm{i}}$ 的相位相反",
-          "marginNote": "【图解高频】交、直流负载线必交于 $Q$ 点！接入负载 $R_{\\mathrm{L}}$ 后 $R'_{\\mathrm{L}} = R_{\\mathrm{c}} // R_{\\mathrm{L}} < R_{\\mathrm{c}}$，故交流负载线比直流负载线更陡；空载时两者重合。"
+          "marginNote": "【图解高频】交、直流负载线必交于 $Q$ 点！接入负载 $R_{\\mathrm{L}}$ 后 $R'_{\\mathrm{L}} = R_{\\mathrm{c}} // R_{\\mathrm{L}} < R_{\\mathrm{c}}$，故交流负载线比直流负载线更陡；空载时两者重合。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00815",
@@ -759,7 +793,8 @@
           "searchPrefix": "如图2-19所示，当 $Q$ 点过低时，在输入信号负",
           "fullText": "如图2-19所示，当 $Q$ 点过低时，在输入信号负半周靠近峰值的某段时间内，晶体管基极-发射极电压 $u_{\\mathrm{BE}}$ 小于开启电压 $U_{\\mathrm{on}}$，晶体管工作于截止区，此时基极电流 $i_{\\mathrm{B}}$ 将产生底部失真，又因为集电极电流 $i_{\\mathrm{C}} = \\beta i_{\\mathrm{B}}$，所以 $R_{\\mathrm{c}}$ 上的电压产生相同的底部失真，同时因为输出电压 $u_{\\mathrm{o}}$ 波形与 $R_{\\mathrm{c}}$ 上的电压反向导致其正半周顶部被削平，产生顶部波形失真，这种失真称为截止失真。在图2-10所示电路中，只有增大电源电压 $V_{\\mathrm{CC}}$，才能消除截止失真。",
           "highlight": "当 $Q$ 点过低时||输出电压 $u_{\\mathrm{o}}$ 波形与 $R_{\\mathrm{c}}$ 上的电压反向导致其正半周顶部被削平，产生顶部波形失真，这种失真称为截止失真",
-          "marginNote": "【失真调试必考+补充】NPN 共射“顶截”＝截止失真（$Q$ 过低）！考试首选调试法：**减小 $R_{\\mathrm{b}}$**（增大 $I_{\\mathrm{BQ}}$ 抬高 $Q$ 点）；原书末句仅提增大 $V_{\\mathrm{CC}}$，考试千万别漏写“减小 $R_{\\mathrm{b}}$”！"
+          "marginNote": "【失真调试必考+补充】NPN 共射“顶截”＝截止失真（$Q$ 过低）！考试首选调试法：**减小 $R_{\\mathrm{b}}$**（增大 $I_{\\mathrm{BQ}}$ 抬高 $Q$ 点）；原书末句仅提增大 $V_{\\mathrm{CC}}$，考试千万别漏写“减小 $R_{\\mathrm{b}}$”！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00818",
@@ -773,7 +808,8 @@
           "searchPrefix": "如图2-20所示，当 $Q$ 点过高时，虽然基极电流",
           "fullText": "如图2-20所示，当 $Q$ 点过高时，虽然基极电流 $i_{\\mathrm{B}}$ 为不失真波形，但因为 $Q$ 点沿负载线上移过高，晶体管进入饱和区，导致集电极电流 $i_{\\mathrm{C}}$ 产生顶部失真，而集电极电阻 $R_{\\mathrm{c}}$ 上的电压产生同样的顶部失真，又因为输出电压 $u_{\\mathrm{o}}$ 波形与 $R_{\\mathrm{c}}$ 上的电压反向导致其负半周顶部被削平，产生底部波形失真，这种失真称为饱和失真。",
           "highlight": "当 $Q$ 点过高时||输出电压 $u_{\\mathrm{o}}$ 波形与 $R_{\\mathrm{c}}$ 上的电压反向导致其负半周顶部被削平，产生底部波形失真，这种失真称为饱和失真",
-          "marginNote": "【失真调试必考】NPN 共射“底饱”＝饱和失真（$Q$ 过高，且 $i_{\\mathrm{B}}$ 不失真仅 $i_{\\mathrm{C}}$ 顶平）！消除三法（P41）：①增大 $R_{\\mathrm{b}}$（最常用）；②减小 $R_{\\mathrm{c}}$；③换 $\\beta$ 更小的管子。PNP 管上下失真相反！"
+          "marginNote": "【失真调试必考】NPN 共射“底饱”＝饱和失真（$Q$ 过高，且 $i_{\\mathrm{B}}$ 不失真仅 $i_{\\mathrm{C}}$ 顶平）！消除三法（P41）：①增大 $R_{\\mathrm{b}}$（最常用）；②减小 $R_{\\mathrm{c}}$；③换 $\\beta$ 更小的管子。PNP 管上下失真相反！",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -808,7 +844,8 @@
           "searchPrefix": "晶体管电路分析的复杂性源于其特性具有非线性。但当它工",
           "fullText": "晶体管电路分析的复杂性源于其特性具有非线性。但当它工作于小信号时，只在 $Q$ 点附近小范围内移动，即变化量很小，因此可将晶体管在 $Q$ 点附近的伏安特性近似线性化，换言之，可以用一个如图2-24所示的线性二端口网络来等效非线性的晶体管。晶体管存在多种小信号模型，本节仅介绍应用最广泛的混合参数模型，即 $H$ 参数小信号模型。",
           "highlight": "只在 $Q$ 点附近小范围内移动，即变化量很小，因此可将晶体管在 $Q$ 点附近的伏安特性近似线性化",
-          "marginNote": "【判断/简答必背】微变等效电路法只适用于“低频小信号交流分量”，既不能求静态工作点 $Q$，也不能分析大信号非线性失真！"
+          "marginNote": "【判断/简答必背】微变等效电路法只适用于“低频小信号交流分量”，既不能求静态工作点 $Q$，也不能分析大信号非线性失真！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00861",
@@ -822,7 +859,8 @@
           "searchPrefix": "可见 $h_{\\mathrm{re}}$ 和 $h_",
           "fullText": "可见 $h_{\\mathrm{re}}$ 和 $h_{\\mathrm{oe}}$ 都很小，所以可以忽略它们的影响，即将图2-27中受控电压源短路处理，输出电阻断路处理。$h_{\\mathrm{ie}}$ 表示小信号作用下 b-e 间的动态电阻 $r_{\\mathrm{be}}$，$h_{\\mathrm{fe}}$ 表示晶体管在 $Q$ 点附近电流放大倍数 $\\beta$。得到的简化的 $H$ 参数等效模型如图2-28所示，其中",
           "highlight": "$h_{\\mathrm{ie}}$ 表示小信号作用下 b-e 间的动态电阻 $r_{\\mathrm{be}}$，$h_{\\mathrm{fe}}$ 表示晶体管在 $Q$ 点附近电流放大倍数 $\\beta$",
-          "marginNote": "【画等效电路必考】简化 $H$ 参数模型仅两个元件：b-e 间电阻 $r_{\\mathrm{be}}$ + c-e 间受控电流源 $\\beta \\dot{I}_{\\mathrm{b}}$（由 c 指向 e，与 $\\dot{I}_{\\mathrm{b}}$ 共同流向 e 极）。"
+          "marginNote": "【画等效电路必考】简化 $H$ 参数模型仅两个元件：b-e 间电阻 $r_{\\mathrm{be}}$ + c-e 间受控电流源 $\\beta \\dot{I}_{\\mathrm{b}}$（由 c 指向 e，与 $\\dot{I}_{\\mathrm{b}}$ 共同流向 e 极）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00863",
@@ -836,7 +874,8 @@
           "searchPrefix": "式中，$r_{\\mathrm{bb'}}$ 为体电阻",
           "fullText": "式中，$r_{\\mathrm{bb'}}$ 为体电阻，$U_{\\mathrm{T}}$ 常温下约为 $26\\ \\mathrm{mV}$。$r_{\\mathrm{be}}$ 只与 $Q$ 点有关，$Q$ 点愈高，$I_{\\mathrm{EQ}}$ 愈大，$r_{\\mathrm{be}}$ 愈小。",
           "highlight": "$U_{\\mathrm{T}}$ 常温下约为 $26\\ \\mathrm{mV}$。$r_{\\mathrm{be}}$ 只与 $Q$ 点有关，$Q$ 点愈高，$I_{\\mathrm{EQ}}$ 愈大，$r_{\\mathrm{be}}$ 愈小",
-          "marginNote": "【全书第一高频公式】紧盯上方 P45 式(2-23)：$r_{\\mathrm{be}} = r_{\\mathrm{bb'}} + (1 + \\beta)\\frac{26\\,\\mathrm{mV}}{I_{\\mathrm{EQ}}(\\mathrm{mA})}$；静态决定动态的唯一桥梁正是 $I_{\\mathrm{EQ}} \\to r_{\\mathrm{be}}$！"
+          "marginNote": "【全书第一高频公式】紧盯上方 P45 式(2-23)：$r_{\\mathrm{be}} = r_{\\mathrm{bb'}} + (1 + \\beta)\\frac{26\\,\\mathrm{mV}}{I_{\\mathrm{EQ}}(\\mathrm{mA})}$；静态决定动态的唯一桥梁正是 $I_{\\mathrm{EQ}} \\to r_{\\mathrm{be}}$！",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-00877",
@@ -850,7 +889,8 @@
           "searchPrefix": "$$\\dot{A}_u = \\frac{\\dot{U",
           "fullText": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta(R_{\\mathrm{c}} // R_{\\mathrm{L}})}{r_{\\mathrm{be}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}} \\tag{2-24}$$",
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{-\\beta(R_{\\mathrm{c}} // R_{\\mathrm{L}})}{r_{\\mathrm{be}}} = \\frac{-\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}} \\tag{2-24}$$",
-          "marginNote": "【必考公式】空载时 $R'_{\\mathrm{L}} = R_{\\mathrm{c}}$；带负载时 $R'_{\\mathrm{L}} = R_{\\mathrm{c}} // R_{\\mathrm{L}}$，$|\\dot{A}_u|$ 变小；负号代表共射放大电路输出与输入反相 $180^\\circ$！"
+          "marginNote": "【必考公式】空载时 $R'_{\\mathrm{L}} = R_{\\mathrm{c}}$；带负载时 $R'_{\\mathrm{L}} = R_{\\mathrm{c}} // R_{\\mathrm{L}}$，$|\\dot{A}_u|$ 变小；负号代表共射放大电路输出与输入反相 $180^\\circ$！",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-00887",
@@ -864,7 +904,8 @@
           "searchPrefix": "根据放大电路求输出电阻的定义，$R_{\\mathrm",
           "fullText": "根据放大电路求输出电阻的定义，$R_{\\mathrm{o}}$ 为负载 $R_{\\mathrm{L}}$ 开路的情况下，从输出端口看进去的电阻。求 $R_{\\mathrm{o}}$ 时，令输入信号源短路，即 $\\dot{U}_{\\mathrm{s}} = 0$，但信号源内阻 $R_{\\mathrm{s}}$ 保留，在输出端外加测试电压 $\\dot{U}_{\\mathrm{o}}$，产生测试电流 $\\dot{I}_{\\mathrm{o}}$，如图2-30所示。由于 $\\dot{U}_{\\mathrm{s}} = 0$，$\\dot{U}_{\\mathrm{i}} = 0$，$\\dot{I}_{\\mathrm{b}} = 0$，因此有",
           "highlight": "令输入信号源短路，即 $\\dot{U}_{\\mathrm{s}} = 0$，但信号源内阻 $R_{\\mathrm{s}}$ 保留，在输出端外加测试电压 $\\dot{U}_{\\mathrm{o}}$||由于 $\\dot{U}_{\\mathrm{s}} = 0$，$\\dot{U}_{\\mathrm{i}} = 0$，$\\dot{I}_{\\mathrm{b}} = 0$",
-          "marginNote": "【推导核心】受控源 $\\beta \\dot{I}_{\\mathrm{b}} = 0$ 等效开路，故共射输出电阻 $R_{\\mathrm{o}} = R_{\\mathrm{c}}$（P47 式 2-26），输入电阻 $R_{\\mathrm{i}} = R_{\\mathrm{b}} // r_{\\mathrm{be}}$（分压偏置为 $R_{\\mathrm{b1}} // R_{\\mathrm{b2}} // r_{\\mathrm{be}}$）。"
+          "marginNote": "【推导核心】受控源 $\\beta \\dot{I}_{\\mathrm{b}} = 0$ 等效开路，故共射输出电阻 $R_{\\mathrm{o}} = R_{\\mathrm{c}}$（P47 式 2-26），输入电阻 $R_{\\mathrm{i}} = R_{\\mathrm{b}} // r_{\\mathrm{be}}$（分压偏置为 $R_{\\mathrm{b1}} // R_{\\mathrm{b2}} // r_{\\mathrm{be}}$）。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -899,7 +940,8 @@
           "searchPrefix": "从上节的分析可以看出，静态工作点不但决定了电路是否会",
           "fullText": "从上节的分析可以看出，静态工作点不但决定了电路是否会产生失真，而且还影响着电压放大倍数、输入电阻等动态参数。实际上，电源电压的波动、元件的老化以及因温度变化引起晶体管参数的变化，都会造成静态工作点的不稳定，从而使动态参数不稳定，甚至导致电路无法正常工作。在引起静态工作点不稳定的诸多因素中，温度对晶体管参数的影响最为关键。",
           "highlight": "静态工作点不但决定了电路是否会产生失真，而且还影响着电压放大倍数、输入电阻等动态参数||在引起静态工作点不稳定的诸多因素中，温度对晶体管参数的影响最为关键",
-          "marginNote": "【简答/判断必背】温度升高 $\\Rightarrow I_{\\mathrm{CBO}}\\uparrow,\\,\\beta\\uparrow,\\,u_{\\mathrm{BE}}\\downarrow \\Rightarrow I_{\\mathrm{CQ}}\\uparrow \\Rightarrow Q$ 点向**饱和区**移动，导致输出出现饱和失真（见下段 P48–49）。"
+          "marginNote": "【简答/判断必背】温度升高 $\\Rightarrow I_{\\mathrm{CBO}}\\uparrow,\\,\\beta\\uparrow,\\,u_{\\mathrm{BE}}\\downarrow \\Rightarrow I_{\\mathrm{CQ}}\\uparrow \\Rightarrow Q$ 点向**饱和区**移动，导致输出出现饱和失真（见下段 P48–49）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00932",
@@ -913,7 +955,8 @@
           "searchPrefix": "$I_{\\mathrm{D}}$ 为二极管的反向电流",
           "fullText": "$I_{\\mathrm{D}}$ 为二极管的反向电流，$I_{\\mathrm{BQ}}$ 为晶体管基极静态电流。当温度升高时，一方面 $I_{\\mathrm{C}}$ 增大，另一方面 $I_{\\mathrm{D}}$ 增大导致 $I_{\\mathrm{B}}$ 减小，因而 $I_{\\mathrm{C}}$ 随之减小。当参数合适时，$I_{\\mathrm{C}}$ 可基本不变。其过程简述如下；",
           "highlight": "当温度升高时，一方面 $I_{\\mathrm{C}}$ 增大，另一方面 $I_{\\mathrm{D}}$ 增大导致 $I_{\\mathrm{B}}$ 减小，因而 $I_{\\mathrm{C}}$ 随之减小",
-          "marginNote": "【识图高频】温度补偿电路特征：基极偏置回路引入反向二极管（分流 $I_{\\mathrm{B}}$）或正向二极管/负温度系数热敏电阻（降低 $U_{\\mathrm{BQ}}$），常与直流负反馈一起考识别！"
+          "marginNote": "【识图高频】温度补偿电路特征：基极偏置回路引入反向二极管（分流 $I_{\\mathrm{B}}$）或正向二极管/负温度系数热敏电阻（降低 $U_{\\mathrm{BQ}}$），常与直流负反馈一起考识别！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00946",
@@ -927,7 +970,8 @@
           "searchPrefix": "稳定工作点的具体物理过程为：当环境温度上升时，$I_",
           "fullText": "稳定工作点的具体物理过程为：当环境温度上升时，$I_{\\mathrm{CQ}}$、$I_{\\mathrm{EQ}}$ 都将增大，使 $R_{\\mathrm{e}}$ 上的电压降 $U_{\\mathrm{EQ}}(= I_{\\mathrm{EQ}} R_{\\mathrm{e}})$ 增大，这样就使 $U_{\\mathrm{BEQ}}(= U_{\\mathrm{BQ}} - U_{\\mathrm{EQ}})$ 随 $U_{\\mathrm{EQ}}$ 增大而减小，$I_{\\mathrm{BQ}}$ 也随之减小，从而抑制了 $I_{\\mathrm{CQ}}$ 因温度升高引起的增加，使得 $Q$ 点稳定。这一过程也可以用下面的图示描述：",
           "highlight": "使 $R_{\\mathrm{e}}$ 上的电压降 $U_{\\mathrm{EQ}}(= I_{\\mathrm{EQ}} R_{\\mathrm{e}})$ 增大，这样就使 $U_{\\mathrm{BEQ}}(= U_{\\mathrm{BQ}} - U_{\\mathrm{EQ}})$ 随 $U_{\\mathrm{EQ}}$ 增大而减小||抑制了 $I_{\\mathrm{CQ}}$ 因温度升高引起的增加，使得 $Q$ 点稳定",
-          "marginNote": "【简答压轴必背】分压偏置稳 $Q$ 点两前提（P50）：① $I_{R_2} \\gg I_{\\mathrm{BQ}}$ 恒定 $U_{\\mathrm{BQ}}$；② $U_{\\mathrm{BQ}} \\gg U_{\\mathrm{BEQ}}$；写出 $T\\uparrow \\to I_{\\mathrm{C}}\\uparrow \\to U_{\\mathrm{E}}\\uparrow \\to U_{\\mathrm{BE}}\\downarrow \\to I_{\\mathrm{B}}\\downarrow \\to I_{\\mathrm{C}}\\downarrow$ 即满分！"
+          "marginNote": "【简答压轴必背】分压偏置稳 $Q$ 点两前提（P50）：① $I_{R_2} \\gg I_{\\mathrm{BQ}}$ 恒定 $U_{\\mathrm{BQ}}$；② $U_{\\mathrm{BQ}} \\gg U_{\\mathrm{BEQ}}$；写出 $T\\uparrow \\to I_{\\mathrm{C}}\\uparrow \\to U_{\\mathrm{E}}\\uparrow \\to U_{\\mathrm{BE}}\\downarrow \\to I_{\\mathrm{B}}\\downarrow \\to I_{\\mathrm{C}}\\downarrow$ 即满分！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00966",
@@ -941,7 +985,8 @@
           "searchPrefix": "如果图2-35中的电容 $C_{\\mathrm{e}",
           "fullText": "如果图2-35中的电容 $C_{\\mathrm{e}}$ 断开，电路的静态工作点不会有任何改变，因为画直流通路时，电容 $C_{\\mathrm{e}}$ 就是按断开处理的；但是交流通路不同，电容断开后电路会有明显改变，如图2-37所示。",
           "highlight": "电容 $C_{\\mathrm{e}}$ 断开，电路的静态工作点不会有任何改变||但是交流通路不同，电容断开后电路会有明显改变",
-          "marginNote": "【期末大题第一高频问】撤去 $C_{\\mathrm{e}}$ 后 $Q$ 点不变，但 $R_{\\mathrm{e}}$ 进入交流通路（P51 式 2-34/2-35）：$|\\dot{A}_u|$ 剧降为 $\\frac{\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}+(1+\\beta)R_{\\mathrm{e}}}$，$R_{\\mathrm{i}}$ 显著增大，$R_{\\mathrm{o}} = R_{\\mathrm{c}}$ 不变！"
+          "marginNote": "【期末大题第一高频问】撤去 $C_{\\mathrm{e}}$ 后 $Q$ 点不变，但 $R_{\\mathrm{e}}$ 进入交流通路（P51 式 2-34/2-35）：$|\\dot{A}_u|$ 剧降为 $\\frac{\\beta R'_{\\mathrm{L}}}{r_{\\mathrm{be}}+(1+\\beta)R_{\\mathrm{e}}}$，$R_{\\mathrm{i}}$ 显著增大，$R_{\\mathrm{o}} = R_{\\mathrm{c}}$ 不变！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-00979",
@@ -955,7 +1000,8 @@
           "searchPrefix": "由上述估算可知，发射极电阻 $R_{\\mathrm{",
           "fullText": "由上述估算可知，发射极电阻 $R_{\\mathrm{e}}$ 对稳定静态工作点具有重要作用，但其对电压放大倍数的影响十分显著，$R_{\\mathrm{e}}$ 取值过大会导致电压放大倍数大幅降低。为此，可在 $R_{\\mathrm{e}}$ 两端并联旁路电容 $C_{\\mathrm{e}}$。只要 $C_{\\mathrm{e}}$ 容量足够大，在交流通路中即可近似视为短路，从而消除 $R_{\\mathrm{e}}$ 对电压放大倍数的不利影响。",
           "highlight": "在 $R_{\\mathrm{e}}$ 两端并联旁路电容 $C_{\\mathrm{e}}$。只要 $C_{\\mathrm{e}}$ 容量足够大，在交流通路中即可近似视为短路，从而消除 $R_{\\mathrm{e}}$ 对电压放大倍数的不利影响",
-          "marginNote": "【简答高频】$C_{\\mathrm{e}}$ 作用标准答法：「对直流开路（保留 $R_{\\mathrm{e}}$ 直流负反馈以稳 $Q$ 点），对交流短路（旁路 $R_{\\mathrm{e}}$ 消除交流负反馈以维持高电压增益）」。"
+          "marginNote": "【简答高频】$C_{\\mathrm{e}}$ 作用标准答法：「对直流开路（保留 $R_{\\mathrm{e}}$ 直流负反馈以稳 $Q$ 点），对交流短路（旁路 $R_{\\mathrm{e}}$ 消除交流负反馈以维持高电压增益）」。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -991,7 +1037,8 @@
           "searchPrefix": "由式(2-41)可知，共集放大电路的电压放大倍数 $",
           "fullText": "由式(2-41)可知，共集放大电路的电压放大倍数 $0 < \\dot{A}_u < 1$，且 $\\dot{U}_{\\mathrm{o}}$ 与 $\\dot{U}_{\\mathrm{i}}$ 同相。通常有 $(1 + \\beta)(R_{\\mathrm{L}} // R_{\\mathrm{e}}) \\gg r_{\\mathrm{be}}$，所以 $\\dot{A}_u \\approx 1$，即输出电压约等于输入电压，因此共集电极放大电路又称为射极跟随器。",
           "highlight": "共集放大电路的电压放大倍数 $0 < \\dot{A}_u < 1$，且 $\\dot{U}_{\\mathrm{o}}$ 与 $\\dot{U}_{\\mathrm{i}}$ 同相||因此共集电极放大电路又称为射极跟随器",
-          "marginNote": "【必考公式与口诀】共集四特性：$\\dot{A}_u \\approx +1$（同相）、有电流/功率放大、$R_{\\mathrm{i}}$ 极大（把射极负载折大 $1+\\beta$ 倍）、$R_{\\mathrm{o}}$ 极小（把基极回路电阻折小 $1+\\beta$ 倍）！"
+          "marginNote": "【必考公式与口诀】共集四特性：$\\dot{A}_u \\approx +1$（同相）、有电流/功率放大、$R_{\\mathrm{i}}$ 极大（把射极负载折大 $1+\\beta$ 倍）、$R_{\\mathrm{o}}$ 极小（把基极回路电阻折小 $1+\\beta$ 倍）！",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-01020",
@@ -1005,7 +1052,8 @@
           "searchPrefix": "综上所述，共集放大电路具有输入电阻高、输出电阻低、电",
           "fullText": "综上所述，共集放大电路具有输入电阻高、输出电阻低、电压放大倍数近似为 1 的特点。因此，共集放大电路在多级放大电路中可用作输入级、输出级。作为输入级使用时，利用了其输入电阻大的特点，可减少放大电路对信号源的衰减；作为输出级使用时，利用了其输出电阻小的特点，可提高整个放大电路的带负载能力。",
           "highlight": "共集放大电路具有输入电阻高、输出电阻低、电压放大倍数近似为 1 的特点||在多级放大电路中可用作输入级、输出级",
-          "marginNote": "【组态选型必背】要求「高 $R_{\\mathrm{i}}$ + 低 $R_{\\mathrm{o}}$ + 高压增益」→ 经典组合：**共集(输入)+共射(中间)+共集(输出)**；需反相用奇数个共射，需同相用偶数个共射或共基！"
+          "marginNote": "【组态选型必背】要求「高 $R_{\\mathrm{i}}$ + 低 $R_{\\mathrm{o}}$ + 高压增益」→ 经典组合：**共集(输入)+共射(中间)+共集(输出)**；需反相用奇数个共射，需同相用偶数个共射或共基！",
+          "priorityTag": "组态判别"
         },
         {
           "corpusId": "tb-01051",
@@ -1019,7 +1067,8 @@
           "searchPrefix": "综上所述，共基放大电路输入电阻小，电压放大倍数和输出",
           "fullText": "综上所述，共基放大电路输入电阻小，电压放大倍数和输出电阻与共射放大电路相当。同时，因为共基放大电路电流增益近似为1，因此也被称为电流跟随器，适用于高频放大和宽带放大等场合。",
           "highlight": "共基放大电路输入电阻小，电压放大倍数和输出电阻与共射放大电路相当||被称为电流跟随器，适用于高频放大和宽带放大等场合",
-          "marginNote": "【勘误+三组态对比】共基输入输出**同相**！纠错 P55 式(2-47)：应为 $R_{\\mathrm{i}} = R_{\\mathrm{e}} // \\frac{r_{\\mathrm{be}}}{1+\\beta}$（原书误印 $R_{\\mathrm{b}}$）。三组态全景对比看 P56 表 2-1！"
+          "marginNote": "【勘误+三组态对比】共基输入输出**同相**！纠错 P55 式(2-47)：应为 $R_{\\mathrm{i}} = R_{\\mathrm{e}} // \\frac{r_{\\mathrm{be}}}{1+\\beta}$（原书误印 $R_{\\mathrm{b}}$）。三组态全景对比看 P56 表 2-1！",
+          "priorityTag": "组态判别"
         },
         {
           "corpusId": "tb-01118",
@@ -1033,7 +1082,8 @@
           "searchPrefix": "直接耦合放大电路有两个特殊的问题。第一个问题是由于直",
           "fullText": "直接耦合放大电路有两个特殊的问题。第一个问题是由于直接耦合放大电路的各级之间无耦合电容或耦合变压器的“隔直”的作用，故各级静态工作点相互影响。为了使直接耦合多级放大电路各级的晶体管能工作在放大区，且有合适的静态工作点，应采取合理的改善措施，例如，在后级发射极上加电阻或稳压管、分别采用NPN型和PNP型晶体管进行互补。",
           "highlight": "直接耦合放大电路的各级之间无耦合电容或耦合变压器的“隔直”的作用，故各级静态工作点相互影响||在后级发射极上加电阻或稳压管、分别采用NPN型和PNP型晶体管进行互补",
-          "marginNote": "【选择/简答高频】对照 P58–60 表 2-2 记三耦合：阻容（$Q$ 独立/无零漂/难集成/不通直流）、直接（通直流/易集成/$Q$ 互扰+零漂，靠第 4 章差分电路克零漂）、变压器（可阻抗变换/笨重）。"
+          "marginNote": "【选择/简答高频】对照 P58–60 表 2-2 记三耦合：阻容（$Q$ 独立/无零漂/难集成/不通直流）、直接（通直流/易集成/$Q$ 互扰+零漂，靠第 4 章差分电路克零漂）、变压器（可阻抗变换/笨重）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01157",
@@ -1047,7 +1097,8 @@
           "searchPrefix": "$$\\dot{A}_u = \\frac{\\dot{U",
           "fullText": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{\\dot{U}_{\\mathrm{o}1}}{\\dot{U}_{\\mathrm{i}}}\\frac{\\dot{U}_{\\mathrm{o}2}}{\\dot{U}_{\\mathrm{i}2}}\\cdots\\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}n}} = \\dot{A}_{u1}\\dot{A}_{u2}\\cdots\\dot{A}_{un} \\tag{2-49}$$",
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}}} = \\frac{\\dot{U}_{\\mathrm{o}1}}{\\dot{U}_{\\mathrm{i}}}\\frac{\\dot{U}_{\\mathrm{o}2}}{\\dot{U}_{\\mathrm{i}2}}\\cdots\\frac{\\dot{U}_{\\mathrm{o}}}{\\dot{U}_{\\mathrm{i}n}} = \\dot{A}_{u1}\\dot{A}_{u2}\\cdots\\dot{A}_{un} \\tag{2-49}$$",
-          "marginNote": "【多级计算铁律】$\\dot{A}_u = \\prod \\dot{A}_{uk}$、$R_{\\mathrm{i}} = R_{\\mathrm{i1}}$、$R_{\\mathrm{o}} = R_{\\mathrm{o}n}$！精读 P62 例 2-5：算 $\\dot{A}_{u1}$ 必并后级 $R_{\\mathrm{i2}}$，算末级共集 $R_{\\mathrm{o}}$ 必计前级 $R_{\\mathrm{c1}}$！"
+          "marginNote": "【多级计算铁律】$\\dot{A}_u = \\prod \\dot{A}_{uk}$、$R_{\\mathrm{i}} = R_{\\mathrm{i1}}$、$R_{\\mathrm{o}} = R_{\\mathrm{o}n}$！精读 P62 例 2-5：算 $\\dot{A}_{u1}$ 必并后级 $R_{\\mathrm{i2}}$，算末级共集 $R_{\\mathrm{o}}$ 必计前级 $R_{\\mathrm{c1}}$！",
+          "priorityTag": "计算依据"
         }
       ],
       "linkedProblems": [
@@ -1082,7 +1133,8 @@
           "searchPrefix": "由上述分析可知：当输入信号频率 $f \\gg f_{",
           "fullText": "由上述分析可知：当输入信号频率 $f \\gg f_{\\mathrm{L}}$ 时，电压增益最大，而且与频率无关，始终为 $1(0\\text{ dB})$，即高频信号通过 $RC$ 电路不会衰减，也不产生明显的相移($0^\\circ$)；当 $f = f_{\\mathrm{L}}$ 时，增益下降 $3\\text{ dB}$，且产生 $+45^\\circ$ 相移（这里的正号表示输出电压相位超前于输入电压）；当 $f < f_{\\mathrm{L}}$ 时，随着频率的降低，增益按一定的规律衰减，且相移增大，最终趋于 $+90^\\circ$。",
           "highlight": "当 $f = f_{\\mathrm{L}}$ 时，增益下降 $3\\text{ dB}$，且产生 $+45^\\circ$ 相移||当 $f < f_{\\mathrm{L}}$ 时，随着频率的降低，增益按一定的规律衰减，且相移增大，最终趋于 $+90^\\circ$",
-          "marginNote": "【波特图必背】高通管低频（$+20\\,\\mathrm{dB}/\\text{十倍频}$，在 $f_{\\mathrm{L}}$ 降 $3\\,\\mathrm{dB}$、超前 $+45^\\circ$）；低通管高频（$-20\\,\\mathrm{dB}/\\text{十倍频}$，在 $f_{\\mathrm{H}}$ 降 $3\\,\\mathrm{dB}$、滞后 $-45^\\circ$，见 P66）。"
+          "marginNote": "【波特图必背】高通管低频（$+20\\,\\mathrm{dB}/\\text{十倍频}$，在 $f_{\\mathrm{L}}$ 降 $3\\,\\mathrm{dB}$、超前 $+45^\\circ$）；低通管高频（$-20\\,\\mathrm{dB}/\\text{十倍频}$，在 $f_{\\mathrm{H}}$ 降 $3\\,\\mathrm{dB}$、滞后 $-45^\\circ$，见 P66）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01256",
@@ -1096,7 +1148,8 @@
           "searchPrefix": "$$C'_{\\pi} = C_{\\pi} + C'_",
           "fullText": "$$C'_{\\pi} = C_{\\pi} + C'_{\\mu} \\approx C_{\\pi} + (1 + |\\dot{K}|)C_{\\mu} \\tag{2-64}$$",
           "highlight": "$$C'_{\\pi} = C_{\\pi} + C'_{\\mu} \\approx C_{\\pi} + (1 + |\\dot{K}|)C_{\\mu} \\tag{2-64}$$",
-          "marginNote": "【高频核心·密勒效应】跨接输入输出的 $C_\\mu$ 折合到输入端被反相增益放大 $(1 + |\\dot{K}|)$ 倍！共射 $|\\dot{K}|$ 大故密勒效应强、高频差；共基无跨接反相电容故频带宽！"
+          "marginNote": "【高频核心·密勒效应】跨接输入输出的 $C_\\mu$ 折合到输入端被反相增益放大 $(1 + |\\dot{K}|)$ 倍！共射 $|\\dot{K}|$ 大故密勒效应强、高频差；共基无跨接反相电容故频带宽！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01272",
@@ -1110,7 +1163,8 @@
           "searchPrefix": "（1）在中频区，极间电容因容抗很大而视为开路，耦合电",
           "fullText": "（1）在中频区，极间电容因容抗很大而视为开路，耦合电容因容抗很小而视为短路，故不考虑它们的影响；",
           "highlight": "在中频区，极间电容因容抗很大而视为开路，耦合电容因容抗很小而视为短路",
-          "marginNote": "【三频段口诀】连读 P69–70 三条：低频看耦合/旁路电容（求 $f_{\\mathrm{L}}$），高频看极间电容 $C'_\\pi$（求 $f_{\\mathrm{H}}$），中频大电容短、小电容开！"
+          "marginNote": "【三频段口诀】连读 P69–70 三条：低频看耦合/旁路电容（求 $f_{\\mathrm{L}}$），高频看极间电容 $C'_\\pi$（求 $f_{\\mathrm{H}}$），中频大电容短、小电容开！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01308",
@@ -1124,7 +1178,8 @@
           "searchPrefix": "当 $f = f_{\\mathrm{L}}$ 时，$",
           "fullText": "当 $f = f_{\\mathrm{L}}$ 时，$\\dot{A}_{usl} = 1/\\sqrt{2}\\ \\dot{A}_{usm}$。下限频率 $f_{\\mathrm{L}}$ 主要由电容 $C_1$ 所在回路的时间常数 $\\tau_{\\mathrm{L}}$ 决定。",
           "highlight": "下限频率 $f_{\\mathrm{L}}$ 主要由电容 $C_1$ 所在回路的时间常数 $\\tau_{\\mathrm{L}}$ 决定",
-          "marginNote": "【计算/选择高频】$f_{\\mathrm{L}} = \\frac{1}{2\\pi(R_{\\mathrm{s}} + R_{\\mathrm{i}})C_1}$（同页上式）：欲降低 $f_{\\mathrm{L}}$ 改善低频，应**增大耦合/旁路电容**或增大回路等效电阻；高频 $f_{\\mathrm{H}} = \\frac{1}{2\\pi R C'_\\pi}$（P73）则应减小 $R$ 与结电容！"
+          "marginNote": "【计算/选择高频】$f_{\\mathrm{L}} = \\frac{1}{2\\pi(R_{\\mathrm{s}} + R_{\\mathrm{i}})C_1}$（同页上式）：欲降低 $f_{\\mathrm{L}}$ 改善低频，应**增大耦合/旁路电容**或增大回路等效电阻；高频 $f_{\\mathrm{H}} = \\frac{1}{2\\pi R C'_\\pi}$（P73）则应减小 $R$ 与结电容！",
+          "priorityTag": "计算依据"
         },
         {
           "corpusId": "tb-01377",
@@ -1138,7 +1193,8 @@
           "searchPrefix": "显然，$f_{\\mathrm{L}} > f_{\\m",
           "fullText": "显然，$f_{\\mathrm{L}} > f_{\\mathrm{L1}}$，$f_{\\mathrm{H}} < f_{\\mathrm{H1}}$，即两级放大电路的通频带变窄了，如图2-66(b)所示。由此可推知，多级放大电路的通频带一定小于等于构成它的任何一级，级数越多，则 $f_{\\mathrm{L}}$ 可能越高、$f_{\\mathrm{H}}$ 可能越低，通频带越窄。由此可知，串联若干级放大电路，总电压增益虽然提高了，但通频带会变窄，这是多级放大电路的一个重要规律。",
           "highlight": "多级放大电路的通频带一定小于等于构成它的任何一级||总电压增益虽然提高了，但通频带会变窄",
-          "marginNote": "【判断/选择送分题】多级级联铁律：「增益相乘变大，通频带变窄」（$f_{\\mathrm{L}}$ 升高、$f_{\\mathrm{H}}$ 降低）；P76–78 音频二级放大器正是「共射高增益 + 共集强驱动」典型工程组合！"
+          "marginNote": "【判断/选择送分题】多级级联铁律：「增益相乘变大，通频带变窄」（$f_{\\mathrm{L}}$ 升高、$f_{\\mathrm{H}}$ 降低）；P76–78 音频二级放大器正是「共射高增益 + 共集强驱动」典型工程组合！",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -1173,7 +1229,8 @@
           "searchPrefix": "为了使N沟道结型场效应管正常工作，需要在其栅-源之间",
           "fullText": "为了使N沟道结型场效应管正常工作，需要在其栅-源之间加负向电压（$u_{\\mathrm{GS}}<0\\ \\mathrm{V}$），在漏-源之间加正向电压（$u_{\\mathrm{DS}}>0\\ \\mathrm{V}$），以形成漏极电流 $i_{\\mathrm{D}}$。下面通过分析 $u_{\\mathrm{GS}}$ 与 $u_{\\mathrm{DS}}$ 对导电沟道的影响来说明场效应管的工作原理。",
           "highlight": "需要在其栅-源之间加负向电压（$u_{\\mathrm{GS}}<0\\ \\mathrm{V}$），在漏-源之间加正向电压（$u_{\\mathrm{DS}}>0\\ \\mathrm{V}$）",
-          "marginNote": "【核心原理】JFET 靠“栅-沟道 PN 结反偏”获得极高输入电阻（$10^8\\sim 10^{12}\\,\\Omega$），故 N 沟道 JFET 只能 $u_{\\mathrm{GS}} \\le 0$（P 沟道则只能 $u_{\\mathrm{GS}} \\ge 0$）！"
+          "marginNote": "【核心原理】JFET 靠“栅-沟道 PN 结反偏”获得极高输入电阻（$10^8\\sim 10^{12}\\,\\Omega$），故 N 沟道 JFET 只能 $u_{\\mathrm{GS}} \\le 0$（P 沟道则只能 $u_{\\mathrm{GS}} \\ge 0$）！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01522",
@@ -1187,7 +1244,8 @@
           "searchPrefix": "在场效应管中，栅-源电压（$u_{\\mathrm{G",
           "fullText": "在场效应管中，栅-源电压（$u_{\\mathrm{GS}}$）与栅-漏电压（$u_{\\mathrm{GD}}$）之间存在固定关系，即 $u_{\\mathrm{GD}}=u_{\\mathrm{GS}}-u_{\\mathrm{DS}}$。当 $u_{\\mathrm{DS}}$ 从零开始逐渐增大时，栅漏电压 $u_{\\mathrm{GD}}$ 会相应减小，这导致靠近漏极一侧的导电沟道逐渐变窄。然而，只要栅极和漏极之间还没有出现夹断区域（即导电沟道未被完全阻断，此时 $u_{\\mathrm{GD}}>U_{\\mathrm{GS(off)}}$），整个沟道的电阻主要还是由 $u_{\\mathrm{GS}}$ 决定。在这个阶段，随着 $u_{\\mathrm{DS}}$ 的增大，虽然漏极一侧的沟道在变窄，但由于整个沟道的电阻仍主要受 $u_{\\mathrm{GS}}$ 控制，$i_{\\mathrm{D}}$ 会随着 $u_{\\mathrm{DS}}$ 的增大而线性增大，且这种增大关系是线性的，表现出明显的电阻特性，即电流与电压成正比。而随着 $u_{\\mathrm{DS}}$ 的增大使 $u_{\\mathrm{GD}}$ 等于 $U_{\\mathrm{GS(off)}}$，则漏极一边的耗尽层就会出现夹断区，如图3-4(b)所示，称 $u_{\\mathrm{GD}}=U_{\\mathrm{GS(off)}}$ 为预夹断条件。",
           "highlight": "$u_{\\mathrm{GD}}=u_{\\mathrm{GS}}-u_{\\mathrm{DS}}$||称 $u_{\\mathrm{GD}}=U_{\\mathrm{GS(off)}}$ 为预夹断条件",
-          "marginNote": "【选择/计算必背】预夹断条件 $u_{\\mathrm{GD}} = U_{\\mathrm{GS(off)}}$ 等价于 $u_{\\mathrm{DS}} = u_{\\mathrm{GS}} - U_{\\mathrm{GS(off)}}$；预夹断最先发生在靠近**漏极 d**一侧（该侧反压最大、沟道呈楔形）。"
+          "marginNote": "【选择/计算必背】预夹断条件 $u_{\\mathrm{GD}} = U_{\\mathrm{GS(off)}}$ 等价于 $u_{\\mathrm{DS}} = u_{\\mathrm{GS}} - U_{\\mathrm{GS(off)}}$；预夹断最先发生在靠近**漏极 d**一侧（该侧反压最大、沟道呈楔形）。",
+          "priorityTag": "计算依据"
         },
         {
           "corpusId": "tb-01535",
@@ -1201,7 +1259,8 @@
           "searchPrefix": "② 恒流区（饱和区）。当 $u_{\\mathrm{G",
           "fullText": "② 恒流区（饱和区）。当 $u_{\\mathrm{GS}}$ 为 $U_{\\mathrm{GS(off)}}\\sim 0\\ \\mathrm{V}$ 范围内的某一定值且 $u_{\\mathrm{GD}}\\le U_{\\mathrm{GS(off)}}$ 时，$u_{\\mathrm{DS}}$ 增大，漏极电流 $i_{\\mathrm{D}}$ 几乎不变，结型场效应管表现为一个受 $u_{\\mathrm{GS}}$ 控制的电流源。如图3-5所示，在预夹断轨迹的右边区域为恒流区，此区域内场效应管的输出特性表现为一系列横轴的平行线。场效应管工作在该区域时作为放大管使用。",
           "highlight": "在预夹断轨迹的右边区域为恒流区||场效应管工作在该区域时作为放大管使用",
-          "marginNote": "【术语防混+勘误】注意 FET 的“饱和区”=恒流区（线性放大区），与 BJT 饱和区截然相反！另纠错上段 P87①：可变电阻区条件应为 $u_{\\mathrm{GD}} > U_{\\mathrm{GS(off)}}$！"
+          "marginNote": "【术语防混+勘误】注意 FET 的“饱和区”=恒流区（线性放大区），与 BJT 饱和区截然相反！另纠错上段 P87①：可变电阻区条件应为 $u_{\\mathrm{GD}} > U_{\\mathrm{GS(off)}}$！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01542",
@@ -1215,7 +1274,8 @@
           "searchPrefix": "$$i_{\\mathrm{D}} = I_{\\mat",
           "fullText": "$$i_{\\mathrm{D}} = I_{\\mathrm{DSS}}\\left(1 - \\frac{u_{\\mathrm{GS}}}{U_{\\mathrm{GS(off)}}}\\right)^2 \\quad (U_{\\mathrm{GS(off)}}<u_{\\mathrm{GS}}<0,\\text{ 且 }u_{\\mathrm{GD}}<U_{\\mathrm{GS(off)}}) \\tag{3-4}$$",
           "highlight": "$$i_{\\mathrm{D}} = I_{\\mathrm{DSS}}\\left(1 - \\frac{u_{\\mathrm{GS}}}{U_{\\mathrm{GS(off)}}}\\right)^2 \\quad (U_{\\mathrm{GS(off)}}<u_{\\mathrm{GS}}<0,\\text{ 且 }u_{\\mathrm{GD}}<U_{\\mathrm{GS(off)}}) \\tag{3-4}$$",
-          "marginNote": "【必考公式】JFET 与耗尽型 MOS 管恒流区通用转移方程！$I_{\\mathrm{DSS}}$ 是 $u_{\\mathrm{GS}} = 0$ 时的饱和漏极电流，代入时注意 $u_{\\mathrm{GS}}$ 与 $U_{\\mathrm{GS(off)}}$ 同号相除。"
+          "marginNote": "【必考公式】JFET 与耗尽型 MOS 管恒流区通用转移方程！$I_{\\mathrm{DSS}}$ 是 $u_{\\mathrm{GS}} = 0$ 时的饱和漏极电流，代入时注意 $u_{\\mathrm{GS}}$ 与 $U_{\\mathrm{GS(off)}}$ 同号相除。",
+          "priorityTag": "必考公式"
         }
       ],
       "linkedProblems": [
@@ -1250,7 +1310,8 @@
           "searchPrefix": "金属氧化物半导体型场效应管（Metal Oxide ",
           "fullText": "金属氧化物半导体型场效应管（Metal Oxide Semiconductor Field-Effect-Transistor），属于场效应管中的绝缘栅型，故称为绝缘栅型场效应管（简称MOS管）。MOS管与结型场效应管类似，都由栅极（g）、源极（s）和漏极（d）组成，但与结型场效应管不同的是，其金属栅极与沟道之间有一层二氧化硅绝缘层，因此具有很高的输入电阻。绝缘栅型场效应管也分N沟道管和P沟道管，根据导电方式的不同，又分为增强型、耗尽型，如图3-7所示。耗尽型MOS管在制造过程中通过离子注入方式在绝缘层下方形成预置导电沟道，而增强型MOS管依赖外部电压动态生成沟道。",
           "highlight": "金属栅极与沟道之间有一层二氧化硅绝缘层，因此具有很高的输入电阻||耗尽型MOS管在制造过程中通过离子注入方式在绝缘层下方形成预置导电沟道，而增强型MOS管依赖外部电压动态生成沟道",
-          "marginNote": "【名词/结构核心】区分增强与耗尽就看 $u_{\\mathrm{GS}} = 0$ 时有无现成沟道：符号虚线=增强型（无预置沟道），实线=耗尽型（有预置沟道）；MOS 输入电阻高达 $10^{12}\\sim 10^{15}\\,\\Omega$。"
+          "marginNote": "【名词/结构核心】区分增强与耗尽就看 $u_{\\mathrm{GS}} = 0$ 时有无现成沟道：符号虚线=增强型（无预置沟道），实线=耗尽型（有预置沟道）；MOS 输入电阻高达 $10^{12}\\sim 10^{15}\\,\\Omega$。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01557",
@@ -1264,7 +1325,8 @@
           "searchPrefix": "当 $u_{\\mathrm{DS}}=0$ 且 $u",
           "fullText": "当 $u_{\\mathrm{DS}}=0$ 且 $u_{\\mathrm{GS}}>0$ 时，由于栅极金属层与P型衬底之间隔有二氧化硅绝缘层，不会产生栅极电流。此时，栅极上的正电荷会排斥P型衬底靠近二氧化硅界面处的空穴，同时吸引衬底中的自由电子向该界面处聚集。随着 $u_{\\mathrm{GS}}$ 增大，界面处电子浓度逐渐增加。在 $u_{\\mathrm{GS}}$ 达到开启电压 $U_{\\mathrm{GS(th)}}$ 之前，即使界面处电子浓度有所增加，但仍不足以形成连接源极和漏极的连续导电通道（反型层），如图3-9(a)所示。当 $u_{\\mathrm{GS}}>U_{\\mathrm{GS(th)}}$ 时，漏源之间形成反型层（导电沟道），如图3-9(b)所示。$u_{\\mathrm{GS}}$ 愈大，反型层愈厚，导电沟道电阻愈小。",
           "highlight": "当 $u_{\\mathrm{GS}}>U_{\\mathrm{GS(th)}}$ 时，漏源之间形成反型层（导电沟道）||$u_{\\mathrm{GS}}$ 愈大，反型层愈厚，导电沟道电阻愈小",
-          "marginNote": "【恒流条件必背】N 沟道增强型 MOS 恒流放大双条件：① $u_{\\mathrm{GS}} > U_{\\mathrm{GS(th)}}$（开启建沟道）；② $u_{\\mathrm{DS}} \\ge u_{\\mathrm{GS}} - U_{\\mathrm{GS(th)}}$（即 $u_{\\mathrm{GD}} \\le U_{\\mathrm{GS(th)}}$，预夹断）！"
+          "marginNote": "【恒流条件必背】N 沟道增强型 MOS 恒流放大双条件：① $u_{\\mathrm{GS}} > U_{\\mathrm{GS(th)}}$（开启建沟道）；② $u_{\\mathrm{DS}} \\ge u_{\\mathrm{GS}} - U_{\\mathrm{GS(th)}}$（即 $u_{\\mathrm{GD}} \\le U_{\\mathrm{GS(th)}}$，预夹断）！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01568",
@@ -1278,7 +1340,8 @@
           "searchPrefix": "耗尽型MOS管的一大优势在于栅极与沟道之间被二氧化硅",
           "fullText": "耗尽型MOS管的一大优势在于栅极与沟道之间被二氧化硅绝缘层隔离，$u_{\\mathrm{GS}}$ 既可以取正值也可以取负值，只要不超过绝缘层的击穿电压，器件都能正常运作。相较于结型场效应管，耗尽型MOS管在使用上更为灵活便捷。",
           "highlight": "耗尽型MOS管的一大优势在于栅极与沟道之间被二氧化硅绝缘层隔离，$u_{\\mathrm{GS}}$ 既可以取正值也可以取负值",
-          "marginNote": "【六类管型必考点】对照 P92–93 表 3-1 与表 3-2 记死六条转移曲线：唯有耗尽型 MOS 的曲线横跨纵轴两侧（$u_{\\mathrm{GS}}$ 可正、可零、可负）！"
+          "marginNote": "【六类管型必考点】对照 P92–93 表 3-1 与表 3-2 记死六条转移曲线：唯有耗尽型 MOS 的曲线横跨纵轴两侧（$u_{\\mathrm{GS}}$ 可正、可零、可负）！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01630",
@@ -1292,7 +1355,8 @@
           "searchPrefix": "式中，$g_\\mathrm{m}$ 的单位是 $\\m",
           "fullText": "式中，$g_\\mathrm{m}$ 的单位是 $\\mathrm{S}$（西门子）或 $\\mathrm{mS}$（毫西门子）。跨导 $g_\\mathrm{m}$ 是转移特性曲线上某一点的切线的斜率，它反映了场效应管在静态工作点附近，栅-源电压微小变化导致漏极电流变化的敏感程度，是场效应管放大能力的核心指标，其值由器件物理参数与工作点共同决定。",
           "highlight": "跨导 $g_\\mathrm{m}$ 是转移特性曲线上某一点的切线的斜率||是场效应管放大能力的核心指标，其值由器件物理参数与工作点共同决定",
-          "marginNote": "【必考参数】牢记两套跨导估算式：增强型 $g_{\\mathrm{m}} = \\frac{2}{|U_{\\mathrm{GS(th)}}|}\\sqrt{I_{\\mathrm{DO}} I_{\\mathrm{DQ}}}$（P101 式 3-21）；JFET/耗尽型 $g_{\\mathrm{m}} = \\frac{2}{|U_{\\mathrm{GS(off)}}|}\\sqrt{I_{\\mathrm{DSS}} I_{\\mathrm{DQ}}}$。"
+          "marginNote": "【必考参数】牢记两套跨导估算式：增强型 $g_{\\mathrm{m}} = \\frac{2}{|U_{\\mathrm{GS(th)}}|}\\sqrt{I_{\\mathrm{DO}} I_{\\mathrm{DQ}}}$（P101 式 3-21）；JFET/耗尽型 $g_{\\mathrm{m}} = \\frac{2}{|U_{\\mathrm{GS(off)}}|}\\sqrt{I_{\\mathrm{DSS}} I_{\\mathrm{DQ}}}$。",
+          "priorityTag": "深度估算"
         },
         {
           "corpusId": "tb-01645",
@@ -1306,7 +1370,8 @@
           "searchPrefix": "（1）控制方式：场效应管为电压控制器件，栅-源电压通",
           "fullText": "（1）控制方式：场效应管为电压控制器件，栅-源电压通过电场效应调制沟道电阻，从而控制漏极电流；晶体管为电流控制器件，基极电流控制集电极电流。",
           "highlight": "场效应管为电压控制器件，栅-源电压通过电场效应调制沟道电阻，从而控制漏极电流||晶体管为电流控制器件，基极电流控制集电极电流",
-          "marginNote": "【简答对比必背】连同下段 P95 背全 FET vs BJT 四维对比：①压控 vs 流控；②单极多子 vs 双极多+少子；③高 $R_{\\mathrm{i}}$/低噪声/快开关 vs 高增益/强驱动；④ g-d-s 对应 b-c-e！"
+          "marginNote": "【简答对比必背】连同下段 P95 背全 FET vs BJT 四维对比：①压控 vs 流控；②单极多子 vs 双极多+少子；③高 $R_{\\mathrm{i}}$/低噪声/快开关 vs 高增益/强驱动；④ g-d-s 对应 b-c-e！",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -1341,7 +1406,8 @@
           "searchPrefix": "场效应管自给偏置电路及其直流通路如图 3-15 所示",
           "fullText": "场效应管自给偏置电路及其直流通路如图 3-15 所示，该电路主要包含一个结型场效应管、栅极电阻 $R_\\mathrm{g}$、源极电阻 $R_\\mathrm{s}$、漏极电阻 $R_\\mathrm{d}$，以及耦合电容 $C_1$、$C_2$ 和 $C_\\mathrm{s}$。直流通路中，漏极电流 $I_{\\mathrm{DQ}}$ 流经源极电阻 $R_\\mathrm{s}$ 时，会在 $R_\\mathrm{s}$ 上产生一个电压降，其值为 $I_{\\mathrm{DQ}} R_\\mathrm{s}$。另一方面，栅极电阻 $R_\\mathrm{g}$ 上没有电流流过（因为场效应管的栅极几乎不取电流），所以栅极的电位与地电位相同。因此 $U_{\\mathrm{GSQ}} = -I_{\\mathrm{DQ}} R_\\mathrm{s}$。这个自行产生的负的偏置电压 $U_{\\mathrm{GSQ}}$ 恰好能满足结型场效应管工作于放大区时对栅-源电压的要求。电路利用自身的源极电阻上的电压为栅-源两级提供合适的负偏置电压，故称为自给偏置电路。",
           "highlight": "栅极电阻 $R_\\mathrm{g}$ 上没有电流流过（因为场效应管的栅极几乎不取电流），所以栅极的电位与地电位相同||$U_{\\mathrm{GSQ}} = -I_{\\mathrm{DQ}} R_\\mathrm{s}$",
-          "marginNote": "【必考管型匹配】自给偏压电路（$U_{\\mathrm{GSQ}} = -I_{\\mathrm{DQ}} R_{\\mathrm{s}}$）只适合 JFET 和耗尽型 MOS，绝不可用于增强型 MOS！解出 $Q$ 点后必验 $U_{\\mathrm{DSQ}} > U_{\\mathrm{GSQ}} - U_{\\mathrm{GS(off)}}$（P99）。"
+          "marginNote": "【必考管型匹配】自给偏压电路（$U_{\\mathrm{GSQ}} = -I_{\\mathrm{DQ}} R_{\\mathrm{s}}$）只适合 JFET 和耗尽型 MOS，绝不可用于增强型 MOS！解出 $Q$ 点后必验 $U_{\\mathrm{DSQ}} > U_{\\mathrm{GSQ}} - U_{\\mathrm{GS(off)}}$（P99）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01715",
@@ -1355,7 +1421,8 @@
           "searchPrefix": "场效应管分压式偏置电路及其直流通路如图 3-16 所",
           "fullText": "场效应管分压式偏置电路及其直流通路如图 3-16 所示，该电路主要包含串联在电源和地之间的两个分压电阻 $R_{\\mathrm{g1}}$ 和 $R_{\\mathrm{g2}}$，以及源极电阻 $R_\\mathrm{s}$、漏极电阻 $R_\\mathrm{d}$ 和增强型场效应管。以 N 沟道增强型 FET 为例，当栅-源电压 $U_{\\mathrm{GS}}$ 大于开启电压 $U_{\\mathrm{GS(th)}}$ 时，才能产生导电沟道。分压式偏置电路通过调整 $R_{\\mathrm{g1}}$ 和 $R_{\\mathrm{g2}}$ 的比值，可以使 $U_{\\mathrm{GS}}$ 足够大，以满足 $U_{\\mathrm{GS}} > U_{\\mathrm{GS(th)}}$ 条件，从而让增强型 FET 正常工作。",
           "highlight": "分压式偏置电路通过调整 $R_{\\mathrm{g1}}$ 和 $R_{\\mathrm{g2}}$ 的比值，可以使 $U_{\\mathrm{GS}}$ 足够大，以满足 $U_{\\mathrm{GS}} > U_{\\mathrm{GS(th)}}$ 条件",
-          "marginNote": "【计算核心】分压偏置适用全部六类管型！因 $I_{\\mathrm{G}} = 0$，分压精准无近似条件：$U_{\\mathrm{GSQ}} = \\frac{R_{\\mathrm{g2}}}{R_{\\mathrm{g1}} + R_{\\mathrm{g2}}} V_{\\mathrm{DD}} - I_{\\mathrm{DQ}} R_{\\mathrm{s}}$（P99 式 3-16）。"
+          "marginNote": "【计算核心】分压偏置适用全部六类管型！因 $I_{\\mathrm{G}} = 0$，分压精准无近似条件：$U_{\\mathrm{GSQ}} = \\frac{R_{\\mathrm{g2}}}{R_{\\mathrm{g1}} + R_{\\mathrm{g2}}} V_{\\mathrm{DD}} - I_{\\mathrm{DQ}} R_{\\mathrm{s}}$（P99 式 3-16）。",
+          "priorityTag": "计算依据"
         },
         {
           "corpusId": "tb-01734",
@@ -1369,7 +1436,8 @@
           "searchPrefix": "输出回路（漏极与源极之间）可以看作一个电压控制的电流",
           "fullText": "输出回路（漏极与源极之间）可以看作一个电压控制的电流源与一个电阻的并联。电流源的大小由栅-源电压（$\\dot{U}_{\\mathrm{gs}}$）和跨导（$g_\\mathrm{m}$）决定，即压控电流源的电流 $\\dot{I} = g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}$，由式（3-18）可得漏极电流 $\\dot{I}_\\mathrm{d} = g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}} + \\dot{U}_{\\mathrm{ds}}/r_{\\mathrm{ds}}$，其中，跨导 $g_\\mathrm{m}$ 表征了栅-源电压对漏极电流的控制能力。",
           "highlight": "输出回路（漏极与源极之间）可以看作一个电压控制的电流源与一个电阻的并联||压控电流源的电流 $\\dot{I} = g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}$",
-          "marginNote": "【画微变等效必背】FET 小信号模型最简洁：g-s 间开路（$r_{\\mathrm{gs}} \\to \\infty$），d-s 间画受控电流源 $g_{\\mathrm{m}} \\dot{U}_{\\mathrm{gs}}$（由 d 指向 s）并联 $r_{\\mathrm{ds}}$（题未给时可忽略）。"
+          "marginNote": "【画微变等效必背】FET 小信号模型最简洁：g-s 间开路（$r_{\\mathrm{gs}} \\to \\infty$），d-s 间画受控电流源 $g_{\\mathrm{m}} \\dot{U}_{\\mathrm{gs}}$（由 d 指向 s）并联 $r_{\\mathrm{ds}}$（题未给时可忽略）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01749",
@@ -1383,7 +1451,8 @@
           "searchPrefix": "$$\\dot{A}_u = \\frac{\\dot{U",
           "fullText": "$$\\dot{A}_u = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{U}_\\mathrm{i}} = \\frac{-g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{d} // R_\\mathrm{L})}{\\dot{U}_{\\mathrm{gs}}} = -g_\\mathrm{m}(R_\\mathrm{d} // R_\\mathrm{L}) \\tag{3-22}$$",
           "highlight": "$$\\dot{A}_u = \\frac{\\dot{U}_\\mathrm{o}}{\\dot{U}_\\mathrm{i}} = \\frac{-g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{d} // R_\\mathrm{L})}{\\dot{U}_{\\mathrm{gs}}} = -g_\\mathrm{m}(R_\\mathrm{d} // R_\\mathrm{L}) \\tag{3-22}$$",
-          "marginNote": "【必考公式+勘误】共源三指标：$\\dot{A}_u = -g_{\\mathrm{m}} R'_{\\mathrm{L}}$（若无源极旁路电容 $C_{\\mathrm{s}}$ 则分母加 $1 + g_{\\mathrm{m}} R_{\\mathrm{s}}$）、$R_{\\mathrm{i}} = R_{\\mathrm{g}}$、**$R_{\\mathrm{o}} = R_{\\mathrm{d}}$**（务必划改 P101 式 3-24 误印的 $R_{\\mathrm{g}}$！）。"
+          "marginNote": "【必考公式+勘误】共源三指标：$\\dot{A}_u = -g_{\\mathrm{m}} R'_{\\mathrm{L}}$（若无源极旁路电容 $C_{\\mathrm{s}}$ 则分母加 $1 + g_{\\mathrm{m}} R_{\\mathrm{s}}$）、$R_{\\mathrm{i}} = R_{\\mathrm{g}}$、**$R_{\\mathrm{o}} = R_{\\mathrm{d}}$**（务必划改 P101 式 3-24 误印的 $R_{\\mathrm{g}}$！）。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-01758",
@@ -1397,7 +1466,8 @@
           "searchPrefix": "$$\\dot{A}_u = \\frac{g_\\mat",
           "fullText": "$$\\dot{A}_u = \\frac{g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{s} // R_\\mathrm{L})}{\\dot{U}_{\\mathrm{gs}} + g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{s} // R_\\mathrm{L})} = \\frac{g_\\mathrm{m}(R_\\mathrm{s} // R_\\mathrm{L})}{1 + g_\\mathrm{m}(R_\\mathrm{s} // R_\\mathrm{L})} \\tag{3-25}$$",
           "highlight": "$$\\dot{A}_u = \\frac{g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{s} // R_\\mathrm{L})}{\\dot{U}_{\\mathrm{gs}} + g_\\mathrm{m}\\dot{U}_{\\mathrm{gs}}(R_\\mathrm{s} // R_\\mathrm{L})} = \\frac{g_\\mathrm{m}(R_\\mathrm{s} // R_\\mathrm{L})}{1 + g_\\mathrm{m}(R_\\mathrm{s} // R_\\mathrm{L})} \\tag{3-25}$$",
-          "marginNote": "【必考公式】共漏（源极跟随器）三指标：$0 < \\dot{A}_u < 1$ 同相跟随、$R_{\\mathrm{i}} = R_{\\mathrm{g}}$（高输入阻缓冲）、$R_{\\mathrm{o}} = R_{\\mathrm{s}} // \\frac{1}{g_{\\mathrm{m}}}$（见下方 P102 式 3-27，低输出阻强驱动！）。"
+          "marginNote": "【必考公式】共漏（源极跟随器）三指标：$0 < \\dot{A}_u < 1$ 同相跟随、$R_{\\mathrm{i}} = R_{\\mathrm{g}}$（高输入阻缓冲）、$R_{\\mathrm{o}} = R_{\\mathrm{s}} // \\frac{1}{g_{\\mathrm{m}}}$（见下方 P102 式 3-27，低输出阻强驱动！）。",
+          "priorityTag": "必考公式"
         }
       ],
       "linkedProblems": [
@@ -1432,7 +1502,8 @@
           "searchPrefix": "在近似分析中，认为 $r_{\\mathrm{gs}}",
           "fullText": "在近似分析中，认为 $r_{\\mathrm{gs}}$ 和 $r_{\\mathrm{ds}}$ 开路。此外，由于 $C_{\\mathrm{dg}}$ 跨接在输入与输出回路之间会使电路的分析复杂，因此为简单起见，可将 $C_{\\mathrm{dg}}$ 等效到输入回路和输出回路中去，此过程称为单向化，即",
           "highlight": "由于 $C_{\\mathrm{dg}}$ 跨接在输入与输出回路之间会使电路的分析复杂||将 $C_{\\mathrm{dg}}$ 等效到输入回路和输出回路中去，此过程称为单向化",
-          "marginNote": "【高频核心】对照下方 P103 式(3-28)：输入等效电容 $C'_{\\mathrm{gs}} = C_{\\mathrm{gs}} + (1 + g_{\\mathrm{m}} R'_{\\mathrm{L}})C_{\\mathrm{gd}}$，与第 2 章 BJT 混合 $\\pi$ 模型密勒效应完全对偶！"
+          "marginNote": "【高频核心】对照下方 P103 式(3-28)：输入等效电容 $C'_{\\mathrm{gs}} = C_{\\mathrm{gs}} + (1 + g_{\\mathrm{m}} R'_{\\mathrm{L}})C_{\\mathrm{gd}}$，与第 2 章 BJT 混合 $\\pi$ 模型密勒效应完全对偶！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01807",
@@ -1446,7 +1517,8 @@
           "searchPrefix": "（2）等效电路按频率分段近似，中频段极间电容开路，耦",
           "fullText": "（2）等效电路按频率分段近似，中频段极间电容开路，耦合电容（或旁路电容）短路；低频段极间电容开路，考虑耦合电容（或旁路电容）的影响；高频段耦合电容短路，考虑极间电容的影响。",
           "highlight": "中频段极间电容开路，耦合电容（或旁路电容）短路||低频段极间电容开路，考虑耦合电容（或旁路电容）的影响；高频段耦合电容短路，考虑极间电容的影响",
-          "marginNote": "【通用分析铁律】BJT 与 FET 频响分段原则完全一致：大电容（耦合/旁路）管低频 $f_{\\mathrm{L}}$，小电容（极间结电容）管高频 $f_{\\mathrm{H}}$！"
+          "marginNote": "【通用分析铁律】BJT 与 FET 频响分段原则完全一致：大电容（耦合/旁路）管低频 $f_{\\mathrm{L}}$，小电容（极间结电容）管高频 $f_{\\mathrm{H}}$！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01827",
@@ -1460,7 +1532,8 @@
           "searchPrefix": "在高频区，极间电容 $C'_{\\mathrm{gs}",
           "fullText": "在高频区，极间电容 $C'_{\\mathrm{gs}}$ 所在回路的时间常数 $\\tau = R_\\mathrm{g} C'_{\\mathrm{gs}}$，上限频率为",
           "highlight": "极间电容 $C'_{\\mathrm{gs}}$ 所在回路的时间常数 $\\tau = R_\\mathrm{g} C'_{\\mathrm{gs}}$",
-          "marginNote": "【必考公式】对照 P105 式(3-33)与(3-35)：$f_{\\mathrm{L}} = \\frac{1}{2\\pi(R_{\\mathrm{d}} + R_{\\mathrm{L}})C}$，$f_{\\mathrm{H}} = \\frac{1}{2\\pi R_{\\mathrm{g}} C'_{\\mathrm{gs}}}$；记准时间常数 $\\tau = R_{\\mathrm{eq}} C$ 即可秒写任意单极点截止频率！"
+          "marginNote": "【必考公式】对照 P105 式(3-33)与(3-35)：$f_{\\mathrm{L}} = \\frac{1}{2\\pi(R_{\\mathrm{d}} + R_{\\mathrm{L}})C}$，$f_{\\mathrm{H}} = \\frac{1}{2\\pi R_{\\mathrm{g}} C'_{\\mathrm{gs}}}$；记准时间常数 $\\tau = R_{\\mathrm{eq}} C$ 即可秒写任意单极点截止频率！",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-01865",
@@ -1474,7 +1547,8 @@
           "searchPrefix": "谐振电路由电感 $L_1$ 和电容 $C_2$ 组成",
           "fullText": "谐振电路由电感 $L_1$ 和电容 $C_2$ 组成，它们共同决定了电路的谐振频率。只有当输入信号的频率与谐振频率相等时，电路才会产生最大的响应，从而选择出特定的频率信号。设所选的特定信号频率为 $f$，则有",
           "highlight": "只有当输入信号的频率与谐振频率相等时，电路才会产生最大的响应，从而选择出特定的频率信号",
-          "marginNote": "【工程应用】牢记下方 LC 谐振选频公式 $f = \\frac{1}{2\\pi\\sqrt{L_1 C_2}}$（P107 式 3-38）及高频扼流圈 RFC“通直流、阻射频”的作用，与第 7 章 LC 振荡一脉相承！"
+          "marginNote": "【工程应用】牢记下方 LC 谐振选频公式 $f = \\frac{1}{2\\pi\\sqrt{L_1 C_2}}$（P107 式 3-38）及高频扼流圈 RFC“通直流、阻射频”的作用，与第 7 章 LC 振荡一脉相承！",
+          "priorityTag": "必考公式"
         }
       ],
       "linkedProblems": [
@@ -1509,7 +1583,8 @@
           "searchPrefix": "集成运算放大电路（Integrated Operat",
           "fullText": "集成运算放大电路（Integrated Operational Amplifier），简称集成运放，是将晶体管、场效应管、二极管、电阻、电容等元器件集成在一块半导体芯片上，由多级直接耦合放大电路组成的高增益模拟集成电路。集成运放具有体积小、重量轻、功耗低、可靠性高、价格低等优点。在信号测量、信号处理、波形变换、自动控制等领域得到广泛的运用。集成运算放大器通常有几种不同的外形，包括圆壳式、直插式、扁平式等，图4-1所示为常见集成运算放大电路的外形。",
           "highlight": "由多级直接耦合放大电路组成的高增益模拟集成电路",
-          "marginNote": "【名词/判断必背】集成运放=多级直接耦合高增益放大器；直接耦合必考难题是零点漂移（$\\Delta u_{\\mathrm{I}}=0$ 时 $\\Delta u_{\\mathrm{O}}\\neq 0$，温度变化为主因）。"
+          "marginNote": "【名词/判断必背】集成运放=多级直接耦合高增益放大器；直接耦合必考难题是零点漂移（$\\Delta u_{\\mathrm{I}}=0$ 时 $\\Delta u_{\\mathrm{O}}\\neq 0$，温度变化为主因）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01973",
@@ -1523,7 +1598,8 @@
           "searchPrefix": "（2）高输入阻抗。集成运放的输入级通常采用差分放大电",
           "fullText": "（2）高输入阻抗。集成运放的输入级通常采用差分放大电路，具有非常高的输入阻抗。理想情况下，输入阻抗无穷大，输入电流为零。实际运放的输入阻抗也非常高，通常在兆欧（$\\text{M}\\Omega$）级别，能够减少对信号源的负载效应，确保信号源的输出电压不受影响。同时高阻抗输入端对噪声信号的敏感度较低，有利于提高电路的抗干扰能力。",
           "highlight": "集成运放的输入级通常采用差分放大电路，具有非常高的输入阻抗。||理想情况下，输入阻抗无穷大，输入电流为零。",
-          "marginNote": "【简答核心】输入级用差分电路的三大目的：① 抑制零点漂移与共模干扰；② 提供高输入电阻减小信号源负载效应；③ 接收双端/单端信号。"
+          "marginNote": "【简答核心】输入级用差分电路的三大目的：① 抑制零点漂移与共模干扰；② 提供高输入电阻减小信号源负载效应；③ 接收双端/单端信号。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01982",
@@ -1537,7 +1613,8 @@
           "searchPrefix": "（2）中间级。中间级通常由多级直接耦合的共射放大电路",
           "fullText": "（2）中间级。中间级通常由多级直接耦合的共射放大电路（对于双极型集成运放）或共源放大电路（对于 MOS 集成运放）组成。中间级能够提供足够高的电压放大倍数，是运放的重要部分。同时，中间级还具有较高的输入电阻以及电平转换功能。",
           "highlight": "中间级通常由多级直接耦合的共射放大电路（对于双极型集成运放）或共源放大电路（对于 MOS 集成运放）组成。||中间级能够提供足够高的电压放大倍数",
-          "marginNote": "【简答核心】中间级核心任务是「主放大」——靠直接耦合共射/共源级（常配复合管或有源负载）提供极高开环电压增益，兼顾电平移动。"
+          "marginNote": "【简答核心】中间级核心任务是「主放大」——靠直接耦合共射/共源级（常配复合管或有源负载）提供极高开环电压增益，兼顾电平移动。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01983",
@@ -1551,7 +1628,8 @@
           "searchPrefix": "（3）输出级。输出级通常由互补对称电路构成，为输出负",
           "fullText": "（3）输出级。输出级通常由互补对称电路构成，为输出负载提供一定幅度的信号电压和信号电流，并具有一定的电路保护功能。输出级具有较高的输入电阻、较低的输出电阻，能够提供足够的驱动电流以满足负载需求。",
           "highlight": "输出级通常由互补对称电路构成||输出级具有较高的输入电阻、较低的输出电阻，能够提供足够的驱动电流以满足负载需求。",
-          "marginNote": "【简答核心】输出级（互补对称射极输出器 OCL）核心指标：高 $R_i$、低 $R_o$、大输出电压/电流幅度、强带载与过流保护能力。"
+          "marginNote": "【简答核心】输出级（互补对称射极输出器 OCL）核心指标：高 $R_i$、低 $R_o$、大输出电压/电流幅度、强带载与过流保护能力。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-01984",
@@ -1565,7 +1643,8 @@
           "searchPrefix": "（4）偏置电路。偏置电路主要由电流源电路构成，为各级",
           "fullText": "（4）偏置电路。偏置电路主要由电流源电路构成，为各级放大电路提供稳定的工作点，确保运放在没有输入信号时也能稳定工作。同时，偏置电路还作为各级放大器的有源负载，有助于提高电路的性能。",
           "highlight": "偏置电路主要由电流源电路构成，为各级放大电路提供稳定的工作点||偏置电路还作为各级放大器的有源负载，有助于提高电路的性能。",
-          "marginNote": "【名词/判断必背】电流源在集成运放中的双重角色：① 静态偏置稳定各管 $Q$ 点；② 充当有源负载以小压降提供极大交流等效电阻。"
+          "marginNote": "【名词/判断必背】电流源在集成运放中的双重角色：① 静态偏置稳定各管 $Q$ 点；② 充当有源负载以小压降提供极大交流等效电阻。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -1600,7 +1679,8 @@
           "searchPrefix": "差分放大电路常作为集成运放的输入级，是一种特殊的电子",
           "fullText": "差分放大电路常作为集成运放的输入级，是一种特殊的电子放大电路，其设计旨在放大两个输入信号之间的差值，同时抑制或减弱两个输入信号中相同的部分。这种电路结构常用于减小信号源内阻变化、环境温度变化以及电源电压波动等因素对放大电路的影响，从而提高电路的抗干扰能力和稳定性。",
           "highlight": "放大两个输入信号之间的差值，同时抑制或减弱两个输入信号中相同的部分||减小信号源内阻变化、环境温度变化以及电源电压波动等因素对放大电路的影响",
-          "marginNote": "【名词/判断必背】差分放大核心功能：放大差模（有用信号），抑制共模（温漂、电源波动、工频干扰）。"
+          "marginNote": "【名词/判断必背】差分放大核心功能：放大差模（有用信号），抑制共模（温漂、电源波动、工频干扰）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02016",
@@ -1614,7 +1694,8 @@
           "searchPrefix": "大小相等但极性相反的两个输入信号称为差模信号，即 $",
           "fullText": "大小相等但极性相反的两个输入信号称为差模信号，即 $u_{\\mathrm{I1}}=-u_{\\mathrm{I2}}$。大小和极性都相同的两个输入信号称为共模信号，即 $u_{\\mathrm{I1}}=u_{\\mathrm{I2}}$。差分放大电路对于输入差模信号或共模信号时的工作原理有所差异，具体如下：",
           "highlight": "大小相等但极性相反的两个输入信号称为差模信号，即 $u_{\\mathrm{I1}}=-u_{\\mathrm{I2}}$。||大小和极性都相同的两个输入信号称为共模信号，即 $u_{\\mathrm{I1}}=u_{\\mathrm{I2}}$。",
-          "marginNote": "【必考公式】一般输入分解公式：$u_{\\mathrm{Id}}=u_{\\mathrm{I1}}-u_{\\mathrm{I2}}$，$u_{\\mathrm{Ic}}=(u_{\\mathrm{I1}}+u_{\\mathrm{I2}})/2$，反推 $u_{\\mathrm{I1}}=u_{\\mathrm{Ic}}+u_{\\mathrm{Id}}/2$，$u_{\\mathrm{I2}}=u_{\\mathrm{Ic}}-u_{\\mathrm{Id}}/2$。"
+          "marginNote": "【必考公式】一般输入分解公式：$u_{\\mathrm{Id}}=u_{\\mathrm{I1}}-u_{\\mathrm{I2}}$，$u_{\\mathrm{Ic}}=(u_{\\mathrm{I1}}+u_{\\mathrm{I2}})/2$，反推 $u_{\\mathrm{I1}}=u_{\\mathrm{Ic}}+u_{\\mathrm{Id}}/2$，$u_{\\mathrm{I2}}=u_{\\mathrm{Ic}}-u_{\\mathrm{Id}}/2$。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-02021",
@@ -1628,7 +1709,8 @@
           "searchPrefix": "② 发射极电阻 $R_{\\mathrm{e}}$ 的",
           "fullText": "② 发射极电阻 $R_{\\mathrm{e}}$ 的共模负反馈强化：$R_{\\mathrm{e}}$ 对差模信号无反馈作用（两管发射极电流反向等量变化，总发射极电流不变，$R_{\\mathrm{e}}$ 无差模电压），但对共模信号呈强负反馈。输入共模信号时，两管发射极电流同向等量变化，总发射极电流大幅改变，使 $R_{\\mathrm{e}}$ 产生共模反馈电压，抬升/降低发射极电位，反向抵消共模信号对晶体管 b-e 结电压的作用，大幅抑制集电极电流的变化，削弱共模信号输出。即便电路存在轻微不对称，$R_{\\mathrm{e}}$ 也能实现共模信号的深度抑制，是提升共模抑制能力的重要因素。",
           "highlight": "$R_{\\mathrm{e}}$ 对差模信号无反馈作用（两管发射极电流反向等量变化，总发射极电流不变，$R_{\\mathrm{e}}$ 无差模电压），但对共模信号呈强负反馈。",
-          "marginNote": "【简答核心】必背灵魂句！$R_{\\mathrm{e}}$ 兼具「差模短路（不影响差模增益）」与「共模强负反馈（每管等效 $2R_{\\mathrm{e}}$）」双重特性。"
+          "marginNote": "【简答核心】必背灵魂句！$R_{\\mathrm{e}}$ 兼具「差模短路（不影响差模增益）」与「共模强负反馈（每管等效 $2R_{\\mathrm{e}}$）」双重特性。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02068",
@@ -1642,7 +1724,8 @@
           "searchPrefix": "（2）$R_{\\mathrm{e}}$ 的共模负反馈",
           "fullText": "（2）$R_{\\mathrm{e}}$ 的共模负反馈作用对共模信号的抑制。$R_{\\mathrm{e}}$ 的共模负反馈作用主要抑制电路由温度改变引起的共模信号。例如，当温度 $T$ 升高时，两个三极管的集电极电流 $i_{\\mathrm{C1}}$ 和 $i_{\\mathrm{C2}}$ 均增大，发射极电流随之增大，发射极电位 $u_{\\mathrm{E}}$ 上升，由基极回路方程分析可得两个三极管的发射结电压 $u_{\\mathrm{BE1}}$ 和 $u_{\\mathrm{BE2}}$ 减小，从而使两个三极管的基极电流 $i_{\\mathrm{B1}}$ 和 $i_{\\mathrm{B2}}$ 减小，最后导致两个三极管的集电极电流 $i_{\\mathrm{C1}}$ 和 $i_{\\mathrm{C2}}$ 下降，这就抵消了由温度升高所引起的集电极电流 $i_{\\mathrm{C1}}$ 和 $i_{\\mathrm{C2}}$ 增大的变化，从而使两个三极管的集电极电流 $i_{\\mathrm{C1}}$ 和 $i_{\\mathrm{C2}}$ 基本保持不变，集电极电位基本保持不变。",
           "highlight": "当温度 $T$ 升高时，两个三极管的集电极电流 $i_{\\mathrm{C1}}$ 和 $i_{\\mathrm{C2}}$ 均增大，发射极电流随之增大，发射极电位 $u_{\\mathrm{E}}$ 上升||发射结电压 $u_{\\mathrm{BE1}}$ 和 $u_{\\mathrm{BE2}}$ 减小，从而使两个三极管的基极电流 $i_{\\mathrm{B1}}$ 和 $i_{\\mathrm{B2}}$ 减小",
-          "marginNote": "【电路分析口诀】长尾电阻抑温漂链条：$T\\uparrow \\to i_{\\mathrm{C1}},i_{\\mathrm{C2}}\\uparrow \\to i_{\\mathrm{E}}\\uparrow \\to u_{\\mathrm{E}}\\uparrow \\to u_{\\mathrm{BE}}\\downarrow \\to i_{\\mathrm{B}}\\downarrow \\to i_{\\mathrm{C}}\\downarrow$，单端输出时仍靠 $R_{\\mathrm{e}}$ 稳 $Q$ 点！"
+          "marginNote": "【电路分析口诀】长尾电阻抑温漂链条：$T\\uparrow \\to i_{\\mathrm{C1}},i_{\\mathrm{C2}}\\uparrow \\to i_{\\mathrm{E}}\\uparrow \\to u_{\\mathrm{E}}\\uparrow \\to u_{\\mathrm{BE}}\\downarrow \\to i_{\\mathrm{B}}\\downarrow \\to i_{\\mathrm{C}}\\downarrow$，单端输出时仍靠 $R_{\\mathrm{e}}$ 稳 $Q$ 点！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02086",
@@ -1656,7 +1739,8 @@
           "searchPrefix": "$K_{\\mathrm{CMR}}$ 的数值越大，电",
           "fullText": "$K_{\\mathrm{CMR}}$ 的数值越大，电路性能越好。若电路参数理想对称，则 $A_{\\mathrm{c}}=0$，$K_{\\mathrm{CMR}}=\\infty$。",
           "highlight": "$K_{\\mathrm{CMR}}$ 的数值越大，电路性能越好。若电路参数理想对称，则 $A_{\\mathrm{c}}=0$，$K_{\\mathrm{CMR}}=\\infty$。",
-          "marginNote": "【必考公式】$K_{\\mathrm{CMR}}=|A_{\\mathrm{d}}/A_{\\mathrm{c}}|$（分贝值 $20\\lg|A_{\\mathrm{d}}/A_{\\mathrm{c}}|$）；$A_{\\mathrm{c}}=0, K_{\\mathrm{CMR}}=\\infty$ 仅在「理想对称 + 双端输出」时成立！"
+          "marginNote": "【必考公式】$K_{\\mathrm{CMR}}=|A_{\\mathrm{d}}/A_{\\mathrm{c}}|$（分贝值 $20\\lg|A_{\\mathrm{d}}/A_{\\mathrm{c}}|$）；$A_{\\mathrm{c}}=0, K_{\\mathrm{CMR}}=\\infty$ 仅在「理想对称 + 双端输出」时成立！",
+          "priorityTag": "必考公式"
         }
       ],
       "linkedProblems": [
@@ -1692,7 +1776,8 @@
           "searchPrefix": "由于电路不再对称，失去两管零点漂移互相补偿的作用，因",
           "fullText": "由于电路不再对称，失去两管零点漂移互相补偿的作用，因此电路的共模放大倍数不为零，零点漂移比双端输出时大，共模抑制比减小。输入共模信号时，发射极电阻 $R_{\\mathrm{e}}$ 的电流变化量 $\\Delta i=2\\Delta i_{\\mathrm{E}}$，发射极电位的变化量 $\\Delta u_{\\mathrm{E}}=2\\Delta i_{\\mathrm{E}}R_{\\mathrm{e}}$，对于每只管子而言，可以认为是 $\\Delta i_{\\mathrm{E}}$ 流过阻值为 $2R_{\\mathrm{e}}$ 所造成的，故可将图4-11(a)所示电路图等效为图4-12(a)所示电路，与输出电压相关的 $\\mathrm{T}_1$ 管的交流等效电路如图4-12(b)所示。",
           "highlight": "由于电路不再对称，失去两管零点漂移互相补偿的作用，因此电路的共模放大倍数不为零||对于每只管子而言，可以认为是 $\\Delta i_{\\mathrm{E}}$ 流过阻值为 $2R_{\\mathrm{e}}$ 所造成的",
-          "marginNote": "【必考公式】双入单出共模半电路必用 $2R_{\\mathrm{e}}$：$A_{\\mathrm{c}}=-\\frac{\\beta(R_{\\mathrm{c}}\\parallel R_{\\mathrm{L}})}{R_{\\mathrm{b}}+r_{\\mathrm{be}}+2(1+\\beta)R_{\\mathrm{e}}}$，由此 $K_{\\mathrm{CMR}}=\\frac{R_{\\mathrm{b}}+r_{\\mathrm{be}}+2(1+\\beta)R_{\\mathrm{e}}}{2(R_{\\mathrm{b}}+r_{\\mathrm{be}})}$。"
+          "marginNote": "【必考公式】双入单出共模半电路必用 $2R_{\\mathrm{e}}$：$A_{\\mathrm{c}}=-\\frac{\\beta(R_{\\mathrm{c}}\\parallel R_{\\mathrm{L}})}{R_{\\mathrm{b}}+r_{\\mathrm{be}}+2(1+\\beta)R_{\\mathrm{e}}}$，由此 $K_{\\mathrm{CMR}}=\\frac{R_{\\mathrm{b}}+r_{\\mathrm{be}}+2(1+\\beta)R_{\\mathrm{e}}}{2(R_{\\mathrm{b}}+r_{\\mathrm{be}})}$。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-02137",
@@ -1706,7 +1791,8 @@
           "searchPrefix": "式(4-18)的负号表示输出信号与输入信号的极性相反",
           "fullText": "式(4-18)的负号表示输出信号与输入信号的极性相反。当信号从 $\\mathrm{T}_2$ 管的集电极与地之间输出时，输出信号与输入信号的极性相同。此时差模放大倍数为",
           "highlight": "式(4-18)的负号表示输出信号与输入信号的极性相反。当信号从 $\\mathrm{T}_2$ 管的集电极与地之间输出时，输出信号与输入信号的极性相同。",
-          "marginNote": "【易错辨析】单端输出正负号判别：同侧进出（$\\mathrm{T}_1$ 入 $\\mathrm{T}_1$ 出）为反相（负号），异侧进出（$\\mathrm{T}_1$ 入 $\\mathrm{T}_2$ 出）为同相（正号）！"
+          "marginNote": "【易错辨析】单端输出正负号判别：同侧进出（$\\mathrm{T}_1$ 入 $\\mathrm{T}_1$ 出）为反相（负号），异侧进出（$\\mathrm{T}_1$ 入 $\\mathrm{T}_2$ 出）为同相（正号）！",
+          "priorityTag": "组态判别"
         },
         {
           "corpusId": "tb-02148",
@@ -1720,7 +1806,8 @@
           "searchPrefix": "为更好地分析电路，可以将图4-14(a)单端的输入信",
           "fullText": "为更好地分析电路，可以将图4-14(a)单端的输入信号进行等效变换，将其等效成一组共模信号和一组差模信号分别加在输入两端，如图4-14(b)所示。此时，两端输入有 $\\pm\\Delta u_{\\mathrm{I1}}/2$ 的差模信号和 $\\Delta u_{\\mathrm{I1}}/2$ 的共模信号。可见单端输入与双端输入的区别是：单端输入在输入差模信号的同时，伴随着有共模信号的输入。",
           "highlight": "单端输入与双端输入的区别是：单端输入在输入差模信号的同时，伴随着有共模信号的输入。",
-          "marginNote": "【名词/判断必背】单端输入 $u_{\\mathrm{I1}}=u_{\\mathrm{I}}, u_{\\mathrm{I2}}=0$ 等效为差模 $u_{\\mathrm{Id}}=u_{\\mathrm{I}}$ 与共模 $u_{\\mathrm{Ic}}=u_{\\mathrm{I}}/2$ 叠加；单入单出时输出含共模误差 $A_{\\mathrm{c}}u_{\\mathrm{Ic}}$。"
+          "marginNote": "【名词/判断必背】单端输入 $u_{\\mathrm{I1}}=u_{\\mathrm{I}}, u_{\\mathrm{I2}}=0$ 等效为差模 $u_{\\mathrm{Id}}=u_{\\mathrm{I}}$ 与共模 $u_{\\mathrm{Ic}}=u_{\\mathrm{I}}/2$ 叠加；单入单出时输出含共模误差 $A_{\\mathrm{c}}u_{\\mathrm{Ic}}$。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02179",
@@ -1734,7 +1821,8 @@
           "searchPrefix": "在电路参数理想对称情况下，四种接法的差分放大电路的差",
           "fullText": "在电路参数理想对称情况下，四种接法的差分放大电路的差模输入电阻 $R_{\\mathrm{id}}$ 均为 $2(R_{\\mathrm{b}}+r_{\\mathrm{be}})$，但放大倍数和差模输出电阻不同，双端输出时有",
           "highlight": "在电路参数理想对称情况下，四种接法的差分放大电路的差模输入电阻 $R_{\\mathrm{id}}$ 均为 $2(R_{\\mathrm{b}}+r_{\\mathrm{be}})$，但放大倍数和差模输出电阻不同",
-          "marginNote": "【电路分析口诀】四接法总表：$R_{\\mathrm{id}}$ 全是 $2(R_{\\mathrm{b}}+r_{\\mathrm{be}})$；双出 $R_{\\mathrm{od}}=2R_{\\mathrm{c}}$、单出 $R_{\\mathrm{od}}=R_{\\mathrm{c}}$；$A_{\\mathrm{d}}, A_{\\mathrm{c}}, K_{\\mathrm{CMR}}$ 均由输出接法决定！"
+          "marginNote": "【电路分析口诀】四接法总表：$R_{\\mathrm{id}}$ 全是 $2(R_{\\mathrm{b}}+r_{\\mathrm{be}})$；双出 $R_{\\mathrm{od}}=2R_{\\mathrm{c}}$、单出 $R_{\\mathrm{od}}=R_{\\mathrm{c}}$；$A_{\\mathrm{d}}, A_{\\mathrm{c}}, K_{\\mathrm{CMR}}$ 均由输出接法决定！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02192",
@@ -1748,7 +1836,8 @@
           "searchPrefix": "由长尾式差分放大电路可知，$R_{\\mathrm{e",
           "fullText": "由长尾式差分放大电路可知，$R_{\\mathrm{e}}$ 越大，共模抑制比越高，电路抑制零点漂移的作用越强，但 $R_{\\mathrm{e}}$ 增大后，为保证静态工作点不变，$V_{\\mathrm{EE}}$ 必须随之提高，这在实际应用中并不现实。此外，集成电路难以制造大电阻，为此可用恒流源代替 $R_{\\mathrm{e}}$。恒流源具有静态电阻小、动态电阻极大的特点，恒流源既可以提供一个稳定的偏置电流，又不必提高负电源 $V_{\\mathrm{EE}}$。图4-16所示为恒流源差分放大电路的电路图及简化画法电路图。",
           "highlight": "$R_{\\mathrm{e}}$ 越大，共模抑制比越高，电路抑制零点漂移的作用越强||恒流源具有静态电阻小、动态电阻极大的特点，恒流源既可以提供一个稳定的偏置电流，又不必提高负电源 $V_{\\mathrm{EE}}$。",
-          "marginNote": "【简答核心】必背简答题「为何用恒流源取代 $R_{\\mathrm{e}}$」：① 避免增大 $R_{\\mathrm{e}}$ 时被迫大幅提高 $V_{\\mathrm{EE}}$；② 集成电路难做大电阻；③ 静态压降小而动态电阻极大，$K_{\\mathrm{CMR}}\\to\\infty$。"
+          "marginNote": "【简答核心】必背简答题「为何用恒流源取代 $R_{\\mathrm{e}}$」：① 避免增大 $R_{\\mathrm{e}}$ 时被迫大幅提高 $V_{\\mathrm{EE}}$；② 集成电路难做大电阻；③ 静态压降小而动态电阻极大，$K_{\\mathrm{CMR}}\\to\\infty$。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -1783,7 +1872,8 @@
           "searchPrefix": "电流源电路在集成运放中通常作为偏置电路，主要提供静态",
           "fullText": "电流源电路在集成运放中通常作为偏置电路，主要提供静态偏置，保证集成运放中各相关晶体管处于合适的工作状态；另外电流源电路还可以充当集成运放的有源负载，以提供较大的动态负载，保证信号的动态范围，改善集成运放的性能。以下介绍三种常见的电",
           "highlight": "电流源电路在集成运放中通常作为偏置电路，主要提供静态偏置||还可以充当集成运放的有源负载，以提供较大的动态负载，保证信号的动态范围",
-          "marginNote": "【名词/判断必背】电流源两大作用：① 静态偏置稳 $Q$ 点；② 有源负载（直流压降小、交流等效电阻极大，大幅提高单级电压增益）。"
+          "marginNote": "【名词/判断必背】电流源两大作用：① 静态偏置稳 $Q$ 点；② 有源负载（直流压降小、交流等效电阻极大，大幅提高单级电压增益）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02218",
@@ -1797,7 +1887,8 @@
           "searchPrefix": "晶体管 $\\mathrm{T}_1$ 和 $\\mat",
           "fullText": "晶体管 $\\mathrm{T}_1$ 和 $\\mathrm{T}_2$ 的基极相连，并与 $\\mathrm{T}_1$ 管的集电极相连。对于 $\\mathrm{T}_1$ 管，由于基极与集电极相连，因此其 $U_{\\mathrm{CE}}=U_{\\mathrm{BE}}$，可以认为 $\\mathrm{T}_1$ 始终工作在放大状态，$I_{\\mathrm{C1}}=\\beta I_{\\mathrm{B1}}$ 始终成立，$\\mathrm{T}_1$ 的管压降就是发射结压降 $U_{\\mathrm{BE}}$。由于 $\\mathrm{T}_2$ 管的基极与 $\\mathrm{T}_1$ 管相接，因此 $\\mathrm{T}_2$ 管的发射结压降也为 $U_{\\mathrm{BE}}$，由此可见，$\\mathrm{T}_1$、$\\mathrm{T}_2$ 的发射结偏置电压相同，基极偏置电流也相同。",
           "highlight": "由于基极与集电极相连，因此其 $U_{\\mathrm{CE}}=U_{\\mathrm{BE}}$，可以认为 $\\mathrm{T}_1$ 始终工作在放大状态||$\\mathrm{T}_1$、$\\mathrm{T}_2$ 的发射结偏置电压相同，基极偏置电流也相同。",
-          "marginNote": "【必考公式】镜像电流源：$I_R=(V_{\\mathrm{CC}}-U_{\\mathrm{BE}})/R$，$I_{\\mathrm{O}}=\\frac{\\beta}{\\beta+2}I_R\\approx I_R$（要求 $\\beta\\gg 2$ 且两管完全对称）。"
+          "marginNote": "【必考公式】镜像电流源：$I_R=(V_{\\mathrm{CC}}-U_{\\mathrm{BE}})/R$，$I_{\\mathrm{O}}=\\frac{\\beta}{\\beta+2}I_R\\approx I_R$（要求 $\\beta\\gg 2$ 且两管完全对称）。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-02250",
@@ -1811,7 +1902,8 @@
           "searchPrefix": "由式（4-38）可见，通过改变射极电阻 $R_{\\m",
           "fullText": "由式（4-38）可见，通过改变射极电阻 $R_{\\mathrm{e1}}$ 和 $R_{\\mathrm{e2}}$ 的比值，就可以改变 $I_{\\mathrm{O}}$ 与 $I_R$ 的比值，即 $I_{\\mathrm{O}}$ 与 $I_R$ 呈比例关系，所以图 4-20 所示电路称为比例电流源电路。在温度变化情况下，$R_{\\mathrm{e1}}$ 和 $R_{\\mathrm{e2}}$ 具有一定的稳定静态工作点的能力，因此与镜像电流源相比，比例电流源的输出电流 $I_{\\mathrm{O}}$ 具有更高的温度稳定性。",
           "highlight": "通过改变射极电阻 $R_{\\mathrm{e1}}$ 和 $R_{\\mathrm{e2}}$ 的比值，就可以改变 $I_{\\mathrm{O}}$ 与 $I_R$ 的比值||与镜像电流源相比，比例电流源的输出电流 $I_{\\mathrm{O}}$ 具有更高的温度稳定性。",
-          "marginNote": "【必考公式】比例电流源：$I_{\\mathrm{O}}\\approx\\frac{R_{\\mathrm{e1}}}{R_{\\mathrm{e2}}}I_R$，因引入射极直流负反馈，温度稳定性优于镜像电流源。"
+          "marginNote": "【必考公式】比例电流源：$I_{\\mathrm{O}}\\approx\\frac{R_{\\mathrm{e1}}}{R_{\\mathrm{e2}}}I_R$，因引入射极直流负反馈，温度稳定性优于镜像电流源。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-02262",
@@ -1825,7 +1917,8 @@
           "searchPrefix": "由于 $U_{\\mathrm{BE1}}$ 和 $U",
           "fullText": "由于 $U_{\\mathrm{BE1}}$ 和 $U_{\\mathrm{BE2}}$ 十分相近，式（4-39）中的 $U_{\\mathrm{BE1}} - U_{\\mathrm{BE2}}$ 只有几十毫伏甚至更小，因此，只需几千欧姆的 $R_{\\mathrm{e2}}$ 就可以得到微安级的输出电流 $I_{\\mathrm{O}}$。可见微电流源电路实现了采用较小的电阻获得很小的输出电流。",
           "highlight": "式（4-39）中的 $U_{\\mathrm{BE1}} - U_{\\mathrm{BE2}}$ 只有几十毫伏甚至更小||微电流源电路实现了采用较小的电阻获得很小的输出电流。",
-          "marginNote": "【简答核心】微电流源最大优势：靠几十毫伏的 $\\Delta U_{\\mathrm{BE}}$ 压降，仅用几千欧电阻即可产生微安级电流，完美避开集成电路制造兆欧级大电阻难题！"
+          "marginNote": "【简答核心】微电流源最大优势：靠几十毫伏的 $\\Delta U_{\\mathrm{BE}}$ 压降，仅用几千欧电阻即可产生微安级电流，完美避开集成电路制造兆欧级大电阻难题！",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -1860,7 +1953,8 @@
           "searchPrefix": "输入失调电压是指集成运算放大器输出为 0 时，在输入",
           "fullText": "输入失调电压是指集成运算放大器输出为 0 时，在输入端施加的补偿电压。在理想情况下，当运放输入端信号为 0 时，输出电压也应为 0，但在实际中，由于内部晶体管参数并不是完全对称，当输入信号为 0 时，输出电压并不为 0。因此需在输入端施加一个能使输出电压为 0 的补偿电压，这个电压称为输入失调电压 $U_{\\mathrm{IO}}$，如图 4-24 所示，其大小为",
           "highlight": "输入失调电压是指集成运算放大器输出为 0 时，在输入端施加的补偿电压。||由于内部晶体管参数并不是完全对称，当输入信号为 0 时，输出电压并不为 0。",
-          "marginNote": "【名词/判断必背】$U_{\\mathrm{IO}}=-U_{\\mathrm{O}}|_{u_{\\mathrm{I}}=0}/A_{\\mathrm{od}}$ 越小对称性越好；同时记 $I_{\\mathrm{IB}}=(I_{\\mathrm{B1}}+I_{\\mathrm{B2}})/2$（平均）与 $I_{\\mathrm{IO}}=|I_{\\mathrm{B1}}-I_{\\mathrm{B2}}|$（差值）。"
+          "marginNote": "【名词/判断必背】$U_{\\mathrm{IO}}=-U_{\\mathrm{O}}|_{u_{\\mathrm{I}}=0}/A_{\\mathrm{od}}$ 越小对称性越好；同时记 $I_{\\mathrm{IB}}=(I_{\\mathrm{B1}}+I_{\\mathrm{B2}})/2$（平均）与 $I_{\\mathrm{IO}}=|I_{\\mathrm{B1}}-I_{\\mathrm{B2}}|$（差值）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02298",
@@ -1874,7 +1968,8 @@
           "searchPrefix": "单位增益带宽是指使 $A_{\\mathrm{od}}",
           "fullText": "单位增益带宽是指使 $A_{\\mathrm{od}}$ 下降到 $0\\,\\mathrm{dB}$，即 $A_{\\mathrm{od}}=1$ 时输入信号的频率。当输入信号频率小于 $f_{\\mathrm{c}}$ 时，集成运放可以正常放大，当输入信号频率大于 $f_{\\mathrm{c}}$ 时，集成运放无法放大。且单位增益带宽越大，运放的高频性能越好。",
           "highlight": "单位增益带宽是指使 $A_{\\mathrm{od}}$ 下降到 $0\\,\\mathrm{dB}$，即 $A_{\\mathrm{od}}=1$ 时输入信号的频率。||单位增益带宽越大，运放的高频性能越好。",
-          "marginNote": "【名词/判断必背】$f_{\\mathrm{c}}$（亦常记作 $f_{\\mathrm{T}}$ 或 GBW）是 $A_{\\mathrm{od}}=1$（$0\\,\\mathrm{dB}$）的临界频率，决定运放小信号高频带宽。"
+          "marginNote": "【名词/判断必背】$f_{\\mathrm{c}}$（亦常记作 $f_{\\mathrm{T}}$ 或 GBW）是 $A_{\\mathrm{od}}=1$（$0\\,\\mathrm{dB}$）的临界频率，决定运放小信号高频带宽。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02302",
@@ -1888,7 +1983,8 @@
           "searchPrefix": "转换速率反映集成运放对信号变化的响应能力，可用来判断",
           "fullText": "转换速率反映集成运放对信号变化的响应能力，可用来判断在大幅值信号作用时的工作速度，通常以 $\\mathrm{V/s}$、$\\mathrm{V/ms}$、$\\mathrm{V/\\mu s}$、$\\mathrm{V/ns}$ 为单位。只有输入信号的变化速率小于转换速率时，输出电压才能线性变化。转换速率越大，运放对快速变化信号的响应能力越强。",
           "highlight": "转换速率反映集成运放对信号变化的响应能力，可用来判断在大幅值信号作用时的工作速度||只有输入信号的变化速率小于转换速率时，输出电压才能线性变化。",
-          "marginNote": "【易错辨析】$\\mathrm{SR}=|\\mathrm{d}u_{\\mathrm{O}}/\\mathrm{d}t|_{\\max}$（单位常为 $\\mathrm{V/\\mu s}$）决定大信号瞬态响应，若信号变化太快输出正弦波会变三角波（压摆失真）。"
+          "marginNote": "【易错辨析】$\\mathrm{SR}=|\\mathrm{d}u_{\\mathrm{O}}/\\mathrm{d}t|_{\\max}$（单位常为 $\\mathrm{V/\\mu s}$）决定大信号瞬态响应，若信号变化太快输出正弦波会变三角波（压摆失真）。",
+          "priorityTag": "易错排雷"
         },
         {
           "corpusId": "tb-02361",
@@ -1902,7 +1998,8 @@
           "searchPrefix": "为了防止电路产生自激振荡，并消除各电路因共用电源而产",
           "fullText": "为了防止电路产生自激振荡，并消除各电路因共用电源而产生的相互干扰，通常需要在集成运放的电源端添加去耦电容。所谓“去耦”，即消除电路之间的相互联系。常见的做法是将一个大容量电容和一个小容量电容并联在电源的正极和负极之间，以有效滤除不同频率的噪声干扰。",
           "highlight": "为了防止电路产生自激振荡，并消除各电路因共用电源而产生的相互干扰，通常需要在集成运放的电源端添加去耦电容。||将一个大容量电容和一个小容量电容并联在电源的正极和负极之间",
-          "marginNote": "【设计/选型必背】工程消振与保护三件套：电源端大/小电容并联去耦 + 串联二极管防反接；输入端反并联二极管限幅防差模过压；输出端限流电阻+稳压管防短路过压。"
+          "marginNote": "【设计/选型必背】工程消振与保护三件套：电源端大/小电容并联去耦 + 串联二极管防反接；输入端反并联二极管限幅防差模过压；输出端限流电阻+稳压管防短路过压。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02385",
@@ -1916,7 +2013,8 @@
           "searchPrefix": "仪表放大器的结构可分为输入级、中间级和输出级，如图 ",
           "fullText": "仪表放大器的结构可分为输入级、中间级和输出级，如图 4-31 所示。其中，输入级由运放 $\\mathrm{A}_1$ 和 $\\mathrm{A}_2$ 组成，它们均接成电压跟随器的变形结构。$u_{\\mathrm{I1}}$ 和 $u_{\\mathrm{I2}}$ 是两个输入信号，这种结构使得输入级具有高输入阻抗，能够有效地减少信号源的负载效应，对共模信号有很强的抑制力，能有效排除干扰；中间级主要通过电阻 $R_1$、$R_2$ 实现对差分信号的放大。$\\mathrm{A}_1$ 和 $\\mathrm{A}_2$ 的输出电压 $u_{\\mathrm{O1}}$、$u_{\\mathrm{O2}}$ 与输入信号之间存在一定关系，并且通过电阻网络将差分信号进一步处理；输出级的运放 $\\mathrm{A}_3$ 构成差分放大电路，它的作用是将中间级输出的差分信号进行放大，并转换为输出信号 $u_{\\mathrm{O}}$，以驱动后续负载。",
           "highlight": "输入级由运放 $\\mathrm{A}_1$ 和 $\\mathrm{A}_2$ 组成，它们均接成电压跟随器的变形结构。||这种结构使得输入级具有高输入阻抗，能够有效地减少信号源的负载效应，对共模信号有很强的抑制力",
-          "marginNote": "【必考公式】三运放仪表放大器总增益 $A=\\left(1+\\frac{2R_2}{R_1}\\right)\\frac{R_4}{R_3}$，常用于传感器微弱差分信号采集（心电/工业测温）。"
+          "marginNote": "【必考公式】三运放仪表放大器总增益 $A=\\left(1+\\frac{2R_2}{R_1}\\right)\\frac{R_4}{R_3}$，常用于传感器微弱差分信号采集（心电/工业测温）。",
+          "priorityTag": "必考公式"
         }
       ],
       "linkedProblems": [
@@ -1950,7 +2048,8 @@
           "searchPrefix": "在放大电路中，将输出信号（电压或电流）的部分或全部，",
           "fullText": "在放大电路中，将输出信号（电压或电流）的部分或全部，通过一定形式的电路作用返回输入回路中，进而影响输入信号（电压或电流）的过程，称为反馈。",
           "highlight": "将输出信号（电压或电流）的部分或全部，通过一定形式的电路作用返回输入回路中，进而影响输入信号（电压或电流）的过程，称为反馈。",
-          "marginNote": "【名词/判断必背】判别有无反馈的「找联系」准则：必须存在将输出回路与输入回路连接起来的元件或支路（且构成信号回送闭环）。"
+          "marginNote": "【名词/判断必背】判别有无反馈的「找联系」准则：必须存在将输出回路与输入回路连接起来的元件或支路（且构成信号回送闭环）。",
+          "priorityTag": "组态判别"
         },
         {
           "corpusId": "tb-02468",
@@ -1964,7 +2063,8 @@
           "searchPrefix": "图 5-1 所示为反馈放大电路的方框图，负反馈放大电",
           "fullText": "图 5-1 所示为反馈放大电路的方框图，负反馈放大电路划分为基本放大电路和反馈网络两部分，前者的主要功能是放大信号；后者的主要功能是传输反馈信号。图中，$\\dot{X}_{\\mathrm{i}}$、$\\dot{X}_{\\mathrm{f}}$、$\\dot{X}'_{\\mathrm{i}}$ 和 $\\dot{X}_{\\mathrm{o}}$ 分别表示输入信号、反馈信号、净输入信号和输出信号，它们可以是电压，也可以是电流；箭头表示信号的传输方向，图中输入端的圆圈符号“$\\oplus$”表示信号叠加。基本放大电路的输出既是整个电路的输出也是反馈网络的输入。电子电路中的反馈有正反馈和负反馈之分，在放大电路中一般引入负反馈。正反馈在放大电路中应用较少，通常用在振荡电路中。",
           "highlight": "负反馈放大电路划分为基本放大电路和反馈网络两部分||在放大电路中一般引入负反馈。正反馈在放大电路中应用较少，通常用在振荡电路中。",
-          "marginNote": "【名词/判断必背】方框图核心关系：输出 $\\dot{X}_{\\mathrm{o}}$ 既是总输出也是反馈网络输入；放大电路用负反馈稳性能，振荡器/滞回比较器用正反馈。"
+          "marginNote": "【名词/判断必背】方框图核心关系：输出 $\\dot{X}_{\\mathrm{o}}$ 既是总输出也是反馈网络输入；放大电路用负反馈稳性能，振荡器/滞回比较器用正反馈。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02471",
@@ -1978,7 +2078,8 @@
           "searchPrefix": "在如图 5-1 所示的方框图中，$\\dot{A}$ ",
           "fullText": "在如图 5-1 所示的方框图中，$\\dot{A}$ 为基本放大电路的放大倍数，$\\dot{F}$ 为反馈网络的反馈系数，各信号之间有如下关系：",
           "highlight": "$\\dot{A}$ 为基本放大电路的放大倍数，$\\dot{F}$ 为反馈网络的反馈系数",
-          "marginNote": "【必考公式】牢记总纲闭环增益公式 $\\dot{A}_{\\mathrm{f}}=\\frac{\\dot{A}}{1+\\dot{A}\\dot{F}}$（式 5-6），环路增益 $\\dot{A}\\dot{F}=\\dot{X}_{\\mathrm{f}}/\\dot{X}'_{\\mathrm{i}}$，反馈深度为 $1+\\dot{A}\\dot{F}$。"
+          "marginNote": "【必考公式】牢记总纲闭环增益公式 $\\dot{A}_{\\mathrm{f}}=\\frac{\\dot{A}}{1+\\dot{A}\\dot{F}}$（式 5-6），环路增益 $\\dot{A}\\dot{F}=\\dot{X}_{\\mathrm{f}}/\\dot{X}'_{\\mathrm{i}}$，反馈深度为 $1+\\dot{A}\\dot{F}$。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-02484",
@@ -1992,7 +2093,8 @@
           "searchPrefix": "当电路引入的是负反馈时，$\\dot{A}\\dot{F",
           "fullText": "当电路引入的是负反馈时，$\\dot{A}\\dot{F} > 0$；若 $\\dot{A}\\dot{F} < 0$，则说明电路中引入了正反馈；而如果 $AF = -1$，即上式分母为零，则说明电路在输入为零的时候就存在输出，表示电路产生了自激振荡。自激振荡部分会在 5.5 节重点讲述。",
           "highlight": "当电路引入的是负反馈时，$\\dot{A}\\dot{F} > 0$；若 $\\dot{A}\\dot{F} < 0$，则说明电路中引入了正反馈||如果 $AF = -1$，即上式分母为零，则说明电路在输入为零的时候就存在输出，表示电路产生了自激振荡。",
-          "marginNote": "【易错辨析】按本教材负反馈叠加式 $\\dot{X}'_{\\mathrm{i}}=\\dot{X}_{\\mathrm{i}}-\\dot{X}_{\\mathrm{f}}$，负反馈对应 $\\dot{A}\\dot{F}>0$（$|1+\\dot{A}\\dot{F}|>1$），自激振荡对应 $1+\\dot{A}\\dot{F}=0$。"
+          "marginNote": "【易错辨析】按本教材负反馈叠加式 $\\dot{X}'_{\\mathrm{i}}=\\dot{X}_{\\mathrm{i}}-\\dot{X}_{\\mathrm{f}}$，负反馈对应 $\\dot{A}\\dot{F}>0$（$|1+\\dot{A}\\dot{F}|>1$），自激振荡对应 $1+\\dot{A}\\dot{F}=0$。",
+          "priorityTag": "易错排雷"
         }
       ],
       "linkedProblems": [
@@ -2027,7 +2129,8 @@
           "searchPrefix": "根据反馈信号的性质和作用频率范围，反馈可以分为直流反",
           "fullText": "根据反馈信号的性质和作用频率范围，反馈可以分为直流反馈和交流反馈。直流反馈通过直流通路中的反馈网络实现，主要作用于电路的直流或低频信号，即反馈量含有直流量，用于稳定电路的静态工作点（如偏置电压、偏置电流等），减少温度变化或元件参数漂移对电路的影响，常见于放大器的偏置电路和稳压电源中。交流反馈通过交流通路中的反馈网络发挥作用，主要作用于高频或交流信号，即反馈量含有交流量，用于改善电路的动态性能，如控制增益、减少失真、扩展带宽以及优化输入和输出阻抗，广泛应用于音频放大器、射频电路和振荡器等场合。直流反馈和交流反馈可以单独使用，也可以结合使用，以实现电路在直流和交流特性上的全面优化。",
           "highlight": "直流反馈通过直流通路中的反馈网络实现，主要作用于电路的直流或低频信号，即反馈量含有直流量，用于稳定电路的静态工作点||交流反馈通过交流通路中的反馈网络发挥作用，主要作用于高频或交流信号，即反馈量含有交流量，用于改善电路的动态性能",
-          "marginNote": "【名词/判断必背】判定口诀「电容隔直通交」：反馈支路串隔直电容→仅交流反馈；射极电阻并旁路大电容→仅直流反馈；纯电阻跨接→交直流反馈共存。"
+          "marginNote": "【名词/判断必背】判定口诀「电容隔直通交」：反馈支路串隔直电容→仅交流反馈；射极电阻并旁路大电容→仅直流反馈；纯电阻跨接→交直流反馈共存。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02500",
@@ -2041,7 +2144,8 @@
           "searchPrefix": "正反馈和负反馈是电子电路中两种基本的反馈类型，其核心",
           "fullText": "正反馈和负反馈是电子电路中两种基本的反馈类型，其核心区别在于反馈信号对净输入信号的影响。负反馈是指反馈信号与输入信号相位相反，使净输入信号被削弱，可有效提升电路的稳定性、线性度与带宽，广泛应用于放大电路、稳压电源等场合。正反馈是指反馈信号与输入信号相位相同，使净输入信号增强，提高电路增益甚至引发振荡，常用于正弦波振荡器、电压比较器等电路。",
           "highlight": "负反馈是指反馈信号与输入信号相位相反，使净输入信号被削弱||正反馈是指反馈信号与输入信号相位相同，使净输入信号增强",
-          "marginNote": "【名词/判断必背】本质判据：净输入变小（削弱）=负反馈（稳增益/展频带/减失真）；净输入变大（增强）=正反馈（振荡器/滞回比较器）。"
+          "marginNote": "【名词/判断必背】本质判据：净输入变小（削弱）=负反馈（稳增益/展频带/减失真）；净输入变大（增强）=正反馈（振荡器/滞回比较器）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02506",
@@ -2055,7 +2159,8 @@
           "searchPrefix": "（4）对比反馈信号与输入信号的极性，观察反馈信号是削",
           "fullText": "（4）对比反馈信号与输入信号的极性，观察反馈信号是削弱了还是增强了净输入信号。如果反馈信号削弱了净输入信号，则为负反馈；如果反馈信号增强了净输入信号，则为正反馈。",
           "highlight": "如果反馈信号削弱了净输入信号，则为负反馈；如果反馈信号增强了净输入信号，则为正反馈。",
-          "marginNote": "【易错辨析】书 P152 特别强调：瞬时极性「+」「-」仅表示电位相对静态值的瞬时变化方向，不是绝对正负电压！同节点极性相反为负反馈，异端（如 b 与 e）极性相同为负反馈。"
+          "marginNote": "【易错辨析】书 P152 特别强调：瞬时极性「+」「-」仅表示电位相对静态值的瞬时变化方向，不是绝对正负电压！同节点极性相反为负反馈，异端（如 b 与 e）极性相同为负反馈。",
+          "priorityTag": "易错排雷"
         },
         {
           "corpusId": "tb-02521",
@@ -2069,7 +2174,8 @@
           "searchPrefix": "在由晶体管构成的基本放大电路中，共射放大电路以基极为",
           "fullText": "在由晶体管构成的基本放大电路中，共射放大电路以基极为输入端、集电极为输出端，输入与输出相位相反；共集放大电路以基极为输入端、发射极为输出端，输入与输出相位相同；共基放大电路以发射极为输入端、集电极为输出端，输入与输出相位亦相同。",
           "highlight": "共射放大电路以基极为输入端、集电极为输出端，输入与输出相位相反||共集放大电路以基极为输入端、发射极为输出端，输入与输出相位相同；共基放大电路以发射极为输入端、集电极为输出端，输入与输出相位亦相同",
-          "marginNote": "【电路分析口诀】极性推导铁律：共射（共源）反相，共集（共漏）与共基（共栅）皆同相；单个集成运放反馈引回反相端（$-$）必为负反馈，引回同相端（$+$）必为正反馈。"
+          "marginNote": "【电路分析口诀】极性推导铁律：共射（共源）反相，共集（共漏）与共基（共栅）皆同相；单个集成运放反馈引回反相端（$-$）必为负反馈，引回同相端（$+$）必为正反馈。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -2105,7 +2211,8 @@
           "searchPrefix": "在串联反馈中，反馈信号与输入信号以电压形式在输入回路",
           "fullText": "在串联反馈中，反馈信号与输入信号以电压形式在输入回路中串联叠加，串联反馈会提高电路的输入阻抗，适用于需要高输入阻抗的场景。",
           "highlight": "反馈信号与输入信号以电压形式在输入回路中串联叠加，串联反馈会提高电路的输入阻抗",
-          "marginNote": "【电路分析口诀】串联反馈辨识法：输入信号与反馈信号接在输入管不同电极（如 b 与 e、g 与 s、运放 $+$ 与 $-$），以电压求和且增大 $R_i$。"
+          "marginNote": "【电路分析口诀】串联反馈辨识法：输入信号与反馈信号接在输入管不同电极（如 b 与 e、g 与 s、运放 $+$ 与 $-$），以电压求和且增大 $R_i$。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02530",
@@ -2119,7 +2226,8 @@
           "searchPrefix": "在并联反馈中，反馈信号与输入信号在输入节点上以电流形",
           "fullText": "在并联反馈中，反馈信号与输入信号在输入节点上以电流形式并联叠加，并联反馈会降低电路的输入阻抗，适用于需要低输入阻抗的场景。",
           "highlight": "反馈信号与输入信号在输入节点上以电流形式并联叠加，并联反馈会降低电路的输入阻抗",
-          "marginNote": "【电路分析口诀】并联反馈辨识法：输入信号与反馈信号汇入同一输入节点（如 BJT 基极、运放反相端），以电流分流且减小 $R_i$。"
+          "marginNote": "【电路分析口诀】并联反馈辨识法：输入信号与反馈信号汇入同一输入节点（如 BJT 基极、运放反相端），以电流分流且减小 $R_i$。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02534",
@@ -2133,7 +2241,8 @@
           "searchPrefix": "需要注意的是，串联负反馈电路所加信号源均为电压源，这",
           "fullText": "需要注意的是，串联负反馈电路所加信号源均为电压源，这是因为如果加了恒流源，则电路的净输入电压将等于恒流源电流与放大电路的输入电阻之积，而不受反馈电压影响；同理，并联负反馈电路所加信号源均为电流源，这是因为如果加了恒压源，则电路的净输入电流等于恒压源电压除以放大电路输入电阻，而不受反馈电流影响。",
           "highlight": "串联负反馈电路所加信号源均为电压源||并联负反馈电路所加信号源均为电流源",
-          "marginNote": "【易错辨析】高频选择必考！理想恒流源使串联负反馈失效，理想恒压源（$R_{\\mathrm{s}}=0$）使并联负反馈失效；因此并联负反馈输入端必须串电阻 $R_{\\mathrm{s}}$！"
+          "marginNote": "【易错辨析】高频选择必考！理想恒流源使串联负反馈失效，理想恒压源（$R_{\\mathrm{s}}=0$）使并联负反馈失效；因此并联负反馈输入端必须串电阻 $R_{\\mathrm{s}}$！",
+          "priorityTag": "易错排雷"
         },
         {
           "corpusId": "tb-02543",
@@ -2147,7 +2256,8 @@
           "searchPrefix": "电压反馈与电流反馈的区别在于基本放大电路的输出回路与",
           "fullText": "电压反馈与电流反馈的区别在于基本放大电路的输出回路与反馈网络的连接方式不同。负反馈放大电路的反馈量不是取自输出电压就是取自输出电流，因此，只需令反馈放大电路的输出电压 $u_{\\mathrm{O}}$ 为零，即将输出电压短接到地，若反馈信号也随之变为零，则说明电路中引入了电压反馈；若反馈信号仍然存在，则说明电路中引入了电流反馈。",
           "highlight": "将输出电压短接到地，若反馈信号也随之变为零，则说明电路中引入了电压反馈||若反馈信号仍然存在，则说明电路中引入了电流反馈。",
-          "marginNote": "【电路分析口诀】输出短路法黄金口诀：「令 $u_{\\mathrm{o}}=0$，反馈归零是电压，反馈犹存是电流」；先画交流通路再短接输出端！"
+          "marginNote": "【电路分析口诀】输出短路法黄金口诀：「令 $u_{\\mathrm{o}}=0$，反馈归零是电压，反馈犹存是电流」；先画交流通路再短接输出端！",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -2182,7 +2292,8 @@
           "searchPrefix": "当满足深度负反馈条件（即环路增益），即 $|1 + ",
           "fullText": "当满足深度负反馈条件（即环路增益），即 $|1 + \\dot{A}\\dot{F}| \\gg 1$ 时，上式分母中的“1”可忽略，则闭环增益简化为",
           "highlight": "当满足深度负反馈条件（即环路增益），即 $|1 + \\dot{A}\\dot{F}| \\gg 1$ 时，上式分母中的“1”可忽略",
-          "marginNote": "【必考公式】深度负反馈条件 $|1+\\dot{A}\\dot{F}|\\gg 1 \\Rightarrow \\dot{A}_{\\mathrm{f}}\\approx 1/\\dot{F}=\\dot{X}_{\\mathrm{o}}/\\dot{X}_{\\mathrm{f}}$。"
+          "marginNote": "【必考公式】深度负反馈条件 $|1+\\dot{A}\\dot{F}|\\gg 1 \\Rightarrow \\dot{A}_{\\mathrm{f}}\\approx 1/\\dot{F}=\\dot{X}_{\\mathrm{o}}/\\dot{X}_{\\mathrm{f}}$。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-02603",
@@ -2196,7 +2307,8 @@
           "searchPrefix": "由上述分析可知：深度负反馈的实质是在近似分析中忽略净",
           "fullText": "由上述分析可知：深度负反馈的实质是在近似分析中忽略净输入量，表示放大倍数几乎仅仅取决于反馈网络，而与基本放大电路无关。",
           "highlight": "深度负反馈的实质是在近似分析中忽略净输入量，表示放大倍数几乎仅仅取决于反馈网络，而与基本放大电路无关。",
-          "marginNote": "【名词/判断必背】高频简答/填空核心：深度负反馈实质=忽略净输入量（$\\dot{X}_{\\mathrm{i}}\\approx\\dot{X}_{\\mathrm{f}}$，对应虚短 $u'_{\\mathrm{i}}\\approx 0$ 与虚断 $i'_{\\mathrm{i}}\\approx 0$）。"
+          "marginNote": "【名词/判断必背】高频简答/填空核心：深度负反馈实质=忽略净输入量（$\\dot{X}_{\\mathrm{i}}\\approx\\dot{X}_{\\mathrm{f}}$，对应虚短 $u'_{\\mathrm{i}}\\approx 0$ 与虚断 $i'_{\\mathrm{i}}\\approx 0$）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02646",
@@ -2210,7 +2322,8 @@
           "searchPrefix": "（1）当电路中引入并联负反馈时，输入量为电流，在计算",
           "fullText": "（1）当电路中引入并联负反馈时，输入量为电流，在计算电压放大倍数时需将输入电流转换为信号源电压，可认为信号源电压 $\\dot{U}_{\\mathrm{s}} = \\dot{I}_{\\mathrm{s}} R_{\\mathrm{s}} \\approx \\dot{I}_{\\mathrm{f}} R_{\\mathrm{s}}$。并联负反馈适用于恒流源或内阻 $R_{\\mathrm{s}}$ 很大、近似为恒流源的恒压源。",
           "highlight": "当电路中引入并联负反馈时，输入量为电流，在计算电压放大倍数时需将输入电流转换为信号源电压||可认为信号源电压 $\\dot{U}_{\\mathrm{s}} = \\dot{I}_{\\mathrm{s}} R_{\\mathrm{s}} \\approx \\dot{I}_{\\mathrm{f}} R_{\\mathrm{s}}$。",
-          "marginNote": "【必考公式】电压并联深度负反馈（反相结构）：$\\dot{I}_{\\mathrm{i}}\\approx\\dot{I}_{\\mathrm{f}} \\Rightarrow \\frac{\\dot{U}_{\\mathrm{s}}}{R_{\\mathrm{s}}}\\approx -\\frac{\\dot{U}_{\\mathrm{o}}}{R_{\\mathrm{f}}} \\Rightarrow \\dot{A}_{usf}\\approx -\\frac{R_{\\mathrm{f}}}{R_{\\mathrm{s}}}$。"
+          "marginNote": "【必考公式】电压并联深度负反馈（反相结构）：$\\dot{I}_{\\mathrm{i}}\\approx\\dot{I}_{\\mathrm{f}} \\Rightarrow \\frac{\\dot{U}_{\\mathrm{s}}}{R_{\\mathrm{s}}}\\approx -\\frac{\\dot{U}_{\\mathrm{o}}}{R_{\\mathrm{f}}} \\Rightarrow \\dot{A}_{usf}\\approx -\\frac{R_{\\mathrm{f}}}{R_{\\mathrm{s}}}$。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-02647",
@@ -2224,7 +2337,8 @@
           "searchPrefix": "（2）当电路中引入电流负反馈时，输出量为电流，在计算",
           "fullText": "（2）当电路中引入电流负反馈时，输出量为电流，在计算电压放大倍数时需将输出电流转换为输出电压。输出电压 $\\dot{U}_{\\mathrm{o}} = \\dot{I}_{\\mathrm{o}} R_{\\mathrm{L}}'$，其中 $R_{\\mathrm{L}}'$ 为输出端所接的总负载，可能由单电阻，或多个电阻的串、并联构成。电流负反馈中，$\\dot{I}_{\\mathrm{o}}$ 常取自于输出级晶体管的集电极电流或发射极电流，而非负载上的电流。",
           "highlight": "输出电压 $\\dot{U}_{\\mathrm{o}} = \\dot{I}_{\\mathrm{o}} R_{\\mathrm{L}}'$，其中 $R_{\\mathrm{L}}'$ 为输出端所接的总负载||$\\dot{I}_{\\mathrm{o}}$ 常取自于输出级晶体管的集电极电流或发射极电流，而非负载上的电流。",
-          "marginNote": "【易错辨析】电流负反馈大题必踩坑：输出级集电极输出时 $R_{\\mathrm{L}}'=R_{\\mathrm{c}}\\parallel R_{\\mathrm{L}}$，切忌漏并 $R_{\\mathrm{c}}$！"
+          "marginNote": "【易错辨析】电流负反馈大题必踩坑：输出级集电极输出时 $R_{\\mathrm{L}}'=R_{\\mathrm{c}}\\parallel R_{\\mathrm{L}}$，切忌漏并 $R_{\\mathrm{c}}$！",
+          "priorityTag": "易错排雷"
         },
         {
           "corpusId": "tb-02648",
@@ -2238,7 +2352,8 @@
           "searchPrefix": "（3）$\\dot{A}$、$\\dot{F}$、$\\d",
           "fullText": "（3）$\\dot{A}$、$\\dot{F}$、$\\dot{A}_{\\mathrm{f}}$ 和 $\\dot{A}_{uf}$（或 $\\dot{A}_{usf}$）符号相同，当用瞬时极性法判断出 $\\dot{U}_{\\mathrm{o}}$ 与 $\\dot{U}_{\\mathrm{i}}$ 同相时，$\\dot{A}$、$\\dot{F}$、$\\dot{A}_{\\mathrm{f}}$ 和 $\\dot{A}_{uf}$（或 $\\dot{A}_{usf}$）同为正；当 $\\dot{U}_{\\mathrm{o}}$ 与 $\\dot{U}_{\\mathrm{i}}$ 反相时，则同为负。",
           "highlight": "当用瞬时极性法判断出 $\\dot{U}_{\\mathrm{o}}$ 与 $\\dot{U}_{\\mathrm{i}}$ 同相时，$\\dot{A}$、$\\dot{F}$、$\\dot{A}_{\\mathrm{f}}$ 和 $\\dot{A}_{uf}$（或 $\\dot{A}_{usf}$）同为正||当 $\\dot{U}_{\\mathrm{o}}$ 与 $\\dot{U}_{\\mathrm{i}}$ 反相时，则同为负。",
-          "marginNote": "【电路分析口诀】终极验算锁：算完闭环增益数值后，立刻用瞬时极性法核对 $\\dot{U}_{\\mathrm{o}}$ 与 $\\dot{U}_{\\mathrm{i}}$ 同相（取正）还是反相（取负），绝不丢符号分！"
+          "marginNote": "【电路分析口诀】终极验算锁：算完闭环增益数值后，立刻用瞬时极性法核对 $\\dot{U}_{\\mathrm{o}}$ 与 $\\dot{U}_{\\mathrm{i}}$ 同相（取正）还是反相（取负），绝不丢符号分！",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -2274,7 +2389,8 @@
           "searchPrefix": "由式(5-25)可以看出，放大电路中引入负反馈后，闭",
           "fullText": "由式(5-25)可以看出，放大电路中引入负反馈后，闭环增益 $A_{\\mathrm{f}}$ 的相对变化量为开环增益 $A$ 相对变化量的 $\\dfrac{1}{1 + AF}$，即闭环增益的稳定性提高了。$1 + AF$ 越大，$\\dfrac{\\mathrm{d}A_{\\mathrm{f}}}{A_{\\mathrm{f}}}$ 越小，闭环增益的稳定性越好。",
           "highlight": "闭环增益 $A_{\\mathrm{f}}$ 的相对变化量为开环增益 $A$ 相对变化量的 $\\dfrac{1}{1 + AF}$，即闭环增益的稳定性提高了。",
-          "marginNote": "【必考公式】$\\frac{\\mathrm{d}A_{\\mathrm{f}}}{A_{\\mathrm{f}}}=\\frac{1}{1+AF}\\frac{\\mathrm{d}A}{A}$；牺牲 $(1+AF)$ 倍增益，换取 $(1+AF)$ 倍增益稳定性提升。"
+          "marginNote": "【必考公式】$\\frac{\\mathrm{d}A_{\\mathrm{f}}}{A_{\\mathrm{f}}}=\\frac{1}{1+AF}\\frac{\\mathrm{d}A}{A}$；牺牲 $(1+AF)$ 倍增益，换取 $(1+AF)$ 倍增益稳定性提升。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-02686",
@@ -2288,7 +2404,8 @@
           "searchPrefix": "式(5-29)表明引入负反馈后上限截止频率增大到基本",
           "fullText": "式(5-29)表明引入负反馈后上限截止频率增大到基本放大电路的 $(1 + A_{\\mathrm{m}} F)$ 倍。",
           "highlight": "引入负反馈后上限截止频率增大到基本放大电路的 $(1 + A_{\\mathrm{m}} F)$ 倍。",
-          "marginNote": "【必考公式】$f_{\\mathrm{Hf}}=(1+A_{\\mathrm{m}}F)f_{\\mathrm{H}}$，$f_{\\mathrm{Lf}}=f_{\\mathrm{L}}/(1+A_{\\mathrm{m}}F)$；中频增益下降与上限频率展宽倍率相同，增益带宽积近似不变！"
+          "marginNote": "【必考公式】$f_{\\mathrm{Hf}}=(1+A_{\\mathrm{m}}F)f_{\\mathrm{H}}$，$f_{\\mathrm{Lf}}=f_{\\mathrm{L}}/(1+A_{\\mathrm{m}}F)$；中频增益下降与上限频率展宽倍率相同，增益带宽积近似不变！",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-02710",
@@ -2302,7 +2419,8 @@
           "searchPrefix": "因此非线性失真分量 $D$ 被减小为原来的 $(1 ",
           "fullText": "因此非线性失真分量 $D$ 被减小为原来的 $(1 + AF)$ 分之一。",
           "highlight": "因此非线性失真分量 $D$ 被减小为原来的 $(1 + AF)$ 分之一。",
-          "marginNote": "【易错辨析】负反馈只能减小「反馈环路内部」产生的非线性失真与噪声，不能消除输入信号本身原有的失真或环外噪声！"
+          "marginNote": "【易错辨析】负反馈只能减小「反馈环路内部」产生的非线性失真与噪声，不能消除输入信号本身原有的失真或环外噪声！",
+          "priorityTag": "易错排雷"
         },
         {
           "corpusId": "tb-02724",
@@ -2316,7 +2434,8 @@
           "searchPrefix": "从式(5-37)中可以看出，加入串联负反馈后，闭环输",
           "fullText": "从式(5-37)中可以看出，加入串联负反馈后，闭环输入电阻是开环输入电阻的 $(1 + AF)$ 倍。因此，电路引入串联负反馈时输入电阻增大，且反馈越深，$R_{\\mathrm{if}}$ 越大。",
           "highlight": "加入串联负反馈后，闭环输入电阻是开环输入电阻的 $(1 + AF)$ 倍。因此，电路引入串联负反馈时输入电阻增大，且反馈越深，$R_{\\mathrm{if}}$ 越大。",
-          "marginNote": "【电路分析口诀】输入电阻看串并：「串大并小」——串联 $R_{\\mathrm{if}}=(1+AF)R_{\\mathrm{i}}$，并联 $R_{\\mathrm{if}}=R_{\\mathrm{i}}/(1+AF)$；环外并联电阻 $R_{\\mathrm{b}}$ 另作并联处理！"
+          "marginNote": "【电路分析口诀】输入电阻看串并：「串大并小」——串联 $R_{\\mathrm{if}}=(1+AF)R_{\\mathrm{i}}$，并联 $R_{\\mathrm{if}}=R_{\\mathrm{i}}/(1+AF)$；环外并联电阻 $R_{\\mathrm{b}}$ 另作并联处理！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02746",
@@ -2330,7 +2449,8 @@
           "searchPrefix": "式(5-41)表明，加入电压负反馈后，闭环输出电阻为",
           "fullText": "式(5-41)表明，加入电压负反馈后，闭环输出电阻为开环输出电阻的 $\\dfrac{1}{1 + AF}$。因此，电路引入电压负反馈时，输出电阻减小，而且反馈越深，输出电阻越小。当 $(1 + A_{\\mathrm{o}} F) \\to \\infty$ 时，$R_{\\mathrm{of}} \\to 0$，此时电压负反馈放大电路输出具有恒压源特性。",
           "highlight": "加入电压负反馈后，闭环输出电阻为开环输出电阻的 $\\dfrac{1}{1 + AF}$。||当 $(1 + A_{\\mathrm{o}} F) \\to \\infty$ 时，$R_{\\mathrm{of}} \\to 0$，此时电压负反馈放大电路输出具有恒压源特性。",
-          "marginNote": "【电路分析口诀】输出电阻看压流：「压小流大」——电压负反馈稳 $u_{\\mathrm{o}}$、$R_{\\mathrm{of}}=R_{\\mathrm{o}}/(1+AF)$（恒压源）；电流负反馈稳 $i_{\\mathrm{o}}$、$R_{\\mathrm{of}}=(1+AF)R_{\\mathrm{o}}$（恒流源）。"
+          "marginNote": "【电路分析口诀】输出电阻看压流：「压小流大」——电压负反馈稳 $u_{\\mathrm{o}}$、$R_{\\mathrm{of}}=R_{\\mathrm{o}}/(1+AF)$（恒压源）；电流负反馈稳 $i_{\\mathrm{o}}$、$R_{\\mathrm{of}}=(1+AF)R_{\\mathrm{o}}$（恒流源）。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -2367,7 +2487,8 @@
           "searchPrefix": "闭环放大倍数为 $\\dot{A}_{\\mathrm{",
           "fullText": "闭环放大倍数为 $\\dot{A}_{\\mathrm{f}} = \\frac{\\dot{A}}{1+\\dot{A}\\dot{F}}$，其特性随信号频率变化。在中频段，$1+\\dot{A}\\dot{F}>1$。当 $1+\\dot{A}\\dot{F}=0$ 时 $\\dot{A}_{\\mathrm{f}}$ 趋于无穷大，这意味着即使放大电路没有输入信号，电路仍能产生输出信号，从而引发了自激振荡，如图 5-37 所示。",
           "highlight": "当 $1+\\dot{A}\\dot{F}=0$ 时 $\\dot{A}_{\\mathrm{f}}$ 趋于无穷大，这意味着即使放大电路没有输入信号，电路仍能产生输出信号，从而引发了自激振荡",
-          "marginNote": "【必考公式】自激平衡条件 $\\dot{A}\\dot{F}=-1$（即 $|\\dot{A}\\dot{F}|=1$ 且 $\\varphi_A+\\varphi_F=(2n+1)\\pi$），起振条件 $|\\dot{A}\\dot{F}|>1$。"
+          "marginNote": "【必考公式】自激平衡条件 $\\dot{A}\\dot{F}=-1$（即 $|\\dot{A}\\dot{F}|=1$ 且 $\\varphi_A+\\varphi_F=(2n+1)\\pi$），起振条件 $|\\dot{A}\\dot{F}|>1$。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-02823",
@@ -2381,7 +2502,8 @@
           "searchPrefix": "可见，放大电路的级数越多，耦合电容、旁路电容越多，引",
           "fullText": "可见，放大电路的级数越多，耦合电容、旁路电容越多，引入的负反馈越深产生自激振荡的可能性越大。电路的自激振荡由电路自身条件决定，不会因输入信号改变而消除。若要消除自激振荡，使负反馈放大电路稳定工作，只能通过修改电路参数，破坏自激振荡产",
           "highlight": "放大电路的级数越多，耦合电容、旁路电容越多，引入的负反馈越深产生自激振荡的可能性越大。||电路的自激振荡由电路自身条件决定，不会因输入信号改变而消除。",
-          "marginNote": "【简答核心】为什么三级放大电路易自激？每级极点贡献最大 $-90^\\circ$ 滞后相移，三级达 $-270^\\circ$，必存在 $-180^\\circ$ 频率点且反馈越深 $|\\dot{A}\\dot{F}|$ 越易 $>1$。"
+          "marginNote": "【简答核心】为什么三级放大电路易自激？每级极点贡献最大 $-90^\\circ$ 滞后相移，三级达 $-270^\\circ$，必存在 $-180^\\circ$ 频率点且反馈越深 $|\\dot{A}\\dot{F}|$ 越易 $>1$。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02833",
@@ -2395,7 +2517,8 @@
           "searchPrefix": "① 幅值裕度 $G_{\\mathrm{m}}$ 是指",
           "fullText": "① 幅值裕度 $G_{\\mathrm{m}}$ 是指在 $f=f_0$ 时对应的 $20\\lg|\\dot{A}\\dot{F}|$ 的值，在稳定的负反馈放大电路中，$G_{\\mathrm{m}}<0$，且 $|G_{\\mathrm{m}}|$ 越大，电路越稳定。一般情况下认为当 $G_{\\mathrm{m}}\\leqslant -10\\text{ dB}$，电路足够稳定。",
           "highlight": "幅值裕度 $G_{\\mathrm{m}}$ 是指在 $f=f_0$ 时对应的 $20\\lg|\\dot{A}\\dot{F}|$ 的值||一般情况下认为当 $G_{\\mathrm{m}}\\leqslant -10\\text{ dB}$，电路足够稳定。",
-          "marginNote": "【名词/判断必背】记牢稳定边界数：$G_{\\mathrm{m}}$ 在 $\\varphi_A+\\varphi_F=-180^\\circ$ 的 $f_0$ 处读值，稳定需 $G_{\\mathrm{m}}<0$，工程足够稳定需 $G_{\\mathrm{m}}\\le -10\\,\\mathrm{dB}$。"
+          "marginNote": "【名词/判断必背】记牢稳定边界数：$G_{\\mathrm{m}}$ 在 $\\varphi_A+\\varphi_F=-180^\\circ$ 的 $f_0$ 处读值，稳定需 $G_{\\mathrm{m}}<0$，工程足够稳定需 $G_{\\mathrm{m}}\\le -10\\,\\mathrm{dB}$。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02834",
@@ -2409,7 +2532,8 @@
           "searchPrefix": "② 相位裕度 $\\phi_{\\mathrm{m}}$",
           "fullText": "② 相位裕度 $\\phi_{\\mathrm{m}}$ 是指在 $f=f_{\\mathrm{C}}$ 时，$\\varphi_A+\\varphi_F$ 与 $180^\\circ$ 的差值，在稳定的负反馈放大电路中，$\\phi_{\\mathrm{m}}>0$，且 $\\phi_{\\mathrm{m}}$ 越大，电路越稳定。一般情况下认为当 $\\phi_{\\mathrm{m}}>45^\\circ$，电路足够稳定。",
           "highlight": "相位裕度 $\\phi_{\\mathrm{m}}$ 是指在 $f=f_{\\mathrm{C}}$ 时，$\\varphi_A+\\varphi_F$ 与 $180^\\circ$ 的差值||一般情况下认为当 $\\phi_{\\mathrm{m}}>45^\\circ$，电路足够稳定。",
-          "marginNote": "【名词/判断必背】$\\phi_{\\mathrm{m}}=180^\\circ+(\\varphi_A+\\varphi_F)|_{f=f_{\\mathrm{C}}}$，在 $0\\,\\mathrm{dB}$ 穿越频率 $f_{\\mathrm{C}}$ 处读值，工程足够稳定要求 $\\phi_{\\mathrm{m}}>45^\\circ$。"
+          "marginNote": "【名词/判断必背】$\\phi_{\\mathrm{m}}=180^\\circ+(\\varphi_A+\\varphi_F)|_{f=f_{\\mathrm{C}}}$，在 $0\\,\\mathrm{dB}$ 穿越频率 $f_{\\mathrm{C}}$ 处读值，工程足够稳定要求 $\\phi_{\\mathrm{m}}>45^\\circ$。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02837",
@@ -2423,7 +2547,8 @@
           "searchPrefix": "电路图如图 5-39 所示。在负反馈电路中，将补偿电",
           "fullText": "电路图如图 5-39 所示。在负反馈电路中，将补偿电容并联在前一级的负载两端，该电容在中、低频段容抗极大，几乎不起作用，电路保持常规的放大工作状态；而在高频段，电容容抗随频率升高而减小，会降低前一级的电压放大倍数，从而破坏自激振荡的产生条件，使电路稳定工作。该补偿方法的缺点是会降低电路的上限截止频率，同时导致通频带大幅变窄。为尽可能减小带宽损失、提升补偿有效性，最优操作是将补偿电容并联在电路中上限截止频率最低的一级负载两端。",
           "highlight": "该补偿方法的缺点是会降低电路的上限截止频率，同时导致通频带大幅变窄。||最优操作是将补偿电容并联在电路中上限截止频率最低的一级负载两端。",
-          "marginNote": "【设计/选型必背】消振高频问答：简单电容滞后补偿应并接在 $f_{\\mathrm{H}}$ 最低那一级，以最小带宽代价把主极点拉低；改用 $RC$ 滞后补偿可挽回部分带宽，密勒补偿可大幅减小电容值。"
+          "marginNote": "【设计/选型必背】消振高频问答：简单电容滞后补偿应并接在 $f_{\\mathrm{H}}$ 最低那一级，以最小带宽代价把主极点拉低；改用 $RC$ 滞后补偿可挽回部分带宽，密勒补偿可大幅减小电容值。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -2459,7 +2584,8 @@
           "searchPrefix": "根据运放的“虚短”特性，反相输入端和同相输入端的电位",
           "fullText": "根据运放的“虚短”特性，反相输入端和同相输入端的电位近似相等，即 $u_{\\mathrm{N}}\\approx u_{\\mathrm{P}}=0$。因此，反相输入端可以视为“虚地”。",
           "highlight": "根据运放的“虚短”特性，反相输入端和同相输入端的电位近似相等，即 $u_{\\mathrm{N}}\\approx u_{\\mathrm{P}}=0$。因此，反相输入端可以视为“虚地”。",
-          "marginNote": "【名词/判断必背】线性区（负反馈）成立虚短 $u_{\\mathrm{N}}\\approx u_{\\mathrm{P}}$；反相比例因同相接地产生「虚地」，故输入电阻近似就等于外接输入电阻 $R$。"
+          "marginNote": "【名词/判断必背】线性区（负反馈）成立虚短 $u_{\\mathrm{N}}\\approx u_{\\mathrm{P}}$；反相比例因同相接地产生「虚地」，故输入电阻近似就等于外接输入电阻 $R$。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02952",
@@ -2473,7 +2599,8 @@
           "searchPrefix": "根据基尔霍夫电流定律和运放的“虚断”特性，可得输入电",
           "fullText": "根据基尔霍夫电流定律和运放的“虚断”特性，可得输入电流 $i_{\\mathrm{I}}$ 和反馈电流 $i_{\\mathrm{F}}$ 相等，即",
           "highlight": "根据基尔霍夫电流定律和运放的“虚断”特性，可得输入电流 $i_{\\mathrm{I}}$ 和反馈电流 $i_{\\mathrm{F}}$ 相等",
-          "marginNote": "【电路分析口诀】线性运放解题万能模板：先判负反馈→列虚短 $u_{\\mathrm{P}}=u_{\\mathrm{N}}$→在输入节点用虚断 $i_{\\mathrm{P}}=i_{\\mathrm{N}}=0$ 写 KCL 电流方程！"
+          "marginNote": "【电路分析口诀】线性运放解题万能模板：先判负反馈→列虚短 $u_{\\mathrm{P}}=u_{\\mathrm{N}}$→在输入节点用虚断 $i_{\\mathrm{P}}=i_{\\mathrm{N}}=0$ 写 KCL 电流方程！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-02962",
@@ -2487,7 +2614,8 @@
           "searchPrefix": "因此，反相比例运算电路的输出电压与输入电压成反相比，",
           "fullText": "因此，反相比例运算电路的输出电压与输入电压成反相比，比例系数为 $-R_{\\mathrm{f}}/R$，负号表示输出信号与输入信号相位相反。",
           "highlight": "反相比例运算电路的输出电压与输入电压成反相比，比例系数为 $-R_{\\mathrm{f}}/R$，负号表示输出信号与输入信号相位相反。",
-          "marginNote": "【必考公式】反相比例 $u_{\\mathrm{O}}=-\\frac{R_{\\mathrm{f}}}{R}u_{\\mathrm{I}}$（电压并联负反馈），平衡电阻选 $R'=R\\parallel R_{\\mathrm{f}}$；大比例倍数可用 T 型反馈网络避开兆欧电阻。"
+          "marginNote": "【必考公式】反相比例 $u_{\\mathrm{O}}=-\\frac{R_{\\mathrm{f}}}{R}u_{\\mathrm{I}}$（电压并联负反馈），平衡电阻选 $R'=R\\parallel R_{\\mathrm{f}}$；大比例倍数可用 T 型反馈网络避开兆欧电阻。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-02979",
@@ -2501,7 +2629,8 @@
           "searchPrefix": "由于同相比例运算电路引入了电压串联负反馈，所以其具有",
           "fullText": "由于同相比例运算电路引入了电压串联负反馈，所以其具有输入电阻较大、输出电阻较小的优点。但由于“$u_{\\mathrm{N}}\\approx u_{\\mathrm{P}}=u_{\\mathrm{I}}$”，所以运放存在共模输入，为了提高运算精度，在实际应用时应选用高共模抑制比的运放。",
           "highlight": "由于同相比例运算电路引入了电压串联负反馈，所以其具有输入电阻较大、输出电阻较小的优点。||运放存在共模输入，为了提高运算精度，在实际应用时应选用高共模抑制比的运放。",
-          "marginNote": "【易错辨析】反相 vs 同相核心对比必背：反相无共模但 $R_i=R$ 偏小；同相 $R_i$ 极大但共模输入电压等于 $u_{\\mathrm{I}}$，对运放 $K_{\\mathrm{CMR}}$ 要求高！"
+          "marginNote": "【易错辨析】反相 vs 同相核心对比必背：反相无共模但 $R_i=R$ 偏小；同相 $R_i$ 极大但共模输入电压等于 $u_{\\mathrm{I}}$，对运放 $K_{\\mathrm{CMR}}$ 要求高！",
+          "priorityTag": "易错排雷"
         },
         {
           "corpusId": "tb-02980",
@@ -2515,7 +2644,8 @@
           "searchPrefix": "在图 6-2 中，若将输出电压全部反馈到反相输入端，",
           "fullText": "在图 6-2 中，若将输出电压全部反馈到反相输入端，即可得到如图 6-3 所示的理想状态下的电压跟随器。",
           "highlight": "将输出电压全部反馈到反相输入端，即可得到如图 6-3 所示的理想状态下的电压跟随器。",
-          "marginNote": "【设计/选型必背】电压跟随器：$u_{\\mathrm{O}}=u_{\\mathrm{I}}$（100% 电压串联负反馈），输入电阻极高、输出电阻极低，常作信号源与负载间的缓冲隔离级。"
+          "marginNote": "【设计/选型必背】电压跟随器：$u_{\\mathrm{O}}=u_{\\mathrm{I}}$（100% 电压串联负反馈），输入电阻极高、输出电阻极低，常作信号源与负载间的缓冲隔离级。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -2550,7 +2680,8 @@
           "searchPrefix": "根据运算放大器的“虚短”特性，反相输入端的电压与同相",
           "fullText": "根据运算放大器的“虚短”特性，反相输入端的电压与同相输入端的电压相等，即 $u_{\\mathrm{N}}\\approx u_{\\mathrm{P}}=0$。因此，每个输入信号在反相输入端产生的电流分别为",
           "highlight": "根据运算放大器的“虚短”特性，反相输入端的电压与同相输入端的电压相等，即 $u_{\\mathrm{N}}\\approx u_{\\mathrm{P}}=0$。",
-          "marginNote": "【必考公式】反相求和：$u_{\\mathrm{O}}=-R_{\\mathrm{f}}(u_{\\mathrm{I1}}/R_1+u_{\\mathrm{I2}}/R_2+u_{\\mathrm{I3}}/R_3)$，虚地使各支路电流独立无串扰。"
+          "marginNote": "【必考公式】反相求和：$u_{\\mathrm{O}}=-R_{\\mathrm{f}}(u_{\\mathrm{I1}}/R_1+u_{\\mathrm{I2}}/R_2+u_{\\mathrm{I3}}/R_3)$，虚地使各支路电流独立无串扰。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-03032",
@@ -2564,7 +2695,8 @@
           "searchPrefix": "式（6-4）中，$R_{\\mathrm{P}}$ 和",
           "fullText": "式（6-4）中，$R_{\\mathrm{P}}$ 和 $R_{\\mathrm{N}}$ 分别表示在同相输入端和反相输入端的等效电阻，在图 6-6 所示电路中，有",
           "highlight": "$R_{\\mathrm{P}}$ 和 $R_{\\mathrm{N}}$ 分别表示在同相输入端和反相输入端的等效电阻",
-          "marginNote": "【必考公式】同相求和必记：$R_{\\mathrm{P}}$ 为同相端所有支路电阻并联值，$R_{\\mathrm{N}}$ 为反相端所有支路电阻并联值，通用输出含系数 $R_{\\mathrm{P}}/R_{\\mathrm{N}}$。"
+          "marginNote": "【必考公式】同相求和必记：$R_{\\mathrm{P}}$ 为同相端所有支路电阻并联值，$R_{\\mathrm{N}}$ 为反相端所有支路电阻并联值，通用输出含系数 $R_{\\mathrm{P}}/R_{\\mathrm{N}}$。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-03035",
@@ -2578,7 +2710,8 @@
           "searchPrefix": "因此，当集成运放的同相输入端电阻与反相输入端电阻大小",
           "fullText": "因此，当集成运放的同相输入端电阻与反相输入端电阻大小相等时，输出电压 $u_{\\mathrm{O}}$ 为",
           "highlight": "当集成运放的同相输入端电阻与反相输入端电阻大小相等时，输出电压 $u_{\\mathrm{O}}$ 为",
-          "marginNote": "【易错辨析】电阻平衡条件 $R_{\\mathrm{P}}=R_{\\mathrm{N}}$ 兼具两重功效：① 消除 $I_{\\mathrm{IB}}$ 静态失调；② 使同相求和/加减输出系数直接化简为 $\\pm R_{\\mathrm{f}}/R_k$！"
+          "marginNote": "【易错辨析】电阻平衡条件 $R_{\\mathrm{P}}=R_{\\mathrm{N}}$ 兼具两重功效：① 消除 $I_{\\mathrm{IB}}$ 静态失调；② 使同相求和/加减输出系数直接化简为 $\\pm R_{\\mathrm{f}}/R_k$！",
+          "priorityTag": "易错排雷"
         },
         {
           "corpusId": "tb-03050",
@@ -2592,7 +2725,8 @@
           "searchPrefix": "根据叠加原理，$u_{\\mathrm{O}}$ 为 ",
           "fullText": "根据叠加原理，$u_{\\mathrm{O}}$ 为 $u_{\\mathrm{I}1}$、$u_{\\mathrm{I}2}$、$u_{\\mathrm{I}3}$ 分别单独作用时产生的输出电压（设为 $u_{\\mathrm{O}1}$、$u_{\\mathrm{O}2}$、$u_{\\mathrm{O}3}$）的代数和。当 $u_{\\mathrm{I}3}$ 单独作用时，由电路可知",
           "highlight": "根据叠加原理，$u_{\\mathrm{O}}$ 为 $u_{\\mathrm{I}1}$、$u_{\\mathrm{I}2}$、$u_{\\mathrm{I}3}$ 分别单独作用时产生的输出电压（设为 $u_{\\mathrm{O}1}$、$u_{\\mathrm{O}2}$、$u_{\\mathrm{O}3}$）的代数和。",
-          "marginNote": "【电路分析口诀】多输入组合电路通解：叠加定理（算某一路时其余电压源短接到地）+ 虚短虚断节点法；两级级联电路逐级从左往右算！"
+          "marginNote": "【电路分析口诀】多输入组合电路通解：叠加定理（算某一路时其余电压源短接到地）+ 虚短虚断节点法；两级级联电路逐级从左往右算！",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -2627,7 +2761,8 @@
           "searchPrefix": "对于关键节点 $N$，流过电阻 $R$ 的电流等于流",
           "fullText": "对于关键节点 $N$，流过电阻 $R$ 的电流等于流过电容 $C$ 的电流，即 $i_R=i_C$，其中，$i_R=\\dfrac{u_{\\mathrm{I}}}{R}$，$i_C=C\\cdot\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}=-C\\dfrac{\\mathrm{d}u_{\\mathrm{O}}}{\\mathrm{d}t}$，可得",
           "highlight": "流过电阻 $R$ 的电流等于流过电容 $C$ 的电流，即 $i_R=i_C$||$i_R=\\dfrac{u_{\\mathrm{I}}}{R}$，$i_C=C\\cdot\\dfrac{\\mathrm{d}u_C}{\\mathrm{d}t}=-C\\dfrac{\\mathrm{d}u_{\\mathrm{O}}}{\\mathrm{d}t}$",
-          "marginNote": "【必考公式】反相积分：$u_{\\mathrm{O}}=-\\frac{1}{RC}\\int_{t_1}^{t_2}u_{\\mathrm{I}}\\mathrm{d}t+u_{\\mathrm{O}}(t_1)$；常量输入时斜率为 $-u_{\\mathrm{I}}/(RC)$，触及 $\\pm U_{\\mathrm{OM}}$ 即饱和限幅！"
+          "marginNote": "【必考公式】反相积分：$u_{\\mathrm{O}}=-\\frac{1}{RC}\\int_{t_1}^{t_2}u_{\\mathrm{I}}\\mathrm{d}t+u_{\\mathrm{O}}(t_1)$；常量输入时斜率为 $-u_{\\mathrm{I}}/(RC)$，触及 $\\pm U_{\\mathrm{OM}}$ 即饱和限幅！",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-03076",
@@ -2641,7 +2776,8 @@
           "searchPrefix": "在实际电路中，为了防止低频信号增益过大，常在电容上并",
           "fullText": "在实际电路中，为了防止低频信号增益过大，常在电容上并联一个电阻加以限制，如图 6-10 中虚线所示。",
           "highlight": "为了防止低频信号增益过大，常在电容上并联一个电阻加以限制",
-          "marginNote": "【设计/选型必背】实用积分器必考点：电容并联大电阻 $R_{\\mathrm{f}}$ 提供直流通路、限制直流与极低频增益，防止零漂积分导致输出饱和。"
+          "marginNote": "【设计/选型必背】实用积分器必考点：电容并联大电阻 $R_{\\mathrm{f}}$ 提供直流通路、限制直流与极低频增益，防止零漂积分导致输出饱和。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03077",
@@ -2655,7 +2791,8 @@
           "searchPrefix": "当输入为阶跃信号时，则输出电压波形如图 6-11（a",
           "fullText": "当输入为阶跃信号时，则输出电压波形如图 6-11（a）所示。当输入为方波和正弦波时，输出电压波形分别如图（b）和图（c）所示。可见，利用积分运算电路可以实现方波-三角波的波形变换和正弦-余弦的移相功能。",
           "highlight": "利用积分运算电路可以实现方波-三角波的波形变换和正弦-余弦的移相功能。",
-          "marginNote": "【名词/判断必背】波形变换速配：方波→三角波（积分器）；三角波→方波或方波→尖顶波（微分器）；正弦→余弦移相（积分/微分）。"
+          "marginNote": "【名词/判断必背】波形变换速配：方波→三角波（积分器）；三角波→方波或方波→尖顶波（微分器）；正弦→余弦移相（积分/微分）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03092",
@@ -2669,7 +2806,8 @@
           "searchPrefix": "为解决上述问题，可采取以下措施：在输入端串联一个阻值",
           "fullText": "为解决上述问题，可采取以下措施：在输入端串联一个阻值较小的电阻 $R_1$，用于限制输入电流；在反馈电阻 $R$ 两端并联一对稳压二极管，以限制输出电压的幅值，确保集成运放中的放大管始终处于放大区，避免阻塞现象的发生；同时在反馈电阻 $R$ 上并联一个小容量电容 $C_1$，实现相位补偿，提升电路的稳定性。具体改进电路如图 6-13 所示。如图 6-14 所示，该电路输出电压与输入电压之间近似为微分关系。若输入电压为方波电压，且满足 $RC\\ll T/2$（$T$ 为方波的周期），则输出波形为尖顶波。",
           "highlight": "在输入端串联一个阻值较小的电阻 $R_1$，用于限制输入电流||若输入电压为方波电压，且满足 $RC\\ll T/2$（$T$ 为方波的周期），则输出波形为尖顶波。",
-          "marginNote": "【设计/选型必背】反相微分 $u_{\\mathrm{O}}=-RC\\frac{\\mathrm{d}u_{\\mathrm{I}}}{\\mathrm{d}t}$；防阻塞/自激三措施：输入串小电阻 $R_1$ 限流、反馈并双向稳压管限幅、反馈并小电容 $C_1$ 消振。"
+          "marginNote": "【设计/选型必背】反相微分 $u_{\\mathrm{O}}=-RC\\frac{\\mathrm{d}u_{\\mathrm{I}}}{\\mathrm{d}t}$；防阻塞/自激三措施：输入串小电阻 $R_1$ 限流、反馈并双向稳压管限幅、反馈并小电容 $C_1$ 消振。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03109",
@@ -2683,7 +2821,8 @@
           "searchPrefix": "由式(6-12)可知，输出电压与输入电压呈对数关系。",
           "fullText": "由式(6-12)可知，输出电压与输入电压呈对数关系。但该电路存在两个问题：一是输入信号 $u_{\\mathrm{I}}$ 必须为正；二是 $I_{\\mathrm{S}}$、$U_{\\mathrm{T}}$ 都是温度的函数，其运算结果受温度的影响较大。在设计实用的对数运算电路时，通常采用一定的措施来减小 $I_{\\mathrm{S}}$ 对运算关系的影响。",
           "highlight": "一是输入信号 $u_{\\mathrm{I}}$ 必须为正；二是 $I_{\\mathrm{S}}$、$U_{\\mathrm{T}}$ 都是温度的函数，其运算结果受温度的影响较大。",
-          "marginNote": "【名词/判断必背】对数（反馈接 BJT，$u_{\\mathrm{O}}=-U_{\\mathrm{T}}\\ln\\frac{u_{\\mathrm{I}}}{I_{\\mathrm{S}}R}$）与指数（输入接 BJT）均要求 $u_{\\mathrm{I}}>0$ 且存在温漂，工程上用对称管对消 $I_{\\mathrm{S}}$。"
+          "marginNote": "【名词/判断必背】对数（反馈接 BJT，$u_{\\mathrm{O}}=-U_{\\mathrm{T}}\\ln\\frac{u_{\\mathrm{I}}}{I_{\\mathrm{S}}R}$）与指数（输入接 BJT）均要求 $u_{\\mathrm{I}}>0$ 且存在温漂，工程上用对称管对消 $I_{\\mathrm{S}}$。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -2718,7 +2857,8 @@
           "searchPrefix": "有源滤波电路是一种利用集成运放和无源元件(如 $R$",
           "fullText": "有源滤波电路是一种利用集成运放和无源元件(如 $R$、$C$、$L$)共同构成的滤波电路。与无源滤波电路相比，有源滤波电路具有增益高、输入阻抗高、输出阻抗低等优点，能够在不引入显著衰减的情况下实现信号的滤波处理。有源滤波电路的核心思想是通过集成运放来增强电路的性能，使其能够更好地控制频率响应。利用运算放大器的高增益和输入、输出特性，有源滤波电路可以实现复杂的滤波功能。",
           "highlight": "与无源滤波电路相比，有源滤波电路具有增益高、输入阻抗高、输出阻抗低等优点，能够在不引入显著衰减的情况下实现信号的滤波处理。",
-          "marginNote": "【简答核心】有源滤波相对无源滤波的四大优势：带通带增益、高 $R_i$、低 $R_o$（负载变化不影响截止频率）、免用电感体积小。"
+          "marginNote": "【简答核心】有源滤波相对无源滤波的四大优势：带通带增益、高 $R_i$、低 $R_o$（负载变化不影响截止频率）、免用电感体积小。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03155",
@@ -2732,7 +2872,8 @@
           "searchPrefix": "式(6-14)所示的传递函数中，分母为 $s$ 的一",
           "fullText": "式(6-14)所示的传递函数中，分母为 $s$ 的一次幂，故该滤波器称为一阶有源低通滤波器。和低通滤波器的理想幅频特性相比，在阻带内幅频特性的衰减率仅为 $-20\\,\\mathrm{dB}/\\text{十倍频}$。若要求响应曲线以 $-40\\,\\mathrm{dB}/\\text{十倍频}$ 或 $-60\\,\\mathrm{dB}/\\text{十倍频}$ 的斜率变化，则需采用二阶、三阶或更高阶次的滤波器。",
           "highlight": "在阻带内幅频特性的衰减率仅为 $-20\\,\\mathrm{dB}/\\text{十倍频}$。||若要求响应曲线以 $-40\\,\\mathrm{dB}/\\text{十倍频}$ 或 $-60\\,\\mathrm{dB}/\\text{十倍频}$ 的斜率变化，则需采用二阶、三阶或更高阶次的滤波器。",
-          "marginNote": "【必考公式】滤波阶数与阻带衰减率一一对应：一阶 $-20\\,\\mathrm{dB}/\\text{十倍频}$，二阶 $-40\\,\\mathrm{dB}/\\text{十倍频}$，$n$ 阶 $-20n\\,\\mathrm{dB}/\\text{十倍频}$；一阶 $f_0=\\frac{1}{2\\pi RC}$。"
+          "marginNote": "【必考公式】滤波阶数与阻带衰减率一一对应：一阶 $-20\\,\\mathrm{dB}/\\text{十倍频}$，二阶 $-40\\,\\mathrm{dB}/\\text{十倍频}$，$n$ 阶 $-20n\\,\\mathrm{dB}/\\text{十倍频}$；一阶 $f_0=\\frac{1}{2\\pi RC}$。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-03171",
@@ -2746,7 +2887,8 @@
           "searchPrefix": "不同 $Q$ 值时电路的幅频特性如图 6-19(b)",
           "fullText": "不同 $Q$ 值时电路的幅频特性如图 6-19(b)所示。由图可见，当 $Q = 0.707$ 时，幅频特性最为平坦，且当 $f = f_0$ 时增益下降 $3\\,\\mathrm{dB}$；当 $Q > 0.707$ 时，幅频特性将出现峰值。当 $f/f_{\\mathrm{n}} = 10$ 时，$20\\lg A_u/A_0 = -40\\,\\mathrm{dB}$，显然其滤波效果比一阶滤波器要好得多。",
           "highlight": "当 $Q = 0.707$ 时，幅频特性最为平坦，且当 $f = f_0$ 时增益下降 $3\\,\\mathrm{dB}$；当 $Q > 0.707$ 时，幅频特性将出现峰值。",
-          "marginNote": "【名词/判断必背】二阶压控电压源（VCVS）核心考点：$Q=0.707$ 最平坦（此时等阻等容对应 $A_0=1.586$）；$Q=1/(3-A_0)$ 要求 $A_0<3$ 否则自激；$R,C$ 互换即变二阶高通！"
+          "marginNote": "【名词/判断必背】二阶压控电压源（VCVS）核心考点：$Q=0.707$ 最平坦（此时等阻等容对应 $A_0=1.586$）；$Q=1/(3-A_0)$ 要求 $A_0<3$ 否则自激；$R,C$ 互换即变二阶高通！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03221",
@@ -2760,7 +2902,8 @@
           "searchPrefix": "已知 $Q$ 和 $\\omega_0$ 时，可利用 ",
           "fullText": "已知 $Q$ 和 $\\omega_0$ 时，可利用 $\\mathrm{BW} = f_0 / (2\\pi Q)$ 计算出带通滤波器的带宽。$Q$ 值越高，通频带越窄。但 $Q$ 值不能太大，否则电路将产生自激振荡。",
           "highlight": "$Q$ 值越高，通频带越窄。但 $Q$ 值不能太大，否则电路将产生自激振荡。",
-          "marginNote": "【易错辨析】带通/带阻选频品质因数 $Q$ 越大，带宽 $\\mathrm{BW}=f_0/Q$ 越窄、选频越尖锐，但过大会引起自激；带阻（双 T 网络）专用于滤除 $50\\,\\mathrm{Hz}$ 工频干扰。"
+          "marginNote": "【易错辨析】带通/带阻选频品质因数 $Q$ 越大，带宽 $\\mathrm{BW}=f_0/Q$ 越窄、选频越尖锐，但过大会引起自激；带阻（双 T 网络）专用于滤除 $50\\,\\mathrm{Hz}$ 工频干扰。",
+          "priorityTag": "易错排雷"
         }
       ],
       "linkedProblems": [
@@ -2795,7 +2938,8 @@
           "searchPrefix": "由 4.1 节可知，由于集成运放的开环增益很高，尤其",
           "fullText": "由 4.1 节可知，由于集成运放的开环增益很高，尤其是理想运放的增益为无穷大，因此当集成运放处于开环或者正反馈状态时，只要两输入端之间存在微小的电压差，集成运放就会输出饱和电压，即运放工作在非线性区。由集成运放构成的电压比较器正是利用集成运放这一特性而制成的电路。",
           "highlight": "当集成运放处于开环或者正反馈状态时，只要两输入端之间存在微小的电压差，集成运放就会输出饱和电压，即运放工作在非线性区。",
-          "marginNote": "【名词/判断必背】识别非线性区秒看电路：开环或仅引入正反馈→比较器（只用虚断不用虚短，输出仅取饱和/稳压限幅两电平）。"
+          "marginNote": "【名词/判断必背】识别非线性区秒看电路：开环或仅引入正反馈→比较器（只用虚断不用虚短，输出仅取饱和/稳压限幅两电平）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03243",
@@ -2809,7 +2953,8 @@
           "searchPrefix": "电压比较器主要由运算放大器构成。当同相输入端的电压高",
           "fullText": "电压比较器主要由运算放大器构成。当同相输入端的电压高于反相输入端的电压(即 $u_{\\mathrm{P}} > u_{\\mathrm{N}}$)时，运算放大器输出高电平；当反相输入端的电压高于同相输入端的电压(即 $u_{\\mathrm{N}} > u_{\\mathrm{P}}$)时，运算放大器输出低电平。将使 $u_{\\mathrm{O}}$ 由高电平跃变为低电平或由低电平跃变为高电平时的输入电压定义为阈值电压 $U_{\\mathrm{T}}$。",
           "highlight": "当同相输入端的电压高于反相输入端的电压(即 $u_{\\mathrm{P}} > u_{\\mathrm{N}}$)时，运算放大器输出高电平||将使 $u_{\\mathrm{O}}$ 由高电平跃变为低电平或由低电平跃变为高电平时的输入电压定义为阈值电压 $U_{\\mathrm{T}}$。",
-          "marginNote": "【电路分析口诀】比较器三要素求解法：① 限幅定 $U_{\\mathrm{OH}}/U_{\\mathrm{OL}}$；② 令 $u_{\\mathrm{P}}=u_{\\mathrm{N}}$ 求 $U_{\\mathrm{T}}$；③ 看 $u_{\\mathrm{I}}$ 接同相端还是反相端定跃变方向！"
+          "marginNote": "【电路分析口诀】比较器三要素求解法：① 限幅定 $U_{\\mathrm{OH}}/U_{\\mathrm{OL}}$；② 令 $u_{\\mathrm{P}}=u_{\\mathrm{N}}$ 求 $U_{\\mathrm{T}}$；③ 看 $u_{\\mathrm{I}}$ 接同相端还是反相端定跃变方向！",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03309",
@@ -2823,7 +2968,8 @@
           "searchPrefix": "与单限比较器只有一个阈值电压不同，滞回比较器具有两个",
           "fullText": "与单限比较器只有一个阈值电压不同，滞回比较器具有两个阈值电压，比较器的输出状态不同，对应的阈值电压也不同。滞回比较器是通过正反馈来实现在不同输出状态下阈值电压的改变的。",
           "highlight": "滞回比较器具有两个阈值电压，比较器的输出状态不同，对应的阈值电压也不同。||通过正反馈来实现在不同输出状态下阈值电压的改变",
-          "marginNote": "【必考公式】反相滞回（图 6-32 含 $U_{\\mathrm{REF}}$）：$U_{\\mathrm{T}}=\\frac{R_3}{R_2+R_3}U_{\\mathrm{REF}}\\pm\\frac{R_2}{R_2+R_3}U_{\\mathrm{Z}}$；回差宽度 $\\Delta U_{\\mathrm{T}}=U_{\\mathrm{T2}}-U_{\\mathrm{T1}}=\\frac{2R_2}{R_2+R_3}U_{\\mathrm{Z}}$。"
+          "marginNote": "【必考公式】反相滞回（图 6-32 含 $U_{\\mathrm{REF}}$）：$U_{\\mathrm{T}}=\\frac{R_3}{R_2+R_3}U_{\\mathrm{REF}}\\pm\\frac{R_2}{R_2+R_3}U_{\\mathrm{Z}}$；回差宽度 $\\Delta U_{\\mathrm{T}}=U_{\\mathrm{T2}}-U_{\\mathrm{T1}}=\\frac{2R_2}{R_2+R_3}U_{\\mathrm{Z}}$。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-03353",
@@ -2837,7 +2983,8 @@
           "searchPrefix": "在图 6-33(b)中，采用滞回比较器对同一输入信号",
           "fullText": "在图 6-33(b)中，采用滞回比较器对同一输入信号进行整形。由于滞回比较器自身特性，一旦输出状态翻转，对应的阈值电压也会随之改变，干扰信号的幅度不足以使输出再次翻转，从而显著提升了比较器的抗干扰能力。输出波形中的干扰得到有效抑制，整形效果较好。",
           "highlight": "一旦输出状态翻转，对应的阈值电压也会随之改变，干扰信号的幅度不足以使输出再次翻转，从而显著提升了比较器的抗干扰能力。",
-          "marginNote": "【简答核心】滞回比较器优点与代价：抗干扰能力极强（只要噪声峰峰值小于回差 $\\Delta U_{\\mathrm{T}}$ 就不会误翻转），代价是灵敏度（分辨率）低于单限比较器。"
+          "marginNote": "【简答核心】滞回比较器优点与代价：抗干扰能力极强（只要噪声峰峰值小于回差 $\\Delta U_{\\mathrm{T}}$ 就不会误翻转），代价是灵敏度（分辨率）低于单限比较器。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03370",
@@ -2851,7 +2998,8 @@
           "searchPrefix": "窗口比较器有两个阈值，即上限阈值 $U_{\\math",
           "fullText": "窗口比较器有两个阈值，即上限阈值 $U_{\\mathrm{T1}}$ 和下限阈值 $U_{\\mathrm{T2}}$。它可以检测输入信号是否处于这两个阈值所限定的“窗口”范围内，能更精确地对输入信号进行判定。图 6-32 所示为窗口比较器的电路图及传输特性。",
           "highlight": "窗口比较器有两个阈值，即上限阈值 $U_{\\mathrm{T1}}$ 和下限阈值 $U_{\\mathrm{T2}}$。它可以检测输入信号是否处于这两个阈值所限定的“窗口”范围内",
-          "marginNote": "【设计/选型必背】窗口比较器用两只运放分别比对上限 $U_{R1}$ 与下限 $U_{R2}$：信号落窗内两二极管均截止输出 0，越出窗口外任一管导通输出 $+U_{\\mathrm{Z}}$。"
+          "marginNote": "【设计/选型必背】窗口比较器用两只运放分别比对上限 $U_{R1}$ 与下限 $U_{R2}$：信号落窗内两二极管均截止输出 0，越出窗口外任一管导通输出 $+U_{\\mathrm{Z}}$。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -2886,7 +3034,8 @@
           "searchPrefix": "图 7-1 中，$\\dot{A}$ 为放大电路的电压",
           "fullText": "图 7-1 中，$\\dot{A}$ 为放大电路的电压放大倍数，$\\dot{F}$ 为反馈网络的反馈系数。当开关 S 接在 1 端时，为普通放大电路，由外部输入信号经放大后输出。若将输出信号的一部分经反馈网络送回输入端，且反馈信号的幅值与相位恰好与外部输入信号一致，此时将开关 S 由 1 端切换到 2 端，断开信号源并接入反馈电压，输出电压仍可保持不变，该反馈放大器即成为自激振荡器。自激振荡器本质上是正反馈放大器的一种应用形式，其最显著的电路特征是无外部信号输入端。",
           "highlight": "自激振荡器本质上是正反馈放大器的一种应用形式，其最显著的电路特征是无外部信号输入端。",
-          "marginNote": "【名词/判断必背】识图第一眼看输入端：振荡电路无外加激励信号源，本质是正反馈自激放大，将直流电源能量转换为周期交流输出。"
+          "marginNote": "【名词/判断必背】识图第一眼看输入端：振荡电路无外加激励信号源，本质是正反馈自激放大，将直流电源能量转换为周期交流输出。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03517",
@@ -2900,7 +3049,8 @@
           "searchPrefix": "式(7-2)说明反馈电压 $\\dot{X}_{\\ma",
           "fullText": "式(7-2)说明反馈电压 $\\dot{X}_{\\mathrm{f}}$ 与输入电压 $\\dot{X}_{\\mathrm{i}}$ 相移之和为 $2\\pi$ 的整数倍，也就是必须引入正反馈。",
           "highlight": "反馈电压 $\\dot{X}_{\\mathrm{f}}$ 与输入电压 $\\dot{X}_{\\mathrm{i}}$ 相移之和为 $2\\pi$ 的整数倍，也就是必须引入正反馈。",
-          "marginNote": "【必考公式】相位平衡条件 $\\varphi_A+\\varphi_F=\\pm 2n\\pi\\ (n=0,1,2,\\cdots)$，考场直接用**瞬时极性法**断开反馈环验证反馈信号与原输入同相即可。"
+          "marginNote": "【必考公式】相位平衡条件 $\\varphi_A+\\varphi_F=\\pm 2n\\pi\\ (n=0,1,2,\\cdots)$，考场直接用**瞬时极性法**断开反馈环验证反馈信号与原输入同相即可。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-03518",
@@ -2914,7 +3064,8 @@
           "searchPrefix": "由于电路刚开始接通时，无振荡信号产生，只有通电后才能",
           "fullText": "由于电路刚开始接通时，无振荡信号产生，只有通电后才能以器件噪声或电压的起伏作为激励信号输入系统。当 $\\dot{A}$ 足够大时，即 $|\\dot{A}\\dot{F}| > 1$ 时，通过环路电路的正反馈过程，信号由小变大，电路起振。电路刚接通时无初始信号，通常以器件噪声或上电瞬态起伏作为激励。当环路增益足够大，满足起振条件 $|\\dot{A}\\dot{F}| > 1$ 时，信号经正反馈不断放大，电路即可起振。",
           "highlight": "通常以器件噪声或上电瞬态起伏作为激励。||满足起振条件 $|\\dot{A}\\dot{F}| > 1$ 时，信号经正反馈不断放大，电路即可起振。",
-          "marginNote": "【简答核心】为什么没有外加输入也能起振？上电瞬态起伏与器件热噪声包含丰富频谱，满足相位平衡且 $|\\dot{A}\\dot{F}|>1$ 的唯一频率经正反馈越放越大而建立振荡。"
+          "marginNote": "【简答核心】为什么没有外加输入也能起振？上电瞬态起伏与器件热噪声包含丰富频谱，满足相位平衡且 $|\\dot{A}\\dot{F}|>1$ 的唯一频率经正反馈越放越大而建立振荡。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03522",
@@ -2928,7 +3079,8 @@
           "searchPrefix": "放大倍数逐渐降低，最终满足 $|\\dot{A}\\do",
           "fullText": "放大倍数逐渐降低，最终满足 $|\\dot{A}\\dot{F}| = 1$，达到动态平衡，输出电压稳定不变，电路进入稳幅振荡状态。",
           "highlight": "放大倍数逐渐降低，最终满足 $|\\dot{A}\\dot{F}| = 1$，达到动态平衡，输出电压稳定不变",
-          "marginNote": "【易错辨析】起振靠 $|\\dot{A}\\dot{F}|>1$（幅值递增），等幅稳振靠非线性稳幅环节自动把环路增益拉回 $|\\dot{A}\\dot{F}|=1$；若一直 $>1$ 则输出必进入严重饱和削波失真。"
+          "marginNote": "【易错辨析】起振靠 $|\\dot{A}\\dot{F}|>1$（幅值递增），等幅稳振靠非线性稳幅环节自动把环路增益拉回 $|\\dot{A}\\dot{F}|=1$；若一直 $>1$ 则输出必进入严重饱和削波失真。",
+          "priorityTag": "易错排雷"
         },
         {
           "corpusId": "tb-03533",
@@ -2942,7 +3094,8 @@
           "searchPrefix": "在实际电路中，选频网络与正反馈网络常合并为一体。按照",
           "fullText": "在实际电路中，选频网络与正反馈网络常合并为一体。按照选频网络类型划分，正弦波振荡电路可分为：$RC$ 正弦波振荡电路、$LC$ 正弦波振荡电路和石英晶体正弦波振荡电路。",
           "highlight": "在实际电路中，选频网络与正反馈网络常合并为一体。||$RC$ 正弦波振荡电路、$LC$ 正弦波振荡电路和石英晶体正弦波振荡电路。",
-          "marginNote": "【名词/判断必背】四大组成（放大、正反馈、选频、稳幅）与三大选频类型按频段区分：$RC$ 用于低频（$<\\text{几百}\\ \\mathrm{kHz}$）、$LC$ 用于高频（$>1\\ \\mathrm{MHz}$）、石英晶体用于超高稳频场合。"
+          "marginNote": "【名词/判断必背】四大组成（放大、正反馈、选频、稳幅）与三大选频类型按频段区分：$RC$ 用于低频（$<\\text{几百}\\ \\mathrm{kHz}$）、$LC$ 用于高频（$>1\\ \\mathrm{MHz}$）、石英晶体用于超高稳频场合。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -2977,7 +3130,8 @@
           "searchPrefix": "串并联选频网络。为了确保选频网络对振荡频率的决定性作",
           "fullText": "串并联选频网络。为了确保选频网络对振荡频率的决定性作用，放大电路的输入电阻应尽可能大，而输出电阻应尽可能小，以减少放大电路对选频特性的干扰。因此，通常会选用电压串联负反馈放大电路。图 7-2(b)为采用同相比例运算电路作为放大部分的 $RC$ 桥式正弦波振荡电路，图 7-2(c)显示了电路中的桥路结构。$RC$ 串并联网络的支路与负反馈网络中的电阻 $R_1$ 和 $R_{\\mathrm{f}}$ 共同组成电桥的两条臂，构成完整的桥路。",
           "highlight": "放大电路的输入电阻应尽可能大，而输出电阻应尽可能小||采用同相比例运算电路作为放大部分的 $RC$ 桥式正弦波振荡电路",
-          "marginNote": "【简答核心】为什么选用同相比例（电压串联负反馈）电路？① $\\varphi_A=0^\\circ$ 与选频网络 $\\varphi_F=0^\\circ$ 凑正反馈；② 输入电阻高、输出电阻低，最大限度减小放大级对 $RC$ 选频特性的负载影响。"
+          "marginNote": "【简答核心】为什么选用同相比例（电压串联负反馈）电路？① $\\varphi_A=0^\\circ$ 与选频网络 $\\varphi_F=0^\\circ$ 凑正反馈；② 输入电阻高、输出电阻低，最大限度减小放大级对 $RC$ 选频特性的负载影响。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03556",
@@ -2991,7 +3145,8 @@
           "searchPrefix": "观察图 7-4(a)可知，当且仅当 $f = f_0",
           "fullText": "观察图 7-4(a)可知，当且仅当 $f = f_0 = \\dfrac{1}{2\\pi RC}$ 时，$\\dot{F}$ 的幅值最大，$|\\dot{F}|_{\\max} = \\dfrac{1}{3}$，$\\varphi_F = 0$，当频率降低或升高时，$\\dot{F}$ 的幅值都会减小，且都会产生相移。",
           "highlight": "当且仅当 $f = f_0 = \\dfrac{1}{2\\pi RC}$ 时，$\\dot{F}$ 的幅值最大，$|\\dot{F}|_{\\max} = \\dfrac{1}{3}$，$\\varphi_F = 0$",
-          "marginNote": "【必考公式】文氏桥选频网络两大铁律：仅在 $f_0=\\frac{1}{2\\pi RC}$ 处无相移且传输系数最大为 $1/3$；$f<f_0$ 时 $\\varphi_F>0^\\circ$ 超前，$f>f_0$ 时 $\\varphi_F<0^\\circ$ 滞后，偏离 $f_0$ 幅值迅速衰减。"
+          "marginNote": "【必考公式】文氏桥选频网络两大铁律：仅在 $f_0=\\frac{1}{2\\pi RC}$ 处无相移且传输系数最大为 $1/3$；$f<f_0$ 时 $\\varphi_F>0^\\circ$ 超前，$f>f_0$ 时 $\\varphi_F<0^\\circ$ 滞后，偏离 $f_0$ 幅值迅速衰减。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-03561",
@@ -3005,7 +3160,8 @@
           "searchPrefix": "因此负反馈支路电阻应满足 $R_{\\mathrm{f",
           "fullText": "因此负反馈支路电阻应满足 $R_{\\mathrm{f}} \\geqslant 2R_1$。由于 $R_{\\mathrm{f}}$ 引入电压串联负反馈，既能提高输入电阻，还能减小输出电阻，提高输出端带负载能力。",
           "highlight": "因此负反馈支路电阻应满足 $R_{\\mathrm{f}} \\geqslant 2R_1$。||既能提高输入电阻，还能减小输出电阻，提高输出端带负载能力。",
-          "marginNote": "【必考公式】由 $|\\dot{A}_u\\dot{F}|>1$ 与 $|\\dot{F}|_{\\max}=1/3$ 得起振条件 $A_u=1+\\frac{R_{\\mathrm{f}}}{R_1}>3 \\Rightarrow R_{\\mathrm{f}}>2R_1$；稳幅平衡时 $R_{\\mathrm{f}}=2R_1$（$A_u=3$）。"
+          "marginNote": "【必考公式】由 $|\\dot{A}_u\\dot{F}|>1$ 与 $|\\dot{F}|_{\\max}=1/3$ 得起振条件 $A_u=1+\\frac{R_{\\mathrm{f}}}{R_1}>3 \\Rightarrow R_{\\mathrm{f}}>2R_1$；稳幅平衡时 $R_{\\mathrm{f}}=2R_1$（$A_u=3$）。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-03567",
@@ -3019,7 +3175,8 @@
           "searchPrefix": "可根据需求接入具有正温度系数的热敏电阻 $R_1$，",
           "fullText": "可根据需求接入具有正温度系数的热敏电阻 $R_1$，当 $U_{\\mathrm{o}}$ 增大时，流过热敏电阻的电流就会增大，其功耗也增大，电能转换为热能导致温度升高，$R_1$ 的阻值增大，根据式(7-7)，$\\dot{A}_u$ 减小，$\\dot{U}_{\\mathrm{o}}$ 也减小，所以电路就会有一个较为稳定的输出电压。同理，也可选择一个具有负温度系数的热敏电阻 $R_{\\mathrm{f}}$。",
           "highlight": "可根据需求接入具有正温度系数的热敏电阻 $R_1$||也可选择一个具有负温度系数的热敏电阻 $R_{\\mathrm{f}}$。",
-          "marginNote": "【易错辨析】热敏电阻稳幅必考口诀：**「下臂 $R_1$ 用正温（PTC），上臂 $R_{\\mathrm{f}}$ 用负温（NTC）」**——输出 $U_{\\mathrm{o}}\\uparrow \\Rightarrow$ 发热 $T\\uparrow \\Rightarrow$ 都要使 $A_u=1+R_{\\mathrm{f}}/R_1$ 下降！接反反而失控削波。"
+          "marginNote": "【易错辨析】热敏电阻稳幅必考口诀：**「下臂 $R_1$ 用正温（PTC），上臂 $R_{\\mathrm{f}}$ 用负温（NTC）」**——输出 $U_{\\mathrm{o}}\\uparrow \\Rightarrow$ 发热 $T\\uparrow \\Rightarrow$ 都要使 $A_u=1+R_{\\mathrm{f}}/R_1$ 下降！接反反而失控削波。",
+          "priorityTag": "易错排雷"
         },
         {
           "corpusId": "tb-03569",
@@ -3033,7 +3190,8 @@
           "searchPrefix": "利用二极管的非线性特性可以作为非线性环节。当流过二极",
           "fullText": "利用二极管的非线性特性可以作为非线性环节。当流过二极管电流增大时二极管动态电阻 $r_{\\mathrm{d}}$ 减小，电流减小时动态电阻 $r_{\\mathrm{d}}$ 增大，利用这一特点可以稳定输出电压，如图 7-6 所示，采用二极管作为非线性环节。此时的比例系数为",
           "highlight": "当流过二极管电流增大时二极管动态电阻 $r_{\\mathrm{d}}$ 减小，电流减小时动态电阻 $r_{\\mathrm{d}}$ 增大，利用这一特点可以稳定输出电压",
-          "marginNote": "【电路分析口诀】二极管稳幅常见接法：两只反向并联二极管串/并接入反馈臂 $R_{\\mathrm{f}}$ 支路，起振小信号时二极管截止 $A_u>3$，大信号导通后 $r_{\\mathrm{d}}\\downarrow$ 使等效反馈电阻减小、$A_u$ 自动回落至 $3$。"
+          "marginNote": "【电路分析口诀】二极管稳幅常见接法：两只反向并联二极管串/并接入反馈臂 $R_{\\mathrm{f}}$ 支路，起振小信号时二极管截止 $A_u>3$，大信号导通后 $r_{\\mathrm{d}}\\downarrow$ 使等效反馈电阻减小、$A_u$ 自动回落至 $3$。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -3068,7 +3226,8 @@
           "searchPrefix": "在电路设置了合适的静态工作点且能正常工作的情况下，再",
           "fullText": "在电路设置了合适的静态工作点且能正常工作的情况下，再来判断电路是否满足相位平衡条件。假设将反馈端 $a$ 点断开，并在输入端加入谐振频率为 $f_0$ 的输入电压 $\\dot{U}_{\\mathrm{i}}$，通过瞬时极性法且结合变压器同名端的关系可知反馈电压 $\\dot{U}_{\\mathrm{f}}$ 与输入电压 $\\dot{U}_{\\mathrm{i}}$ 同相，满足相位平衡条件。",
           "highlight": "在电路设置了合适的静态工作点且能正常工作的情况下，再来判断电路是否满足相位平衡条件。||通过瞬时极性法且结合变压器同名端的关系可知反馈电压 $\\dot{U}_{\\mathrm{f}}$ 与输入电压 $\\dot{U}_{\\mathrm{i}}$ 同相",
-          "marginNote": "【电路分析口诀】判断变压器反馈式振荡必按两步：① 先查直流偏置是否使三极管工作在放大区；② 再画交流通路断开反馈端，用瞬时极性法结合变压器同名端验证 $\\dot{U}_{\\mathrm{f}}$ 与 $\\dot{U}_{\\mathrm{i}}$ 同相。"
+          "marginNote": "【电路分析口诀】判断变压器反馈式振荡必按两步：① 先查直流偏置是否使三极管工作在放大区；② 再画交流通路断开反馈端，用瞬时极性法结合变压器同名端验证 $\\dot{U}_{\\mathrm{f}}$ 与 $\\dot{U}_{\\mathrm{i}}$ 同相。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03635",
@@ -3082,7 +3241,8 @@
           "searchPrefix": "电感三端式振荡电路的 $L_1$ 和 $L_2$ 是",
           "fullText": "电感三端式振荡电路的 $L_1$ 和 $L_2$ 是自耦变压器，耦合很紧，可获得较好的正弦波振荡，且输出幅值较大；对频率的调节可采用可变电容 $C$，可获得较宽的振荡频率范围。但是由于反馈电压取自电感，根据电感元件的“隔交通直，通低阻高”的特性，可知其会对高频信号产生较大阻抗，输出电压波形中常含高次谐波，所以波形较差，振荡频率的稳定性也较差。因此，电感三端式振荡电路一般用于高频加热器等对波形要求不高的场合。",
           "highlight": "电感三端式振荡电路的 $L_1$ 和 $L_2$ 是自耦变压器，耦合很紧||输出电压波形中常含高次谐波，所以波形较差，振荡频率的稳定性也较差。",
-          "marginNote": "【易错辨析】电感三端式（电感三点式）优缺点对比必背：优点是**耦合紧易起振、调 $C$ 调频宽且不影响反馈系数**；缺点是电感阻高频使**高次谐波大、波形差**；频率 $f_0\\approx\\frac{1}{2\\pi\\sqrt{(L_1+L_2+2M)C}}$，相位服从「射同基反」。"
+          "marginNote": "【易错辨析】电感三端式（电感三点式）优缺点对比必背：优点是**耦合紧易起振、调 $C$ 调频宽且不影响反馈系数**；缺点是电感阻高频使**高次谐波大、波形差**；频率 $f_0\\approx\\frac{1}{2\\pi\\sqrt{(L_1+L_2+2M)C}}$，相位服从「射同基反」。",
+          "priorityTag": "易错排雷"
         },
         {
           "corpusId": "tb-03654",
@@ -3096,7 +3256,8 @@
           "searchPrefix": "电容三端式振荡电路输出电压波形好，但若和电感三端式一",
           "fullText": "电容三端式振荡电路输出电压波形好，但若和电感三端式一样通过改变 $L$ 与 $C$ 的值来调节振荡频率会影响起振条件，所以电容三端式振荡电路通常应用在固定频率的系统电路中。",
           "highlight": "电容三端式振荡电路输出电压波形好，但若和电感三端式一样通过改变 $L$ 与 $C$ 的值来调节振荡频率会影响起振条件",
-          "marginNote": "【电路分析口诀】电容三端式（电容三点式）反馈取自电容对高次谐波旁路，故**波形好、振荡频率更高**；用「射同基反」秒判（接 e 两电容、接 cb 一电感），频率 $f_0\\approx\\frac{1}{2\\pi\\sqrt{L\\frac{C_1C_2}{C_1+C_2}}}$，调频多采用串小电容改进（西勒/克拉泼）。"
+          "marginNote": "【电路分析口诀】电容三端式（电容三点式）反馈取自电容对高次谐波旁路，故**波形好、振荡频率更高**；用「射同基反」秒判（接 e 两电容、接 cb 一电感），频率 $f_0\\approx\\frac{1}{2\\pi\\sqrt{L\\frac{C_1C_2}{C_1+C_2}}}$，调频多采用串小电容改进（西勒/克拉泼）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03671",
@@ -3110,7 +3271,8 @@
           "searchPrefix": "当晶体不振动时，相当于一个平板电容 $C_0$，称为",
           "fullText": "当晶体不振动时，相当于一个平板电容 $C_0$，称为静态电容；当晶体振动时，用电感 $L$ 模拟机械振动的惯性，用电容 $C$ 模拟晶片的弹性，用电阻 $R$ 模拟晶片振动的摩擦损耗。晶片的等效电感 $L$ 很大（$10^{-3}\\sim 10^2\\ \\mathrm{H}$），等效电容 $C$ 很小（$10^{-2}\\sim 10^{-1}\\ \\mathrm{pF}$），摩擦损耗 $R$ 很小，因而回路的品质因数 $Q$ 很大，可达 $10^4\\sim 10^6$，故其频率的稳定性很高，所构成的石英晶体振荡器频率稳定度 $\\Delta f/f_0$ 可达 $10^{-8}\\sim 10^{-6}$ 数量级。",
           "highlight": "晶片的等效电感 $L$ 很大（$10^{-3}\\sim 10^2\\ \\mathrm{H}$），等效电容 $C$ 很小（$10^{-2}\\sim 10^{-1}\\ \\mathrm{pF}$）||回路的品质因数 $Q$ 很大，可达 $10^4\\sim 10^6$，故其频率的稳定性很高",
-          "marginNote": "【简答核心】晶振稳频极高的物理根源：压电等效电感 $L$ 极大、$C$ 极小、损耗 $R$ 极小，品质因数 $Q$ 高达 $10^4\\sim 10^6$；因 $C\\ll C_0$，串联谐振频率 $f_{\\mathrm{s}}=\\frac{1}{2\\pi\\sqrt{LC}}$ 与并联谐振频率 $f_{\\mathrm{p}}=f_{\\mathrm{s}}\\sqrt{1+C/C_0}$ 极其逼近。"
+          "marginNote": "【简答核心】晶振稳频极高的物理根源：压电等效电感 $L$ 极大、$C$ 极小、损耗 $R$ 极小，品质因数 $Q$ 高达 $10^4\\sim 10^6$；因 $C\\ll C_0$，串联谐振频率 $f_{\\mathrm{s}}=\\frac{1}{2\\pi\\sqrt{LC}}$ 与并联谐振频率 $f_{\\mathrm{p}}=f_{\\mathrm{s}}\\sqrt{1+C/C_0}$ 极其逼近。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03682",
@@ -3124,7 +3286,8 @@
           "searchPrefix": "③ 当 $f_{\\mathrm{s}}<f<f_{\\",
           "fullText": "③ 当 $f_{\\mathrm{s}}<f<f_{\\mathrm{p}}$ 时，石英晶体呈感性，可以与 $C_1$ 和 $C_2$ 构成并联谐振网络；",
           "highlight": "当 $f_{\\mathrm{s}}<f<f_{\\mathrm{p}}$ 时，石英晶体呈感性，可以与 $C_1$ 和 $C_2$ 构成并联谐振网络",
-          "marginNote": "【易错辨析】晶振两类电路必背区分：**并联型**必工作在唯一感性区 $f_{\\mathrm{s}}<f_0<f_{\\mathrm{p}}$（代替电容三点式中的电感）；**串联型**必工作在 $f_0=f_{\\mathrm{s}}$（呈最小纯阻，正反馈最强；$f=f_{\\mathrm{p}}$ 虽也呈纯阻但阻抗极大近似开路不能起振）。"
+          "marginNote": "【易错辨析】晶振两类电路必背区分：**并联型**必工作在唯一感性区 $f_{\\mathrm{s}}<f_0<f_{\\mathrm{p}}$（代替电容三点式中的电感）；**串联型**必工作在 $f_0=f_{\\mathrm{s}}$（呈最小纯阻，正反馈最强；$f=f_{\\mathrm{p}}$ 虽也呈纯阻但阻抗极大近似开路不能起振）。",
+          "priorityTag": "易错排雷"
         }
       ],
       "linkedProblems": [
@@ -3159,7 +3322,8 @@
           "searchPrefix": "常见的矩形波发生电路由滞回比较器和 $RC$ 充电网",
           "fullText": "常见的矩形波发生电路由滞回比较器和 $RC$ 充电网络组成，如图 7-20 所示。滞回比较器借助正反馈以及其特有的电压输出特性实现输出电压状态翻转，$RC$ 网络则控制充放电过程，使输出波形具有周期性。",
           "highlight": "常见的矩形波发生电路由滞回比较器和 $RC$ 充电网络组成||滞回比较器借助正反馈以及其特有的电压输出特性实现输出电压状态翻转",
-          "marginNote": "【名词/判断必背】非正弦波电路运放工作在**非线性区**（滞回比较器正反馈跳变输出 $\\pm U_{\\mathrm{Z}}$）；$RC$ 支路接反相端提供延时负反馈，使两个暂态交替翻转。"
+          "marginNote": "【名词/判断必背】非正弦波电路运放工作在**非线性区**（滞回比较器正反馈跳变输出 $\\pm U_{\\mathrm{Z}}$）；$RC$ 支路接反相端提供延时负反馈，使两个暂态交替翻转。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03705",
@@ -3173,7 +3337,8 @@
           "searchPrefix": "初始时，输出电压可能为正饱和电压 $+U_{\\mat",
           "fullText": "初始时，输出电压可能为正饱和电压 $+U_{\\mathrm{Z}}$ 或负饱和电压 $-U_{\\mathrm{Z}}$。假设输出为 $+U_{\\mathrm{Z}}$，电容 $C$ 通过电阻 $R_3$ 充电，当电容电压 $u_C$ 上升到超过上限阈值电压 $U_{\\mathrm{T}}=\\frac{R_1}{R_1+R_2}\\cdot U_{\\mathrm{Z}}$ 时，输出翻转为 $-U_{\\mathrm{Z}}$，电容开始放电。当 $u_C$ 下降到低于下限阈值电压 $-U_{\\mathrm{T}}=-\\frac{R_1}{R_1+R_2}\\cdot U_{\\mathrm{Z}}$ 时，输出再次翻转，如此循环往复，形成周期性矩形波。充放电时间常数均为 $\\tau=R_3 C$，输出信号频率由 $R_3 C$ 和反馈系数决定。",
           "highlight": "当电容电压 $u_C$ 上升到超过上限阈值电压 $U_{\\mathrm{T}}=\\frac{R_1}{R_1+R_2}\\cdot U_{\\mathrm{Z}}$ 时，输出翻转为 $-U_{\\mathrm{Z}}$",
-          "marginNote": "【必考公式】用一阶三要素法 $T_1=\\tau\\ln\\frac{u(\\infty)-u(0_+)}{u(\\infty)-u(T_1)}$ 推出对称方波周期 $T=2R_3C\\ln\\left(1+\\frac{2R_1}{R_2}\\right)$；当 $R_1=R_2$ 时 $T\\approx 2.2R_3C$，且周期与 $U_{\\mathrm{Z}}$ 无关！"
+          "marginNote": "【必考公式】用一阶三要素法 $T_1=\\tau\\ln\\frac{u(\\infty)-u(0_+)}{u(\\infty)-u(T_1)}$ 推出对称方波周期 $T=2R_3C\\ln\\left(1+\\frac{2R_1}{R_2}\\right)$；当 $R_1=R_2$ 时 $T\\approx 2.2R_3C$，且周期与 $U_{\\mathrm{Z}}$ 无关！",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-03721",
@@ -3187,7 +3352,8 @@
           "searchPrefix": "矩形波在一个周期内 $u_{\\mathrm{O}}=",
           "fullText": "矩形波在一个周期内 $u_{\\mathrm{O}}=+U_{\\mathrm{Z}}$ 的时间跨度与周期 $T$ 之比称为占空比 $q$。图 7-21 所示电路的占空比 $q=\\frac{1}{2}$。",
           "highlight": "矩形波在一个周期内 $u_{\\mathrm{O}}=+U_{\\mathrm{Z}}$ 的时间跨度与周期 $T$ 之比称为占空比 $q$。",
-          "marginNote": "【必考公式】占空比可调电路用两只反向并联二极管隔离充放电支路：$q=\\frac{\\tau_1}{\\tau_1+\\tau_2}\\approx\\frac{R_{\\mathrm{W}1}+R_3}{R_{\\mathrm{W}}+2R_3}$；滑片移动时 $R_{\\mathrm{W}1}+R_{\\mathrm{W}2}=R_{\\mathrm{W}}$ 守恒，故**占空比可调而周期 $T$ 近似恒定**。"
+          "marginNote": "【必考公式】占空比可调电路用两只反向并联二极管隔离充放电支路：$q=\\frac{\\tau_1}{\\tau_1+\\tau_2}\\approx\\frac{R_{\\mathrm{W}1}+R_3}{R_{\\mathrm{W}}+2R_3}$；滑片移动时 $R_{\\mathrm{W}1}+R_{\\mathrm{W}2}=R_{\\mathrm{W}}$ 守恒，故**占空比可调而周期 $T$ 近似恒定**。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-03749",
@@ -3201,7 +3367,8 @@
           "searchPrefix": "为解决上述问题，对图 7-23 进行两大关键改进：①",
           "fullText": "为解决上述问题，对图 7-23 进行两大关键改进：① 电容复用——将原 $C_1$ 和 $C_2$ 合并为单电容 $C$，使其在 $\\mathrm{A}_2$ 积分过程中同时完成 $\\mathrm{A}_1$ 的充放电控制（通过 $R_1$ 和 $R_2$ 对电容 $C$ 充放电，消除双重延时）；② 极性匹配——将滞回比较器 $\\mathrm{A}_1$ 的输入端从反相改为同相，当积分器输出电压达到滞回比较器跃变的阈值时，$\\mathrm{A}_1$ 输出直接跳变并驱动 $C$ 反向充放电，无需额外反相补偿电路，如图 7-24 所示。改进后，电容 $C$ 的充放电路径由 $R_1$ 和 $R_2$ 精准控制，实测频率上限提升近 10 倍，且波形对称性误差小于 1%。",
           "highlight": "将原 $C_1$ 和 $C_2$ 合并为单电容 $C$||将滞回比较器 $\\mathrm{A}_1$ 的输入端从反相改为同相",
-          "marginNote": "【必考公式】三角波核心两式（反相积分器 + 同相滞回比较器）：阈值（即三角波幅值）$U_{\\mathrm{T}}=\\frac{R_1}{R_2}U_{\\mathrm{Z}}$（须满足 $R_1<R_2$ 防积分器饱和），周期 $T=4R_3C\\frac{R_1}{R_2}$；调 $R_3$ 或 $C$ 只改频率不改幅值。"
+          "marginNote": "【必考公式】三角波核心两式（反相积分器 + 同相滞回比较器）：阈值（即三角波幅值）$U_{\\mathrm{T}}=\\frac{R_1}{R_2}U_{\\mathrm{Z}}$（须满足 $R_1<R_2$ 防积分器饱和），周期 $T=4R_3C\\frac{R_1}{R_2}$；调 $R_3$ 或 $C$ 只改频率不改幅值。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-03769",
@@ -3215,7 +3382,8 @@
           "searchPrefix": "在三角波发生电路中，输出波形的上升与下降斜率相同。而",
           "fullText": "在三角波发生电路中，输出波形的上升与下降斜率相同。而锯齿波发生电路则通过在三角波发生电路的基础上，调整积分电路的正向和反向积分时间常数，利用二极管的单向导电性改变积分路径中的有效电阻值，使得输出电压的上升和下降斜率不同，从而生成锯齿波。具体而言，当正向积分时间常数大于反向积分时间常数时，输出电压的上升斜率较小而下降斜率较大；反之，当反向积分时间常数大于正向积分时间常数时，上升斜率较大而下降斜率较小。通过这种方式，电路能够输出具有不同斜率的锯齿波信号，以满足多种应用需求。典型锯齿波发生电路及其波形如图 7-26 所示。",
           "highlight": "调整积分电路的正向和反向积分时间常数，利用二极管的单向导电性改变积分路径中的有效电阻值，使得输出电压的上升和下降斜率不同，从而生成锯齿波。",
-          "marginNote": "【简答核心】三角波改锯齿波方法：在积分电阻支路利用二极管把正、反向积分电阻分开（使 $R_3\\ne R'_3$），上升时间 $T_1=2R_3C\\frac{R_1}{R_2}$ 与下降时间 $T_2=2R'_3C\\frac{R_1}{R_2}$ 不等即得锯齿波。"
+          "marginNote": "【简答核心】三角波改锯齿波方法：在积分电阻支路利用二极管把正、反向积分电阻分开（使 $R_3\\ne R'_3$），上升时间 $T_1=2R_3C\\frac{R_1}{R_2}$ 与下降时间 $T_2=2R'_3C\\frac{R_1}{R_2}$ 不等即得锯齿波。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -3249,7 +3417,8 @@
           "searchPrefix": "甲类功率放大电路中晶体管的导通角为 $360^\\ci",
           "fullText": "甲类功率放大电路中晶体管的导通角为 $360^\\circ$，即晶体管在整个信号周期内都处于导通状态，如图 8-1(a) 所示。甲类功率放大电路的优点是信号失真小，音质较好，适合对音质要求较高的场合。其缺点是效率较低，因为晶体管在整个周期内都导通，即使没有输入信号，也会有较大的静态电流，这部分电流会消耗大量的能量，使得电源提供的功率大部分都转化为晶体管的热能，最高效率仅为 $50\\%$。",
           "highlight": "甲类功率放大电路中晶体管的导通角为 $360^\\circ$||使得电源提供的功率大部分都转化为晶体管的热能，最高效率仅为 $50\\%$。",
-          "marginNote": "【名词/判断必背】甲类（A 类）：全周期导通（$\\theta=360^\\circ$），静态电流大、静态管耗最大，优点是线性度好、失真小；变压器耦合理论最高效率 $50\\%$（阻容耦合仅 $25\\%$）。"
+          "marginNote": "【名词/判断必背】甲类（A 类）：全周期导通（$\\theta=360^\\circ$），静态电流大、静态管耗最大，优点是线性度好、失真小；变压器耦合理论最高效率 $50\\%$（阻容耦合仅 $25\\%$）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03876",
@@ -3263,7 +3432,8 @@
           "searchPrefix": "乙类功率放大电路中晶体管的导通角为 $180^\\ci",
           "fullText": "乙类功率放大电路中晶体管的导通角为 $180^\\circ$，晶体管仅在输入信号的半个周期内导通，另外半个周期截止，如图 8-1(b) 所示。乙类功率放大电路的效率较高，理论上最高效率可达 $78.5\\%$。因为在没有输入信号时，晶体管几乎没有静态电流，只有在有信号输入时才会有电流通过，从而减少了能量的损耗。但乙类功率放大电路存在交越失真，即在输入信号的正负半周交替处，晶体管的开启电压问题，会导致输出信号出现失真。",
           "highlight": "乙类功率放大电路中晶体管的导通角为 $180^\\circ$||乙类功率放大电路的效率较高，理论上最高效率可达 $78.5\\%$。",
-          "marginNote": "【名词/判断必背】乙类（B 类）：半周期导通（$\\theta=180^\\circ$），静态电流 $I_{\\mathrm{CQ}}=0$ 无静态损耗，理论最高效率 $\\frac{\\pi}{4}\\approx 78.5\\%$，但因发射结死区电压必然存在**交越失真**。"
+          "marginNote": "【名词/判断必背】乙类（B 类）：半周期导通（$\\theta=180^\\circ$），静态电流 $I_{\\mathrm{CQ}}=0$ 无静态损耗，理论最高效率 $\\frac{\\pi}{4}\\approx 78.5\\%$，但因发射结死区电压必然存在**交越失真**。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03888",
@@ -3277,7 +3447,8 @@
           "searchPrefix": "效率是功率放大电路的重要指标之一，定义为输出功率与电",
           "fullText": "效率是功率放大电路的重要指标之一，定义为输出功率与电源提供的直流功率之比。高效率意味着电源提供的能量能够更多地转换为有用的输出功率，减少电路内部的能量损耗。",
           "highlight": "效率是功率放大电路的重要指标之一，定义为输出功率与电源提供的直流功率之比。",
-          "marginNote": "【必考公式】转换效率 $\\eta=\\frac{P_{\\mathrm{o}}}{P_{\\mathrm{V}}}\\times 100\\%$；电源能量去向守恒 $P_{\\mathrm{V}}=P_{\\mathrm{o}}+P_{\\mathrm{T}}$（负载有用输出 + 功放管自身发热管耗）。"
+          "marginNote": "【必考公式】转换效率 $\\eta=\\frac{P_{\\mathrm{o}}}{P_{\\mathrm{V}}}\\times 100\\%$；电源能量去向守恒 $P_{\\mathrm{V}}=P_{\\mathrm{o}}+P_{\\mathrm{T}}$（负载有用输出 + 功放管自身发热管耗）。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-03889",
@@ -3291,7 +3462,8 @@
           "searchPrefix": "不同类型的功率放大电路具有不同的效率特性。例如，甲类",
           "fullText": "不同类型的功率放大电路具有不同的效率特性。例如，甲类功率放大电路虽然具有较好的线性度，但效率较低，通常只有 $20\\%\\sim 30\\%$；而乙类和甲乙类功率放大电路的效率相对较高，理论上乙类功率放大电路的效率可以达到 $78.5\\%$，甲乙类功率放大电路则在兼顾效率的同时，较好地解决了乙类放大器的交越失真问题。",
           "highlight": "甲乙类功率放大电路则在兼顾效率的同时，较好地解决了乙类放大器的交越失真问题。",
-          "marginNote": "【易错辨析】四类功放导通角排位：甲类 $360^\\circ$ > 甲乙类（$180^\\circ\\sim 360^\\circ$，实际音频功放首选）> 乙类 $180^\\circ$ > 丙类（$<180^\\circ$，高频发射机谐振功放）。"
+          "marginNote": "【易错辨析】四类功放导通角排位：甲类 $360^\\circ$ > 甲乙类（$180^\\circ\\sim 360^\\circ$，实际音频功放首选）> 乙类 $180^\\circ$ > 丙类（$<180^\\circ$，高频发射机谐振功放）。",
+          "priorityTag": "易错排雷"
         },
         {
           "corpusId": "tb-03892",
@@ -3305,7 +3477,8 @@
           "searchPrefix": "功率放大电路工作在大信号状态下，晶体管等元件的非线性",
           "fullText": "功率放大电路工作在大信号状态下，晶体管等元件的非线性特性会导致输出信号产生失真。这种失真可能表现为谐波失真、交越失真等不同形式。",
           "highlight": "功率放大电路工作在大信号状态下，晶体管等元件的非线性特性会导致输出信号产生失真。",
-          "marginNote": "【简答核心】功放四大特点速记：输出功率大、转换效率高、大信号非线性失真明显（谐波/交越失真）、热稳定性与散热保护要求严苛（须加散热片及过热/过流保护）。"
+          "marginNote": "【简答核心】功放四大特点速记：输出功率大、转换效率高、大信号非线性失真明显（谐波/交越失真）、热稳定性与散热保护要求严苛（须加散热片及过热/过流保护）。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -3340,7 +3513,8 @@
           "searchPrefix": "设 $u_{\\mathrm{I}}$ 为正弦输入信号",
           "fullText": "设 $u_{\\mathrm{I}}$ 为正弦输入信号，在 $u_{\\mathrm{I}}$ 正半周时，$\\mathrm{T}_1$ 导通，$\\mathrm{T}_2$ 截止，$\\mathrm{T}_1$ 由正电源 $+V_{\\mathrm{CC}}$ 供电。输出信号电流的路径是：正电源 $+V_{\\mathrm{CC}}\\to \\mathrm{T}_1$ 的集电极 $\\to \\mathrm{T}_1$ 的发射极 $\\to$ 负载 $\\to$ 接地端，此时负载得到正半周的输出信号，如图 8-2 中实线箭头所示。在 $u_{\\mathrm{I}}$ 负半周时，$\\mathrm{T}_2$ 导通，$\\mathrm{T}_1$ 截止，$\\mathrm{T}_2$ 由负电源 $-V_{\\mathrm{CC}}$ 供电。输出信号电流的路径是：接地端 $\\to$ 负载 $\\to \\mathrm{T}_2$ 的发射极 $\\to \\mathrm{T}_2$ 的集电极 $\\to$ 负电源 $-V_{\\mathrm{CC}}$，此时负载得到负半周的输出信号，如图 8-2 中虚线箭头所示。由于两个晶体管完全对称，正负电源大小相等，因此输入信号的正、负半周得到了相等的放大，且输出端的静态工作电压为零，此时电路不消耗功率。",
           "highlight": "在 $u_{\\mathrm{I}}$ 正半周时，$\\mathrm{T}_1$ 导通，$\\mathrm{T}_2$ 截止||且输出端的静态工作电压为零，此时电路不消耗功率。",
-          "marginNote": "【电路分析口诀】OCL（Output Capacitor Less）两管均为共集电极射随器：正半周 $+V_{\\mathrm{CC}}\\to\\mathrm{T}_1\\to R_{\\mathrm{L}}$，负半周 $R_{\\mathrm{L}}\\to\\mathrm{T}_2\\to -V_{\\mathrm{CC}}$，对称合成完整波形，静态 $U_{\\mathrm{OQ}}=0\\ \\mathrm{V}$。"
+          "marginNote": "【电路分析口诀】OCL（Output Capacitor Less）两管均为共集电极射随器：正半周 $+V_{\\mathrm{CC}}\\to\\mathrm{T}_1\\to R_{\\mathrm{L}}$，负半周 $R_{\\mathrm{L}}\\to\\mathrm{T}_2\\to -V_{\\mathrm{CC}}$，对称合成完整波形，静态 $U_{\\mathrm{OQ}}=0\\ \\mathrm{V}$。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03930",
@@ -3354,7 +3528,8 @@
           "searchPrefix": "功率放大电路含有不同的技术参数，本节将分析 OCL ",
           "fullText": "功率放大电路含有不同的技术参数，本节将分析 OCL 电路的最大不失真输出功率 $P_{\\mathrm{om}}$、晶体管的最大功率损耗 $P_{\\mathrm{TM}}$ 及 OCL 电路的转换效率 $\\eta$。为了求解 $P_{\\mathrm{om}}$，需求出负载上能够得到的最大不失真输出电压有效值 $U_{\\mathrm{om}}$。以图 8-4 所示的 OCL 电路为例，由于 OCL 电路具有对称性，只要研究 $\\mathrm{T}_1$ 在信号正半周的工作情况，$\\mathrm{T}_2$ 在负半周的工作情况也就可以得到。图 8-6 所示为信号正半周时 $\\mathrm{T}_1$ 管的工作波形。图 8-6(a) 为在输入信号正半周时集电极电流的变化，图 (b) 表示 $\\mathrm{T}_1$ 管的输出特性，图 (c) 为输出电压幅值在正半周的变化。$Q$ 点为静态工作点，静态时 $\\mathrm{T}_1$ 管的管压降为 $+V_{\\mathrm{CC}}$；当在信号正半周时，在基极偏置电流 $i_{\\mathrm{B}}$ 的作用下，$\\mathrm{T}_1$ 管的管压降 $u_{\\mathrm{CE1}}$ 的波形如图 8-6 所示。现假定输入信号达到最大值时，$\\mathrm{T}_1$ 管正好临界饱和，集电极电流达到最大值 $I_{\\mathrm{CM}}$，$\\mathrm{T}_1$ 管压降为饱和管压降 $U_{\\mathrm{CES1}}$，此时在负载上得到正极性电压的最大值 $V_{\\mathrm{CC}} - U_{\\mathrm{CES1}}$。设饱和管压降 $U_{\\mathrm{CES1}} = -U_{\\mathrm{CES2}} = U_{\\mathrm{CES}}$，由以上分析可知，负载上能够得到的最大不失真输出电压幅值为 $U_{\\mathrm{OM}} = V_{\\mathrm{CC}} - U_{\\mathrm{CES}}$。因此最大不失真输出电压的有效值为",
           "highlight": "负载上能够得到的最大不失真输出电压幅值为 $U_{\\mathrm{OM}} = V_{\\mathrm{CC}} - U_{\\mathrm{CES}}$。",
-          "marginNote": "【必考公式】由有效值 $U_{\\mathrm{om}}=\\frac{V_{\\mathrm{CC}}-U_{\\mathrm{CES}}}{\\sqrt{2}}$ 得 $P_{\\mathrm{om}}=\\frac{(V_{\\mathrm{CC}}-U_{\\mathrm{CES}})^2}{2R_{\\mathrm{L}}}$（忽略 $U_{\\mathrm{CES}}$ 为 $\\frac{V_{\\mathrm{CC}}^2}{2R_{\\mathrm{L}}}$）；审题务必看清题目是否给出 $U_{\\mathrm{CES}}$！"
+          "marginNote": "【必考公式】由有效值 $U_{\\mathrm{om}}=\\frac{V_{\\mathrm{CC}}-U_{\\mathrm{CES}}}{\\sqrt{2}}$ 得 $P_{\\mathrm{om}}=\\frac{(V_{\\mathrm{CC}}-U_{\\mathrm{CES}})^2}{2R_{\\mathrm{L}}}$（忽略 $U_{\\mathrm{CES}}$ 为 $\\frac{V_{\\mathrm{CC}}^2}{2R_{\\mathrm{L}}}$）；审题务必看清题目是否给出 $U_{\\mathrm{CES}}$！",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-03950",
@@ -3368,7 +3543,8 @@
           "searchPrefix": "需要指出的是，78.5% 是 OCL 电路在最大不失",
           "fullText": "需要指出的是，78.5% 是 OCL 电路在最大不失真输出电压时的效率，但在实际中并不是每个信号周期输出电压都能达到最大值，因此实际的转换效率低于 78.5%，并且由于大功率管的饱和管压降为 $2\\sim 3\\text{ V}$，一般情况下不能忽略饱和管压降。",
           "highlight": "78.5% 是 OCL 电路在最大不失真输出电压时的效率||由于大功率管的饱和管压降为 $2\\sim 3\\text{ V}$，一般情况下不能忽略饱和管压降。",
-          "marginNote": "【易错辨析】效率与输出幅度成正比 $\\eta=\\frac{\\pi}{4}\\frac{U_{\\mathrm{OM}}}{V_{\\mathrm{CC}}}$；计入 $U_{\\mathrm{CES}}$ 时最大效率修正为 $\\eta_{\\max}=\\frac{\\pi}{4}\\cdot\\frac{V_{\\mathrm{CC}}-U_{\\mathrm{CES}}}{V_{\\mathrm{CC}}}$（如例 8-1 降为 $74.1\\%$）。"
+          "marginNote": "【易错辨析】效率与输出幅度成正比 $\\eta=\\frac{\\pi}{4}\\frac{U_{\\mathrm{OM}}}{V_{\\mathrm{CC}}}$；计入 $U_{\\mathrm{CES}}$ 时最大效率修正为 $\\eta_{\\max}=\\frac{\\pi}{4}\\cdot\\frac{V_{\\mathrm{CC}}-U_{\\mathrm{CES}}}{V_{\\mathrm{CC}}}$（如例 8-1 降为 $74.1\\%$）。",
+          "priorityTag": "易错排雷"
         },
         {
           "corpusId": "tb-03958",
@@ -3382,7 +3558,8 @@
           "searchPrefix": "当 $U_{\\mathrm{OM}} \\approx",
           "fullText": "当 $U_{\\mathrm{OM}} \\approx 0.6 V_{\\mathrm{CC}}$ 时，晶体管的功率损耗达到最大，将此时的 $U_{\\mathrm{OM}}$ 代入 $P_{\\mathrm{T}}$ 表达式可得单管的最大损耗功率为",
           "highlight": "当 $U_{\\mathrm{OM}} \\approx 0.6 V_{\\mathrm{CC}}$ 时，晶体管的功率损耗达到最大",
-          "marginNote": "【选管/计算高频】极值考点：$P_{\\mathrm{T}}(U_{\\mathrm{OM}})$ 对 $U_{\\mathrm{OM}}$ 求导得驻点 $U_{\\mathrm{OM}}=\\frac{2}{\\pi}V_{\\mathrm{CC}}\\approx 0.64V_{\\mathrm{CC}}$，此时单管最大管耗 $P_{\\mathrm{TM}}=\\frac{1}{\\pi^2}\\frac{V_{\\mathrm{CC}}^2}{R_{\\mathrm{L}}}\\approx 0.2P_{\\mathrm{om}}$（两管合耗约 $0.4P_{\\mathrm{om}}$）。"
+          "marginNote": "【选管/计算高频】极值考点：$P_{\\mathrm{T}}(U_{\\mathrm{OM}})$ 对 $U_{\\mathrm{OM}}$ 求导得驻点 $U_{\\mathrm{OM}}=\\frac{2}{\\pi}V_{\\mathrm{CC}}\\approx 0.64V_{\\mathrm{CC}}$，此时单管最大管耗 $P_{\\mathrm{TM}}=\\frac{1}{\\pi^2}\\frac{V_{\\mathrm{CC}}^2}{R_{\\mathrm{L}}}\\approx 0.2P_{\\mathrm{om}}$（两管合耗约 $0.4P_{\\mathrm{om}}$）。",
+          "priorityTag": "计算依据"
         },
         {
           "corpusId": "tb-03969",
@@ -3396,7 +3573,8 @@
           "searchPrefix": "在互补功率放大电路，当一个晶体管导通，另一个晶体管截",
           "fullText": "在互补功率放大电路，当一个晶体管导通，另一个晶体管截止时，截止晶体管的发射极和集电极间的最大电压 $U_{\\mathrm{CEmax}} = 2V_{\\mathrm{CC}} - U_{\\mathrm{CES}}$，考虑留有一定的余量，应使",
           "highlight": "截止晶体管的发射极和集电极间的最大电压 $U_{\\mathrm{CEmax}} = 2V_{\\mathrm{CC}} - U_{\\mathrm{CES}}$",
-          "marginNote": "【选管/计算高频】OCL 安全选管三件套（例 8-1 原型必默写）：① $P_{\\mathrm{CM}}>0.2P_{\\mathrm{om}}$（严格取 $>P_{\\mathrm{TM}}=\\frac{V_{\\mathrm{CC}}^2}{\\pi^2 R_{\\mathrm{L}}}$）；② $|U_{\\mathrm{(BR)CEO}}|>2V_{\\mathrm{CC}}$；③ $I_{\\mathrm{CM}}>\\frac{V_{\\mathrm{CC}}}{R_{\\mathrm{L}}}$。"
+          "marginNote": "【选管/计算高频】OCL 安全选管三件套（例 8-1 原型必默写）：① $P_{\\mathrm{CM}}>0.2P_{\\mathrm{om}}$（严格取 $>P_{\\mathrm{TM}}=\\frac{V_{\\mathrm{CC}}^2}{\\pi^2 R_{\\mathrm{L}}}$）；② $|U_{\\mathrm{(BR)CEO}}|>2V_{\\mathrm{CC}}$；③ $I_{\\mathrm{CM}}>\\frac{V_{\\mathrm{CC}}}{R_{\\mathrm{L}}}$。",
+          "priorityTag": "计算依据"
         }
       ],
       "linkedProblems": [
@@ -3431,7 +3609,8 @@
           "searchPrefix": "虽然图 8-2 所示的 OCL 电路能够较好地实现输",
           "fullText": "虽然图 8-2 所示的 OCL 电路能够较好地实现输入信号正负半周的放大，但其输出信号存在严重的交越失真，即当输入电压较低时，因晶体管截止而产生的失真。该失真通常出现在输出信号正负半周交界处。以下将详细介绍交越失真的产生及消除方法。",
           "highlight": "输出信号存在严重的交越失真，即当输入电压较低时，因晶体管截止而产生的失真。该失真通常出现在输出信号正负半周交界处。",
-          "marginNote": "【名词/判断必背】交越失真是**小信号过零区截止失真**（不同于大信号峰顶饱和削波），根源在于 BJT 发射结存在开启死区电压 $U_{\\mathrm{on}}$。"
+          "marginNote": "【名词/判断必背】交越失真是**小信号过零区截止失真**（不同于大信号峰顶饱和削波），根源在于 BJT 发射结存在开启死区电压 $U_{\\mathrm{on}}$。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03915",
@@ -3445,7 +3624,8 @@
           "searchPrefix": "（2）交越失真的消除。消除交越失真方法的本质是设置合",
           "fullText": "（2）交越失真的消除。消除交越失真方法的本质是设置合理的静态工作点，让晶体管在静态时处于微导通的状态。常见的方法有采用二极管偏置、恒流源偏置电路和集成偏置电路等。图 8-4 为利用二极管偏置消除交越失真的 OCL 电路。",
           "highlight": "消除交越失真方法的本质是设置合理的静态工作点，让晶体管在静态时处于微导通的状态。",
-          "marginNote": "【简答核心】消交越失真电路三法：二极管偏置（$U_{\\mathrm{B1B2}}=U_{\\mathrm{D1}}+U_{\\mathrm{D2}}=U_{\\mathrm{BE1}}+U_{\\mathrm{EB2}}$）、$U_{\\mathrm{BE}}$ 倍增器（可调压降）与恒流源偏置；二极管与功放管同材且紧密热耦合还能起温度补偿作用。"
+          "marginNote": "【简答核心】消交越失真电路三法：二极管偏置（$U_{\\mathrm{B1B2}}=U_{\\mathrm{D1}}+U_{\\mathrm{D2}}=U_{\\mathrm{BE1}}+U_{\\mathrm{EB2}}$）、$U_{\\mathrm{BE}}$ 倍增器（可调压降）与恒流源偏置；二极管与功放管同材且紧密热耦合还能起温度补偿作用。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-03925",
@@ -3459,7 +3639,8 @@
           "searchPrefix": "推动级是位于前置放大级和功率放大级之间的一个电路单元",
           "fullText": "推动级是位于前置放大级和功率放大级之间的一个电路单元，其主要作用是将前置放大级送来的信号进行进一步放大和功率提升，以足够的电压和电流去推动功率放大级的晶体管，使功率放大级能够输出足够大的功率来驱动负载。此外推动级还具有阻抗匹配与缓冲、改善频率特性等作用。",
           "highlight": "以足够的电压和电流去推动功率放大级的晶体管，使功率放大级能够输出足够大的功率来驱动负载。",
-          "marginNote": "【电路分析口诀】大功率管 $\\beta$ 偏低，工程中通过推动级 + 准互补复合管提升电流增益（复合管管型由第一只驱动管决定），并可在单电源 OTL 中加电容自举电路防止正半周顶部削波。"
+          "marginNote": "【电路分析口诀】大功率管 $\\beta$ 偏低，工程中通过推动级 + 准互补复合管提升电流增益（复合管管型由第一只驱动管决定），并可在单电源 OTL 中加电容自举电路防止正半周顶部削波。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-04000",
@@ -3473,7 +3654,8 @@
           "searchPrefix": "OTL 电路采用单电源供电，正半周信号输入时输出电容",
           "fullText": "OTL 电路采用单电源供电，正半周信号输入时输出电容两端电压被充电至 $V_{\\mathrm{CC}}/2$，这个电压相当于 OCL 电路中负电源对输入信号的作用。从等效电路来看，OTL 电路以 $V_{\\mathrm{CC}}/2$ 为中心进行信号的上下摆动，相当于 OCL 电路以零电位为中心，在 $\\pm V_{\\mathrm{CC}}$ 之间摆动。因此，在参数分析时，可将 OTL 电路的电源电压等效为 OCL 电路双电源电压的一半，即把 OCL 电路参数公式中的 $V_{\\mathrm{CC}}$ 改为 $V_{\\mathrm{CC}}/2$。",
           "highlight": "正半周信号输入时输出电容两端电压被充电至 $V_{\\mathrm{CC}}/2$||即把 OCL 电路参数公式中的 $V_{\\mathrm{CC}}$ 改为 $V_{\\mathrm{CC}}/2$。",
-          "marginNote": "【选管/计算高频】OTL 记忆一张纸全搞定：静点 $U_{\\mathrm{K}}=V_{\\mathrm{CC}}/2$，电容负半周向负载放电；公式一律 $V_{\\mathrm{CC}}\\to V_{\\mathrm{CC}}/2$：$P_{\\mathrm{om}}=\\frac{(V_{\\mathrm{CC}}/2-U_{\\mathrm{CES}})^2}{2R_{\\mathrm{L}}}$、$|U_{\\mathrm{(BR)CEO}}|>V_{\\mathrm{CC}}$、$I_{\\mathrm{CM}}>\\frac{V_{\\mathrm{CC}}}{2R_{\\mathrm{L}}}$。"
+          "marginNote": "【选管/计算高频】OTL 记忆一张纸全搞定：静点 $U_{\\mathrm{K}}=V_{\\mathrm{CC}}/2$，电容负半周向负载放电；公式一律 $V_{\\mathrm{CC}}\\to V_{\\mathrm{CC}}/2$：$P_{\\mathrm{om}}=\\frac{(V_{\\mathrm{CC}}/2-U_{\\mathrm{CES}})^2}{2R_{\\mathrm{L}}}$、$|U_{\\mathrm{(BR)CEO}}|>V_{\\mathrm{CC}}$、$I_{\\mathrm{CM}}>\\frac{V_{\\mathrm{CC}}}{2R_{\\mathrm{L}}}$。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-04016",
@@ -3487,7 +3669,8 @@
           "searchPrefix": "OCL 和 OTL 电路具有不同的优点，应用于不同的",
           "fullText": "OCL 和 OTL 电路具有不同的优点，应用于不同的场景。OCL 电路由于无输出电容，频率响应出色，能够实现宽频带放大，对音频信号可高保真还原，极大地减少了失真，适用于高保真音频场景；采用双电源供电，输出功率大，可充分利用电源电压驱动负载，且其互补对称结构保证了信号放大的对称性，确保输出信号高质量。因此在家庭影院、专业舞台音响、汽车音响等音频功率放大场景，以及示波器等电子测量仪器中应用广泛。",
           "highlight": "OCL 电路由于无输出电容，频率响应出色，能够实现宽频带放大||采用双电源供电，输出功率大，可充分利用电源电压驱动负载",
-          "marginNote": "【简答核心】OCL vs OTL 场景选型：OCL 无输出大电容→**低频特性极佳、易全集成、功率大**（需双电源，用于高保真音响）；OTL 仅需**单电源、成本低**，但大电解电容限制低频响应（用于便携音箱/对讲机）。"
+          "marginNote": "【简答核心】OCL vs OTL 场景选型：OCL 无输出大电容→**低频特性极佳、易全集成、功率大**（需双电源，用于高保真音响）；OTL 仅需**单电源、成本低**，但大电解电容限制低频响应（用于便携音箱/对讲机）。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -3522,7 +3705,8 @@
           "searchPrefix": "集成技术的优势使得功率放大器的设计得以大幅简化。与由",
           "fullText": "集成技术的优势使得功率放大器的设计得以大幅简化。与由分离元件构建的功率放大电路相比，集成功率放大电路将功率晶体管、偏置电路、保护电路乃至部分反馈网络集成在一个芯片内，显著提高了电路的可靠性、一致性和芯片的生产效率。为了有效评估和选用这些集成芯片以适应不同的应用场景，深入理解其各项核心参数至关重要。",
           "highlight": "集成功率放大电路将功率晶体管、偏置电路、保护电路乃至部分反馈网络集成在一个芯片内，显著提高了电路的可靠性、一致性和芯片的生产效率。",
-          "marginNote": "【名词/判断必背】集成功放内部基本架构三段式：前置放大级 + 驱动级 + 互补对称推挽输出级，外加过热/过流保护；评估音质线性度核心看**总谐波失真（THD）**。"
+          "marginNote": "【名词/判断必背】集成功放内部基本架构三段式：前置放大级 + 驱动级 + 互补对称推挽输出级，外加过热/过流保护；评估音质线性度核心看**总谐波失真（THD）**。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-04101",
@@ -3536,7 +3720,8 @@
           "searchPrefix": "LM386 是一款经典的集成功率放大器芯片，它采用单",
           "fullText": "LM386 是一款经典的集成功率放大器芯片，它采用单电源供电并通过电容耦合输出信号，也是经典的 OTL 电路。LM386 也有单电源供电、无输出变压器、电容耦合输出的基本特点。LM386 的基本特性如表 8-1 所示：电源电压范围为 $5\\sim 18\\text{ V}$；输出功率为 $1\\text{ W}$，静态电流约为 $4\\text{ mA}$，增益默认为 20，可通过外部元件提升至 200；有 8 个引脚，采用 DIP 或 SOP 封装，易于使用。",
           "highlight": "LM386 是一款经典的集成功率放大器芯片，它采用单电源供电并通过电容耦合输出信号，也是经典的 OTL 电路。||增益默认为 20，可通过外部元件提升至 200",
-          "marginNote": "【电路分析口诀】LM386 必记参数与外围：单电源 $5\\sim 18\\ \\mathrm{V}$、低功耗 $1\\ \\mathrm{W}$ 级；1/8 脚开路增益 20、并接 $10\\ \\mu\\mathrm{F}$ 电容升至 200；7 脚接旁路电容稳内部偏置。"
+          "marginNote": "【电路分析口诀】LM386 必记参数与外围：单电源 $5\\sim 18\\ \\mathrm{V}$、低功耗 $1\\ \\mathrm{W}$ 级；1/8 脚开路增益 20、并接 $10\\ \\mu\\mathrm{F}$ 电容升至 200；7 脚接旁路电容稳内部偏置。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-04109",
@@ -3550,7 +3735,8 @@
           "searchPrefix": "TDA2030 是一款经典的集成功率放大器芯片，它既",
           "fullText": "TDA2030 是一款经典的集成功率放大器芯片，它既支持单电源供电（OTL 电路），也支持双电源供电（OCL 电路）。作为 OCL 电路时，TDA2030 无需输出电容，直接耦合负载，具有更高的效率和更好的低频响应。TDA2030 也有双电源供电、无输出电容、直接耦合输出的基本特点。TDA2030 的基本特性如下：电源电压范围为 $\\pm 6\\text{ V}$ 至 $\\pm 18\\text{ V}$；输出功率最高可达 $14\\text{ W}$；低失真度，适合高保真音频应用；内置过热和短路保护功能；采用 5 引脚 TO-220 封装，易于安装和散热。",
           "highlight": "作为 OCL 电路时，TDA2030 无需输出电容，直接耦合负载，具有更高的效率和更好的低频响应。||低失真度，适合高保真音频应用；内置过热和短路保护功能",
-          "marginNote": "【易错辨析】LM386 vs TDA2030 速辨：LM386 = 单电源小功率 OTL（需输出电容）；TDA2030 = 双电源中功率高保真 OCL（直接耦合无输出电容，TO-220 封装便于装散热片）。"
+          "marginNote": "【易错辨析】LM386 vs TDA2030 速辨：LM386 = 单电源小功率 OTL（需输出电容）；TDA2030 = 双电源中功率高保真 OCL（直接耦合无输出电容，TO-220 封装便于装散热片）。",
+          "priorityTag": "易错排雷"
         },
         {
           "corpusId": "tb-04136",
@@ -3564,7 +3750,8 @@
           "searchPrefix": "$220\\ \\mu\\text{F}$ 电解电容既能隔",
           "fullText": "$220\\ \\mu\\text{F}$ 电解电容既能隔断芯片输出端的直流偏置电压，防止烧毁扬声器线圈，又能保证 $20\\text{ Hz}$ 以上的音频信号无衰减通过。扬声器将放大后的交流电信号转换为声波，完成声-电-声的能量转换过程。",
           "highlight": "既能隔断芯片输出端的直流偏置电压，防止烧毁扬声器线圈，又能保证 $20\\text{ Hz}$ 以上的音频信号无衰减通过。",
-          "marginNote": "【简答核心】音频功放典型外围电容功能：① 输出大电解电容隔直通交并决定下限频率 $f_L=\\frac{1}{2\\pi R_{\\mathrm{L}}C}$；② 电源端并联 $220\\ \\mu\\mathrm{F}$ 电容起储能缓冲、滤除电源纹波与防自激作用。"
+          "marginNote": "【简答核心】音频功放典型外围电容功能：① 输出大电解电容隔直通交并决定下限频率 $f_L=\\frac{1}{2\\pi R_{\\mathrm{L}}C}$；② 电源端并联 $220\\ \\mu\\mathrm{F}$ 电容起储能缓冲、滤除电源纹波与防自激作用。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [
@@ -3599,7 +3786,8 @@
           "searchPrefix": "直流稳压电源的作用是将交流电转换为稳定的直流电，为家",
           "fullText": "直流稳压电源的作用是将交流电转换为稳定的直流电，为家用电器、电子设备等提供电力支持。直流稳压电源的组成部分主要包括变压器、整流电路、滤波电路和稳压电路，其组成框图及输出波形如图 9-1 所示。",
           "highlight": "直流稳压电源的组成部分主要包括变压器、整流电路、滤波电路和稳压电路",
-          "marginNote": "【名词/判断必背】四大环节顺序不可颠倒：变压器（交流降压）→ 整流（交流变单向脉动直流）→ 滤波（滤除交流分量）→ 稳压（消除电网与负载波动）。"
+          "marginNote": "【名词/判断必背】四大环节顺序不可颠倒：变压器（交流降压）→ 整流（交流变单向脉动直流）→ 滤波（滤除交流分量）→ 稳压（消除电网与负载波动）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-04208",
@@ -3613,7 +3801,8 @@
           "searchPrefix": "整流电路的任务是把交流电变成直流电。它利用二极管的单",
           "fullText": "整流电路的任务是把交流电变成直流电。它利用二极管的单向导电性，把正弦波转换成单向的脉动直流电。不过，这种直流电波动比较大，不能直接用来给电子设备供电。",
           "highlight": "它利用二极管的单向导电性，把正弦波转换成单向的脉动直流电。",
-          "marginNote": "【简答核心】波形演变速记：工频正弦波 $220\\ \\mathrm{V}$ → 副边低压正弦波 $u_2$ → 整流单向脉动馒头波 → 滤波锯齿状平滑直流 → 稳压平直恒定直流。"
+          "marginNote": "【简答核心】波形演变速记：工频正弦波 $220\\ \\mathrm{V}$ → 副边低压正弦波 $u_2$ → 整流单向脉动馒头波 → 滤波锯齿状平滑直流 → 稳压平直恒定直流。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-04221",
@@ -3627,7 +3816,8 @@
           "searchPrefix": "(1) 稳定度：反映电源在输入电压、负载电流或环境温",
           "fullText": "(1) 稳定度：反映电源在输入电压、负载电流或环境温度变化时，维持输出电压稳定的能力。",
           "highlight": "反映电源在输入电压、负载电流或环境温度变化时，维持输出电压稳定的能力。",
-          "marginNote": "【必考公式】对应稳压系数（教材 P279 称电压调整率 $S_U$）：$S_r=\\frac{\\Delta U_{\\mathrm{O}}/U_{\\mathrm{O}}}{\\Delta U_{\\mathrm{I}}/U_{\\mathrm{I}}}\\Big|_{I_{\\mathrm{L}},T\\text{不变}}$，数值**越小**抗电网波动能力越强。"
+          "marginNote": "【必考公式】对应稳压系数（教材 P279 称电压调整率 $S_U$）：$S_r=\\frac{\\Delta U_{\\mathrm{O}}/U_{\\mathrm{O}}}{\\Delta U_{\\mathrm{I}}/U_{\\mathrm{I}}}\\Big|_{I_{\\mathrm{L}},T\\text{不变}}$，数值**越小**抗电网波动能力越强。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-04222",
@@ -3641,7 +3831,8 @@
           "searchPrefix": "(2) 等效内阻：反映电源在输出电流变化时，输出电压",
           "fullText": "(2) 等效内阻：反映电源在输出电流变化时，输出电压的变化程度。等效内阻越小，带负载能力越强。",
           "highlight": "反映电源在输出电流变化时，输出电压的变化程度。等效内阻越小，带负载能力越强。",
-          "marginNote": "【必考公式】对应输出电阻 $R_{\\mathrm{o}}=\\left|\\frac{\\Delta U_{\\mathrm{O}}}{\\Delta I_{\\mathrm{O}}}\\right|=\\frac{U_{\\mathrm{OC}}-U_{\\mathrm{OF}}}{I_{\\mathrm{OF}}}$（教材 P279），数值**越小**带载能力越强；纹波电压与温度系数同样越小越好。"
+          "marginNote": "【必考公式】对应输出电阻 $R_{\\mathrm{o}}=\\left|\\frac{\\Delta U_{\\mathrm{O}}}{\\Delta I_{\\mathrm{O}}}\\right|=\\frac{U_{\\mathrm{OC}}-U_{\\mathrm{OF}}}{I_{\\mathrm{OF}}}$（教材 P279），数值**越小**带载能力越强；纹波电压与温度系数同样越小越好。",
+          "priorityTag": "必考公式"
         }
       ],
       "linkedProblems": [
@@ -3677,7 +3868,8 @@
           "searchPrefix": "单相半波整流电路是最简单的整流电路，它由一个整流二极",
           "fullText": "单相半波整流电路是最简单的整流电路，它由一个整流二极管与负载串联构成，如图 9-2(a) 所示。当变压器副边电压 $u_2$ 处于正半周时二极管导通，处于负半周时二极管截止，所以负载上只有当 $u_2$ 处于正半周时才有电流，其电压输出波形如图 9-2(b) 所示。",
           "highlight": "当变压器副边电压 $u_2$ 处于正半周时二极管导通，处于负半周时二极管截止",
-          "marginNote": "【必考公式】单相半波整流三数：$U_{\\mathrm{O(AV)}}=\\frac{\\sqrt{2}}{\\pi}U_2\\approx 0.45U_2$，$I_{\\mathrm{D(AV)}}=I_{\\mathrm{L(AV)}}$，最高反压 $U_{\\mathrm{Dmax}}=\\sqrt{2}U_2$；结构最简但脉动大、变压器利用率低。"
+          "marginNote": "【必考公式】单相半波整流三数：$U_{\\mathrm{O(AV)}}=\\frac{\\sqrt{2}}{\\pi}U_2\\approx 0.45U_2$，$I_{\\mathrm{D(AV)}}=I_{\\mathrm{L(AV)}}$，最高反压 $U_{\\mathrm{Dmax}}=\\sqrt{2}U_2$；结构最简但脉动大、变压器利用率低。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-04252",
@@ -3691,7 +3883,8 @@
           "searchPrefix": "当 $u_2$ 处于正半周时，电流由 $A$ 点流出",
           "fullText": "当 $u_2$ 处于正半周时，电流由 $A$ 点流出，依次经过 $\\mathrm{D}_1$、$R_{\\mathrm{L}}$、$\\mathrm{D}_3$ 流入 $B$ 点，如图 9-3(b) 中实线箭头所示，因而负载电阻 $R_{\\mathrm{L}}$ 上的电压等于变压器输出电压，即 $u_{\\mathrm{O}} = u_2$，$\\mathrm{D}_2$ 和 $\\mathrm{D}_4$ 管承受的反向电压为 $-u_2$。当 $u_2$ 处于负半周时，电流由 $B$ 点流出，依次经过 $\\mathrm{D}_2$、$R_{\\mathrm{L}}$、$\\mathrm{D}_4$ 流入 $A$ 点，如图 9-3(b) 中虚线箭头所示，负载电阻 $R_{\\mathrm{L}}$ 上的电压 $u_{\\mathrm{O}} = -u_2$，$\\mathrm{D}_1$、$\\mathrm{D}_3$ 承受的反向电压为 $u_2$。输入与输出电压波形如图 9-4 所示。",
           "highlight": "当 $u_2$ 处于正半周时，电流由 $A$ 点流出，依次经过 $\\mathrm{D}_1$、$R_{\\mathrm{L}}$、$\\mathrm{D}_3$ 流入 $B$ 点||$\\mathrm{D}_2$ 和 $\\mathrm{D}_4$ 管承受的反向电压为 $-u_2$",
-          "marginNote": "【电路分析口诀】单相桥式整流正负半周对角两管轮流导通，电流同方向流过 $R_{\\mathrm{L}}$，故输出直流平均值翻倍为 $U_{\\mathrm{O(AV)}}=\\frac{2\\sqrt{2}}{\\pi}U_2\\approx 0.9U_2$，截止管承受反压峰值为 $\\sqrt{2}U_2$。"
+          "marginNote": "【电路分析口诀】单相桥式整流正负半周对角两管轮流导通，电流同方向流过 $R_{\\mathrm{L}}$，故输出直流平均值翻倍为 $U_{\\mathrm{O(AV)}}=\\frac{2\\sqrt{2}}{\\pi}U_2\\approx 0.9U_2$，截止管承受反压峰值为 $\\sqrt{2}U_2$。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-04263",
@@ -3705,7 +3898,8 @@
           "searchPrefix": "在桥式全波整流电路中，因为每个二极管只在变压器二次电",
           "fullText": "在桥式全波整流电路中，因为每个二极管只在变压器二次电压的半个周期内通过电流，所以每个二极管的平均电流只有负载电阻上电流平均值的一半，即",
           "highlight": "因为每个二极管只在变压器二次电压的半个周期内通过电流，所以每个二极管的平均电流只有负载电阻上电流平均值的一半",
-          "marginNote": "【选管/计算高频】桥式整流选管公式（记清电网 $\\pm 10\\%$ 波动系数 $1.1$）：$I_{\\mathrm{D(AV)}}=\\frac{1}{2}I_{\\mathrm{L(AV)}}\\approx\\frac{0.45U_2}{R_{\\mathrm{L}}}$，须选 $I_{\\mathrm{F}}>1.1I_{\\mathrm{D(AV)}}$ 且 $U_{\\mathrm{RM}}>1.1\\sqrt{2}U_2$。"
+          "marginNote": "【选管/计算高频】桥式整流选管公式（记清电网 $\\pm 10\\%$ 波动系数 $1.1$）：$I_{\\mathrm{D(AV)}}=\\frac{1}{2}I_{\\mathrm{L(AV)}}\\approx\\frac{0.45U_2}{R_{\\mathrm{L}}}$，须选 $I_{\\mathrm{F}}>1.1I_{\\mathrm{D(AV)}}$ 且 $U_{\\mathrm{RM}}>1.1\\sqrt{2}U_2$。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-04272",
@@ -3719,7 +3913,8 @@
           "searchPrefix": "在相同变压器输出电压下，桥式全波整流电路对二极管参数",
           "fullText": "在相同变压器输出电压下，桥式全波整流电路对二极管参数要求与半波整流电路相同，但具备输出电压高、电源利用率高及脉动小等优势，因此得到广泛应用。目前已有多种性能指标的“整流桥堆”集成电路。其主要缺点是二极管数量较多；实际二极管正向电阻不为零，导致电路内阻和损耗较大。",
           "highlight": "桥式全波整流电路对二极管参数要求与半波整流电路相同，但具备输出电压高、电源利用率高及脉动小等优势",
-          "marginNote": "【易错辨析】相同 $U_2$、$R_{\\mathrm{L}}$ 下对比：桥式与半波单管电流、反压要求相同，但桥式 $U_{\\mathrm{O}}$ 高一倍（$0.9U_2$）、脉动频率翻倍（$100\\ \\mathrm{Hz}$）更易滤波；缺点是需 4 只管且串联两管压降损耗稍大。"
+          "marginNote": "【易错辨析】相同 $U_2$、$R_{\\mathrm{L}}$ 下对比：桥式与半波单管电流、反压要求相同，但桥式 $U_{\\mathrm{O}}$ 高一倍（$0.9U_2$）、脉动频率翻倍（$100\\ \\mathrm{Hz}$）更易滤波；缺点是需 4 只管且串联两管压降损耗稍大。",
+          "priorityTag": "易错排雷"
         },
         {
           "corpusId": "tb-04287",
@@ -3733,7 +3928,8 @@
           "searchPrefix": "(3) 若 $\\mathrm{D}_1$ 开路，则电",
           "fullText": "(3) 若 $\\mathrm{D}_1$ 开路，则电路仅能实现半波整流，因而输出电压平均值仅为原来的一半，即 $9\\text{ V}$。",
           "highlight": "若 $\\mathrm{D}_1$ 开路，则电路仅能实现半波整流，因而输出电压平均值仅为原来的一半",
-          "marginNote": "【易错辨析】桥式整流故障口诀（选择/填空常考）：**一管断路变半波（$U_{\\mathrm{O}}$ 减半）；一管短路或反接→副边经导通管直短→烧管烧变压器**！"
+          "marginNote": "【易错辨析】桥式整流故障口诀（选择/填空常考）：**一管断路变半波（$U_{\\mathrm{O}}$ 减半）；一管短路或反接→副边经导通管直短→烧管烧变压器**！",
+          "priorityTag": "易错排雷"
         }
       ],
       "linkedProblems": [
@@ -3768,7 +3964,8 @@
           "searchPrefix": "整流后的直流电压存在较大波动，无法直接用于电子设备，",
           "fullText": "整流后的直流电压存在较大波动，无法直接用于电子设备，因此需要在整流电路后接入一级滤波电路，以得到较为平滑的输出电压。常见的滤波电路分为有源与无源滤波两大类，而无源滤波电路通常利用储能元件（如电容或电感）来实现滤波功能。常见的无源滤波电路类型包括电容滤波电路、电感滤波电路以及由电容和电感组成的复式滤波电路等。本节将重点介绍在小功率整流电源中应用广泛的电容滤波电路，其他形式的滤波电路仅作简要介绍。",
           "highlight": "常见的无源滤波电路类型包括电容滤波电路、电感滤波电路以及由电容和电感组成的复式滤波电路等。",
-          "marginNote": "【名词/判断必背】滤波机理：利用电容（并联，电压不能突变）与电感（串联，电流不能突变）的储能作用滤除整流输出中的交流纹波；复式滤波有 $LC$ 倒 L 型与 $CLC/CRC$ $\\Pi$ 型。"
+          "marginNote": "【名词/判断必背】滤波机理：利用电容（并联，电压不能突变）与电感（串联，电流不能突变）的储能作用滤除整流输出中的交流纹波；复式滤波有 $LC$ 倒 L 型与 $CLC/CRC$ $\\Pi$ 型。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-04299",
@@ -3782,7 +3979,8 @@
           "searchPrefix": "当电源电压 $u_2$ 达到峰值 $\\sqrt{2}",
           "fullText": "当电源电压 $u_2$ 达到峰值 $\\sqrt{2} U_2$ 时，电容充电至 $\\sqrt{2} U_2$，对应图 9-6 中的 $a$ 点。此后，$u_2$ 开始减小。当 $u_2 \\leqslant u_C$ 时，四个二极管均因反向偏置而截止。此时，电容开始向负载 $R_{\\mathrm{L}}$ 放电，放电时间常数 $\\tau_{\\mathrm{L}}$ 由以下公式确定：",
           "highlight": "当 $u_2 \\leqslant u_C$ 时，四个二极管均因反向偏置而截止。此时，电容开始向负载 $R_{\\mathrm{L}}$ 放电",
-          "marginNote": "【电路分析口诀】充放电节拍：仅在 $|u_2|>u_C$ 的波峰极短时间二极管导通给 $C$ 充电（快），一旦 $|u_2|\\le u_C$ 全桥反偏截止，由 $C$ 通过 $R_{\\mathrm{L}}$ 缓慢指数放电（$\\tau_{\\mathrm{L}}=R_{\\mathrm{L}}C$）。"
+          "marginNote": "【电路分析口诀】充放电节拍：仅在 $|u_2|>u_C$ 的波峰极短时间二极管导通给 $C$ 充电（快），一旦 $|u_2|\\le u_C$ 全桥反偏截止，由 $C$ 通过 $R_{\\mathrm{L}}$ 缓慢指数放电（$\\tau_{\\mathrm{L}}=R_{\\mathrm{L}}C$）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-04306",
@@ -3796,7 +3994,8 @@
           "searchPrefix": "在电容滤波电路中，二极管的导通角 $\\theta \\",
           "fullText": "在电容滤波电路中，二极管的导通角 $\\theta \\ll \\pi$。由于滤波后平均电压增大，平均电流也增大，且由于导通时间缩短，流过二极管的冲击电流就会增大，因此，选择二极管时，其整流电流应留有较大余量，一般取 $I_{\\mathrm{F}} \\approx (2\\sim 3)I_{\\mathrm{L}}$，以确保二极管稳定工作，避免因冲击电流过大而损坏。此外，放电时间常数 $\\tau_{\\mathrm{L}} = R_{\\mathrm{L}}C$ 对滤波效果有重要影响。时间常数越大，电容放电越慢，负载电压中的纹波越小，负载平均电压 $U_{\\mathrm{O}}$ 也越高。通常，设计时会满足 $\\tau_{\\mathrm{L}} = R_{\\mathrm{L}}C = (3\\sim 5)T/2$，其中 $T$ 为输入信号的周期。",
           "highlight": "选择二极管时，其整流电流应留有较大余量，一般取 $I_{\\mathrm{F}} \\approx (2\\sim 3)I_{\\mathrm{L}}$||通常，设计时会满足 $\\tau_{\\mathrm{L}} = R_{\\mathrm{L}}C = (3\\sim 5)T/2$",
-          "marginNote": "【必考公式】电容滤波工程设计两式（例 9-2 必练）：① $C=(3\\sim 5)\\frac{T/2}{R_{\\mathrm{L}}}$（$50\\ \\mathrm{Hz}$ 市电 $T/2=10\\ \\mathrm{ms}$），耐压 $>1.1\\sqrt{2}U_2$；② 因导通角 $\\theta\\ll\\pi$ 尖峰电流大，整流管电流余量须放大至 $(2\\sim 3)I_{\\mathrm{L}}$。"
+          "marginNote": "【必考公式】电容滤波工程设计两式（例 9-2 必练）：① $C=(3\\sim 5)\\frac{T/2}{R_{\\mathrm{L}}}$（$50\\ \\mathrm{Hz}$ 市电 $T/2=10\\ \\mathrm{ms}$），耐压 $>1.1\\sqrt{2}U_2$；② 因导通角 $\\theta\\ll\\pi$ 尖峰电流大，整流管电流余量须放大至 $(2\\sim 3)I_{\\mathrm{L}}$。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-04307",
@@ -3810,7 +4009,8 @@
           "searchPrefix": "由于 $\\tau_{\\mathrm{L}}$ 与负载",
           "fullText": "由于 $\\tau_{\\mathrm{L}}$ 与负载 $R_{\\mathrm{L}}$ 密切相关，因此电容滤波电路的负载外特性较差。当 $R_{\\mathrm{L}} = \\infty$（即 $I_{\\mathrm{L}} = 0$）时，$U_{\\mathrm{O(AV)}} = \\sqrt{2}U_2$；随着 $R_{\\mathrm{L}}$ 减小，负载直流电压逐渐降低；当 $R_{\\mathrm{L}}$ 过小时，电容放电过快，滤波效果几乎消失，此时 $U_{\\mathrm{O(AV)}} \\approx 0.9U_2$。因此，电容滤波电路适用于负载电流 $I_{\\mathrm{L}}$ 较小且变化不大的场合，例如对电流需求稳定的小型电子仪器设备电源部分。",
           "highlight": "当 $R_{\\mathrm{L}} = \\infty$（即 $I_{\\mathrm{L}} = 0$）时，$U_{\\mathrm{O(AV)}} = \\sqrt{2}U_2$||电容滤波电路适用于负载电流 $I_{\\mathrm{L}}$ 较小且变化不大的场合",
-          "marginNote": "【必考公式】桥式电容滤波三态输出速记：空载（$R_{\\mathrm{L}}=\\infty$）$\\sqrt{2}U_2$ → 正常带载 $1.2U_2$ → 重载或电容开路 $0.9U_2$；因 $U_{\\mathrm{O}}$ 随负载加重跌落明显，外特性较软，仅适小电流轻载。"
+          "marginNote": "【必考公式】桥式电容滤波三态输出速记：空载（$R_{\\mathrm{L}}=\\infty$）$\\sqrt{2}U_2$ → 正常带载 $1.2U_2$ → 重载或电容开路 $0.9U_2$；因 $U_{\\mathrm{O}}$ 随负载加重跌落明显，外特性较软，仅适小电流轻载。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-04323",
@@ -3824,7 +4024,8 @@
           "searchPrefix": "电感滤波电路通过在整流输出端与负载之间串联大电感量的",
           "fullText": "电感滤波电路通过在整流输出端与负载之间串联大电感量的线圈实现滤波功能，如图9-7所示。其核心原理在于电感元件的电流惯性特性：当整流后的脉动电流增大时，电感产生反向自感电动势以阻碍电流上升，并将部分电能转化为磁场能量储存；当脉动电流减小时，电感释放储存的磁能，产生正向自感电动势以维持电流稳定。这种动态平衡作用使得输出电流的脉动纹波显著降低，输出电压更趋平稳。由于电感滤波具有导通角接近 $\\pi$、冲击电流小且带载能力强的特点，特别适用于大功率、大电流的工业整流设备，但受限于电感器体积重量，在小功率电子设备中应用较少。",
           "highlight": "由于电感滤波具有导通角接近 $\\pi$、冲击电流小且带载能力强的特点，特别适用于大功率、大电流的工业整流设备",
-          "marginNote": "【易错辨析】电感滤波特点速记：$R_{\\mathrm{L}}$ 越小（负载电流越大）滤波效果反而越好，导通角近 $\\pi$ 无大冲击电流，$U_{\\mathrm{O(AV)}}\\approx 0.9U_2$，但体积重、成本高；小功率多用电容或 $RC$ $\\Pi$ 型滤波。"
+          "marginNote": "【易错辨析】电感滤波特点速记：$R_{\\mathrm{L}}$ 越小（负载电流越大）滤波效果反而越好，导通角近 $\\pi$ 无大冲击电流，$U_{\\mathrm{O(AV)}}\\approx 0.9U_2$，但体积重、成本高；小功率多用电容或 $RC$ $\\Pi$ 型滤波。",
+          "priorityTag": "易错排雷"
         }
       ],
       "linkedProblems": [
@@ -3859,7 +4060,8 @@
           "searchPrefix": "稳压管稳压电路由限流电阻 $R$ 和稳压管 $\\ma",
           "fullText": "稳压管稳压电路由限流电阻 $R$ 和稳压管 $\\mathrm{D_Z}$ 组成，如图9-8虚线方框内的部分所示。只要限流电阻 $R$ 能将稳压管的工作电流 $I_{\\mathrm{Z}}$ 限制在合适区间（$I_{\\mathrm{Zmin}} < I_{\\mathrm{Z}} < I_{\\mathrm{Zmax}}$）内，保证稳压管工作在稳压区，输出电压就可以基本稳定。",
           "highlight": "只要限流电阻 $R$ 能将稳压管的工作电流 $I_{\\mathrm{Z}}$ 限制在合适区间（$I_{\\mathrm{Zmin}} < I_{\\mathrm{Z}} < I_{\\mathrm{Zmax}}$）内，保证稳压管工作在稳压区",
-          "marginNote": "【选管/计算高频】稳压管电路限流电阻 $R$ 两端边界（例 9-3 必会）：$\\frac{U_{\\mathrm{Imax}}-U_{\\mathrm{Z}}}{I_{\\mathrm{Zmax}}+I_{\\mathrm{Lmin}}}\\le R\\le\\frac{U_{\\mathrm{Imin}}-U_{\\mathrm{Z}}}{I_{\\mathrm{Zmin}}+I_{\\mathrm{Lmax}}}$；记忆口诀「**上大下大得下限，上小下小得上限**」，若 $R$ 短路必烧稳压管。"
+          "marginNote": "【选管/计算高频】稳压管电路限流电阻 $R$ 两端边界（例 9-3 必会）：$\\frac{U_{\\mathrm{Imax}}-U_{\\mathrm{Z}}}{I_{\\mathrm{Zmax}}+I_{\\mathrm{Lmin}}}\\le R\\le\\frac{U_{\\mathrm{Imin}}-U_{\\mathrm{Z}}}{I_{\\mathrm{Zmin}}+I_{\\mathrm{Lmax}}}$；记忆口诀「**上大下大得下限，上小下小得上限**」，若 $R$ 短路必烧稳压管。",
+          "priorityTag": "计算依据"
         },
         {
           "corpusId": "tb-04374",
@@ -3873,7 +4075,8 @@
           "searchPrefix": "串联型稳压电路由基准电压电路、比较放大电路、调整电路",
           "fullText": "串联型稳压电路由基准电压电路、比较放大电路、调整电路和取样电路四部分构成，如图9-9所示。基准电压电路由稳压二极管 $\\mathrm{D_Z}$ 和限流电阻 $R_3$ 组成，用于提供稳定的基准电压 $U_{\\mathrm{Z}}$。比较放大电路以集成运算放大器为核心，构成误差比较放大器，将取样电压 $U_{\\mathrm{F}}$ 与基准电压 $U_{\\mathrm{Z}}$ 的差值（$U_{\\mathrm{Z}} - U_{\\mathrm{F}}$）进行放大，进而控制调整管 $\\mathrm{T}$ 的基极电位 $U_{\\mathrm{B}}$ 和基极-射极电压 $U_{\\mathrm{BE}}$。调整管 $\\mathrm{T}$ 的基极电流 $I_{\\mathrm{B}}$ 受控于 $U_{\\mathrm{BE}}$，而 $I_{\\mathrm{B}}$ 又调节集电极电流 $I_{\\mathrm{C}}$ 和电压 $U_{\\mathrm{CE}}$，从而实现输出电压 $U_{\\mathrm{O}}$ 的稳定。取样电路由 $R_1$、$R_2$ 和 $R_{\\mathrm{W}}$ 组成，通过分压将输出电压 $U_{\\mathrm{O}}$ 的一部分作为取样电压 $U_{\\mathrm{F}}$ 反馈至误差比较放大器，形成电压串联负反馈。调节 $R_{\\mathrm{W}}$ 可改变反馈信号 $U_{\\mathrm{F}}$ 的大小，从而实现对输出电压 $U_{\\mathrm{O}}$ 的连续可调。",
           "highlight": "串联型稳压电路由基准电压电路、比较放大电路、调整电路和取样电路四部分构成||将输出电压 $U_{\\mathrm{O}}$ 的一部分作为取样电压 $U_{\\mathrm{F}}$ 反馈至误差比较放大器，形成电压串联负反馈。",
-          "marginNote": "【必考公式】期末计算压轴题！运放作比较放大时 $U_{\\mathrm{O}}=\\frac{R_1+R_2+R_{\\mathrm{W}}}{R'_2}U_{\\mathrm{Z}}$（滑片在下取 $R'_2=R_2$ 得 $U_{\\mathrm{Omax}}$，在上取 $R'_2=R_2+R_{\\mathrm{W}}$ 得 $U_{\\mathrm{Omin}}$）；调整管工作在放大区条件：$U_{\\mathrm{Imin}}-U_{\\mathrm{Omax}}>U_{\\mathrm{CES}}$。"
+          "marginNote": "【必考公式】期末计算压轴题！运放作比较放大时 $U_{\\mathrm{O}}=\\frac{R_1+R_2+R_{\\mathrm{W}}}{R'_2}U_{\\mathrm{Z}}$（滑片在下取 $R'_2=R_2$ 得 $U_{\\mathrm{Omax}}$，在上取 $R'_2=R_2+R_{\\mathrm{W}}$ 得 $U_{\\mathrm{Omin}}$）；调整管工作在放大区条件：$U_{\\mathrm{Imin}}-U_{\\mathrm{Omax}}>U_{\\mathrm{CES}}$。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-04405",
@@ -3887,7 +4090,8 @@
           "searchPrefix": "其中，小功率三端集成稳压器应用最为广泛，常见型号包括",
           "fullText": "其中，小功率三端集成稳压器应用最为广泛，常见型号包括 78×× 系列、79×× 系列、317 系列和 337 系列等，其中 78×× 为正电压输出系列，79×× 为负电压输出系列，型号后两位“××”数字代表输出电压值。这些集成稳压器因其优异的性能和便捷的使用特性，成为现代电子设备电源设计的首选方案。本小节将以固定输出的三端集成稳压器及可调输出的三端集成稳压器进行介绍。",
           "highlight": "其中 78×× 为正电压输出系列，79×× 为负电压输出系列，型号后两位“××”数字代表输出电压值。",
-          "marginNote": "【名词/判断必背】78/79 速认：78 正压（引脚 IN-GND-OUT）、79 负压（引脚 GND-IN-OUT），后两位即电压绝对值；如 §9.5 LM7824CT 输出 $+24\\ \\mathrm{V}$，输入须高于输出 $2\\sim 3\\ \\mathrm{V}$ 以上（$27\\sim 40\\ \\mathrm{V}$）。"
+          "marginNote": "【名词/判断必背】78/79 速认：78 正压（引脚 IN-GND-OUT）、79 负压（引脚 GND-IN-OUT），后两位即电压绝对值；如 §9.5 LM7824CT 输出 $+24\\ \\mathrm{V}$，输入须高于输出 $2\\sim 3\\ \\mathrm{V}$ 以上（$27\\sim 40\\ \\mathrm{V}$）。",
+          "priorityTag": "必背核心"
         },
         {
           "corpusId": "tb-04432",
@@ -3901,7 +4105,8 @@
           "searchPrefix": "可调输出的三端集成稳压器通过外接电阻调节输出电压，分",
           "fullText": "可调输出的三端集成稳压器通过外接电阻调节输出电压，分为正电压输出（如 117/217/317 系列）和负电压输出（如 137/237/337 系列）两种类型。以 LM317 为例，其三个接线端分别为输入端（IN）、输出端（OUT）和调整端（ADJ），典型应用电路如图9-12(b)所示。",
           "highlight": "分为正电压输出（如 117/217/317 系列）和负电压输出（如 137/237/337 系列）两种类型。||三个接线端分别为输入端（IN）、输出端（OUT）和调整端（ADJ）",
-          "marginNote": "【必考公式】三端可调 LM317 基准电压 $U_{\\mathrm{REF}}=1.25\\ \\mathrm{V}$（在 OUT 与 ADJ 间），输出 $U_{\\mathrm{O}}\\approx\\frac{R_1+R_2}{R_1}U_{\\mathrm{REF}}$；外围二极管 $\\mathrm{D}_1,\\mathrm{D}_2$ 防输入/输出短路时电容反灌损坏芯片（注 P280 $I_{\\mathrm{ADJ}}$ 单位应为 $\\mu\\mathrm{A}$）。"
+          "marginNote": "【必考公式】三端可调 LM317 基准电压 $U_{\\mathrm{REF}}=1.25\\ \\mathrm{V}$（在 OUT 与 ADJ 间），输出 $U_{\\mathrm{O}}\\approx\\frac{R_1+R_2}{R_1}U_{\\mathrm{REF}}$；外围二极管 $\\mathrm{D}_1,\\mathrm{D}_2$ 防输入/输出短路时电容反灌损坏芯片（注 P280 $I_{\\mathrm{ADJ}}$ 单位应为 $\\mu\\mathrm{A}$）。",
+          "priorityTag": "必考公式"
         },
         {
           "corpusId": "tb-04444",
@@ -3915,7 +4120,8 @@
           "searchPrefix": "如图9-13所示，串联开关型稳压电路通过 MOS 管",
           "fullText": "如图9-13所示，串联开关型稳压电路通过 MOS 管的高频开关动作实现电压调节。当 MOS 管导通时，输入电源通过 MOS 管向储能电感充电，电感储存能量，并且由于其感应电动势的作用，负载两端电压小于 $12\\text{ V}$，同时滤波电容为负载供电；当 MOS 管截止时，电感通过二极管续流，释放能量，继续为负载供电、为滤波电容补充能量。调节 MOS 管的占空比，可以精确控制输出电压，占空比越大，输出电压越高，反之则越低。在该电路中，电容也起到了滤波的作用，使输出波形平缓。这种电路具有高转换效率、宽输入范围和小型化的优点，广泛应用于电源适配器、电池充电器等场景。",
           "highlight": "调节 MOS 管的占空比，可以精确控制输出电压，占空比越大，输出电压越高||这种电路具有高转换效率、宽输入范围和小型化的优点",
-          "marginNote": "【简答核心】开关型 vs 线性稳压：开关管工作在**通/断开关态**、管耗极小，效率达 **$70\\%\\sim 90\\%$**（线性仅 $30\\%\\sim 50\\%$）且高频化缩小电感电容体积；串联降压（Buck）$U_{\\mathrm{O}}=DU_{\\mathrm{I}}$，并联升压（Boost）$U_{\\mathrm{O}}=\\frac{U_{\\mathrm{I}}}{1-D}$（纠偏 P281 括号英汉写反）。"
+          "marginNote": "【简答核心】开关型 vs 线性稳压：开关管工作在**通/断开关态**、管耗极小，效率达 **$70\\%\\sim 90\\%$**（线性仅 $30\\%\\sim 50\\%$）且高频化缩小电感电容体积；串联降压（Buck）$U_{\\mathrm{O}}=DU_{\\mathrm{I}}$，并联升压（Boost）$U_{\\mathrm{O}}=\\frac{U_{\\mathrm{I}}}{1-D}$（纠偏 P281 括号英汉写反）。",
+          "priorityTag": "必背核心"
         }
       ],
       "linkedProblems": [

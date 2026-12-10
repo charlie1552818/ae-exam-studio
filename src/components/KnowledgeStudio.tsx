@@ -14,7 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import type { Chapter, KnowledgeCard, Problem, UserAnnotationState } from '../types';
-import { HighlightedText, LocatorBar } from './VerbatimLocatorBar';
+import { TextbookMarginCard } from './TextbookMarginCard';
 import { RichInline } from './RichExamContent';
 import { parsePptRefChips } from '../utils/pptRefParser';
 import { EmptyState, MobileSheet, ScrollStrip } from './UiPrimitives';
@@ -28,8 +28,8 @@ interface Props {
   userState: UserAnnotationState;
   onSelectChapter: (chId: string) => void;
   onSelectCard: (cardId: string) => void;
-  onToggleChecked: (key: string) => void;
-  onUpdateCustomNote: (key: string, note: string) => void;
+  onToggleChecked: (key: string, aliasKey?: string) => void;
+  onUpdateCustomNote: (key: string, note: string, aliasKey?: string) => void;
   onOpenContext: (corpusId: string, highlight?: string) => void;
   onOpenPptRef: (docFile: string, slideNum: number, highlight?: string) => void;
   onJumpToProblem: (problemId: string) => void;
@@ -65,13 +65,16 @@ export function KnowledgeStudio({
   const [mobileRailOpen, setMobileRailOpen] = useState(false);
   const [savedNoteKey, setSavedNoteKey] = useState<string | null>(null);
 
+  const isAncChecked = (cardId: string, idx: number, corpusId: string) =>
+    Boolean(userState.checkedIds[`${cardId}-a-${idx}`] || userState.checkedIds[`tb:${corpusId}`]);
+
   const bookStats = useMemo(() => {
     let done = 0;
     let total = 0;
     for (const c of cards) {
       total += c.anchors.length;
       for (let i = 0; i < c.anchors.length; i += 1) {
-        if (userState.checkedIds[`${c.id}-a-${i}`]) done += 1;
+        if (isAncChecked(c.id, i, c.anchors[i].corpusId)) done += 1;
       }
     }
     return { done, total, pct: total > 0 ? Math.round((done / total) * 100) : 0 };
@@ -81,7 +84,7 @@ export function KnowledgeStudio({
     return cards.filter((c) => {
       if (selectedChapter !== 'all' && c.chapterId !== selectedChapter) return false;
       if (onlyUnfinished) {
-        const doneCount = c.anchors.filter((_, idx) => Boolean(userState.checkedIds[`${c.id}-a-${idx}`])).length;
+        const doneCount = c.anchors.filter((a, idx) => isAncChecked(c.id, idx, a.corpusId)).length;
         if (c.anchors.length > 0 && doneCount === c.anchors.length) return false;
       }
       if (!filterText.trim()) return true;
@@ -103,7 +106,7 @@ export function KnowledgeStudio({
 
   const handleJumpNextUnfinished = () => {
     const nextCard = cards.find((c) =>
-      c.anchors.some((_, idx) => !userState.checkedIds[`${c.id}-a-${idx}`]),
+      c.anchors.some((a, idx) => !isAncChecked(c.id, idx, a.corpusId)),
     );
     if (!nextCard) return;
     if (selectedChapter !== 'all' && selectedChapter !== nextCard.chapterId) {
@@ -114,12 +117,13 @@ export function KnowledgeStudio({
   };
 
   const handleCheckAllInCard = (card: KnowledgeCard) => {
-    const allChecked = card.anchors.every((_, idx) => Boolean(userState.checkedIds[`${card.id}-a-${idx}`]));
-    card.anchors.forEach((_, idx) => {
+    const allChecked = card.anchors.every((a, idx) => isAncChecked(card.id, idx, a.corpusId));
+    card.anchors.forEach((a, idx) => {
       const k = `${card.id}-a-${idx}`;
-      const isChecked = Boolean(userState.checkedIds[k]);
+      const alias = `tb:${a.corpusId}`;
+      const isChecked = isAncChecked(card.id, idx, a.corpusId);
       if (allChecked ? isChecked : !isChecked) {
-        onToggleChecked(k);
+        onToggleChecked(k, alias);
       }
     });
   };
@@ -149,7 +153,7 @@ export function KnowledgeStudio({
       let totalAnchors = 0;
       for (const c of chCards) {
         totalAnchors += c.anchors.length;
-        doneAnchors += c.anchors.filter((_, idx) => Boolean(userState.checkedIds[`${c.id}-a-${idx}`])).length;
+        doneAnchors += c.anchors.filter((a, idx) => isAncChecked(c.id, idx, a.corpusId)).length;
       }
       groups.push({ chapter: ch, cards: chCards, doneAnchors, totalAnchors });
     }
@@ -162,8 +166,8 @@ export function KnowledgeStudio({
     return m;
   }, [problems]);
 
-  const handleNoteChange = (noteKey: string, val: string) => {
-    onUpdateCustomNote(noteKey, val);
+  const handleNoteChange = (noteKey: string, val: string, aliasKey?: string) => {
+    onUpdateCustomNote(noteKey, val, aliasKey);
     setSavedNoteKey(noteKey);
   };
 
@@ -456,73 +460,40 @@ export function KnowledgeStudio({
                 <div className="folio-stack">
                   {activeCard.anchors.map((anc, idx) => {
                     const noteKey = `${activeCard.id}-a-${idx}`;
-                    const isChecked = !!userState.checkedIds[noteKey];
-                    const customNote = userState.customNotes[noteKey] ?? '';
+                    const tbAlias = `tb:${anc.corpusId}`;
+                    const isChecked = isAncChecked(activeCard.id, idx, anc.corpusId);
+                    const customNote = userState.customNotes[noteKey] ?? userState.customNotes[tbAlias] ?? '';
                     const isSaved = savedNoteKey === noteKey || customNote.trim().length > 0;
+                    const hasNextAnchor = idx < activeCard.anchors.length - 1;
+                    const hasNextCard = activeIndex < visibleCards.length - 1;
                     return (
-                      <article key={noteKey} className="folio-pair">
-                        <div className="role-card role-card--textbook folio-pair__quote">
-                          <div className="role-card__meta">
-                            <span className="badge badge--textbook">教材原文 · {anc.page}</span>
-                            {anc.subHeading && <span className="role-card__source">{anc.subHeading}</span>}
-                          </div>
-                          <div className="textbook-quote-body">
-                            <HighlightedText text={anc.fullText} highlight={anc.highlight} />
-                          </div>
-                          <LocatorBar
-                            locator={anc}
-                            onOpenContext={(id) => onOpenContext(id, anc.highlight)}
-                          />
-                        </div>
-
-                        <aside className="folio-pair__note" aria-label="建议写在该段书旁与个人笔记">
-                          <div className="folio-pair__note-head">
-                            <span className="folio-pair__note-title">
-                              <span className="margin-note-stamp" aria-hidden="true">批</span>
-                              <span>建议写在该段书旁</span>
-                            </span>
-                            <label className={isChecked ? 'check-pill check-pill--checked' : 'check-pill'}>
-                              <input
-                                type="checkbox"
-                                checked={isChecked}
-                                onChange={() => onToggleChecked(noteKey)}
-                              />
-                              <span className="check-pill__box" aria-hidden="true">
-                                {isChecked && <Check size={12} />}
-                              </span>
-                              <span>{isChecked ? '已抄' : '标记已抄'}</span>
-                            </label>
-                          </div>
-
-                          <p className="margin-note-body">
-                            <RichInline text={anc.marginNote} />
-                          </p>
-
-                          <div className="note-editor">
-                            <label htmlFor={`note-${noteKey}`} className="visually-hidden">
-                              补充我自己的易错提醒或页码记号
-                            </label>
-                            <textarea
-                              id={`note-${noteKey}`}
-                              className="textarea"
-                              rows={3}
-                              placeholder="补充我自己的易错提醒或页码记号…"
-                              value={customNote}
-                              onChange={(e) => handleNoteChange(noteKey, e.target.value)}
-                            />
-                            <div className="note-editor__status">
-                              {isSaved ? (
-                                <span className="autosave-badge">
-                                  <Check size={12} aria-hidden="true" />
-                                  已自动保存到本机
-                                </span>
-                              ) : (
-                                <span className="autosave-hint">输入即自动保存到本机</span>
-                              )}
-                            </div>
-                          </div>
-                        </aside>
-                      </article>
+                      <div key={noteKey} id={`kc-anchor-${idx}`}>
+                        <TextbookMarginCard
+                          anchor={anc}
+                          noteKey={noteKey}
+                          isChecked={isChecked}
+                          customNote={customNote}
+                          isSaved={isSaved}
+                          onToggleChecked={() => onToggleChecked(noteKey, tbAlias)}
+                          onUpdateCustomNote={(val) => handleNoteChange(noteKey, val, tbAlias)}
+                          onOpenContext={onOpenContext}
+                          nextLabel={hasNextAnchor ? '勾完跳下一处' : hasNextCard ? '勾完进入下一节' : '标记已勾'}
+                          onMarkAndNext={
+                            hasNextAnchor
+                              ? () => {
+                                  document
+                                    .getElementById(`kc-anchor-${idx + 1}`)
+                                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                }
+                              : hasNextCard
+                                ? () => {
+                                    onSelectCard(visibleCards[activeIndex + 1].id);
+                                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                                  }
+                                : undefined
+                          }
+                        />
+                      </div>
                     );
                   })}
                 </div>
@@ -579,9 +550,9 @@ export function KnowledgeStudio({
                 >
                   <CheckCircle2 size={14} aria-hidden="true" />
                   <span>
-                    {activeCard.anchors.every((_, idx) => Boolean(userState.checkedIds[`${activeCard.id}-a-${idx}`]))
-                      ? '取消本节全部已抄'
-                      : '本节全部标记已抄'}
+                    {activeCard.anchors.every((a, idx) => isAncChecked(activeCard.id, idx, a.corpusId))
+                      ? '取消本节全部已勾'
+                      : '本节全部标记已勾'}
                   </span>
                 </button>
 
