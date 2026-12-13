@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, X, ZoomIn } from 'lucide-react';
 import { renderLatexHtml, tokenizeRichInline } from '../utils/autoLatex';
 import { CircuitBlockView } from './CircuitBlockView';
 
@@ -131,6 +131,91 @@ function MermaidDiagram({ code }: { code: string }) {
         <div className="mermaid-box__loading">正在绘制图示…</div>
       )}
     </div>
+  );
+}
+
+function resolveMediaUrl(rawSrc: string): string {
+  if (/^(https?:|data:|blob:|\/)/i.test(rawSrc)) {
+    return rawSrc;
+  }
+  const base = import.meta.env.BASE_URL || '/';
+  return `${base.endsWith('/') ? base : `${base}/`}${rawSrc.replace(/^\.?\//, '')}`;
+}
+
+export function ExamImageFigure({ alt, src }: { alt: string; src: string }) {
+  const [zoomed, setZoomed] = useState(false);
+  const resolvedSrc = useMemo(() => resolveMediaUrl(src), [src]);
+
+  useEffect(() => {
+    if (!zoomed) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomed(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [zoomed]);
+
+  return (
+    <>
+      <figure className="rich-exam__figure">
+        <div className="rich-exam__figure-head">
+          <span className="rich-exam__figure-label">{alt || '电路原理图 / 题目原图'}</span>
+          <button
+            type="button"
+            className="btn btn--quiet btn--sm"
+            onClick={() => setZoomed(true)}
+            aria-label="放大查看原图"
+          >
+            <ZoomIn size={13} aria-hidden="true" />
+            <span>放大看图</span>
+          </button>
+        </div>
+        <button
+          type="button"
+          className="rich-exam__figure-btn"
+          onClick={() => setZoomed(true)}
+          title="点击放大查看高清电路图 / 原图"
+        >
+          <img
+            src={resolvedSrc}
+            alt={alt || '电路原理图 / 题目原图'}
+            className="rich-exam__img"
+            loading="lazy"
+          />
+        </button>
+      </figure>
+
+      {zoomed && (
+        <div
+          className="exam-img-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={alt || '原图放大预览'}
+          onClick={() => setZoomed(false)}
+        >
+          <div className="exam-img-lightbox__inner" onClick={(e) => e.stopPropagation()}>
+            <div className="exam-img-lightbox__bar">
+              <span className="exam-img-lightbox__title">{alt || '电路原理图 / 题目原图'}</span>
+              <button
+                type="button"
+                className="btn btn--secondary btn--sm"
+                onClick={() => setZoomed(false)}
+              >
+                <X size={14} aria-hidden="true" />
+                <span>关闭 (ESC)</span>
+              </button>
+            </div>
+            <div className="exam-img-lightbox__body">
+              <img
+                src={resolvedSrc}
+                alt={alt || '电路原理图 / 题目原图'}
+                className="exam-img-lightbox__img"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -376,15 +461,7 @@ export function RichExamContent({ markdown }: { markdown: string }) {
           return <CircuitBlockView key={idx} raw={block.raw} />;
         }
         if (block.kind === 'image') {
-          const resolvedSrc = /^https?:\/\//i.test(block.src)
-            ? block.src
-            : `${import.meta.env.BASE_URL}${block.src.replace(/^\//, '')}`;
-          return (
-            <figure key={idx} className="rich-exam__figure">
-              <img src={resolvedSrc} alt={block.alt} className="rich-exam__img" loading="lazy" />
-              {block.alt && <figcaption className="rich-exam__figcaption">{block.alt}</figcaption>}
-            </figure>
-          );
+          return <ExamImageFigure key={idx} alt={block.alt} src={block.src} />;
         }
         if (block.kind === 'code') {
           return <CodeBlockWithTools key={idx} code={block.code} lang={block.lang} />;

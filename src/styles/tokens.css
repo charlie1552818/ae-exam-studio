@@ -1,57 +1,23 @@
 @font-face {
-  font-family: "PingFang Local";
-  src:
-    local("PingFang SC Regular"),
-    local("PingFangSC-Regular"),
-    local(".PingFang SC Regular"),
-    local("苹方 常规"),
-    local("苹方-简 常规体"),
-    local(".萍方-简 正规体"),
-    local("PingFang SC");
+  font-family: "PingFang Web";
+  src: url("../assets/fonts/pingfang-sc-regular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "PingFang Local";
-  src:
-    local("PingFang SC Medium"),
-    local("PingFangSC-Medium"),
-    local(".PingFang SC Medium"),
-    local("苹方 中等"),
-    local("苹方-简 中黑体"),
-    local(".萍方-简 中黑体");
+  font-family: "PingFang Web";
+  src: url("../assets/fonts/pingfang-sc-medium.woff") format("woff");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "PingFang Local";
-  src:
-    local("PingFang SC Semibold"),
-    local("PingFang SC Bold"),
-    local("PingFangSC-Semibold"),
-    local("PingFangSC-Bold"),
-    local(".PingFang SC Semibold"),
-    local("苹方 粗体"),
-    local("苹方-简 中粗体"),
-    local(".萍方-简 中粗体");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "PingFang Local";
-  src:
-    local("PingFang SC Bold"),
-    local("PingFang SC Heavy"),
-    local("PingFangSC-Bold"),
-    local("苹方 粗体"),
-    local("苹方 特粗");
-  font-weight: 700 800;
+  font-family: "PingFang Web";
+  src: url("../assets/fonts/pingfang-sc-semibold.woff") format("woff");
+  font-weight: 600 800;
   font-style: normal;
   font-display: swap;
 }
@@ -59,11 +25,11 @@
 @font-face {
   font-family: "JiangxiZhuokai";
   src:
+    url("../assets/fonts/jiangxizhuokai-subset.woff") format("woff"),
     local("江西拙楷"),
     local("jiangxizhuokai"),
     local("jiangxizhuokai Regular"),
-    local("jiangxizhuokai-Regular"),
-    url("../assets/fonts/jiangxizhuokai-subset.woff") format("woff");
+    local("jiangxizhuokai-Regular");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -118,11 +84,11 @@
   --text-title: var(--text-18);
   --text-lead: var(--text-15);
 
-  /* Fonts: PingFang SC for Chinese body/UI, JiangxiZhuokai (江西拙楷) for golden-amber textbook highlights */
-  --font-sans: "PingFang SC", "PingFang Local", "苹方", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
-  --font-serif: "PingFang SC", "PingFang Local", "苹方", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  /* Fonts: Bundled genuine Apple PingFang SC ("PingFang Web") site-wide; JiangxiZhuokai (江西拙楷) for golden-amber textbook highlights */
+  --font-sans: "PingFang Web", "PingFang SC", "苹方", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-serif: "PingFang Web", "PingFang SC", "苹方", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
   --font-highlight: "JiangxiZhuokai", "江西拙楷", "jiangxizhuokai", "STKaiti", "KaiTi", "Kaiti SC", serif;
-  --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", "PingFang Web", "PingFang SC", ui-monospace, monospace;
   --font-display: var(--font-sans);
   --font-body: var(--font-sans);
   --font-outlier: var(--font-mono);
@@ -166,6 +132,12 @@
   --color-textbook-mark-border: #D97706;
   --color-textbook-mark-underline: #D97706;
   --color-textbook-mark-ink: #1B1A17;
+  --color-gold-accent: #C96A08;
+  --color-gold-soft: #FDF0D5;
+  --color-gold-border: #DF9B43;
+  --color-gold-ink: #8C4706;
+  --color-gold-track: #E4D7BC;
+  --color-light-canvas: #FAF6EC;
   --color-math-ink: #11100C;
   --color-math-bg: rgba(27, 26, 23, 0.052);
   --color-math-underline: rgba(155, 142, 120, 0.58);
@@ -185,6 +157,7 @@
 
   /* Legacy aliases */
   --color-paper: var(--color-surface);
+  --color-sheet: var(--color-surface);
   --color-paper-2: var(--color-surface-2);
   --color-paper-3: var(--color-surface-3);
   --color-ink: var(--color-text);
@@ -208,6 +181,7 @@
   --radius-modal: 0px;
   --radius-pill: 0px;
 
+  --shadow-xs: 0 1px 2px rgba(27, 26, 23, 0.06);
   --shadow-sm: 0 1px 3px rgba(27, 26, 23, 0.08), 0 1px 1px rgba(27, 26, 23, 0.05);
   --shadow-card: 0 3px 9px rgba(27, 26, 23, 0.09), 0 1px 2px rgba(27, 26, 23, 0.06);
   --shadow-md: 0 8px 20px rgba(27, 26, 23, 0.13), 0 2px 5px rgba(27, 26, 23, 0.07);
@@ -278,6 +252,12 @@
   --color-textbook-mark-border: #F59E0B;
   --color-textbook-mark-underline: rgba(245, 186, 68, 0.78);
   --color-textbook-mark-ink: #FFF7E6;
+  --color-gold-accent: #F59E0B;
+  --color-gold-soft: rgba(245, 158, 11, 0.16);
+  --color-gold-border: rgba(245, 158, 11, 0.52);
+  --color-gold-ink: #FCD34D;
+  --color-gold-track: #352E23;
+  --color-light-canvas: #FAF6EC;
   --color-math-ink: #FFF8E8;
   --color-math-bg: rgba(241, 236, 225, 0.088);
   --color-math-underline: rgba(241, 236, 225, 0.32);
@@ -294,6 +274,7 @@
   --color-ft-img-bg: rgba(123, 196, 154, 0.14);
   --color-ft-img-ink: #92D4AE;
 
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.34);
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.42);
   --shadow-card: 0 3px 10px rgba(0, 0, 0, 0.48), 0 1px 3px rgba(0, 0, 0, 0.34);
   --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.58), 0 2px 6px rgba(0, 0, 0, 0.38);

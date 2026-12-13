@@ -47,6 +47,7 @@ import {
 } from './utils/backupMeta';
 import type { BackupMetaState } from './utils/backupMeta';
 import { loadExamDate, saveExamDate } from './utils/examPlanStore';
+import { collectActiveReinfDedupeKeys } from './utils/aeReinforcementEngine';
 import { isWeChatBrowser } from './utils/wechat';
 
 // Route-level & overlay code splitting for faster first load on mobile & mainland networks
@@ -198,6 +199,19 @@ function loadUserState(): UserAnnotationState {
   }
 }
 
+function pruneOrphanedReinfKeys<T>(
+  record: Record<string, T> | undefined,
+  activeReinfKeys: Set<string>,
+): Record<string, T> {
+  const out: Record<string, T> = {};
+  if (!record) return out;
+  for (const [k, v] of Object.entries(record)) {
+    if (k.includes('::reinf_') && !activeReinfKeys.has(k)) continue;
+    out[k] = v;
+  }
+  return out;
+}
+
 function loadMockPracticeState(): MockPracticeState {
   const empty: MockPracticeState = {
     doneKeys: {},
@@ -214,14 +228,15 @@ function loadMockPracticeState(): MockPracticeState {
     const raw = window.localStorage.getItem(MOCK_STORAGE_KEY);
     if (!raw) return empty;
     const parsed = JSON.parse(raw) as Partial<MockPracticeState>;
+    const activeReinf = collectActiveReinfDedupeKeys();
     return {
-      doneKeys: parsed.doneKeys ?? {},
-      bookmarkedKeys: parsed.bookmarkedKeys ?? {},
-      selectedOptions: parsed.selectedOptions ?? {},
-      submittedKeys: parsed.submittedKeys ?? {},
-      selfNotes: parsed.selfNotes ?? {},
-      selfRatings: parsed.selfRatings ?? {},
-      attemptHistory: parsed.attemptHistory ?? {},
+      doneKeys: pruneOrphanedReinfKeys(parsed.doneKeys, activeReinf),
+      bookmarkedKeys: pruneOrphanedReinfKeys(parsed.bookmarkedKeys, activeReinf),
+      selectedOptions: pruneOrphanedReinfKeys(parsed.selectedOptions, activeReinf),
+      submittedKeys: pruneOrphanedReinfKeys(parsed.submittedKeys, activeReinf),
+      selfNotes: pruneOrphanedReinfKeys(parsed.selfNotes, activeReinf),
+      selfRatings: pruneOrphanedReinfKeys(parsed.selfRatings, activeReinf),
+      attemptHistory: pruneOrphanedReinfKeys(parsed.attemptHistory, activeReinf),
       paperRounds: parsed.paperRounds ?? {},
       paperSubmissions: parsed.paperSubmissions ?? [],
     };
@@ -1028,10 +1043,18 @@ export default function App() {
       const nextSel = { ...prev.selectedOptions };
       const nextSub = { ...prev.submittedKeys };
       const nextRate = { ...prev.selfRatings };
+      const nextDone = { ...prev.doneKeys };
+      const nextNotes = { ...prev.selfNotes };
+      const nextHist = { ...prev.attemptHistory };
       for (const dk of dedupeKeys) {
         delete nextSel[dk];
         delete nextSub[dk];
         delete nextRate[dk];
+        if (dk.includes('::reinf_')) {
+          delete nextDone[dk];
+          delete nextNotes[dk];
+          delete nextHist[dk];
+        }
       }
       const nextRound = (prev.paperRounds[paperId] ?? 1) + 1;
       return {
@@ -1039,7 +1062,39 @@ export default function App() {
         selectedOptions: nextSel,
         submittedKeys: nextSub,
         selfRatings: nextRate,
+        doneKeys: nextDone,
+        selfNotes: nextNotes,
+        attemptHistory: nextHist,
         paperRounds: { ...prev.paperRounds, [paperId]: nextRound },
+      };
+    });
+  }, []);
+
+  const handleClearReinforcementKeys = useCallback((keys: string[]) => {
+    if (keys.length === 0) return;
+    setMockPractice((prev) => {
+      const nextSel = { ...prev.selectedOptions };
+      const nextSub = { ...prev.submittedKeys };
+      const nextRate = { ...prev.selfRatings };
+      const nextDone = { ...prev.doneKeys };
+      const nextNotes = { ...prev.selfNotes };
+      const nextHist = { ...prev.attemptHistory };
+      for (const dk of keys) {
+        delete nextSel[dk];
+        delete nextSub[dk];
+        delete nextRate[dk];
+        delete nextDone[dk];
+        delete nextNotes[dk];
+        delete nextHist[dk];
+      }
+      return {
+        ...prev,
+        selectedOptions: nextSel,
+        submittedKeys: nextSub,
+        selfRatings: nextRate,
+        doneKeys: nextDone,
+        selfNotes: nextNotes,
+        attemptHistory: nextHist,
       };
     });
   }, []);
@@ -1733,6 +1788,7 @@ export default function App() {
                 onResetQuestionRound={handleResetQuestionRound}
                 onSubmitExamRound={handleSubmitExamRound}
                 onStartNewRound={handleStartNewRound}
+                onClearReinforcementKeys={handleClearReinforcementKeys}
                 onUpdateSelfNote={handleUpdateMockSelfNote}
                 onExportUnifiedBackup={handleExportUnifiedBackup}
                 onImportUnifiedBackup={handleImportUnifiedBackup}
