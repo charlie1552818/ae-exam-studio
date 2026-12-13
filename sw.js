@@ -1,5 +1,6 @@
-const SHELL_CACHE = 'ae-studio-shell-v10';
-const RUNTIME_CACHE = 'ae-studio-runtime-v10';
+const SHELL_CACHE = 'ae-studio-shell-v11';
+const RUNTIME_CACHE = 'ae-studio-runtime-v11';
+const PDF_CACHE_PRESERVE = 'ae-exam-pdf-v1';
 const MAX_RUNTIME_ENTRIES = 320;
 
 const BASE = self.registration.scope;
@@ -32,7 +33,7 @@ self.addEventListener('activate', (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((k) => k !== SHELL_CACHE && k !== RUNTIME_CACHE)
+            .filter((k) => k !== SHELL_CACHE && k !== RUNTIME_CACHE && k !== PDF_CACHE_PRESERVE)
             .map((k) => caches.delete(k)),
         ),
       )
