@@ -13,6 +13,7 @@ import {
   Sun,
   Target,
   X,
+  Zap,
 } from 'lucide-react';
 import { STUDY_INDEX } from './data/studyIndex.generated';
 import type {
@@ -57,6 +58,9 @@ const KnowledgeFramework = lazy(() =>
 const FeedbackSprintStudio = lazy(() =>
   import('./components/FeedbackSprintStudio').then((m) => ({ default: m.FeedbackSprintStudio })),
 );
+const ExamCramStudio = lazy(() =>
+  import('./components/ExamCramStudio').then((m) => ({ default: m.ExamCramStudio })),
+);
 const KnowledgeStudio = lazy(() =>
   import('./components/KnowledgeStudio').then((m) => ({ default: m.KnowledgeStudio })),
 );
@@ -83,7 +87,7 @@ const STORAGE_KEY = 'ae-exam-studio-annotations-v1';
 const MOCK_STORAGE_KEY = 'ae-exam-studio-quiz-v1';
 const THEME_STORAGE_KEY = 'ae-exam-studio-theme-v1';
 
-type WorkspaceView = 'framework' | 'feedback' | 'knowledge' | 'problems' | 'mockbank' | 'reader';
+type WorkspaceView = 'framework' | 'feedback' | 'cram' | 'knowledge' | 'problems' | 'mockbank' | 'reader';
 type ThemeMode = 'light' | 'dark';
 
 function detectInitialTheme(): ThemeMode {
@@ -121,6 +125,13 @@ const NAV_ITEMS: Array<{
     icon: Target,
   },
   {
+    id: 'cram',
+    label: '考前必背',
+    shortLabel: '必背',
+    title: '127 项考前高回报死记硬背总汇：物理常数、10³ 倍防错单位换算、dB 分贝、41 条核心公式、30 条秒杀二级结论、10 套大题模板、6 张速判表与 20 条血泪避坑',
+    icon: Zap,
+  },
+  {
     id: 'knowledge',
     label: '考点精读',
     shortLabel: '考点',
@@ -156,6 +167,7 @@ function readUrlParams() {
   const view: WorkspaceView =
     rawView === 'framework' ||
     rawView === 'feedback' ||
+    rawView === 'cram' ||
     rawView === 'knowledge' ||
     rawView === 'problems' ||
     rawView === 'mockbank' ||
@@ -1710,6 +1722,15 @@ export default function App() {
                 onJumpToCard={handleJumpToCard}
                 onJumpToProblem={handleJumpToProblem}
                 onOpenPptRef={handleOpenPptRef}
+              />
+            )}
+
+            {activeView === 'cram' && (
+              <ExamCramStudio
+                onJumpToProblem={handleJumpToProblem}
+                onJumpToChapterQuiz={handleJumpToChapterQuiz}
+                onJumpToChapterCards={handleJumpToChapterCards}
+                onSwitchToFeedback={() => setActiveView('feedback')}
               />
             )}
 

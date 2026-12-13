@@ -274,7 +274,7 @@ export function CommandPaletteModal({
         </div>
 
         <footer className="palette-modal__foot">
-          <span>↑ ↓ 选择 · Enter 跳转 · 支持简称（快排 / BST / MST）与拼音首字母（hfm / gjlj）</span>
+          <span>↑ ↓ 选择 · Enter 跳转 · 支持简称（BJT / FET / KCMR / OCL）与拼音首字母（ffk / cffd / zhbjq）</span>
         </footer>
       </div>
     </div>

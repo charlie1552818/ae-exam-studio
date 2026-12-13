@@ -22,6 +22,7 @@ import {
   Target,
   Trash2,
   X,
+  Zap,
 } from 'lucide-react';
 import type {
   Chapter,
@@ -187,7 +188,7 @@ interface KnowledgeFrameworkProps {
   onRetryManifest: () => void;
   onClearResume: () => void;
   onExportNotesMd: () => void;
-  onSwitchView: (view: 'framework' | 'feedback' | 'knowledge' | 'problems' | 'mockbank' | 'reader') => void;
+  onSwitchView: (view: 'framework' | 'feedback' | 'cram' | 'knowledge' | 'problems' | 'mockbank' | 'reader') => void;
   onJumpToCard: (cardId: string) => void;
   onJumpToProblem: (problemId: string) => void;
   onJumpToChapterCards: (chapterId: string) => void;
@@ -488,6 +489,15 @@ export function KnowledgeFramework({
           >
             <Play size={14} aria-hidden="true" />
             <span>直接开考 30 分全真模拟卷</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm"
+            onClick={() => onSwitchView('cram')}
+            title="127 项考前高回报死记硬背总汇：公式、单位换算、dB、二级结论、大题模板与 20 条避坑"
+          >
+            <Zap size={14} aria-hidden="true" />
+            <span>考前必背（127 项高回报）</span>
           </button>
         </div>
       </section>
