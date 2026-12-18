@@ -1005,6 +1005,8 @@ export function ProblemWalkthrough({
                               priorityTag: mc.priorityTag,
                               focusTag: mc.focusTag,
                               generalNote: mc.generalNote,
+                              optionKey: mc.optionKey,
+                              optionVerdict: mc.optionVerdict,
                             }));
                           } else {
                             const seen = new Set<string>();

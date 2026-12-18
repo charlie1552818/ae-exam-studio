@@ -68,6 +68,9 @@ import {
   AE_EXAM_TOTAL_SCORE,
   composeAeStandardExam,
   exportComposedAeExamMarkdown,
+  loadComposeHistory,
+  pushComposeHistory,
+  type ComposeHistoryEntry,
   type ComposePreset,
 } from '../utils/aeExamComposer';
 import {
@@ -570,10 +573,20 @@ export function MockExamBank({
     }
   }, [dataset, qById, qByDedupeKey]);
 
+  const [composeHistory, setComposeHistory] = useState<ComposeHistoryEntry[]>(() =>
+    loadComposeHistory(),
+  );
+
   const composedExam = useMemo(() => {
     if (!dataset) return null;
-    return composeAeStandardExam(dataset.questions, composePreset, composeSeed, practiceStateRef.current);
-  }, [dataset, composePreset, composeSeed]);
+    return composeAeStandardExam(
+      dataset.questions,
+      composePreset,
+      composeSeed,
+      practiceStateRef.current,
+      composeHistory,
+    );
+  }, [dataset, composePreset, composeSeed, composeHistory]);
 
   const pureMcqTopicCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -758,9 +771,9 @@ export function MockExamBank({
     if (!composedExam) {
       return {
         mcqPoints: 0,
-        mcqMax: 30,
+        mcqMax: 40,
         judgePoints: 0,
-        judgeMax: 10,
+        judgeMax: 0,
         calcPoints: 0,
         calcMax: 60,
         calcGradedCount: 0,
@@ -1210,13 +1223,16 @@ export function MockExamBank({
         : presetToUse === 'highfreq'
           ? '高频必考'
           : '优先未做/错题';
+    if (composedExam) {
+      setComposeHistory((prev) => pushComposeHistory(prev, composedExam));
+    }
     const nextSeed = composeSeed + 1 + Math.floor(Math.random() * 7);
     if (nextPreset) setComposePreset(nextPreset);
     setComposeSeed(nextSeed);
     setCurIndex(0);
     setLastSubmission(null);
     setShowAnswerMap({});
-    showToast(`已按「${presetLabel}」100 分考场配比（第 5 章占 30 分）新组卷 #${nextSeed}`);
+    showToast(`已避开前几套知识点重随机组卷 #${nextSeed}（${presetLabel} · 20单选+6大题=100分）`);
   };
 
   const handleExportComposedExam = () => {
@@ -1481,14 +1497,16 @@ export function MockExamBank({
                 {allowShowAnswer ? composeScoreStats.mcqPoints : '—'} / {composeScoreStats.mcqMax} 分
               </strong>
             </div>
+            {composedExam.judgeCount > 0 && (
+              <div className="compose-score-box__row">
+                <span>判断（{composedExam.judgeCount}×{AE_EXAM_JUDGE_SCORE}分）</span>
+                <strong className="num">
+                  {allowShowAnswer ? composeScoreStats.judgePoints : '—'} / {composeScoreStats.judgeMax} 分
+                </strong>
+              </div>
+            )}
             <div className="compose-score-box__row">
-              <span>二、判断（{composedExam.judgeCount}×{AE_EXAM_JUDGE_SCORE}分）</span>
-              <strong className="num">
-                {allowShowAnswer ? composeScoreStats.judgePoints : '—'} / {composeScoreStats.judgeMax} 分
-              </strong>
-            </div>
-            <div className="compose-score-box__row">
-              <span>三、计算（{composedExam.calcCount}×{AE_EXAM_CALC_SCORE}分）</span>
+              <span>二、大题（{composedExam.calcCount}×{AE_EXAM_CALC_SCORE}分）</span>
               <strong className="num">
                 {allowShowAnswer ? composeScoreStats.calcPoints : '—'} / {composeScoreStats.calcMax} 分
               </strong>
@@ -1534,18 +1552,22 @@ export function MockExamBank({
                 .map((q, idx) => renderSheetCell(q, idx, false))}
             </div>
 
-            <div className="sheet-section-title">
-              <span>二、判断题（{composedExam.mcqCount + 1}–{composedExam.mcqCount + composedExam.judgeCount}）</span>
-              <span className="num">{AE_EXAM_JUDGE_SCORE}分/题 · 共{composeScoreStats.judgeMax}分</span>
-            </div>
-            <div className="sheet-grid sheet-grid--part">
-              {baseActiveQuestions
-                .slice(composedExam.mcqCount, composedExam.mcqCount + composedExam.judgeCount)
-                .map((q, idx) => renderSheetCell(q, composedExam.mcqCount + idx, false))}
-            </div>
+            {composedExam.judgeCount > 0 && (
+              <>
+                <div className="sheet-section-title">
+                  <span>判断题（{composedExam.mcqCount + 1}–{composedExam.mcqCount + composedExam.judgeCount}）</span>
+                  <span className="num">{AE_EXAM_JUDGE_SCORE}分/题 · 共{composeScoreStats.judgeMax}分</span>
+                </div>
+                <div className="sheet-grid sheet-grid--part">
+                  {baseActiveQuestions
+                    .slice(composedExam.mcqCount, composedExam.mcqCount + composedExam.judgeCount)
+                    .map((q, idx) => renderSheetCell(q, composedExam.mcqCount + idx, false))}
+                </div>
+              </>
+            )}
 
             <div className="sheet-section-title">
-              <span>三、计算大题（{composedExam.mcqCount + composedExam.judgeCount + 1}–{baseActiveQuestions.length}）</span>
+              <span>二、计算大题（{composedExam.mcqCount + composedExam.judgeCount + 1}–{baseActiveQuestions.length}）</span>
               <span className="num">{AE_EXAM_CALC_SCORE}分/题 · 共{composeScoreStats.calcMax}分</span>
             </div>
             <div className="sheet-grid sheet-grid--part sheet-grid--calc">
@@ -1987,7 +2009,7 @@ export function MockExamBank({
           {(
             [
               ['paper', '按套卷刷题', dataset.papers.length],
-              ['compose', '考场100分组卷', composedExam?.questions.length ?? 31],
+              ['compose', '考场100分组卷', composedExam?.questions.length ?? 26],
               ['mcqtopic', '核心专题纯选', pureMcqTopicCounts.all ?? 0],
               ['custom', '自由组卷冲刺', null],
               ['srs', '今日复习', srsDueQuestions.length],
@@ -2101,9 +2123,12 @@ export function MockExamBank({
                 <span className="compose-banner__rule num">
                   一、单选 {composedExam.mcqCount}×{AE_EXAM_MCQ_SCORE}={composedExam.mcqCount * AE_EXAM_MCQ_SCORE} 分
                   {' ｜ '}
-                  二、判断 {composedExam.judgeCount}×{AE_EXAM_JUDGE_SCORE}={composedExam.judgeCount * AE_EXAM_JUDGE_SCORE} 分
+                  二、大题 {composedExam.calcCount}×{AE_EXAM_CALC_SCORE}={composedExam.calcCount * AE_EXAM_CALC_SCORE} 分
                   {' ｜ '}
-                  三、计算 {composedExam.calcCount}×{AE_EXAM_CALC_SCORE}={composedExam.calcCount * AE_EXAM_CALC_SCORE} 分
+                  覆盖 {composedExam.uniqueCategoryCount} 个知识点
+                  {composedExam.historyWindowSize > 0
+                    ? ` ｜ 与近 ${composedExam.historyWindowSize} 套错开（重题 ${composedExam.repeatedFromRecentCount}）`
+                    : ''}
                   {' ｜ '}
                   卷号 #{composeSeed}
                 </span>
@@ -2918,6 +2943,8 @@ export function MockExamBank({
                               priorityTag: anc.priorityTag,
                               focusTag: anc.focusTag,
                               generalNote: anc.generalNote,
+                              optionKey: anc.optionKey,
+                              optionVerdict: anc.optionVerdict,
                             }));
                           if (richAnchors.length === 0) return null;
                           const hasNextQ = safeIndex < activeQuestions.length - 1;
@@ -3426,6 +3453,8 @@ export function MockExamBank({
                               priorityTag: anc.priorityTag,
                               focusTag: anc.focusTag,
                               generalNote: anc.generalNote,
+                              optionKey: anc.optionKey,
+                              optionVerdict: anc.optionVerdict,
                             }));
                           if (richAnchors.length === 0) return null;
                           return (

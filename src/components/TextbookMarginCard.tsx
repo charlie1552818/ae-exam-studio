@@ -17,6 +17,8 @@ export interface TextbookMarginAnchorData {
   priorityTag?: string;
   focusTag?: string;
   generalNote?: string;
+  optionKey?: string;
+  optionVerdict?: 'correct' | 'wrong';
 }
 
 interface TextbookMarginCardProps {
@@ -125,6 +127,17 @@ export function TextbookMarginCard({
         <div className="tmc-quote">
           <div className="tmc-quote__head">
             <div className="tmc-quote__badges">
+              {anchor.optionKey && (
+                <span
+                  className={
+                    anchor.optionVerdict === 'correct'
+                      ? 'tmc-opt-badge tmc-opt-badge--ok'
+                      : 'tmc-opt-badge tmc-opt-badge--err'
+                  }
+                >
+                  选项 {anchor.optionKey} {anchor.optionVerdict === 'correct' ? '✓ 正解' : '✕ 干扰'}
+                </span>
+              )}
               {indexLabel && <span className="tmc-seq-badge num">{indexLabel}</span>}
               {anchor.focusTag && (
                 <span className="tmc-focus-chip">
@@ -270,11 +283,16 @@ export function TextbookMarginCardGroup({
     return s.size;
   }, [anchors]);
 
+  const optionAnchoredCount = useMemo(
+    () => anchors.filter((a) => Boolean(a.optionKey)).length,
+    [anchors],
+  );
+
   const checkedCount = useMemo(
     () =>
-      anchors.filter((a) => {
+      anchors.filter((a, idx) => {
         const tbKey = `tb:${a.corpusId}`;
-        const localKey = `${idPrefix}:${a.corpusId}`;
+        const localKey = `${idPrefix}:${a.corpusId}:${a.optionKey ?? idx}`;
         return Boolean(userState.checkedIds[tbKey] || userState.checkedIds[localKey]);
       }).length,
     [anchors, idPrefix, userState.checkedIds],
@@ -282,8 +300,8 @@ export function TextbookMarginCardGroup({
 
   if (anchors.length === 0) return null;
 
-  const canCollapse = anchors.length > 4;
-  const visibleAnchors = canCollapse && collapsed ? anchors.slice(0, 3) : anchors;
+  const canCollapse = anchors.length > 8;
+  const visibleAnchors = canCollapse && collapsed ? anchors.slice(0, 4) : anchors;
 
   return (
     <div className="tmc-group">
@@ -291,7 +309,9 @@ export function TextbookMarginCardGroup({
         <div className="tmc-group__title-row">
           <strong className="tmc-group__title">{heading}</strong>
           <span className="tmc-group__count num">
-            共 {anchors.length} 处考点 · 已勾 {checkedCount}/{anchors.length}
+            {optionAnchoredCount > 0
+              ? `逐选项全覆盖（${optionAnchoredCount} 选项 / 共 ${anchors.length} 处）· 已勾 ${checkedCount}/${anchors.length}`
+              : `共 ${anchors.length} 处考点 · 已勾 ${checkedCount}/${anchors.length}`}
           </span>
           {distinctChapters >= 2 && (
             <span className="tmc-cross-badge">跨 {distinctChapters} 章综合</span>
@@ -311,7 +331,7 @@ export function TextbookMarginCardGroup({
             ) : (
               <>
                 <ChevronUp size={13} aria-hidden="true" />
-                <span>收起至前 3 处</span>
+                <span>收起至前 4 处</span>
               </>
             )}
           </button>
@@ -321,26 +341,32 @@ export function TextbookMarginCardGroup({
       <div className="tmc-group__list">
         {visibleAnchors.map((anc, idx) => {
           const tbKey = `tb:${anc.corpusId}`;
-          const localKey = `${idPrefix}:${anc.corpusId}`;
+          const localKey = `${idPrefix}:${anc.corpusId}:${anc.optionKey ?? idx}`;
           const domId = `tmc-${idPrefix}-${idx}`;
           const isChecked = Boolean(userState.checkedIds[tbKey] || userState.checkedIds[localKey]);
-          const customNote = userState.customNotes[tbKey] ?? userState.customNotes[localKey] ?? '';
+          const customNote = userState.customNotes[localKey] ?? userState.customNotes[tbKey] ?? '';
           const hasNextInGroup = idx < visibleAnchors.length - 1;
 
           return (
-            <div key={`${anc.corpusId}-${idx}`} id={domId}>
+            <div key={`${anc.corpusId}-${anc.optionKey ?? idx}`} id={domId}>
               <TextbookMarginCard
                 anchor={anc}
                 noteKey={localKey}
-                indexLabel={anchors.length > 1 ? `考点 ${idx + 1}/${anchors.length}` : undefined}
+                indexLabel={
+                  anc.optionKey
+                    ? undefined
+                    : anchors.length > 1
+                      ? `考点 ${idx + 1}/${anchors.length}`
+                      : undefined
+                }
                 isChecked={isChecked}
                 customNote={customNote}
                 onToggleChecked={() => onToggleChecked(tbKey, localKey)}
-                onUpdateCustomNote={(val) => onUpdateCustomNote(tbKey, val, localKey)}
+                onUpdateCustomNote={(val) => onUpdateCustomNote(localKey, val, tbKey)}
                 onOpenContext={onOpenContext}
                 nextLabel={
                   hasNextInGroup
-                    ? `勾完跳考点 ${idx + 2}/${anchors.length}`
+                    ? `勾完跳下一处 (${idx + 2}/${anchors.length})`
                     : onFinishGroupNext
                       ? finishNextLabel
                       : '标记已勾'

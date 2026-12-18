@@ -44,6 +44,8 @@ export interface CardAnchor extends TextbookLocator {
   priorityTag?: string;
   focusTag?: string;
   generalNote?: string;
+  optionKey?: string;
+  optionVerdict?: 'correct' | 'wrong';
 }
 
 export interface KnowledgeCard {
@@ -183,6 +185,8 @@ export interface MockQuestionAnchor {
   priorityTag?: string;
   focusTag?: string;
   generalNote?: string;
+  optionKey?: string;
+  optionVerdict?: 'correct' | 'wrong';
 }
 
 export interface MockQuestionPptAnchor {

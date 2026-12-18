@@ -7257,6 +7257,36 @@ th .katex-inline-wrap--formula {
   }
 }
 
+/* Global Apple PingFang enforcement for KaTeX CJK & tabular numbers + Option Highlight Badges */
+.katex .mord.cjk_fallback,
+.katex .text {
+  font-family: var(--font-sans) !important;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.tmc-opt-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.tmc-opt-badge--ok {
+  background: var(--color-success-soft);
+  border-color: var(--color-success-border);
+  color: var(--color-success);
+}
+.tmc-opt-badge--err {
+  background: var(--color-error-soft);
+  border-color: var(--color-error-border);
+  color: var(--color-error);
+}
+
 /* =====================================================================
  * Print Stylesheet — A4 Open-Book Cheat Sheet (适合广工 A卷592 开卷)
  * ===================================================================== */

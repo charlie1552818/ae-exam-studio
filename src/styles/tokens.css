@@ -1,22 +1,36 @@
 @font-face {
-  font-family: "PingFang Web";
-  src: url("../assets/fonts/pingfang-sc-regular.woff") format("woff");
+  font-family: "PingFang Apple";
+  src:
+    local("PingFang SC Regular"),
+    local("PingFang SC"),
+    local(".PingFang SC Regular"),
+    local("PingFang Regular"),
+    url("../assets/fonts/pingfang-sc-regular.woff") format("woff");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "PingFang Web";
-  src: url("../assets/fonts/pingfang-sc-medium.woff") format("woff");
+  font-family: "PingFang Apple";
+  src:
+    local("PingFang SC Medium"),
+    local(".PingFang SC Medium"),
+    local("PingFang Medium"),
+    url("../assets/fonts/pingfang-sc-medium.woff") format("woff");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "PingFang Web";
-  src: url("../assets/fonts/pingfang-sc-semibold.woff") format("woff");
+  font-family: "PingFang Apple";
+  src:
+    local("PingFang SC Semibold"),
+    local("PingFang SC Bold"),
+    local(".PingFang SC Semibold"),
+    local("PingFang Bold"),
+    url("../assets/fonts/pingfang-sc-semibold.woff") format("woff");
   font-weight: 600 800;
   font-style: normal;
   font-display: swap;
@@ -25,11 +39,10 @@
 @font-face {
   font-family: "JiangxiZhuokai";
   src:
-    url("../assets/fonts/jiangxizhuokai-subset.woff") format("woff"),
     local("江西拙楷"),
+    local("江西拙楷2.0"),
     local("jiangxizhuokai"),
-    local("jiangxizhuokai Regular"),
-    local("jiangxizhuokai-Regular");
+    url("../assets/fonts/jiangxizhuokai-subset.woff") format("woff");
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
@@ -84,14 +97,14 @@
   --text-title: var(--text-18);
   --text-lead: var(--text-15);
 
-  /* Fonts: Bundled genuine Apple PingFang SC ("PingFang Web") site-wide; JiangxiZhuokai (江西拙楷) for golden-amber textbook highlights */
-  --font-sans: "PingFang Web", "PingFang SC", "苹方", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
-  --font-serif: "PingFang Web", "PingFang SC", "苹方", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
-  --font-highlight: "JiangxiZhuokai", "江西拙楷", "jiangxizhuokai", "STKaiti", "KaiTi", "Kaiti SC", serif;
-  --font-mono: "JetBrains Mono", "Cascadia Mono", "Consolas", "PingFang Web", "PingFang SC", ui-monospace, monospace;
+  /* Fonts: Genuine Apple PingFang SC globally across all UI, highlights, badges & numbers */
+  --font-sans: "PingFang Apple", "PingFang SC", "PingFang SC Regular", ".PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Noto Sans SC", sans-serif;
+  --font-serif: var(--font-sans);
+  --font-highlight: "JiangxiZhuokai", "江西拙楷", "jiangxizhuokai", "STKaiti", "KaiTi", serif;
+  --font-mono: var(--font-sans);
   --font-display: var(--font-sans);
   --font-body: var(--font-sans);
-  --font-outlier: var(--font-mono);
+  --font-outlier: var(--font-sans);
 
   /* Specimen Warm-Paper & Ink Palette — Light (#ECE4D2 canvas, #FAF6EC cards, #1B1A17 ink, 0px square corners + refined warm shadows) */
   --color-canvas: #ECE4D2;
