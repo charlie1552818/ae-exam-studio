@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Camera,
   Check,
   CheckCircle2,
   ClipboardCheck,
@@ -27,6 +28,7 @@ import { TextbookMarginCardGroup, type TextbookMarginAnchorData } from './Textbo
 import { RichExamContent, RichInline, stripMarkdownPlain } from './RichExamContent';
 import { parsePptRefChips } from '../utils/pptRefParser';
 import { buildShuffledOptions, getSessionShuffleSalt } from '../utils/optionShuffle';
+import { copyQuestionScreenshotToClipboard } from '../utils/questionScreenshot';
 import { EmptyState, MobileSheet, ScrollStrip } from './UiPrimitives';
 
 type SelfRating = 'mastered' | 'fuzzy' | 'missed';
@@ -113,6 +115,69 @@ export function ProblemWalkthrough({
   const [retryNonceMap, setRetryNonceMap] = useState<Record<string, number>>({});
   const [copiedWhich, setCopiedWhich] = useState<string | null>(null);
   const [mobileRailOpen, setMobileRailOpen] = useState(false);
+  const [capturingShot, setCapturingShot] = useState(false);
+  const [shotToast, setShotToast] = useState<string | null>(null);
+  const questionCardRef = useRef<HTMLElement | null>(null);
+  const practiceAreaRef = useRef<HTMLElement | null>(null);
+
+  const handleCaptureProblem = () => {
+    if (!activeProblem || !questionCardRef.current) return;
+    const isMcq = activeProblem.type === 'mcq' && Boolean(activeProblem.options?.length);
+    const pickedOrig = userState.problemMcqPicks[activeProblem.id];
+    const draft = userState.problemDrafts[activeProblem.id] ?? '';
+
+    let userAnswerSummary: string | undefined;
+    if (isMcq && activeProblem.options) {
+      if (studyMode === 'practice' && pickedOrig) {
+        const shuffled = buildShuffledOptions(
+          activeProblem.options,
+          (o) => o.label,
+          (o) => o.optionText,
+          `prob:${activeProblem.id}`,
+          1,
+          retryNonceMap[activeProblem.id] ?? 0,
+          sessionSalt,
+          '单选题',
+        );
+        userAnswerSummary = shuffled.origToDisplay[pickedOrig] ?? pickedOrig;
+      } else {
+        userAnswerSummary = pickedOrig || '尚未选择';
+      }
+    }
+
+    const sources: Array<HTMLElement | null> = [questionCardRef.current];
+    if (studyMode === 'practice' && practiceAreaRef.current) {
+      sources.push(practiceAreaRef.current);
+    }
+
+    setCapturingShot(true);
+    void copyQuestionScreenshotToClipboard({
+      sourceElements: sources,
+      headerMeta: [activeProblem.sourceBadge, activeProblem.typeLabel, activeProblem.title]
+        .filter(Boolean)
+        .join(' · '),
+      fileName: `模电真题_${activeProblem.id}_题目与作答`,
+      userAnswerSummary,
+      userDraftText: isMcq ? undefined : draft,
+    })
+      .then((res) => {
+        setCopiedWhich('shot');
+        const msg =
+          res.mode === 'clipboard'
+            ? '已复制题目与作答截图到剪贴板，直接 Ctrl+V 即可粘贴'
+            : '当前环境限制剪贴板写入，已自动下载高清 PNG 截图';
+        setShotToast(msg);
+        window.setTimeout(() => {
+          setCopiedWhich((c) => (c === 'shot' ? null : c));
+          setShotToast(null);
+        }, 2400);
+      })
+      .catch(() => {
+        setShotToast('截图生成失败，请稍后重试');
+        window.setTimeout(() => setShotToast(null), 2200);
+      })
+      .finally(() => setCapturingShot(false));
+  };
 
   // Step-by-step walkthrough player state (guided mode)
   const [activeStepIdx, setActiveStepIdx] = useState<number>(0);
@@ -499,30 +564,72 @@ export function ProblemWalkthrough({
               </header>
 
               {/* Original Question Card (原题 role) */}
-              <section className="role-card role-card--question" aria-label="真题原题题面">
+              {shotToast && (
+                <div className="toast-notice no-print" role="status" aria-live="polite">
+                  {shotToast}
+                </div>
+              )}
+              <section
+                ref={questionCardRef}
+                className="role-card role-card--question"
+                aria-label="真题原题题面"
+              >
                 <div className="role-card__meta">
                   <span className="badge badge--ink">原题</span>
-                  <button
-                    type="button"
-                    className="btn btn--ghost btn--xs"
-                    onClick={() =>
-                      handleCopyBlock('stem', `${activeProblem.title}\n\n${activeProblem.stem}`)
-                    }
-                  >
-                    {copiedWhich === 'stem' ? <Check size={13} /> : <Copy size={13} />}
-                    <span>{copiedWhich === 'stem' ? '已复制题面' : '复制题面'}</span>
-                  </button>
+                  <div className="btn-group" data-shot-exclude="true">
+                    <button
+                      type="button"
+                      className="btn btn--secondary btn--xs"
+                      disabled={capturingShot}
+                      title="截取题干、配图、选项及你的作答，不含答案与解析，直接写入剪贴板"
+                      onClick={handleCaptureProblem}
+                    >
+                      {copiedWhich === 'shot' ? <Check size={13} /> : <Camera size={13} />}
+                      <span>
+                        {capturingShot ? '截图中…' : copiedWhich === 'shot' ? '已复制截图' : '截图题目'}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn--ghost btn--xs"
+                      onClick={() =>
+                        handleCopyBlock('stem', `${activeProblem.title}\n\n${activeProblem.stem}`)
+                      }
+                    >
+                      {copiedWhich === 'stem' ? <Check size={13} /> : <Copy size={13} />}
+                      <span>{copiedWhich === 'stem' ? '已复制题面' : '复制题面'}</span>
+                    </button>
+                  </div>
                 </div>
 
                 <RichExamContent markdown={activeProblem.stem} />
+                {studyMode !== 'practice' && activeProblem.type === 'mcq' && activeProblem.options && (
+                  <div className="option-list walkthrough-opt-preview" aria-label="选择题选项">
+                    {activeProblem.options.map((opt) => {
+                      const picked = userState.problemMcqPicks[activeProblem.id] === opt.label;
+                      return (
+                        <div
+                          key={opt.label}
+                          className={picked ? 'option-card option-card--selected' : 'option-card'}
+                          data-user-picked={picked ? 'true' : 'false'}
+                        >
+                          <span className="option-card__bubble">{opt.label}</span>
+                          <span className="option-card__text">
+                            <RichInline text={opt.optionText} />
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
                 {renderDirectLocateBar(activeProblem)}
                 <DiagramRenderer type={activeProblem.diagramType} />
               </section>
 
               {/* Practice Mode Interactive Area */}
               {studyMode === 'practice' && (
-                <section className="surface-card" aria-label="实战自测区">
-                  <div className="content-section__head">
+                <section ref={practiceAreaRef} className="surface-card" aria-label="实战自测区">
+                  <div className="content-section__head" data-shot-exclude="true">
                     <div className="badge-row">
                       <h3>实战自测</h3>
                       {activeProblem.type === 'mcq' && activeProblem.options && (
@@ -583,6 +690,7 @@ export function ProblemWalkthrough({
                               type="button"
                               className={cls}
                               disabled={isAnswered}
+                              data-user-picked={isPicked ? 'true' : 'false'}
                               onClick={() =>
                                 onPracticeMcqPick(activeProblem.id, originalKey, opt.isCorrect)
                               }

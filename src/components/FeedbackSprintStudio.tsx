@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRight,
   Award,
   BookOpen,
   Calculator,
+  Camera,
+  Check,
   CheckCircle2,
   ClipboardCheck,
   Compass,
@@ -27,6 +29,7 @@ import type {
 import type { StudyCardSummary, StudyProblemSummary } from '../data/studyIndex.generated';
 import { RichInline } from './RichExamContent';
 import { TextbookMarginCard, type TextbookMarginAnchorData } from './TextbookMarginCard';
+import { copyQuestionScreenshotToClipboard } from '../utils/questionScreenshot';
 
 type SprintSubTab = 'guide' | 'drill' | 'calc' | 'practice';
 
@@ -490,6 +493,10 @@ export function FeedbackSprintStudio({
   const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>(
     () => loadSavedDrillState().checkedMap,
   );
+  const drillGridRef = useRef<HTMLDivElement | null>(null);
+  const [capturingDrill, setCapturingDrill] = useState(false);
+  const [drillShotToast, setDrillShotToast] = useState<string | null>(null);
+  const [drillShotCopied, setDrillShotCopied] = useState(false);
 
   useEffect(() => {
     try {
@@ -558,6 +565,43 @@ export function FeedbackSprintStudio({
   const curDrill = DRILL_CIRCUITS[drillIdx];
   const curPick = picks[curDrill.id] ?? {};
   const isCurChecked = Boolean(checkedMap[curDrill.id]);
+
+  const handleCaptureDrillCircuit = () => {
+    if (!drillGridRef.current) return;
+    const summaryParts = [
+      curPick.acdc ? `直/交流：${curPick.acdc}` : null,
+      curPick.polarity ? `极性：${curPick.polarity}` : null,
+      curPick.sample ? `取样：${curPick.sample}` : null,
+      curPick.compare ? `比较：${curPick.compare}` : null,
+      curPick.rif ? `Rif：${curPick.rif}` : null,
+      curPick.rof ? `Rof：${curPick.rof}` : null,
+    ].filter(Boolean);
+
+    setCapturingDrill(true);
+    void copyQuestionScreenshotToClipboard({
+      sourceElements: [drillGridRef.current],
+      headerMeta: `第 5 章负反馈看图判别 · 第 ${curDrill.num} 关 · ${curDrill.badge}`,
+      fileName: `模电_负反馈第${curDrill.num}关_题目与作答`,
+      userAnswerSummary: summaryParts.length > 0 ? summaryParts.join(' ｜ ') : '尚未选择',
+    })
+      .then((res) => {
+        setDrillShotCopied(true);
+        setDrillShotToast(
+          res.mode === 'clipboard'
+            ? '已复制电路题与你的 6 维作答截图到剪贴板，直接 Ctrl+V 即可粘贴'
+            : '当前环境限制剪贴板写入，已自动下载高清 PNG 截图',
+        );
+        window.setTimeout(() => {
+          setDrillShotCopied(false);
+          setDrillShotToast(null);
+        }, 2400);
+      })
+      .catch(() => {
+        setDrillShotToast('截图生成失败，请稍后重试');
+        window.setTimeout(() => setDrillShotToast(null), 2200);
+      })
+      .finally(() => setCapturingDrill(false));
+  };
 
   const drillScoreSummary = useMemo(() => {
     let perfect = 0;
@@ -1037,11 +1081,28 @@ export function FeedbackSprintStudio({
                 <h2 className="fb-panel__title">看图判别实战闯关（8 张国标矢量电路 · 6 维逐项批改）</h2>
                 <p className="fb-panel__sub">涵盖全部 4 种负反馈组态 + 三级正反馈、射极旁路电容、共基极输入、JFET 混合 4 大考场杀手电路。</p>
               </div>
-              <div className="fb-drill-score-badge">
-                <Award size={15} aria-hidden="true" />
-                <span>满分闯关：{drillScoreSummary.perfect} / {drillScoreSummary.total}</span>
+              <div className="btn-group">
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--sm"
+                  disabled={capturingDrill}
+                  title="截取电路图、6 维选项与你的当前选择，不含答案与解析，直接写入剪贴板"
+                  onClick={handleCaptureDrillCircuit}
+                >
+                  {drillShotCopied ? <Check size={14} aria-hidden="true" /> : <Camera size={14} aria-hidden="true" />}
+                  <span>{capturingDrill ? '截图中…' : drillShotCopied ? '已复制截图' : '截图题目'}</span>
+                </button>
+                <div className="fb-drill-score-badge">
+                  <Award size={15} aria-hidden="true" />
+                  <span>满分闯关：{drillScoreSummary.perfect} / {drillScoreSummary.total}</span>
+                </div>
               </div>
             </div>
+            {drillShotToast && (
+              <div className="toast-notice no-print" role="status" aria-live="polite">
+                {drillShotToast}
+              </div>
+            )}
 
             {/* Circuit selector strip */}
             <div className="fb-drill-nav">
@@ -1072,7 +1133,7 @@ export function FeedbackSprintStudio({
               })}
             </div>
 
-            <div className="fb-drill-grid">
+            <div ref={drillGridRef} className="fb-drill-grid">
               {/* Left: Crisp IEC Vector Circuit */}
               <div className="fb-drill-circuit-box">
                 <div className="fb-drill-circuit-box__head">
@@ -1134,6 +1195,7 @@ export function FeedbackSprintStudio({
                             className={`fb-rubric-btn ${chosen === opt ? 'fb-rubric-btn--picked' : ''} ${
                               isCurChecked && opt === correctVal ? 'fb-rubric-btn--answer' : ''
                             }`}
+                            data-user-picked={chosen === opt ? 'true' : 'false'}
                             onClick={() => setDrillField(row.key, opt as never)}
                           >
                             {opt}

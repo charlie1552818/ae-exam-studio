@@ -7,6 +7,7 @@ import {
   Award,
   Bookmark,
   BookOpen,
+  Camera,
   Check,
   CheckCircle2,
   ClipboardCheck,
@@ -81,6 +82,7 @@ import {
 import { RichExamContent, RichInline } from './RichExamContent';
 import { DiagramRenderer } from './InteractiveDiagrams';
 import { TextbookMarginCardGroup } from './TextbookMarginCard';
+import { copyQuestionScreenshotToClipboard } from '../utils/questionScreenshot';
 import {
   EmptyState,
   MobileSheet,
@@ -499,6 +501,10 @@ export function MockExamBank({
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const quizAreaRef = useRef<HTMLDivElement | null>(null);
+  const quizCaptureRef = useRef<HTMLDivElement | null>(null);
+  const browseCardRefs = useRef<Record<string, HTMLElement | null>>({});
+  const [capturingShotId, setCapturingShotId] = useState<string | null>(null);
+  const [copiedShotId, setCopiedShotId] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
@@ -1284,6 +1290,101 @@ export function MockExamBank({
     setCopiedPromptId(q.id);
     showToast('已复制精讲提问词，可直接粘贴追问');
     window.setTimeout(() => setCopiedPromptId(null), 1800);
+  };
+
+  const handleCaptureCurrentQuestion = () => {
+    if (!currentQ || !quizCaptureRef.current) return;
+    const targetId = currentQ.id;
+    const hasOptions = currentQ.options.length > 0;
+    const sel = practiceState.selectedOptions[currentQ.dedupeKey] ?? [];
+    const selDisplayLabels = sel
+      .map((k) => currentShuffled?.origToDisplay[k] ?? k)
+      .sort();
+    const draft = practiceState.selfNotes[currentQ.dedupeKey] ?? '';
+
+    const userAnswerSummary = hasOptions
+      ? selDisplayLabels.length > 0
+        ? selDisplayLabels.join('、')
+        : '尚未选择'
+      : draft.trim()
+        ? '见上方作答区'
+        : '尚未填写作答';
+
+    setCapturingShotId(targetId);
+    void copyQuestionScreenshotToClipboard({
+      sourceElements: [quizCaptureRef.current],
+      headerMeta: [
+        activeDeckInfo.title,
+        `第 ${safeIndex + 1} / ${activeQuestions.length} 题`,
+        currentQ.type,
+        currentQ.score,
+      ]
+        .filter(Boolean)
+        .join(' · '),
+      fileName: `模电_${currentQ.id}_题目与作答`,
+      userAnswerSummary,
+      userDraftText: hasOptions ? undefined : draft,
+    })
+      .then((res) => {
+        setCopiedShotId(targetId);
+        showToast(
+          res.mode === 'clipboard'
+            ? '已复制题目与作答截图到剪贴板，直接 Ctrl+V 即可粘贴'
+            : '当前环境限制剪贴板写入，已自动下载高清 PNG 截图',
+        );
+        window.setTimeout(() => {
+          setCopiedShotId((cur) => (cur === targetId ? null : cur));
+        }, 2200);
+      })
+      .catch(() => {
+        showToast('截图生成失败，请稍后重试');
+      })
+      .finally(() => {
+        setCapturingShotId((cur) => (cur === targetId ? null : cur));
+      });
+  };
+
+  const handleCaptureBrowseQuestion = (q: MockQuestion) => {
+    const el = browseCardRefs.current[q.id];
+    if (!el) return;
+    const targetId = q.id;
+    const hasOptions = q.options.length > 0;
+    const sel = [...(practiceState.selectedOptions[q.dedupeKey] ?? [])].sort();
+    const draft = practiceState.selfNotes[q.dedupeKey] ?? '';
+
+    const userAnswerSummary = hasOptions
+      ? sel.length > 0
+        ? sel.join('、')
+        : '尚未选择'
+      : draft.trim()
+        ? '见上方作答区'
+        : '尚未填写作答';
+
+    setCapturingShotId(targetId);
+    void copyQuestionScreenshotToClipboard({
+      sourceElements: [el],
+      headerMeta: [q.id, q.type, q.score, q.sourceLabel].filter(Boolean).join(' · '),
+      fileName: `模电_${q.id}_题目与作答`,
+      userAnswerSummary,
+      userDraftText: hasOptions ? undefined : draft,
+    })
+      .then((res) => {
+        setCopiedShotId(targetId);
+        showToast(
+          res.mode === 'clipboard'
+            ? '已复制题目与作答截图到剪贴板，直接 Ctrl+V 即可粘贴'
+            : '当前环境限制剪贴板写入，已自动下载高清 PNG 截图',
+        );
+        window.setTimeout(() => {
+          setCopiedShotId((cur) => (cur === targetId ? null : cur));
+        }, 2200);
+      })
+      .catch(() => {
+        showToast('截图生成失败，请稍后重试');
+      })
+      .finally(() => {
+        setCapturingShotId((cur) => (cur === targetId ? null : cur));
+      });
   };
 
   const handleGenerateCustomQuiz = () => {
@@ -2555,6 +2656,27 @@ export function MockExamBank({
                     <div className="btn-group">
                       <button
                         type="button"
+                        className="btn btn--secondary btn--xs"
+                        disabled={capturingShotId === currentQ.id}
+                        aria-label="截取题目、选项与我的作答并复制到剪贴板"
+                        title="截取题干、配图、选项及你的作答，不含答案与解析，直接写入剪贴板"
+                        onClick={handleCaptureCurrentQuestion}
+                      >
+                        {copiedShotId === currentQ.id ? (
+                          <Check size={14} aria-hidden="true" />
+                        ) : (
+                          <Camera size={14} aria-hidden="true" />
+                        )}
+                        <span>
+                          {capturingShotId === currentQ.id
+                            ? '截图中…'
+                            : copiedShotId === currentQ.id
+                              ? '已复制截图'
+                              : '截图题目'}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
                         className={
                           practiceState.bookmarkedKeys[currentQ.dedupeKey]
                             ? 'icon-btn icon-btn--active'
@@ -2644,6 +2766,7 @@ export function MockExamBank({
                     </div>
                   )}
 
+                  <div ref={quizCaptureRef} className="quiz-capture-scope">
                   {/* Original Stem Card */}
                   <div className="role-card role-card--question">
                     <div className="role-card__meta">
@@ -2726,6 +2849,7 @@ export function MockExamBank({
                               className={cls}
                               disabled={submitted}
                               aria-pressed={picked}
+                              data-user-picked={picked ? 'true' : 'false'}
                               onClick={() => handleOptionPickWithReinf(currentQ, originalKey)}
                             >
                               <span className="option-card__bubble">{displayKey}</span>
@@ -2788,6 +2912,7 @@ export function MockExamBank({
                             type="button"
                             className="btn btn--primary btn--sm"
                             style={{ alignSelf: 'flex-start' }}
+                            data-shot-exclude="true"
                             disabled={sel.length === 0}
                             onClick={() => handleSubmitMultiWithReinf(currentQ)}
                           >
@@ -2881,6 +3006,7 @@ export function MockExamBank({
                       </div>
                     </div>
                   )}
+                  </div>
 
                   {/* Peek Answer Ghost Button */}
                   {currentQ.options.length > 0 &&
@@ -3367,8 +3493,15 @@ export function MockExamBank({
             <div className="result-stack">
               {browseList.slice((browsePage - 1) * 20, browsePage * 20).map((q) => {
                 const isRev = Boolean(browseRevealedMap[q.id]);
+                const browsePickedKeys = practiceState.selectedOptions[q.dedupeKey] ?? [];
                 return (
-                  <article key={q.id} className="result-card">
+                  <article
+                    key={q.id}
+                    ref={(el) => {
+                      browseCardRefs.current[q.id] = el;
+                    }}
+                    className="result-card"
+                  >
                     <div className="quiz-card-head">
                       <div className="badge-row">
                         <span className="badge badge--accent num">{q.id}</span>
@@ -3379,7 +3512,27 @@ export function MockExamBank({
                           <span className="badge badge--success">标答 {q.answerKeys.join('')}</span>
                         )}
                       </div>
-                      <div className="btn-group">
+                      <div className="btn-group" data-shot-exclude="true">
+                        <button
+                          type="button"
+                          className="btn btn--secondary btn--xs"
+                          disabled={capturingShotId === q.id}
+                          title="截取题干、配图、选项及你的作答，不含答案与解析，直接写入剪贴板"
+                          onClick={() => handleCaptureBrowseQuestion(q)}
+                        >
+                          {copiedShotId === q.id ? (
+                            <Check size={12} aria-hidden="true" />
+                          ) : (
+                            <Camera size={12} aria-hidden="true" />
+                          )}
+                          <span>
+                            {capturingShotId === q.id
+                              ? '截图中…'
+                              : copiedShotId === q.id
+                                ? '已复制'
+                                : '截图'}
+                          </span>
+                        </button>
                         <button
                           type="button"
                           className="btn btn--primary btn--xs"
@@ -3427,11 +3580,22 @@ export function MockExamBank({
                     <RichExamContent markdown={q.stemMarkdown} />
                     {q.options.length > 0 && (
                       <div className="browse-opts">
-                        {q.options.map((o) => (
-                          <span key={o.key} className="browse-opt-pill">
-                            <strong>{o.key}.</strong> <RichInline text={o.text} />
-                          </span>
-                        ))}
+                        {q.options.map((o) => {
+                          const isPicked = browsePickedKeys.includes(o.key);
+                          return (
+                            <span
+                              key={o.key}
+                              className={
+                                isPicked
+                                  ? 'browse-opt-pill browse-opt-pill--picked'
+                                  : 'browse-opt-pill'
+                              }
+                              data-user-picked={isPicked ? 'true' : 'false'}
+                            >
+                              <strong>{o.key}.</strong> <RichInline text={o.text} />
+                            </span>
+                          );
+                        })}
                       </div>
                     )}
                     {isRev && (
