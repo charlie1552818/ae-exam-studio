@@ -34893,7 +34893,7 @@
     "subHeading": "",
     "page": "P181",
     "searchPrefix": "```circuit题5-6图(b)Rails: +",
-    "text": "```circuit\n题5-6图(b)\nRails: +V_CC (top), -V_CC (bottom), GND\nActive devices:\n- Differential NMOS pair T_1 (left), T_2 (right) (unlabeled, substrates tied to common source N_S):\n  - T_1 (NMOS): G=N_G1, D=N_D1, S=N_S\n  - T_2 (NMOS): G=N_G2, D=+V_CC, S=N_S\n  - Tail current source (arrow downward): N_S -- -V_CC\n- PNP BJT T_3 (unlabeled, emitter arrow on top leg pointing into base): B=N_D1, E=N_E3, C=N_C3\nComponents:\n- Input u_I: (+) at left of R_1, (-) at GND; R_1 (left): u_I -- N_G1\n- R_2: +V_CC -- N_D1\n- R_3: +V_CC -- N_E3\n- R_5: N_C3 -- -V_CC\n- R_4: N_C3 -- N_G2\n- R_1 (middle, printed R_1): N_G2 -- -V_CC\nOutput: u_O (+) at N_C3, (-) at GND\n```"
+    "text": "```circuit\n题5-6图(b)\nRails: +V_CC (top), -V_CC (bottom), GND\nActive devices:\n- Differential N-channel JFET pair T_1 (left), T_2 (right) (unlabeled):\n  - T_1 (N-channel JFET): G=N_G1, D=N_D1, S=N_S\n  - T_2 (N-channel JFET): G=N_G2, D=+V_CC, S=N_S\n  - Tail current source (arrow downward): N_S -- -V_CC\n- PNP BJT T_3 (unlabeled, emitter arrow on top leg pointing into base): B=N_D1, E=N_E3, C=N_C3\nComponents:\n- Input u_I: (+) at left of R_1, (-) at GND; R_1 (left): u_I -- N_G1\n- R_2: +V_CC -- N_D1\n- R_3: +V_CC -- N_E3\n- R_5: N_C3 -- -V_CC\n- R_4: N_C3 -- N_G2\n- R_1 (middle, printed R_1): N_G2 -- GND\nOutput: u_O (+) at N_C3, (-) at GND\n```"
   },
   {
     "id": "tb-02909",
