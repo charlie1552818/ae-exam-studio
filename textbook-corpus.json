@@ -34761,7 +34761,7 @@
     "subHeading": "",
     "page": "P181",
     "searchPrefix": "```circuit题5-3图(e)Two casc",
-    "text": "```circuit\n题5-3图(e)\nTwo cascaded op-amps (unlabeled; denote left as A_1, right as A_2):\n- A_1: '+'=N_1noninv (top), '-'=GND (bottom), out=N_1out\n- A_2: '-'=N_2inv (top), '+'=GND (bottom), out=N_2out\nComponents & connections:\n- R_1: \\dot{U}_i -- N_1noninv\n- R_2: N_1out -- N_2inv\n- R_3: N_2inv -- N_top\n- R_L: N_top -- N_2out (current \\dot{I}_o labeled flowing downward into top of R_L)\n- Feedback wire: N_top -- N_1noninv (direct connection from top of R_L to '+' of A_1)\nOutput: \\dot{U}_o (+) at N_top, (-) at N_2out (across R_L)\n```"
+    "text": "```circuit\n题5-3图(e)\nTwo cascaded op-amps (unlabeled; denote left as A_1, right as A_2):\n- A_1: '+'=N_1noninv (top), '-'=GND (bottom), out=N_1out\n- A_2: '-'=N_2inv (top), '+'=GND (bottom), out=N_2out\nComponents & connections:\n- R_1: \\dot{U}_i -- N_1noninv\n- R_2: N_1out -- N_2inv\n- R_3: N_2inv -- N_2out (local inverting feedback around A_2, connected to A_2 output wire to the left of R_L)\n- R_L: N_top -- N_2out (current \\dot{I}_o labeled flowing downward into top of R_L)\n- Feedback wire: N_top -- N_1noninv (direct connection from top of R_L to '+' of A_1)\nOutput: \\dot{U}_o (+) at N_top, (-) at N_2out (across R_L)\n```"
   },
   {
     "id": "tb-02898",
