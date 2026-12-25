@@ -305,7 +305,7 @@ export const TEACHER_CORE_ITEMS: TeacherCoreItem[] = [
     archetype: '五类电压比较器传输特性全谱系求解',
     methodSummary:
       '统一按比较器三要素求解：稳压管或电源定高低电平 $U_{\\mathrm{OH}}/U_{\\mathrm{OL}}$，令 $u_+ = u_-$ 算单门限或双门限 $U_{T+}/U_{T-}$，代入极大正负输入定跃变方向。',
-    examTip: '窗口比较器由两只单限比较器经二极管或门合并，需分别求出上下两门限并明确中间区间与两侧区间的高低电平。',
+    examTip: '窗口比较器用两只单限比较器分别比对上下门限：二极管或门接法在窗口外输出高电平，带 $+V_{\\mathrm{CC}}$ 上拉的二极管与门接法在窗口内输出高电平，答题时须按二极管极性逐区间核对。',
     cardIds: ['kc-ch6-5'],
     problemIds: ['prob-ch6-3'],
     relatedIds: ['AE-TB-C06-Q22', 'AE-P02-Q07', 'AE-P08-Q03', 'AE-P08-Q04', 'AE-P08-Q14'],
@@ -330,7 +330,7 @@ export const TEACHER_CORE_ITEMS: TeacherCoreItem[] = [
     chapterLabel: '第 7 章 · 波形发生与信号转换',
     archetype: '可调频 RC 桥式振荡电路起振电位器下限与频率范围计算',
     methodSummary:
-      '由起振幅值条件 $1 + \\dfrac{R_{\\mathrm{f}} + R\'_{\\mathrm{W}}}{R} > 3$ 解出 $R\'_{\\mathrm{W}}$ 下限值；将同轴双联电位器两端极值阻值代入 $f_0 = \\dfrac{1}{2\\pi R_{\\mathrm{eq}} C}$ 求出最小与最大频率。',
+      '由起振幅值条件 $1 + \\dfrac{R_{\\mathrm{f}} + R\'_{\\mathrm{w}}}{R} > 3$ 解出 $R\'_{\\mathrm{w}}$ 下限值；将同轴双联可变电阻 $R_2$ 两端极值阻值代入 $f_0 = \\dfrac{1}{2\\pi R_{\\mathrm{eq}} C}$ 求出最小与最大频率。',
     examTip: '算频率范围时不要漏掉与双联电位器串联的固定限流电阻，最小阻值对应最高频率、最大阻值对应最低频率。',
     cardIds: ['kc-ch7-2'],
     problemIds: ['prob-ch7-1'],
@@ -575,7 +575,7 @@ export const EXAM_STYLE_PATTERNS: ExamStylePattern[] = [
     title: '已知性能指标反推电阻电源与临界范围',
     targetCodes: ['2-6', '2-7', '4-7', '7-6'],
     description:
-      '题目不是单纯正向代公式求增益，而是给出静态压降 $U_{\\mathrm{CEQ}}$、增益下限、$K_{\\mathrm{CMR}}$ 分贝值、最大不失真幅值 $U_{\\mathrm{OM}}$ 或起振要求，倒推 $R_{\\mathrm{b}}, R_{\\mathrm{c}}, R_{\\mathrm{e}}, V_{\\mathrm{CC}}, R\'_{\\mathrm{W}}$ 及调节范围。',
+      '题目不是单纯正向代公式求增益，而是给出静态压降 $U_{\\mathrm{CEQ}}$、增益下限、$K_{\\mathrm{CMR}}$ 分贝值、最大不失真幅值 $U_{\\mathrm{OM}}$ 或起振要求，倒推 $R_{\\mathrm{b}}, R_{\\mathrm{c}}, R_{\\mathrm{e}}, V_{\\mathrm{CC}}, R\'_{\\mathrm{w}}$ 及调节范围。',
     actionChecklist: [
       '把已知目标值直接写成不等式或等式，逐步解出电阻取值范围并检查物理单位量级。',
       '分贝值第一时间还原成幅值比，例如 $60\\,\\mathrm{dB}$ 对应 $10^3$ 倍。',

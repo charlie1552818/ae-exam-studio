@@ -23,6 +23,8 @@ import {
 } from 'lucide-react';
 import type { Chapter, Problem, UserAnnotationState } from '../types';
 import { DiagramRenderer } from './InteractiveDiagrams';
+import { QuestionVisualStudio } from './QuestionVisualStudio';
+import { problemToVisualInput } from '../utils/questionVisualAnalyzer';
 import { LocatorBar, VerbatimCitationBlock } from './VerbatimLocatorBar';
 import { TextbookMarginCardGroup, type TextbookMarginAnchorData } from './TextbookMarginCard';
 import { RichExamContent, RichInline, stripMarkdownPlain } from './RichExamContent';
@@ -849,6 +851,12 @@ export function ProblemWalkthrough({
                   )}
 
                   <div className={isBlindMasked ? 'blind-content blind-content--blur' : 'blind-content'}>
+                    {/* 0. Per-Problem Interactive Visualization Suite */}
+                    <QuestionVisualStudio
+                      key={`pw-qviz-${activeProblem.id}`}
+                      question={problemToVisualInput(activeProblem)}
+                    />
+
                     {/* 1. Triggers */}
                     {activeProblem.triggers.length > 0 && (
                       <section className="content-section" aria-label="审题触发信号">

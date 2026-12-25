@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   ClipboardCheck,
@@ -9,6 +9,7 @@ import {
   Network,
   RefreshCw,
   Search,
+  SlidersHorizontal,
   Sun,
   Target,
   X,
@@ -68,6 +69,9 @@ const ProblemWalkthrough = lazy(() =>
 const MockExamBank = lazy(() =>
   import('./components/MockExamBank').then((m) => ({ default: m.MockExamBank })),
 );
+const MinimalFormulaStudio = lazy(() =>
+  import('./components/MinimalFormulaStudio').then((m) => ({ default: m.MinimalFormulaStudio })),
+);
 const TextbookReader = lazy(() =>
   import('./components/TextbookReader').then((m) => ({ default: m.TextbookReader })),
 );
@@ -84,9 +88,51 @@ const ShortcutsHelpModal = lazy(() =>
 const STORAGE_KEY = 'ae-exam-studio-annotations-v1';
 const MOCK_STORAGE_KEY = 'ae-exam-studio-quiz-v1';
 const THEME_STORAGE_KEY = 'ae-exam-studio-theme-v1';
+const UI_MODE_STORAGE_KEY = 'ae-studio-ui-mode-v1';
 
 type WorkspaceView = 'framework' | 'feedback' | 'cram' | 'knowledge' | 'problems' | 'mockbank' | 'reader';
 type ThemeMode = 'light' | 'dark';
+type UiMode = 'minimal' | 'classic';
+type MinimalSection = 'formulas' | 'practice';
+
+const CHAPTER_TEXTBOOK_PAPER_ID: Record<string, number> = {
+  ch1: 11,
+  ch2: 12,
+  ch3: 13,
+  ch4: 14,
+  ch5: 15,
+  ch6: 16,
+  ch7: 17,
+  ch8: 18,
+  ch9: 19,
+};
+
+function detectInitialUiMode(): UiMode {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const urlUi = params.get('ui');
+    if (urlUi === 'classic' || urlUi === 'minimal') return urlUi;
+    const saved = window.localStorage.getItem(UI_MODE_STORAGE_KEY);
+    if (saved === 'classic' || saved === 'minimal') return saved;
+  } catch {
+    // Ignore storage read errors
+  }
+  return 'minimal';
+}
+
+function detectInitialMinimalSection(): MinimalSection {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const sec = params.get('section');
+    if (sec === 'formulas' || sec === 'practice') return sec;
+    const v = params.get('view');
+    const t = params.get('tab');
+    if (v === 'mockbank' || v === 'teacher' || t === 'teacher') return 'practice';
+  } catch {
+    // Ignore
+  }
+  return 'formulas';
+}
 
 function detectInitialTheme(): ThemeMode {
   try {
@@ -381,6 +427,12 @@ export default function App() {
 
   const [drawerTarget, setDrawerTarget] = useState<ContextDrawerTarget | null>(null);
   const [theme, setTheme] = useState<ThemeMode>(() => detectInitialTheme());
+  const [uiMode, setUiMode] = useState<UiMode>(() => detectInitialUiMode());
+  const [minimalSection, setMinimalSection] = useState<MinimalSection>(() =>
+    detectInitialMinimalSection(),
+  );
+  const [appearanceOpen, setAppearanceOpen] = useState(false);
+  const appearanceRef = useRef<HTMLDivElement | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [readerFocusNonce, setReaderFocusNonce] = useState(0);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -389,30 +441,63 @@ export default function App() {
   const inWeChat = useMemo(() => isWeChatBrowser(), []);
   const [wechatDismissed, setWechatDismissed] = useState(false);
 
-  // Theme sync
+  // Theme & UI mode sync
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
-  const handleToggleTheme = useCallback(() => {
+  useEffect(() => {
+    document.documentElement.setAttribute('data-ui-mode', uiMode);
+  }, [uiMode]);
+
+  useEffect(() => {
+    if (!appearanceOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (appearanceRef.current && !appearanceRef.current.contains(e.target as Node)) {
+        setAppearanceOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setAppearanceOpen(false);
+    };
+    window.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [appearanceOpen]);
+
+  const handleSetTheme = useCallback((next: ThemeMode) => {
     const root = document.documentElement;
     root.classList.add('theme-switching');
-    setTheme((prev) => {
-      const next: ThemeMode = prev === 'light' ? 'dark' : 'light';
-      root.setAttribute('data-theme', next);
-      try {
-        window.localStorage.setItem(THEME_STORAGE_KEY, next);
-      } catch {
-        // Ignore storage write errors
-      }
-      return next;
-    });
+    setTheme(next);
+    root.setAttribute('data-theme', next);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage write errors
+    }
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
         root.classList.remove('theme-switching');
       });
     });
   }, []);
+
+  const handleSetUiMode = useCallback(
+    (next: UiMode) => {
+      setUiMode(next);
+      try {
+        window.localStorage.setItem(UI_MODE_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage write errors
+      }
+      setAppearanceOpen(false);
+      flashToast(next === 'minimal' ? '已切换至极简双板块界面' : '已切换至完整工作台界面');
+    },
+    [flashToast],
+  );
 
   // Scroll state
   useEffect(() => {
@@ -451,19 +536,24 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Sync URL query params (strictly preserved format)
+  // Sync URL query params
   useEffect(() => {
     const params = new URLSearchParams();
-    params.set('view', activeView);
-    if (selectedChapter !== 'all') params.set('chapter', selectedChapter);
-    if (activeView === 'knowledge' && selectedCardId) params.set('card', selectedCardId);
-    if (activeView === 'problems' && selectedProblemId) {
-      params.set('problem', selectedProblemId);
-      params.set('mode', studyMode);
+    if (uiMode === 'minimal') {
+      params.set('section', minimalSection);
+    } else {
+      params.set('ui', 'classic');
+      params.set('view', activeView);
+      if (selectedChapter !== 'all') params.set('chapter', selectedChapter);
+      if (activeView === 'knowledge' && selectedCardId) params.set('card', selectedCardId);
+      if (activeView === 'problems' && selectedProblemId) {
+        params.set('problem', selectedProblemId);
+        params.set('mode', studyMode);
+      }
     }
     const nextUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, '', nextUrl);
-  }, [activeView, selectedChapter, selectedCardId, selectedProblemId, studyMode]);
+  }, [uiMode, minimalSection, activeView, selectedChapter, selectedCardId, selectedProblemId, studyMode]);
 
   // Persist localStorage keys (exact formats preserved)
   useEffect(() => {
@@ -673,14 +763,16 @@ export default function App() {
 
   useEffect(() => {
     if (
-      (activeView === 'mockbank' || activeView === 'feedback') &&
+      (activeView === 'mockbank' ||
+        activeView === 'feedback' ||
+        (uiMode === 'minimal' && minimalSection === 'practice')) &&
       !mockDataset &&
       !mockLoading &&
       !mockError
     ) {
       void fetchMockExams();
     }
-  }, [activeView, mockDataset, mockLoading, mockError, fetchMockExams]);
+  }, [uiMode, minimalSection, activeView, mockDataset, mockLoading, mockError, fetchMockExams]);
 
   // Handlers for annotations & problems (supports optional aliasKey for cross-view textbook sync)
   const handleToggleChecked = useCallback(
@@ -1327,6 +1419,23 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
+  const handleMinimalJumpToChapterPractice = useCallback((chapterId: string) => {
+    const paperId = CHAPTER_TEXTBOOK_PAPER_ID[chapterId];
+    setMockSeedChapter(undefined);
+    setMockSeedQuestionIdx(0);
+    setMockSeedComposePreset(undefined);
+    if (paperId) {
+      setMockSeedTab('paper');
+      setMockSeedPaperId(paperId);
+    } else {
+      setMockSeedTab('teacher');
+      setMockSeedPaperId(undefined);
+    }
+    setMockJumpNonce((n) => n + 1);
+    setMinimalSection('practice');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
   const handleJumpToChapterQuiz = useCallback((chapterId: string) => {
     setMockSeedPaperId(undefined);
     setMockSeedQuestionIdx(undefined);
@@ -1443,8 +1552,110 @@ export default function App() {
     typeof navigator !== 'undefined' &&
     /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent);
 
+  const appearanceControl = (
+    <div className="appearance-wrap" ref={appearanceRef}>
+      <button
+        type="button"
+        className={appearanceOpen ? 'appearance-btn appearance-btn--open' : 'appearance-btn'}
+        aria-expanded={appearanceOpen}
+        aria-haspopup="dialog"
+        aria-label="切换外观与界面布局"
+        title="切换极简版/完整版与浅色/深色外观"
+        onClick={() => setAppearanceOpen((v) => !v)}
+      >
+        {theme === 'dark' ? (
+          <Moon size={15} aria-hidden="true" />
+        ) : (
+          <Sun size={15} aria-hidden="true" />
+        )}
+        <span>外观</span>
+      </button>
+
+      {appearanceOpen && (
+        <div className="appearance-popover" role="dialog" aria-label="外观设置">
+          <div className="appearance-popover__group">
+            <span className="appearance-popover__label">界面布局</span>
+            <div className="appearance-seg" role="group" aria-label="选择界面布局">
+              <button
+                type="button"
+                className={
+                  uiMode === 'minimal'
+                    ? 'appearance-seg__btn appearance-seg__btn--active'
+                    : 'appearance-seg__btn'
+                }
+                aria-pressed={uiMode === 'minimal'}
+                onClick={() => handleSetUiMode('minimal')}
+              >
+                极简版
+              </button>
+              <button
+                type="button"
+                className={
+                  uiMode === 'classic'
+                    ? 'appearance-seg__btn appearance-seg__btn--active'
+                    : 'appearance-seg__btn'
+                }
+                aria-pressed={uiMode === 'classic'}
+                onClick={() => handleSetUiMode('classic')}
+              >
+                完整工作台
+              </button>
+            </div>
+            <p className="appearance-popover__hint">
+              {uiMode === 'minimal'
+                ? '只保留「公式与应用」与「题目与详解」两大板块'
+                : '展开全部七板块工作台与统计面板'}
+            </p>
+          </div>
+
+          <div className="appearance-popover__divider" />
+
+          <div className="appearance-popover__group">
+            <span className="appearance-popover__label">配色主题</span>
+            <div className="appearance-seg" role="group" aria-label="选择配色主题">
+              <button
+                type="button"
+                className={
+                  theme === 'light'
+                    ? 'appearance-seg__btn appearance-seg__btn--active'
+                    : 'appearance-seg__btn'
+                }
+                aria-pressed={theme === 'light'}
+                onClick={() => handleSetTheme('light')}
+              >
+                <Sun size={13} aria-hidden="true" />
+                <span>米黄浅色</span>
+              </button>
+              <button
+                type="button"
+                className={
+                  theme === 'dark'
+                    ? 'appearance-seg__btn appearance-seg__btn--active'
+                    : 'appearance-seg__btn'
+                }
+                aria-pressed={theme === 'dark'}
+                onClick={() => handleSetTheme('dark')}
+              >
+                <Moon size={13} aria-hidden="true" />
+                <span>墨黑深色</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+
   return (
-    <div className={mobileQuizFocus ? 'app-shell app-shell--quiz-focus' : 'app-shell'}>
+    <div
+      className={[
+        'app-shell',
+        mobileQuizFocus ? 'app-shell--quiz-focus' : '',
+        uiMode === 'minimal' ? 'app-shell--minimal' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
       <ToastNotice message={globalToast} />
 
       <a className="skip-link" href="#main-workspace">
@@ -1457,6 +1668,105 @@ export default function App() {
         onExportBackup={handleExportUnifiedBackup}
       />
 
+      {uiMode === 'minimal' ? (
+        <header className={scrolled ? 'minimal-topbar minimal-topbar--scrolled' : 'minimal-topbar'}>
+          <div className="minimal-topbar__inner">
+            <a
+              href="?section=formulas"
+              className="brand minimal-brand"
+              onClick={(e) => {
+                e.preventDefault();
+                setMinimalSection('formulas');
+              }}
+            >
+              <span className="brand__mark" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M1.8 8.8H5M1.8 15.2H5"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M5 4.2L15.4 12L5 19.8Z"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M7.2 9.6H9.6M8.4 8.4V10.8M7.2 14.4H9.6"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M15.4 12C16.2 12 16.5 7.2 17.6 7.2C18.7 7.2 18.9 16.8 20 16.8C21.1 16.8 21.4 12 22.2 12"
+                    stroke="currentColor"
+                    strokeWidth="1.9"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+              <span className="brand__name">模拟电子技术</span>
+            </a>
+
+            <nav className="minimal-nav" role="tablist" aria-label="极简双板块导航">
+              <button
+                id="minimal-tab-formulas"
+                type="button"
+                role="tab"
+                className={
+                  minimalSection === 'formulas'
+                    ? 'minimal-nav__tab minimal-nav__tab--active'
+                    : 'minimal-nav__tab'
+                }
+                aria-selected={minimalSection === 'formulas'}
+                aria-controls="minimal-panel-formulas"
+                onClick={() => {
+                  setMinimalSection('formulas');
+                  window.scrollTo({ top: 0, behavior: 'auto' });
+                }}
+              >
+                <SlidersHorizontal size={15} aria-hidden="true" />
+                <span>公式与应用</span>
+              </button>
+              <button
+                id="minimal-tab-practice"
+                type="button"
+                role="tab"
+                className={
+                  minimalSection === 'practice'
+                    ? 'minimal-nav__tab minimal-nav__tab--active'
+                    : 'minimal-nav__tab'
+                }
+                aria-selected={minimalSection === 'practice'}
+                aria-controls="minimal-panel-practice"
+                onClick={() => {
+                  if (!mockSeedTab) setMockSeedTab('teacher');
+                  setMinimalSection('practice');
+                  window.scrollTo({ top: 0, behavior: 'auto' });
+                }}
+              >
+                <Layers size={15} aria-hidden="true" />
+                <span>题目与详解</span>
+              </button>
+            </nav>
+
+            <div className="minimal-topbar__actions">
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setPaletteOpen(true)}
+                aria-label="全局快搜"
+                title={isMac ? '全局快搜 ⌘K' : '全局快搜 Ctrl K'}
+              >
+                <Search size={16} aria-hidden="true" />
+              </button>
+              {appearanceControl}
+            </div>
+          </div>
+        </header>
+      ) : (
       <header className={scrolled ? 'topbar topbar--scrolled' : 'topbar'}>
         <div className="topbar__inner">
           <a
@@ -1573,24 +1883,70 @@ export default function App() {
               <Keyboard size={16} aria-hidden="true" />
             </button>
 
-            <button
-              type="button"
-              className="icon-btn"
-              onClick={handleToggleTheme}
-              aria-label={theme === 'dark' ? '切换至浅色模式' : '切换至深色模式'}
-              title={theme === 'dark' ? '切换至浅色模式' : '切换至深色模式'}
-            >
-              {theme === 'dark' ? (
-                <Sun size={17} aria-hidden="true" />
-              ) : (
-                <Moon size={17} aria-hidden="true" />
-              )}
-            </button>
+            {appearanceControl}
           </div>
         </div>
       </header>
+      )}
 
-      <main id="main-workspace" className="workspace">
+      <main id="main-workspace" className={uiMode === 'minimal' ? 'workspace workspace--minimal' : 'workspace'}>
+        {uiMode === 'minimal' ? (
+          <div
+            id={`minimal-panel-${minimalSection}`}
+            role="tabpanel"
+            aria-labelledby={`minimal-tab-${minimalSection}`}
+            className="workspace__panel workspace__panel--minimal"
+          >
+            <Suspense fallback={<SkeletonCards count={4} label="正在加载页面内容…" />}>
+              {minimalSection === 'formulas' ? (
+                <MinimalFormulaStudio onJumpToPractice={handleMinimalJumpToChapterPractice} />
+              ) : (
+                <MockExamBank
+                  minimalMode
+                  dataset={mockDataset}
+                  loading={mockLoading}
+                  error={mockError}
+                  onRetryLoad={fetchMockExams}
+                  chapters={STUDY_INDEX.chapters}
+                  initialChapterFilter={mockSeedChapter}
+                  initialPaperId={mockSeedPaperId}
+                  initialQuestionIdx={mockSeedQuestionIdx}
+                  initialTab={mockSeedTab ?? 'teacher'}
+                  initialComposePreset={mockSeedComposePreset}
+                  initialTeacherMode={mockSeedTeacherMode}
+                  initialJumpNonce={mockJumpNonce}
+                  userState={userState}
+                  onToggleChecked={handleToggleChecked}
+                  onUpdateCustomNote={handleUpdateCustomNote}
+                  practiceState={mockPractice}
+                  srsState={srsState}
+                  resumeState={resumeState}
+                  onTrackQuizProgress={handleTrackQuizProgress}
+                  onQuizFocusChange={setMobileQuizFocus}
+                  onToggleDone={handleToggleMockDone}
+                  onToggleBookmark={handleToggleMockBookmark}
+                  onRecordOptionSelect={handleRecordOptionSelect}
+                  onSubmitMultiOption={handleSubmitMultiOption}
+                  onRecordSubjective={handleRecordSubjective}
+                  onResetQuestionRound={handleResetQuestionRound}
+                  onSubmitExamRound={handleSubmitExamRound}
+                  onStartNewRound={handleStartNewRound}
+                  onClearReinforcementKeys={handleClearReinforcementKeys}
+                  onUpdateSelfNote={handleUpdateMockSelfNote}
+                  onExportUnifiedBackup={handleExportUnifiedBackup}
+                  onImportUnifiedBackup={handleImportUnifiedBackup}
+                  onOpenContext={handleOpenContext}
+                  onOpenPptRef={handleOpenPptRef}
+                  onOpenPdf={handleOpenPdf}
+                  onJumpToDeepProblem={(pid) => {
+                    setUiMode('classic');
+                    handleJumpToProblem(pid);
+                  }}
+                />
+              )}
+            </Suspense>
+          </div>
+        ) : (
         <div
           id={`panel-${activeView}`}
           role="tabpanel"
@@ -1861,9 +2217,37 @@ export default function App() {
             )}
           </Suspense>
         </div>
+        )}
       </main>
 
       {/* Mobile bottom tab bar (< 768px; automatically hidden during phone quiz focus mode) */}
+      {uiMode === 'minimal' ? (
+        <nav className="mobile-bottom-nav mobile-bottom-nav--minimal" role="tablist" aria-label="移动端双板块导航">
+          <button
+            type="button"
+            role="tab"
+            className="mobile-bottom-nav__btn"
+            aria-selected={minimalSection === 'formulas'}
+            onClick={() => setMinimalSection('formulas')}
+          >
+            <SlidersHorizontal size={19} aria-hidden="true" />
+            <span>公式与应用</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            className="mobile-bottom-nav__btn"
+            aria-selected={minimalSection === 'practice'}
+            onClick={() => {
+              if (!mockSeedTab) setMockSeedTab('teacher');
+              setMinimalSection('practice');
+            }}
+          >
+            <Layers size={19} aria-hidden="true" />
+            <span>题目与详解</span>
+          </button>
+        </nav>
+      ) : (
       <nav className="mobile-bottom-nav" role="tablist" aria-label="移动端主导航">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
@@ -1884,6 +2268,7 @@ export default function App() {
           );
         })}
       </nav>
+      )}
 
       {drawerTarget && (
         <Suspense fallback={null}>
@@ -1911,10 +2296,30 @@ export default function App() {
             problems={STUDY_INDEX.problemIndex}
             papers={mockDataset?.papers}
             onClose={() => setPaletteOpen(false)}
-            onSelectCard={handleJumpToCard}
-            onSelectProblem={handleJumpToProblem}
-            onSelectPaper={(pid) => handleJumpToPaper(pid)}
-            onSearchReader={handleJumpToReaderQuery}
+            onSelectCard={(cid) => {
+              setUiMode('classic');
+              handleJumpToCard(cid);
+            }}
+            onSelectProblem={(pid) => {
+              setUiMode('classic');
+              handleJumpToProblem(pid);
+            }}
+            onSelectPaper={(pid) => {
+              if (uiMode === 'minimal') {
+                setMockSeedChapter(undefined);
+                setMockSeedTab('paper');
+                setMockSeedPaperId(pid);
+                setMockSeedQuestionIdx(0);
+                setMockJumpNonce((n) => n + 1);
+                setMinimalSection('practice');
+              } else {
+                handleJumpToPaper(pid);
+              }
+            }}
+            onSearchReader={(q) => {
+              setUiMode('classic');
+              handleJumpToReaderQuery(q);
+            }}
           />
         </Suspense>
       )}

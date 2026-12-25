@@ -90,6 +90,8 @@ import {
 } from '../data/teacherFocusData';
 import { RichExamContent, RichInline } from './RichExamContent';
 import { DiagramRenderer } from './InteractiveDiagrams';
+import { QuestionVisualStudio } from './QuestionVisualStudio';
+import { mockQuestionToVisualInput } from '../utils/questionVisualAnalyzer';
 import { TextbookMarginCardGroup } from './TextbookMarginCard';
 import { copyQuestionScreenshotToClipboard } from '../utils/questionScreenshot';
 import {
@@ -392,6 +394,7 @@ interface MockExamBankProps {
   onOpenPptRef: (docFile: string, slideNum: number, highlight?: string) => void;
   onOpenPdf: (target: PdfOpenTarget) => void;
   onJumpToDeepProblem: (problemId: string) => void;
+  minimalMode?: boolean;
 }
 
 export function MockExamBank({
@@ -431,6 +434,7 @@ export function MockExamBank({
   onOpenPptRef,
   onOpenPdf,
   onJumpToDeepProblem,
+  minimalMode = false,
 }: MockExamBankProps) {
   const [bankTab, setBankTab] = useState<BankTab>(initialTab ?? 'paper');
   const [selectedPaperId, setSelectedPaperId] = useState<number>(initialPaperId ?? 1);
@@ -1953,10 +1957,125 @@ export function MockExamBank({
   }
 
   return (
-    <div className="mock-page">
+    <div className={minimalMode ? 'mock-page mock-page--minimal' : 'mock-page'}>
       <ToastNotice message={toastMsg} />
 
-      {/* Page Header */}
+      {minimalMode && (
+        <div className="minimal-quiz-bar" ref={quizAreaRef} role="region" aria-label="题组选择">
+          <div className="minimal-quiz-bar__left">
+            <select
+              className="minimal-select"
+              aria-label="选择刷题范围"
+              value={
+                bankTab === 'teacher'
+                  ? `teacher:${teacherDeckMode}`
+                  : bankTab === 'paper'
+                    ? 'paper'
+                    : bankTab === 'compose'
+                      ? 'compose'
+                      : bankTab === 'wrong'
+                        ? 'wrong'
+                        : bankTab === 'bookmark'
+                          ? 'bookmark'
+                          : bankTab === 'browse'
+                            ? 'browse'
+                            : 'teacher:core23'
+              }
+              onChange={(e) => {
+                const v = e.target.value;
+                setLastSubmission(null);
+                setCurIndex(0);
+                if (v.startsWith('teacher:')) {
+                  setBankTab('teacher');
+                  setTeacherDeckMode(v.split(':')[1] as TeacherDeckMode);
+                  setTeacherTargetCode('all');
+                } else if (v === 'paper') {
+                  setBankTab('paper');
+                } else if (v === 'compose') {
+                  setBankTab('compose');
+                } else if (v === 'wrong') {
+                  setBankTab('wrong');
+                } else if (v === 'bookmark') {
+                  setBankTab('bookmark');
+                } else if (v === 'browse') {
+                  setBankTab('browse');
+                }
+              }}
+            >
+              <option value="teacher:core23">老师重点 23 题</option>
+              <option value="teacher:related_calc">同风格大题 49 题</option>
+              <option value="teacher:related_obj">同考点客观 63 题</option>
+              <option value="paper">按套卷刷题 · {dataset.papers.length} 套</option>
+              <option value="compose">100 分随机组卷</option>
+              <option value="wrong">错题本 · {wrongQuestions.length} 题</option>
+              <option value="bookmark">收藏夹 · {bookmarkedQuestions.length} 题</option>
+              <option value="browse">全库检索 · {dataset.summary.totalQuestions} 题</option>
+            </select>
+
+            {bankTab === 'teacher' && (
+              <select
+                className="minimal-select"
+                aria-label="按章节筛选"
+                value={teacherChapterFilter}
+                onChange={(e) => {
+                  setTeacherChapterFilter(e.target.value as TeacherChapterFilter);
+                  setCurIndex(0);
+                }}
+              >
+                <option value="all">全部章节</option>
+                <option value="ch2">第 2 章 · BJT放大</option>
+                <option value="ch3">第 3 章 · 场效应管</option>
+                <option value="ch4">第 4 章 · 差分运放</option>
+                <option value="ch5">第 5 章 · 负反馈</option>
+                <option value="ch6">第 6 章 · 运放应用</option>
+                <option value="ch7">第 7 章 · 波形发生</option>
+              </select>
+            )}
+
+            {bankTab === 'paper' && (
+              <select
+                className="minimal-select minimal-select--wide"
+                aria-label="选择套卷"
+                value={selectedPaperId}
+                onChange={(e) => {
+                  setSelectedPaperId(Number(e.target.value));
+                  setTypeFilter('all');
+                  setCurIndex(0);
+                  setLastSubmission(null);
+                }}
+              >
+                {dataset.papers.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.title} · {p.questionCount} 题
+                  </option>
+                ))}
+              </select>
+            )}
+
+            {bankTab === 'compose' && (
+              <button
+                type="button"
+                className="btn btn--secondary btn--sm"
+                onClick={() => handleRecomposeExam(composePreset)}
+              >
+                <Shuffle size={14} aria-hidden="true" />
+                <span>重新抽卷</span>
+              </button>
+            )}
+          </div>
+
+          <div className="minimal-quiz-bar__right num">
+            {bankTab !== 'browse' && activeQuestions.length > 0 && (
+              <span>
+                第 {safeIndex + 1} / {activeQuestions.length} 题
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Page Header (Classic Mode Only) */}
+      {!minimalMode && (
       <header className="page-header">
         <div className="page-header__main">
           <h1>在线刷题</h1>
@@ -2008,9 +2127,10 @@ export function MockExamBank({
           />
         </div>
       </header>
+      )}
 
-      {/* First-visit Slim Bar OR Full 4-KPI + Chart Dashboard */}
-      {dashboardStats.totalRounds === 0 && !showDashboard ? (
+      {/* First-visit Slim Bar OR Full 4-KPI + Chart Dashboard (Classic Mode Only) */}
+      {!minimalMode && (dashboardStats.totalRounds === 0 && !showDashboard ? (
         <div className="slim-stats-bar" aria-label="刷题进度摘要">
           <div className="slim-stats-bar__info num">
             <TrendingUp size={15} aria-hidden="true" />
@@ -2252,9 +2372,10 @@ export function MockExamBank({
           </div>
         )}
         </section>
-      )}
+      ))}
 
-      {/* Underline Sub-tabs + Mode Segmented Control */}
+      {/* Underline Sub-tabs + Mode Segmented Control (Classic Mode Only) */}
+      {!minimalMode && (
       <div className="subtabs-bar" ref={quizAreaRef}>
         <ScrollStrip role="tablist" ariaLabel="刷题入口模式" className="underline-tabs-strip">
           {(
@@ -2311,9 +2432,10 @@ export function MockExamBank({
           </div>
         )}
       </div>
+      )}
 
       {/* Mode A: Searchable Grouped Paper Combobox + Type Filter + Shuffle Switch */}
-      {bankTab === 'paper' && (
+      {!minimalMode && bankTab === 'paper' && (
         <div className="paper-picker-bar">
           <div className="paper-picker-bar__combo">
             <PaperCombobox
@@ -2364,7 +2486,7 @@ export function MockExamBank({
       )}
 
       {/* Mode Teacher: Unified Quiz Workbench Filter Bar for Teacher-Emphasized 23 Problems + 112 Related Topics */}
-      {bankTab === 'teacher' && (
+      {!minimalMode && bankTab === 'teacher' && (
         <div className="paper-picker-bar">
           <div className="compose-banner" role="region" aria-label="老师重点与高度相关题专题筛选">
             <div className="compose-banner__top">
@@ -3459,6 +3581,11 @@ export function MockExamBank({
                             </div>
                           );
                         })()}
+                        <QuestionVisualStudio
+                          key={`qviz-${currentQ.id}`}
+                          question={mockQuestionToVisualInput(currentQ)}
+                          compact={minimalMode}
+                        />
                         <RichExamContent markdown={currentQ.answerMarkdown} />
                         {(() => {
                           const richAnchors = currentQ.anchors
@@ -4007,6 +4134,11 @@ export function MockExamBank({
                     )}
                     {isRev && (
                       <div className="role-card role-card--guide" style={{ marginTop: 'var(--space-2)' }}>
+                        <QuestionVisualStudio
+                          key={`browse-qviz-${q.id}`}
+                          question={mockQuestionToVisualInput(q)}
+                          compact
+                        />
                         <RichExamContent markdown={q.answerMarkdown} />
                         {(() => {
                           const richAnchors = q.anchors
