@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'ae-studio-shell-v21';
-const RUNTIME_CACHE = 'ae-studio-runtime-v21';
+const SHELL_CACHE = 'ae-studio-shell-v22';
+const RUNTIME_CACHE = 'ae-studio-runtime-v22';
 const PDF_CACHE_PRESERVE = 'ae-exam-pdf-v1';
 const MAX_RUNTIME_ENTRIES = 320;
 
