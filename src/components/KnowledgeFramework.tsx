@@ -190,7 +190,7 @@ interface KnowledgeFrameworkProps {
   onClearResume: () => void;
   onExportNotesMd: () => void;
   onSwitchView: (
-    view: 'framework' | 'teacher' | 'feedback' | 'cram' | 'knowledge' | 'problems' | 'mockbank' | 'reader',
+    view: 'framework' | 'feedback' | 'cram' | 'knowledge' | 'problems' | 'mockbank' | 'reader',
   ) => void;
   onJumpToCard: (cardId: string) => void;
   onJumpToProblem: (problemId: string) => void;
@@ -198,6 +198,7 @@ interface KnowledgeFrameworkProps {
   onJumpToChapterProblems: (chapterId: string) => void;
   onJumpToChapterQuiz: (chapterId: string) => void;
   onJumpToPaper: (paperId: number, questionIdx?: number) => void;
+  onJumpToTeacherFocus: () => void;
   onJumpToTeacherCompose: () => void;
   onJumpToSrsReview: () => void;
   onJumpToReaderDoc: (docFile: string, isPpt: boolean) => void;
@@ -227,6 +228,7 @@ export function KnowledgeFramework({
   onJumpToChapterProblems,
   onJumpToChapterQuiz,
   onJumpToPaper,
+  onJumpToTeacherFocus,
   onJumpToTeacherCompose,
   onJumpToSrsReview,
   onJumpToReaderDoc,
@@ -482,10 +484,10 @@ export function KnowledgeFramework({
           <button
             type="button"
             className="btn btn--primary btn--sm"
-            onClick={() => onSwitchView('teacher')}
+            onClick={onJumpToTeacherFocus}
           >
             <Award size={14} aria-hidden="true" />
-            <span>进入老师重点专题</span>
+            <span>进入在线刷题 · 老师重点专题</span>
           </button>
           <button
             type="button"

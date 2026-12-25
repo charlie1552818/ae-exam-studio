@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -46,6 +46,7 @@ import type {
   MockQuestionType,
   UserAnnotationState,
 } from '../types';
+import type { StudyCardSummary, StudyProblemSummary } from '../data/studyIndex.generated';
 import type { SrsStateMap } from '../utils/srsStore';
 import { formatSrsStatus, isSrsDue } from '../utils/srsStore';
 import type { ResumeState } from '../utils/resumeStore';
@@ -94,8 +95,12 @@ import {
   UsageTipPopover,
 } from './UiPrimitives';
 
+const TeacherFocusStudio = lazy(() =>
+  import('./TeacherFocusStudio').then((m) => ({ default: m.TeacherFocusStudio })),
+);
+
 type PdfOpenTarget = Extract<ContextDrawerTarget, { kind: 'pdf' }>;
-type BankTab = 'paper' | 'compose' | 'mcqtopic' | 'custom' | 'srs' | 'wrong' | 'bookmark' | 'browse';
+type BankTab = 'paper' | 'teacher' | 'compose' | 'mcqtopic' | 'custom' | 'srs' | 'wrong' | 'bookmark' | 'browse';
 type QuizRuleMode = 'instant' | 'exam';
 type SelfRating = 'mastered' | 'fuzzy' | 'missed';
 
@@ -329,6 +334,8 @@ interface MockExamBankProps {
   error: string | null;
   onRetryLoad: () => void;
   chapters: Chapter[];
+  cardIndex: StudyCardSummary[];
+  problemIndex: StudyProblemSummary[];
   initialChapterFilter?: string;
   initialPaperId?: number;
   initialQuestionIdx?: number;
@@ -380,6 +387,8 @@ interface MockExamBankProps {
   onOpenPptRef: (docFile: string, slideNum: number, highlight?: string) => void;
   onOpenPdf: (target: PdfOpenTarget) => void;
   onJumpToDeepProblem: (problemId: string) => void;
+  onJumpToCard: (cardId: string) => void;
+  onSwitchToFeedback: () => void;
 }
 
 export function MockExamBank({
@@ -388,6 +397,8 @@ export function MockExamBank({
   error,
   onRetryLoad,
   chapters,
+  cardIndex,
+  problemIndex,
   initialChapterFilter,
   initialPaperId,
   initialQuestionIdx,
@@ -418,6 +429,8 @@ export function MockExamBank({
   onOpenPptRef,
   onOpenPdf,
   onJumpToDeepProblem,
+  onJumpToCard,
+  onSwitchToFeedback,
 }: MockExamBankProps) {
   const [bankTab, setBankTab] = useState<BankTab>(initialTab ?? 'paper');
   const [selectedPaperId, setSelectedPaperId] = useState<number>(initialPaperId ?? 1);
@@ -515,9 +528,14 @@ export function MockExamBank({
     window.setTimeout(() => setToastMsg(null), 2200);
   };
 
-  // React to deep jumps from KnowledgeFramework / TeacherFocusStudio / Topbar SRS badge / Resume
+  // React to deep jumps from KnowledgeFramework / Topbar SRS badge / Resume
   useEffect(() => {
     if (!initialJumpNonce) return;
+    if (initialTab === 'teacher') {
+      setBankTab('teacher');
+      setLastSubmission(null);
+      return;
+    }
     if (initialTab === 'compose') {
       if (initialComposePreset) {
         setComposePreset(initialComposePreset);
@@ -850,7 +868,7 @@ export function MockExamBank({
 
   // Report phone quiz focus mode so bottom tab bar hides while actively answering
   useEffect(() => {
-    onQuizFocusChange(bankTab !== 'browse' && activeQuestions.length > 0);
+    onQuizFocusChange(bankTab !== 'browse' && bankTab !== 'teacher' && activeQuestions.length > 0);
   }, [bankTab, activeQuestions.length, onQuizFocusChange]);
 
   // Track resume progress on paper mode
@@ -881,7 +899,7 @@ export function MockExamBank({
   const optionPickRef = useRef<(q: ReinforcedMockQuestion, origKey: string) => void>(() => {});
 
   useEffect(() => {
-    if (bankTab === 'browse' || !currentQ) return;
+    if (bankTab === 'browse' || bankTab === 'teacher' || !currentQ) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
@@ -2134,6 +2152,7 @@ export function MockExamBank({
           {(
             [
               ['paper', '按套卷刷题', dataset.papers.length],
+              ['teacher', '老师重点专题', 135],
               ['compose', '考场100分组卷', composedExam?.questions.length ?? 26],
               ['mcqtopic', '核心专题纯选', pureMcqTopicCounts.all ?? 0],
               ['custom', '自由组卷冲刺', null],
@@ -2151,7 +2170,7 @@ export function MockExamBank({
               aria-selected={bankTab === id}
               onClick={() => {
                 setBankTab(id);
-                if (id !== 'browse') {
+                if (id !== 'browse' && id !== 'teacher') {
                   setCurIndex(0);
                   setLastSubmission(null);
                 }
@@ -2163,7 +2182,7 @@ export function MockExamBank({
           ))}
         </ScrollStrip>
 
-        {bankTab !== 'browse' && (
+        {bankTab !== 'browse' && bankTab !== 'teacher' && (
           <div className="segmented" role="group" aria-label="判分方式">
             <button
               type="button"
@@ -2484,7 +2503,7 @@ export function MockExamBank({
       )}
 
       {/* Exam Mode Countdown Timer Bar */}
-      {bankTab !== 'browse' && quizRuleMode === 'exam' && (
+      {bankTab !== 'browse' && bankTab !== 'teacher' && quizRuleMode === 'exam' && (
         <div className="exam-timer-bar" role="region" aria-label="整卷模考计时器">
           <div className="exam-timer-bar__left">
             <Timer size={16} aria-hidden="true" />
@@ -2541,7 +2560,7 @@ export function MockExamBank({
       )}
 
       {/* Submission Result Banner */}
-      {lastSubmission && bankTab !== 'browse' && (
+      {lastSubmission && bankTab !== 'browse' && bankTab !== 'teacher' && (
         <section className="role-card role-card--answer submission-banner" aria-label="本轮交卷成绩单">
           <div className="submission-banner__top">
             <div className="submission-banner__title">
@@ -2608,7 +2627,7 @@ export function MockExamBank({
       )}
 
       {/* Interactive Quiz Workbench */}
-      {bankTab !== 'browse' && (
+      {bankTab !== 'browse' && bankTab !== 'teacher' && (
         <>
           {activeQuestions.length === 0 ? (
             <EmptyState
@@ -3306,6 +3325,51 @@ export function MockExamBank({
             </div>
           )}
         </>
+      )}
+
+      {/* Mode Teacher: Dedicated Teacher-Emphasized 23 Problems + 112 Related Exam-Style Topics */}
+      {bankTab === 'teacher' && (
+        <Suspense fallback={<SkeletonCards count={4} label="正在载入老师重点 23 题与高度相关题专题…" />}>
+          <TeacherFocusStudio
+            cardIndex={cardIndex}
+            problemIndex={problemIndex}
+            userState={userState}
+            mockPractice={practiceState}
+            mockDataset={dataset}
+            mockLoading={loading}
+            mockError={error}
+            onRetryMockLoad={onRetryLoad}
+            onToggleChecked={onToggleChecked}
+            onUpdateCustomNote={onUpdateCustomNote}
+            onOpenContext={onOpenContext}
+            onUpdateSelfNote={onUpdateSelfNote}
+            onRecordSubjective={onRecordSubjective}
+            onRecordOptionSelect={onRecordOptionSelect}
+            onSubmitMultiOption={onSubmitMultiOption}
+            onJumpToPaper={(paperId, questionIdx) => {
+              setSelectedPaperId(paperId);
+              setTypeFilter('all');
+              setBankTab('paper');
+              setCurIndex(questionIdx ?? 0);
+              setLastSubmission(null);
+              window.setTimeout(() => {
+                quizAreaRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 40);
+            }}
+            onJumpToTeacherCompose={() => {
+              setComposePreset('teacher');
+              setBankTab('compose');
+              setCurIndex(0);
+              setLastSubmission(null);
+              window.setTimeout(() => {
+                quizAreaRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 40);
+            }}
+            onJumpToCard={onJumpToCard}
+            onJumpToProblem={onJumpToDeepProblem}
+            onSwitchToFeedback={onSwitchToFeedback}
+          />
+        </Suspense>
       )}
 
       {/* Mode E: Full Bank Search & Browse */}

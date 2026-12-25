@@ -5062,7 +5062,7 @@ th .katex-inline-wrap--formula {
 /* =====================================================================
  * Responsive Breakpoints (1180 / 1024 / 768 / 640 / 375)
  * ===================================================================== */
-@media (max-width: 1320px) {
+@media (max-width: 1240px) {
   .primary-tab__full {
     display: none;
   }
@@ -5070,7 +5070,7 @@ th .katex-inline-wrap--formula {
     display: inline;
   }
   .primary-tab {
-    padding: 0 7px;
+    padding: 0 8px;
   }
   .topbar-search-btn__label {
     display: none;
@@ -5151,7 +5151,7 @@ th .katex-inline-wrap--formula {
     background: var(--color-surface-translucent);
     backdrop-filter: blur(14px);
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
   }
   .mobile-bottom-nav__btn {
     border: 0;
