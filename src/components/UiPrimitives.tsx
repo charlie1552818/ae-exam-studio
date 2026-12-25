@@ -267,6 +267,7 @@ export function PaperCombobox({
   const grouped = useMemo(() => {
     const q = query.trim().toLowerCase();
     const groups: Array<{ label: string; items: MockPaper[] }> = [
+      { label: '老师强调与同风格专题卷', items: [] },
       { label: '历年真题试卷', items: [] },
       { label: '分章专项强化', items: [] },
       { label: '雨课堂实验专题', items: [] },
@@ -280,12 +281,14 @@ export function PaperCombobox({
       ) {
         continue;
       }
-      if (p.id === 1 || p.id === 2 || p.title.includes('真题')) {
+      if (p.id >= 30) {
         groups[0].items.push(p);
-      } else if (p.title.includes('实验')) {
-        groups[2].items.push(p);
-      } else {
+      } else if (p.id === 1 || p.id === 2 || p.title.includes('真题')) {
         groups[1].items.push(p);
+      } else if (p.title.includes('实验')) {
+        groups[3].items.push(p);
+      } else {
+        groups[2].items.push(p);
       }
     }
     return groups.filter((g) => g.items.length > 0);

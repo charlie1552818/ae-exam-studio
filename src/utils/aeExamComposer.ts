@@ -1,7 +1,8 @@
 import type { MockPracticeState, MockQuestion } from '../types';
 import { classifyAeQuestion } from './aeReinforcementEngine';
+import { TEACHER_CORE_ID_SET, TEACHER_RELATED_ID_SET } from '../data/teacherFocusData';
 
-export type ComposePreset = 'balanced' | 'highfreq' | 'unseen';
+export type ComposePreset = 'balanced' | 'highfreq' | 'unseen' | 'teacher';
 
 export interface ComposeHistoryEntry {
   seed: number;
@@ -136,6 +137,12 @@ function getPriorityTier(
     Boolean(q.relatedProblemId);
   const isRich = q.hasDiagram || q.freq >= 2;
 
+  if (preset === 'teacher') {
+    if (TEACHER_CORE_ID_SET.has(q.id)) return 0;
+    if (TEACHER_RELATED_ID_SET.has(q.id)) return 1;
+    if (isCore) return 2;
+    return 3;
+  }
   if (preset === 'unseen') {
     if (isWrong) return 0;
     if (isUnseen && isCore) return 1;
@@ -324,17 +331,27 @@ export function composeAeStandardExam(
     (q) => q.type === '单选题' && q.answerKeys && q.answerKeys.length === 1 && q.options.length >= 2,
   );
   const used = new Set<string>();
-  const mcqQuotas: Array<[string, number]> = [
-    ['ch1', 2],
-    ['ch2', 3],
-    ['ch3', 2],
-    ['ch4', 2],
-    ['ch5', 5],
-    ['ch6', 2],
-    ['ch7', 2],
-    ['ch8', 1],
-    ['ch9', 1],
-  ];
+  const mcqQuotas: Array<[string, number]> =
+    preset === 'teacher'
+      ? [
+          ['ch2', 4],
+          ['ch3', 3],
+          ['ch4', 3],
+          ['ch5', 5],
+          ['ch6', 2],
+          ['ch7', 3],
+        ]
+      : [
+          ['ch1', 2],
+          ['ch2', 3],
+          ['ch3', 2],
+          ['ch4', 2],
+          ['ch5', 5],
+          ['ch6', 2],
+          ['ch7', 2],
+          ['ch8', 1],
+          ['ch9', 1],
+        ];
   const pickedMcqs: MockQuestion[] = [];
   for (const [ch, need] of mcqQuotas) {
     pickedMcqs.push(
@@ -364,48 +381,96 @@ export function composeAeStandardExam(
 
   // Part II: 6 Calculation Problems × 10 pts = 60 pts (Ch5 holds 2 full 10-pt slots = 20 pts!)
   const allCalcs = pool.filter(isAeCalculationQuestion);
+  const isTeacherPool = (q: MockQuestion) =>
+    TEACHER_CORE_ID_SET.has(q.id) || TEACHER_RELATED_ID_SET.has(q.id);
   const slotDefs: Array<{
     label: string;
     pred: (q: MockQuestion) => boolean;
     fallbackPred: (q: MockQuestion) => boolean;
-  }> = [
-    {
-      label: '第1–2章 二极管或 BJT 放大电路静/动态计算',
-      pred: (q) => (seed % 2 === 0 ? q.chapterId === 'ch1' || q.chapterId === 'ch2' : q.chapterId === 'ch2'),
-      fallbackPred: (q) => q.chapterId === 'ch1' || q.chapterId === 'ch2',
-    },
-    {
-      label: '第3–4章 场效应管或差分放大电路计算',
-      pred: (q) => (seed % 2 === 0 ? q.chapterId === 'ch3' : q.chapterId === 'ch4'),
-      fallbackPred: (q) => q.chapterId === 'ch3' || q.chapterId === 'ch4',
-    },
-    {
-      label: '★ 第5章 负反馈极性/组态看图判别与补画改错',
-      pred: (q) =>
-        q.chapterId === 'ch5' &&
-        /判别|判断|瞬时极性|补画|连线|改错|组态|按要求引入/.test(`${q.stemMarkdown} ${q.sourceLabel ?? ''}`),
-      fallbackPred: (q) => q.chapterId === 'ch5',
-    },
-    {
-      label: '★ 第5章 深度负反馈增益估算与指标压轴大题',
-      pred: (q) =>
-        q.chapterId === 'ch5' &&
-        /深度负反馈|估算|A_\{?uf\}?|A_\{?usf\}?|T\s*型|R_\{?if\}?|R_\{?of\}?|自激|补偿/.test(
-          `${q.stemMarkdown} ${q.sourceLabel ?? ''}`,
-        ),
-      fallbackPred: (q) => q.chapterId === 'ch5',
-    },
-    {
-      label: '第6–7章 集成运放运算/比较器或波形发生电路',
-      pred: (q) => (seed % 2 === 0 ? q.chapterId === 'ch7' : q.chapterId === 'ch6'),
-      fallbackPred: (q) => q.chapterId === 'ch6' || q.chapterId === 'ch7',
-    },
-    {
-      label: '第8–9章 OCL/OTL 功放或整流滤波串联稳压电源',
-      pred: (q) => (seed % 2 === 0 ? q.chapterId === 'ch9' : q.chapterId === 'ch8'),
-      fallbackPred: (q) => q.chapterId === 'ch8' || q.chapterId === 'ch9',
-    },
-  ];
+  }> =
+    preset === 'teacher'
+      ? [
+          {
+            label: '★ 第2章 BJT 工作区/Q点/图解/两级放大（对标 2-6~2-10）',
+            pred: (q) => q.chapterId === 'ch2' && isTeacherPool(q),
+            fallbackPred: (q) => q.chapterId === 'ch2',
+          },
+          {
+            label: '★ 第3–4章 场效应管偏置或差分放大计算（对标 3-7~4-9）',
+            pred: (q) =>
+              (seed % 2 === 0 ? q.chapterId === 'ch3' : q.chapterId === 'ch4') && isTeacherPool(q),
+            fallbackPred: (q) =>
+              (q.chapterId === 'ch3' || q.chapterId === 'ch4') && isTeacherPool(q),
+          },
+          {
+            label: '★ 第5章 负反馈极性组态判别与补画连线（对标 5-5/5-8/5-9）',
+            pred: (q) =>
+              q.chapterId === 'ch5' &&
+              isTeacherPool(q) &&
+              /判别|判断|瞬时极性|补画|连线|改错|开关|组态|按要求引入/.test(
+                `${q.stemMarkdown} ${q.sourceLabel ?? ''}`,
+              ),
+            fallbackPred: (q) => q.chapterId === 'ch5' && isTeacherPool(q),
+          },
+          {
+            label: '★ 第5章 深度负反馈增益估算大题（对标 5-4/5-7）',
+            pred: (q) =>
+              q.chapterId === 'ch5' &&
+              isTeacherPool(q) &&
+              /深度负反馈|估算|A_\{?uf\}?|A_\{?usf\}?|理想运放|电压放大倍数/.test(
+                `${q.stemMarkdown} ${q.sourceLabel ?? ''}`,
+              ),
+            fallbackPred: (q) => q.chapterId === 'ch5' && isTeacherPool(q),
+          },
+          {
+            label: '★ 第6章 理想运放组合运算与电压比较器（对标 6-7/6-13/6-16）',
+            pred: (q) => q.chapterId === 'ch6' && isTeacherPool(q),
+            fallbackPred: (q) => q.chapterId === 'ch6',
+          },
+          {
+            label: '★ 第7章 RC 桥式振荡与积分滞回/PWM 波形（对标 7-4~7-13）',
+            pred: (q) => q.chapterId === 'ch7' && isTeacherPool(q),
+            fallbackPred: (q) => q.chapterId === 'ch7',
+          },
+        ]
+      : [
+          {
+            label: '第1–2章 二极管或 BJT 放大电路静/动态计算',
+            pred: (q) => (seed % 2 === 0 ? q.chapterId === 'ch1' || q.chapterId === 'ch2' : q.chapterId === 'ch2'),
+            fallbackPred: (q) => q.chapterId === 'ch1' || q.chapterId === 'ch2',
+          },
+          {
+            label: '第3–4章 场效应管或差分放大电路计算',
+            pred: (q) => (seed % 2 === 0 ? q.chapterId === 'ch3' : q.chapterId === 'ch4'),
+            fallbackPred: (q) => q.chapterId === 'ch3' || q.chapterId === 'ch4',
+          },
+          {
+            label: '★ 第5章 负反馈极性/组态看图判别与补画改错',
+            pred: (q) =>
+              q.chapterId === 'ch5' &&
+              /判别|判断|瞬时极性|补画|连线|改错|组态|按要求引入/.test(`${q.stemMarkdown} ${q.sourceLabel ?? ''}`),
+            fallbackPred: (q) => q.chapterId === 'ch5',
+          },
+          {
+            label: '★ 第5章 深度负反馈增益估算与指标压轴大题',
+            pred: (q) =>
+              q.chapterId === 'ch5' &&
+              /深度负反馈|估算|A_\{?uf\}?|A_\{?usf\}?|T\s*型|R_\{?if\}?|R_\{?of\}?|自激|补偿/.test(
+                `${q.stemMarkdown} ${q.sourceLabel ?? ''}`,
+              ),
+            fallbackPred: (q) => q.chapterId === 'ch5',
+          },
+          {
+            label: '第6–7章 集成运放运算/比较器或波形发生电路',
+            pred: (q) => (seed % 2 === 0 ? q.chapterId === 'ch7' : q.chapterId === 'ch6'),
+            fallbackPred: (q) => q.chapterId === 'ch6' || q.chapterId === 'ch7',
+          },
+          {
+            label: '第8–9章 OCL/OTL 功放或整流滤波串联稳压电源',
+            pred: (q) => (seed % 2 === 0 ? q.chapterId === 'ch9' : q.chapterId === 'ch8'),
+            fallbackPred: (q) => q.chapterId === 'ch8' || q.chapterId === 'ch9',
+          },
+        ];
 
   const pickedCalcs: MockQuestion[] = [];
   for (const slot of slotDefs) {
@@ -498,6 +563,7 @@ export function exportComposedAeExamMarkdown(result: ComposedAeExamResult): stri
     balanced: '均衡全真模考（全 9 章 · 第 5 章占 30 分）',
     highfreq: '历年真题母题与高频冲刺',
     unseen: '错题与未刷优先组卷',
+    teacher: '老师强调 23 题同风格 100 分模拟卷（Ch2–7 核心 · 第 5 章占 30 分）',
   };
   const mcqs = result.questions.slice(0, result.mcqCount);
   const calcs = result.questions.slice(result.mcqCount);

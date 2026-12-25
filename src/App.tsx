@@ -1,5 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  Award,
   BookOpen,
   ClipboardCheck,
   FileText,
@@ -56,6 +57,9 @@ const KnowledgeFramework = lazy(() =>
 const FeedbackSprintStudio = lazy(() =>
   import('./components/FeedbackSprintStudio').then((m) => ({ default: m.FeedbackSprintStudio })),
 );
+const TeacherFocusStudio = lazy(() =>
+  import('./components/TeacherFocusStudio').then((m) => ({ default: m.TeacherFocusStudio })),
+);
 const ExamCramStudio = lazy(() =>
   import('./components/ExamCramStudio').then((m) => ({ default: m.ExamCramStudio })),
 );
@@ -85,7 +89,15 @@ const STORAGE_KEY = 'ae-exam-studio-annotations-v1';
 const MOCK_STORAGE_KEY = 'ae-exam-studio-quiz-v1';
 const THEME_STORAGE_KEY = 'ae-exam-studio-theme-v1';
 
-type WorkspaceView = 'framework' | 'feedback' | 'cram' | 'knowledge' | 'problems' | 'mockbank' | 'reader';
+type WorkspaceView =
+  | 'framework'
+  | 'teacher'
+  | 'feedback'
+  | 'cram'
+  | 'knowledge'
+  | 'problems'
+  | 'mockbank'
+  | 'reader';
 type ThemeMode = 'light' | 'dark';
 
 function detectInitialTheme(): ThemeMode {
@@ -114,6 +126,13 @@ const NAV_ITEMS: Array<{
     shortLabel: '导图',
     title: '10 张矢量思维导图、9 章蓝图与 50 份雨课堂/教材原始资料中心',
     icon: Network,
+  },
+  {
+    id: 'teacher',
+    label: '老师重点',
+    shortLabel: '重点',
+    title: '老师专门强调的 23 道教材核心题、112 道同风格高度相关题专题与考卷风格拆解',
+    icon: Award,
   },
   {
     id: 'feedback',
@@ -164,6 +183,7 @@ function readUrlParams() {
   const rawView = params.get('view');
   const view: WorkspaceView =
     rawView === 'framework' ||
+    rawView === 'teacher' ||
     rawView === 'feedback' ||
     rawView === 'cram' ||
     rawView === 'knowledge' ||
@@ -334,7 +354,10 @@ export default function App() {
   const [mockSeedPaperId, setMockSeedPaperId] = useState<number | undefined>(undefined);
   const [mockSeedQuestionIdx, setMockSeedQuestionIdx] = useState<number | undefined>(undefined);
   const [mockSeedTab, setMockSeedTab] = useState<
-    'paper' | 'custom' | 'srs' | 'wrong' | 'bookmark' | 'browse' | undefined
+    'paper' | 'compose' | 'custom' | 'srs' | 'wrong' | 'bookmark' | 'browse' | undefined
+  >(undefined);
+  const [mockSeedComposePreset, setMockSeedComposePreset] = useState<
+    'balanced' | 'highfreq' | 'unseen' | 'teacher' | undefined
   >(undefined);
   const [mockJumpNonce, setMockJumpNonce] = useState<number>(0);
 
@@ -652,7 +675,12 @@ export default function App() {
   }, [activeView, manifest, manifestLoading, manifestError, fetchManifest]);
 
   useEffect(() => {
-    if ((activeView === 'mockbank' || activeView === 'feedback') && !mockDataset && !mockLoading && !mockError) {
+    if (
+      (activeView === 'mockbank' || activeView === 'feedback' || activeView === 'teacher') &&
+      !mockDataset &&
+      !mockLoading &&
+      !mockError
+    ) {
       void fetchMockExams();
     }
   }, [activeView, mockDataset, mockLoading, mockError, fetchMockExams]);
@@ -1326,7 +1354,19 @@ export default function App() {
     setMockSeedChapter(undefined);
     setMockSeedPaperId(undefined);
     setMockSeedQuestionIdx(undefined);
+    setMockSeedComposePreset(undefined);
     setMockSeedTab('srs');
+    setMockJumpNonce((n) => n + 1);
+    setActiveView('mockbank');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const handleJumpToTeacherCompose = useCallback(() => {
+    setMockSeedChapter(undefined);
+    setMockSeedPaperId(undefined);
+    setMockSeedQuestionIdx(undefined);
+    setMockSeedTab('compose');
+    setMockSeedComposePreset('teacher');
     setMockJumpNonce((n) => n + 1);
     setActiveView('mockbank');
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -1654,10 +1694,36 @@ export default function App() {
                 onJumpToChapterProblems={handleJumpToChapterProblems}
                 onJumpToChapterQuiz={handleJumpToChapterQuiz}
                 onJumpToPaper={handleJumpToPaper}
+                onJumpToTeacherCompose={handleJumpToTeacherCompose}
                 onJumpToSrsReview={handleJumpToSrsReview}
                 onJumpToReaderDoc={handleJumpToReaderDoc}
                 onOpenPptRef={handleOpenPptRef}
                 onOpenPdf={handleOpenPdf}
+              />
+            )}
+
+            {activeView === 'teacher' && (
+              <TeacherFocusStudio
+                cardIndex={STUDY_INDEX.cardIndex}
+                problemIndex={STUDY_INDEX.problemIndex}
+                userState={userState}
+                mockPractice={mockPractice}
+                mockDataset={mockDataset}
+                mockLoading={mockLoading}
+                mockError={mockError}
+                onRetryMockLoad={fetchMockExams}
+                onToggleChecked={handleToggleChecked}
+                onUpdateCustomNote={handleUpdateCustomNote}
+                onOpenContext={handleOpenContext}
+                onUpdateSelfNote={handleUpdateMockSelfNote}
+                onRecordSubjective={handleRecordSubjective}
+                onRecordOptionSelect={handleRecordOptionSelect}
+                onSubmitMultiOption={handleSubmitMultiOption}
+                onJumpToPaper={handleJumpToPaper}
+                onJumpToTeacherCompose={handleJumpToTeacherCompose}
+                onJumpToCard={handleJumpToCard}
+                onJumpToProblem={handleJumpToProblem}
+                onSwitchToFeedback={() => setActiveView('feedback')}
               />
             )}
 
@@ -1746,6 +1812,7 @@ export default function App() {
                 initialPaperId={mockSeedPaperId}
                 initialQuestionIdx={mockSeedQuestionIdx}
                 initialTab={mockSeedTab}
+                initialComposePreset={mockSeedComposePreset}
                 initialJumpNonce={mockJumpNonce}
                 userState={userState}
                 onToggleChecked={handleToggleChecked}

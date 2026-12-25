@@ -333,6 +333,7 @@ interface MockExamBankProps {
   initialPaperId?: number;
   initialQuestionIdx?: number;
   initialTab?: BankTab;
+  initialComposePreset?: ComposePreset;
   initialJumpNonce?: number;
   userState: UserAnnotationState;
   onToggleChecked: (key: string, aliasKey?: string) => void;
@@ -391,6 +392,7 @@ export function MockExamBank({
   initialPaperId,
   initialQuestionIdx,
   initialTab,
+  initialComposePreset,
   initialJumpNonce,
   userState,
   onToggleChecked,
@@ -437,7 +439,9 @@ export function MockExamBank({
   const [copiedPromptId, setCopiedPromptId] = useState<string | null>(null);
 
   // 100-Point Composed Exam state
-  const [composePreset, setComposePreset] = useState<ComposePreset>('balanced');
+  const [composePreset, setComposePreset] = useState<ComposePreset>(
+    initialComposePreset ?? 'balanced',
+  );
   const [composeSeed, setComposeSeed] = useState<number>(101);
   const [composeCalcScores, setComposeCalcScores] = useState<Record<string, number>>({});
 
@@ -511,9 +515,18 @@ export function MockExamBank({
     window.setTimeout(() => setToastMsg(null), 2200);
   };
 
-  // React to deep jumps from KnowledgeFramework / Topbar SRS badge / Resume
+  // React to deep jumps from KnowledgeFramework / TeacherFocusStudio / Topbar SRS badge / Resume
   useEffect(() => {
     if (!initialJumpNonce) return;
+    if (initialTab === 'compose') {
+      if (initialComposePreset) {
+        setComposePreset(initialComposePreset);
+      }
+      setBankTab('compose');
+      setCurIndex(0);
+      setLastSubmission(null);
+      return;
+    }
     if (initialTab === 'srs') {
       setBankTab('srs');
       setCurIndex(0);
@@ -543,7 +556,16 @@ export function MockExamBank({
         setLastSubmission(null);
       }
     }
-  }, [initialJumpNonce, initialTab, initialPaperId, initialQuestionIdx, initialChapterFilter, dataset, chapters]);
+  }, [
+    initialJumpNonce,
+    initialTab,
+    initialComposePreset,
+    initialPaperId,
+    initialQuestionIdx,
+    initialChapterFilter,
+    dataset,
+    chapters,
+  ]);
 
   const qById = useMemo(() => {
     const m = new Map<string, MockQuestion>();
@@ -1224,11 +1246,13 @@ export function MockExamBank({
   const handleRecomposeExam = (nextPreset?: ComposePreset) => {
     const presetToUse = nextPreset ?? composePreset;
     const presetLabel =
-      presetToUse === 'balanced'
-        ? '全书均衡'
-        : presetToUse === 'highfreq'
-          ? '高频必考'
-          : '优先未做/错题';
+      presetToUse === 'teacher'
+        ? '老师重点同风格'
+        : presetToUse === 'balanced'
+          ? '全书均衡'
+          : presetToUse === 'highfreq'
+            ? '高频必考'
+            : '优先未做/错题';
     if (composedExam) {
       setComposeHistory((prev) => pushComposeHistory(prev, composedExam));
     }
@@ -1779,7 +1803,7 @@ export function MockExamBank({
         <header className="page-header">
           <div className="page-header__main">
             <h1>在线刷题</h1>
-            <p className="page-header__sub">正在载入 29 套试卷与 518 道模拟电子技术题库（含全 9 章教材题、全 25 套 PPT 例题与负反馈 30 分专项）…</p>
+            <p className="page-header__sub">正在载入 32 套试卷与 518 道模拟电子技术题库（含老师强调 23 题专题、同风格关联题、全 9 章教材题与负反馈 30 分专项）…</p>
           </div>
         </header>
         <SkeletonCards count={4} label="正在加载 518 道模拟电子技术完整刷题题库" />
@@ -2256,6 +2280,7 @@ export function MockExamBank({
             <div className="compose-banner__presets" role="group" aria-label="组卷策略">
               {(
                 [
+                  ['teacher', '老师强调 23 题同风格卷（Ch2–7 核心 · Ch5占30分）'],
                   ['balanced', '均衡全真模考（Ch1–9分层 · Ch5占30分）'],
                   ['highfreq', '历年真题母题与高频冲刺'],
                   ['unseen', '错题与未刷优先'],

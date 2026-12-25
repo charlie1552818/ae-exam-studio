@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   ArrowRight,
   ArrowUpRight,
+  Award,
   BookOpen,
   ChevronDown,
   ClipboardCheck,
@@ -188,13 +189,16 @@ interface KnowledgeFrameworkProps {
   onRetryManifest: () => void;
   onClearResume: () => void;
   onExportNotesMd: () => void;
-  onSwitchView: (view: 'framework' | 'feedback' | 'cram' | 'knowledge' | 'problems' | 'mockbank' | 'reader') => void;
+  onSwitchView: (
+    view: 'framework' | 'teacher' | 'feedback' | 'cram' | 'knowledge' | 'problems' | 'mockbank' | 'reader',
+  ) => void;
   onJumpToCard: (cardId: string) => void;
   onJumpToProblem: (problemId: string) => void;
   onJumpToChapterCards: (chapterId: string) => void;
   onJumpToChapterProblems: (chapterId: string) => void;
   onJumpToChapterQuiz: (chapterId: string) => void;
   onJumpToPaper: (paperId: number, questionIdx?: number) => void;
+  onJumpToTeacherCompose: () => void;
   onJumpToSrsReview: () => void;
   onJumpToReaderDoc: (docFile: string, isPpt: boolean) => void;
   onOpenPptRef: (docFile: string, slideNum: number) => void;
@@ -223,6 +227,7 @@ export function KnowledgeFramework({
   onJumpToChapterProblems,
   onJumpToChapterQuiz,
   onJumpToPaper,
+  onJumpToTeacherCompose,
   onJumpToSrsReview,
   onJumpToReaderDoc,
   onOpenPptRef,
@@ -462,6 +467,45 @@ export function KnowledgeFramework({
         </div>
       </section>
 
+      {/* Teacher-Emphasized 23 Problems + Related Exam-Style Topics Spotlight */}
+      <section className="fb-home-spotlight tf-home-spotlight no-print" aria-label="老师强调23题与高度相关题专题入口">
+        <div className="fb-home-spotlight__left">
+          <span className="fb-home-spotlight__stamp" aria-hidden="true">23题</span>
+          <div>
+            <h2 className="fb-home-spotlight__title">老师专门强调 23 题 · 同风格高度相关题 112 题双专题</h2>
+            <p className="fb-home-spotlight__desc">
+              独立整理 2-6 至 2-10、3-7/3-10/3-12、4-5/4-7/4-9、5-4/5-5/5-7 至 5-9、6-7/6-13/6-16、7-4/7-6/7-10/7-13 共 23 道考前重点题，配套 49 道同风格大题、63 道同考点客观题与同风格 100 分模拟组卷。
+            </p>
+          </div>
+        </div>
+        <div className="fb-home-spotlight__actions">
+          <button
+            type="button"
+            className="btn btn--primary btn--sm"
+            onClick={() => onSwitchView('teacher')}
+          >
+            <Award size={14} aria-hidden="true" />
+            <span>进入老师重点专题</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm"
+            onClick={() => onJumpToPaper(30, 0)}
+          >
+            <Play size={14} aria-hidden="true" />
+            <span>直接刷 23 道原题卷</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm"
+            onClick={onJumpToTeacherCompose}
+          >
+            <Layers size={14} aria-hidden="true" />
+            <span>按此风格组 100 分卷</span>
+          </button>
+        </div>
+      </section>
+
       {/* High-Weight Chapter 5 Negative Feedback 30-Point Spotlight */}
       <section className="fb-home-spotlight no-print" aria-label="第5章负反馈30分专项攻坚入口">
         <div className="fb-home-spotlight__left">
@@ -634,7 +678,7 @@ export function KnowledgeFramework({
             <span className="module-card__icon">
               <Layers size={18} aria-hidden="true" />
             </span>
-            <span className="badge num">29 卷 · 518 题</span>
+            <span className="badge num">32 卷 · 518 题</span>
           </div>
           <h3 className="module-card__title">在线刷题</h3>
           <p className="module-card__desc">随机选项洗牌、即时判分、错题间隔复习与走势图</p>
