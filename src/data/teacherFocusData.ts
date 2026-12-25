@@ -159,9 +159,9 @@ export const TEACHER_CORE_ITEMS: TeacherCoreItem[] = [
     questionId: 'AE-TB-C03-Q30',
     chapterId: 'ch3',
     chapterLabel: '第 3 章 · 场效应管放大',
-    archetype: '分压偏置共漏极源极跟随器带载动态指标计算',
+    archetype: '分压偏置增强型 MOS 共漏极源极跟随器带载动态指标计算',
     methodSummary:
-      '辨别漏极交流接地、源极输出属于共漏组态，再直接套用 $\\dot{A}_u = \\dfrac{g_{\\mathrm{m}} R\'_{\\mathrm{L}}}{1 + g_{\\mathrm{m}} R\'_{\\mathrm{L}}}$、$R_{\\mathrm{i}} = R_{\\mathrm{g3}} + R_{\\mathrm{g1}} \\parallel R_{\\mathrm{g2}}$ 与 $R_{\\mathrm{o}} = R_{\\mathrm{s}} \\parallel \\dfrac{1}{g_{\\mathrm{m}}}$。',
+      '辨别器件为 N 沟道增强型 MOS 管、漏极交流接地且源极输出属于共漏组态，再套用 $\\dot{A}_u = \\dfrac{g_{\\mathrm{m}} R\'_{\\mathrm{L}}}{1 + g_{\\mathrm{m}} R\'_{\\mathrm{L}}}$、$R_{\\mathrm{i}} = R_{\\mathrm{g1}} \\parallel R_{\\mathrm{g2}}$ 与 $R_{\\mathrm{o}} = R_{\\mathrm{s}} \\parallel \\dfrac{1}{g_{\\mathrm{m}}}$。',
     examTip: '求共漏输出电阻 $R_{\\mathrm{o}}$ 时须将负载电阻 $R_{\\mathrm{L}}$ 断开，保留源极电阻 $R_{\\mathrm{s}}$ 与 $1/g_{\\mathrm{m}}$ 并联。',
     cardIds: ['kc-ch3-3'],
     problemIds: ['prob-ch3-2'],
@@ -614,7 +614,7 @@ export const EXAM_STYLE_PATTERNS: ExamStylePattern[] = [
     title: '器件变式与解析方程去伪根',
     targetCodes: ['2-8', '3-10', '3-12', '4-9'],
     description:
-      '老师刻意保留了 PNP 负电源锗管、分压式 JFET 二次方程求根、耗尽型 MOS 源极跟随器以及恒流源 MOSFET 差分对，专门检验是否真正掌握通用等效规律，不是死记 NPN 共射模板。',
+      '老师刻意保留了 PNP 负电源锗管、分压式 JFET 二次方程求根、增强型 MOS 源极跟随器以及恒流源 MOSFET 差分对，专门检验是否真正掌握通用等效规律，不是死记 NPN 共射模板。',
     actionChecklist: [
       '锗管取 $|U_{\\mathrm{BEQ}}| = 0.2\\,\\mathrm{V}$，PNP 管直流电压保持负号，微变交流模型与 NPN 同式。',
       'JFET 平方律联立分压方程必出两个根，只保留夹在 $U_{\\mathrm{GS(off)}}$ 与 $0$ 之间的物理根。',
