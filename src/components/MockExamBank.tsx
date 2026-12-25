@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -46,7 +46,6 @@ import type {
   MockQuestionType,
   UserAnnotationState,
 } from '../types';
-import type { StudyCardSummary, StudyProblemSummary } from '../data/studyIndex.generated';
 import type { SrsStateMap } from '../utils/srsStore';
 import { formatSrsStatus, isSrsDue } from '../utils/srsStore';
 import type { ResumeState } from '../utils/resumeStore';
@@ -80,6 +79,15 @@ import {
   buildAeObjectiveTopicPool,
   type AeMcqTopicId,
 } from '../utils/aeMcqTopicClassifier';
+import {
+  EXAM_STYLE_PATTERNS,
+  RELATED_STYLE_TRACKS,
+  TEACHER_CORE_BY_QID,
+  TEACHER_CORE_ITEMS,
+  TEACHER_RELATED_BY_QID,
+  TEACHER_RELATED_CALC_IDS,
+  TEACHER_RELATED_OBJ_IDS,
+} from '../data/teacherFocusData';
 import { RichExamContent, RichInline } from './RichExamContent';
 import { DiagramRenderer } from './InteractiveDiagrams';
 import { TextbookMarginCardGroup } from './TextbookMarginCard';
@@ -95,12 +103,10 @@ import {
   UsageTipPopover,
 } from './UiPrimitives';
 
-const TeacherFocusStudio = lazy(() =>
-  import('./TeacherFocusStudio').then((m) => ({ default: m.TeacherFocusStudio })),
-);
-
 type PdfOpenTarget = Extract<ContextDrawerTarget, { kind: 'pdf' }>;
 type BankTab = 'paper' | 'teacher' | 'compose' | 'mcqtopic' | 'custom' | 'srs' | 'wrong' | 'bookmark' | 'browse';
+export type TeacherDeckMode = 'core23' | 'related_calc' | 'related_obj' | 'related_all';
+type TeacherChapterFilter = 'all' | 'ch2' | 'ch3' | 'ch4' | 'ch5' | 'ch6' | 'ch7';
 type QuizRuleMode = 'instant' | 'exam';
 type SelfRating = 'mastered' | 'fuzzy' | 'missed';
 
@@ -334,13 +340,12 @@ interface MockExamBankProps {
   error: string | null;
   onRetryLoad: () => void;
   chapters: Chapter[];
-  cardIndex: StudyCardSummary[];
-  problemIndex: StudyProblemSummary[];
   initialChapterFilter?: string;
   initialPaperId?: number;
   initialQuestionIdx?: number;
   initialTab?: BankTab;
   initialComposePreset?: ComposePreset;
+  initialTeacherMode?: TeacherDeckMode;
   initialJumpNonce?: number;
   userState: UserAnnotationState;
   onToggleChecked: (key: string, aliasKey?: string) => void;
@@ -387,8 +392,6 @@ interface MockExamBankProps {
   onOpenPptRef: (docFile: string, slideNum: number, highlight?: string) => void;
   onOpenPdf: (target: PdfOpenTarget) => void;
   onJumpToDeepProblem: (problemId: string) => void;
-  onJumpToCard: (cardId: string) => void;
-  onSwitchToFeedback: () => void;
 }
 
 export function MockExamBank({
@@ -397,13 +400,12 @@ export function MockExamBank({
   error,
   onRetryLoad,
   chapters,
-  cardIndex,
-  problemIndex,
   initialChapterFilter,
   initialPaperId,
   initialQuestionIdx,
   initialTab,
   initialComposePreset,
+  initialTeacherMode,
   initialJumpNonce,
   userState,
   onToggleChecked,
@@ -429,8 +431,6 @@ export function MockExamBank({
   onOpenPptRef,
   onOpenPdf,
   onJumpToDeepProblem,
-  onJumpToCard,
-  onSwitchToFeedback,
 }: MockExamBankProps) {
   const [bankTab, setBankTab] = useState<BankTab>(initialTab ?? 'paper');
   const [selectedPaperId, setSelectedPaperId] = useState<number>(initialPaperId ?? 1);
@@ -461,6 +461,14 @@ export function MockExamBank({
   // Core Objective Topic Drill state
   const [mcqTopicFilter, setMcqTopicFilter] = useState<AeMcqTopicId>('all');
   const [mcqIncludeMultiAndJudge, setMcqIncludeMultiAndJudge] = useState<boolean>(true);
+
+  // Teacher-Emphasized 23 Problems & 112 Related Exam-Style Topics state (unified quiz workbench)
+  const [teacherDeckMode, setTeacherDeckMode] = useState<TeacherDeckMode>(
+    initialTeacherMode ?? 'core23',
+  );
+  const [teacherChapterFilter, setTeacherChapterFilter] = useState<TeacherChapterFilter>('all');
+  const [teacherTargetCode, setTeacherTargetCode] = useState<string>('all');
+  const [showTeacherStylePatterns, setShowTeacherStylePatterns] = useState<boolean>(false);
 
   // Dynamic Wrong-Question Reinforcement Queue state (persisted across reloads)
   const [reinforcementByDeck, setReinforcementByDeck] = useState<
@@ -532,7 +540,13 @@ export function MockExamBank({
   useEffect(() => {
     if (!initialJumpNonce) return;
     if (initialTab === 'teacher') {
+      if (initialTeacherMode) {
+        setTeacherDeckMode(initialTeacherMode);
+      }
+      setTeacherChapterFilter('all');
+      setTeacherTargetCode('all');
       setBankTab('teacher');
+      setCurIndex(0);
       setLastSubmission(null);
       return;
     }
@@ -578,6 +592,7 @@ export function MockExamBank({
     initialJumpNonce,
     initialTab,
     initialComposePreset,
+    initialTeacherMode,
     initialPaperId,
     initialQuestionIdx,
     initialChapterFilter,
@@ -652,6 +667,75 @@ export function MockExamBank({
     return buildAeObjectiveTopicPool(dataset.questions, mcqTopicFilter, mcqIncludeMultiAndJudge);
   }, [dataset, mcqTopicFilter, mcqIncludeMultiAndJudge]);
 
+  const teacherDeckMeta = useMemo(() => {
+    const modePoolIds = (mode: TeacherDeckMode, ch: TeacherChapterFilter, code: string): string[] => {
+      if (mode === 'core23') {
+        return TEACHER_CORE_ITEMS.filter((it) => ch === 'all' || it.chapterId === ch).map(
+          (it) => it.questionId,
+        );
+      }
+      const ids: string[] = [];
+      for (const track of RELATED_STYLE_TRACKS) {
+        if (ch !== 'all' && track.chapterId !== ch) continue;
+        for (const item of track.items) {
+          if (mode === 'related_calc' && item.kind !== 'calc') continue;
+          if (mode === 'related_obj' && item.kind !== 'objective') continue;
+          if (code !== 'all' && !item.targetCodes.includes(code)) continue;
+          ids.push(item.questionId);
+        }
+      }
+      return ids;
+    };
+
+    const currentIds = modePoolIds(teacherDeckMode, teacherChapterFilter, teacherTargetCode);
+    const questions = currentIds
+      .map((id) => qById.get(id))
+      .filter((x): x is MockQuestion => Boolean(x));
+
+    const chapterCounts: Record<TeacherChapterFilter, number> = {
+      all: modePoolIds(teacherDeckMode, 'all', 'all').length,
+      ch2: modePoolIds(teacherDeckMode, 'ch2', 'all').length,
+      ch3: modePoolIds(teacherDeckMode, 'ch3', 'all').length,
+      ch4: modePoolIds(teacherDeckMode, 'ch4', 'all').length,
+      ch5: modePoolIds(teacherDeckMode, 'ch5', 'all').length,
+      ch6: modePoolIds(teacherDeckMode, 'ch6', 'all').length,
+      ch7: modePoolIds(teacherDeckMode, 'ch7', 'all').length,
+    };
+
+    const activeTrackCodes =
+      teacherChapterFilter === 'all'
+        ? []
+        : (RELATED_STYLE_TRACKS.find((t) => t.chapterId === teacherChapterFilter)?.targetCodes ?? []);
+
+    const modeTitles: Record<TeacherDeckMode, string> = {
+      core23: '老师专门强调 23 题专题',
+      related_calc: '同风格高度相关大题专题',
+      related_obj: '同考点客观速判专题',
+      related_all: '全部高度相关题专题',
+    };
+    const deckIdMap: Record<TeacherDeckMode, number> = {
+      core23: -700,
+      related_calc: -701,
+      related_obj: -702,
+      related_all: -703,
+    };
+
+    const suffix =
+      teacherTargetCode !== 'all'
+        ? ` · 对标习题 ${teacherTargetCode}`
+        : teacherChapterFilter !== 'all'
+          ? ` · 第 ${teacherChapterFilter.replace('ch', '')} 章`
+          : '';
+
+    return {
+      deckId: deckIdMap[teacherDeckMode],
+      title: `${modeTitles[teacherDeckMode]}${suffix}`,
+      questions,
+      chapterCounts,
+      activeTrackCodes,
+    };
+  }, [teacherDeckMode, teacherChapterFilter, teacherTargetCode, qById]);
+
   const wrongQuestions = useMemo(() => {
     if (!dataset) return [];
     return dataset.questions.filter((q) => isCurrentlyWrong(q, practiceState));
@@ -694,6 +778,14 @@ export function MockExamBank({
         .map((id) => qById.get(id))
         .filter((x): x is MockQuestion => Boolean(x));
       return { deckId: paper.id, title: paper.title, questions: applyType(raw), unfilteredQuestions: raw };
+    }
+    if (bankTab === 'teacher') {
+      return {
+        deckId: teacherDeckMeta.deckId,
+        title: teacherDeckMeta.title,
+        questions: teacherDeckMeta.questions,
+        unfilteredQuestions: teacherDeckMeta.questions,
+      };
     }
     if (bankTab === 'compose') {
       const qs = composedExam?.questions ?? [];
@@ -748,6 +840,7 @@ export function MockExamBank({
     dataset,
     bankTab,
     selectedPaperId,
+    teacherDeckMeta,
     typeFilter,
     qById,
     composedExam,
@@ -868,7 +961,7 @@ export function MockExamBank({
 
   // Report phone quiz focus mode so bottom tab bar hides while actively answering
   useEffect(() => {
-    onQuizFocusChange(bankTab !== 'browse' && bankTab !== 'teacher' && activeQuestions.length > 0);
+    onQuizFocusChange(bankTab !== 'browse' && activeQuestions.length > 0);
   }, [bankTab, activeQuestions.length, onQuizFocusChange]);
 
   // Track resume progress on paper mode
@@ -899,7 +992,7 @@ export function MockExamBank({
   const optionPickRef = useRef<(q: ReinforcedMockQuestion, origKey: string) => void>(() => {});
 
   useEffect(() => {
-    if (bankTab === 'browse' || bankTab === 'teacher' || !currentQ) return;
+    if (bankTab === 'browse' || !currentQ) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const target = e.target as HTMLElement | null;
@@ -1556,13 +1649,28 @@ export function MockExamBank({
       else if (isWrong) cls += ' sheet-cell--wrong';
       else if (isPending) cls += ' sheet-cell--picked';
 
+      const coreMeta =
+        bankTab === 'teacher' && teacherDeckMode === 'core23'
+          ? TEACHER_CORE_BY_QID.get(item.id)
+          : undefined;
+      const relMeta =
+        bankTab === 'teacher' && teacherDeckMode !== 'core23'
+          ? TEACHER_RELATED_BY_QID.get(item.id)
+          : undefined;
+      const cellLabel = coreMeta ? coreMeta.code : String(idx + 1);
+      if (coreMeta) cls += ' sheet-cell--code';
+
       const displayType = reinf
         ? reinf.kind === 'repeat'
           ? `错题重练 ${reinf.repeatIndex}/${reinf.repeatTotal}`
           : `关联巩固 · ${reinf.reasons[0] ?? '同考点'}`
-        : isCalcSlot
-          ? '计算大题 · 10分'
-          : item.type;
+        : coreMeta
+          ? `习题 ${coreMeta.code} · ${coreMeta.archetype}`
+          : relMeta
+            ? `对标 ${relMeta.targetCodes.join('/')} · ${item.type}`
+            : isCalcSlot
+              ? '计算大题 · 10分'
+              : item.type;
       const statusLabel =
         allowShowAnswer && isCalcSlot && calcSc !== undefined
           ? `自评 ${calcSc}/10分`
@@ -1587,7 +1695,7 @@ export function MockExamBank({
           aria-label={`第 ${idx + 1} 题（${displayType}，${statusLabel}）`}
           title={`第 ${idx + 1} 题 · ${displayType} · ${statusLabel}`}
         >
-          <span className="sheet-cell__num">{idx + 1}</span>
+          <span className="sheet-cell__num">{cellLabel}</span>
           {reinf && (
             <span className="sheet-cell__reinf-tag">
               {reinf.kind === 'repeat' ? `重${reinf.repeatIndex}` : '关'}
@@ -2170,7 +2278,7 @@ export function MockExamBank({
               aria-selected={bankTab === id}
               onClick={() => {
                 setBankTab(id);
-                if (id !== 'browse' && id !== 'teacher') {
+                if (id !== 'browse') {
                   setCurIndex(0);
                   setLastSubmission(null);
                 }
@@ -2182,7 +2290,7 @@ export function MockExamBank({
           ))}
         </ScrollStrip>
 
-        {bankTab !== 'browse' && bankTab !== 'teacher' && (
+        {bankTab !== 'browse' && (
           <div className="segmented" role="group" aria-label="判分方式">
             <button
               type="button"
@@ -2251,6 +2359,174 @@ export function MockExamBank({
                 </button>
               );
             })}
+          </div>
+        </div>
+      )}
+
+      {/* Mode Teacher: Unified Quiz Workbench Filter Bar for Teacher-Emphasized 23 Problems + 112 Related Topics */}
+      {bankTab === 'teacher' && (
+        <div className="paper-picker-bar">
+          <div className="compose-banner" role="region" aria-label="老师重点与高度相关题专题筛选">
+            <div className="compose-banner__top">
+              <div className="compose-banner__meta">
+                <span className="badge badge--ink">
+                  {teacherDeckMode === 'core23'
+                    ? '专题一 · 老师专门强调 23 题'
+                    : teacherDeckMode === 'related_calc'
+                      ? '专题二 · 同风格高度相关大题'
+                      : teacherDeckMode === 'related_obj'
+                        ? '专题二 · 同考点客观速判题'
+                        : '专题二 · 全部高度相关题'}
+                </span>
+                <span className="compose-banner__rule num">
+                  当前题组 {teacherDeckMeta.questions.length} 题 · 右侧答题卡支持直接跳题 · 覆盖第 2–7 章
+                </span>
+              </div>
+              <div className="compose-banner__actions">
+                <button
+                  type="button"
+                  className="btn btn--primary btn--sm"
+                  onClick={() => {
+                    setComposePreset('teacher');
+                    setBankTab('compose');
+                    setCurIndex(0);
+                    setLastSubmission(null);
+                  }}
+                >
+                  <Shuffle size={14} aria-hidden="true" />
+                  <span>按此风格组 100 分卷</span>
+                </button>
+                <button
+                  type="button"
+                  className={showTeacherStylePatterns ? 'btn btn--accent-outline btn--sm' : 'btn btn--secondary btn--sm'}
+                  aria-expanded={showTeacherStylePatterns}
+                  onClick={() => setShowTeacherStylePatterns((v) => !v)}
+                >
+                  <BookOpen size={14} aria-hidden="true" />
+                  <span>{showTeacherStylePatterns ? '收起考卷风格拆解' : '考卷风格拆解'}</span>
+                </button>
+                {teacherDeckMode !== 'core23' && (
+                  <ToggleSwitch
+                    id="ae-teacher-shuffle-switch"
+                    checked={shuffleOptionsEnabled}
+                    onChange={setShuffleOptionsEnabled}
+                    label="选项乱序"
+                  />
+                )}
+              </div>
+            </div>
+
+            <div className="compose-banner__presets" role="group" aria-label="选择老师重点专题模块">
+              {(
+                [
+                  ['core23', `老师强调原题 (${TEACHER_CORE_ITEMS.length})`],
+                  ['related_calc', `同风格高度相关大题 (${TEACHER_RELATED_CALC_IDS.length})`],
+                  ['related_obj', `同考点客观速判 (${TEACHER_RELATED_OBJ_IDS.length})`],
+                  [
+                    'related_all',
+                    `全部高度相关题 (${TEACHER_RELATED_CALC_IDS.length + TEACHER_RELATED_OBJ_IDS.length})`,
+                  ],
+                ] as Array<[TeacherDeckMode, string]>
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={teacherDeckMode === id ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+                  aria-pressed={teacherDeckMode === id}
+                  onClick={() => {
+                    setTeacherDeckMode(id);
+                    setTeacherTargetCode('all');
+                    setCurIndex(0);
+                    setLastSubmission(null);
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <div className="type-filter-bar" role="group" aria-label="按章节筛选专题题目">
+              <span className="type-filter-bar__label">章节：</span>
+              {(
+                [
+                  ['all', '全部章节'],
+                  ['ch2', '第2章 · 2-6~2-10'],
+                  ['ch3', '第3章 · 3-7/10/12'],
+                  ['ch4', '第4章 · 4-5/7/9'],
+                  ['ch5', '第5章 · 5-4~5-9'],
+                  ['ch6', '第6章 · 6-7/13/16'],
+                  ['ch7', '第7章 · 7-4/6/10/13'],
+                ] as Array<[TeacherChapterFilter, string]>
+              ).map(([chId, chLabel]) => (
+                <button
+                  key={chId}
+                  type="button"
+                  className={teacherChapterFilter === chId ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+                  aria-pressed={teacherChapterFilter === chId}
+                  onClick={() => {
+                    setTeacherChapterFilter(chId);
+                    setTeacherTargetCode('all');
+                    setCurIndex(0);
+                  }}
+                >
+                  {chLabel} ({teacherDeckMeta.chapterCounts[chId]})
+                </button>
+              ))}
+            </div>
+
+            {teacherDeckMode !== 'core23' &&
+              (teacherDeckMeta.activeTrackCodes.length > 0 || teacherTargetCode !== 'all') && (
+                <div className="type-filter-bar" role="group" aria-label="按对标原题号筛选关联题">
+                  <span className="type-filter-bar__label">对标原题：</span>
+                  <button
+                    type="button"
+                    className={teacherTargetCode === 'all' ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+                    onClick={() => {
+                      setTeacherTargetCode('all');
+                      setCurIndex(0);
+                    }}
+                  >
+                    全部对标
+                  </button>
+                  {(teacherDeckMeta.activeTrackCodes.length > 0
+                    ? teacherDeckMeta.activeTrackCodes
+                    : [teacherTargetCode]
+                  ).map((code) => (
+                    <button
+                      key={code}
+                      type="button"
+                      className={
+                        teacherTargetCode === code ? 'chip chip--active chip--sm num' : 'chip chip--sm num'
+                      }
+                      onClick={() => {
+                        setTeacherTargetCode(code);
+                        setCurIndex(0);
+                      }}
+                    >
+                      习题 {code}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+            {showTeacherStylePatterns && (
+              <div className="tf-style-drawer" role="region" aria-label="23 题考卷命题风格拆解">
+                <div className="tf-pattern-grid">
+                  {EXAM_STYLE_PATTERNS.map((pat) => (
+                    <div key={pat.id} className="tf-pattern-card">
+                      <div className="tf-pattern-card__head">
+                        <span className="badge badge--ink">{pat.tag}</span>
+                        <span className="badge badge--accent num">对应：{pat.targetCodes.join(' · ')}</span>
+                      </div>
+                      <h4 className="tf-pattern-card__title">{pat.title}</h4>
+                      <p className="tf-pattern-card__desc">
+                        <RichInline text={pat.description} />
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}
@@ -2503,7 +2779,7 @@ export function MockExamBank({
       )}
 
       {/* Exam Mode Countdown Timer Bar */}
-      {bankTab !== 'browse' && bankTab !== 'teacher' && quizRuleMode === 'exam' && (
+      {bankTab !== 'browse' && quizRuleMode === 'exam' && (
         <div className="exam-timer-bar" role="region" aria-label="整卷模考计时器">
           <div className="exam-timer-bar__left">
             <Timer size={16} aria-hidden="true" />
@@ -2560,7 +2836,7 @@ export function MockExamBank({
       )}
 
       {/* Submission Result Banner */}
-      {lastSubmission && bankTab !== 'browse' && bankTab !== 'teacher' && (
+      {lastSubmission && bankTab !== 'browse' && (
         <section className="role-card role-card--answer submission-banner" aria-label="本轮交卷成绩单">
           <div className="submission-banner__top">
             <div className="submission-banner__title">
@@ -2627,7 +2903,7 @@ export function MockExamBank({
       )}
 
       {/* Interactive Quiz Workbench */}
-      {bankTab !== 'browse' && bankTab !== 'teacher' && (
+      {bankTab !== 'browse' && (
         <>
           {activeQuestions.length === 0 ? (
             <EmptyState
@@ -2809,6 +3085,73 @@ export function MockExamBank({
                       </div>
                     </div>
                   )}
+
+                  {/* Teacher Focus Contextual Bar (outside screenshot capture scope so screenshots stay pure) */}
+                  {(bankTab === 'teacher' || (bankTab === 'paper' && selectedPaperId >= 30)) && (() => {
+                    const coreInfo = TEACHER_CORE_BY_QID.get(currentQ.id);
+                    const relInfo = TEACHER_RELATED_BY_QID.get(currentQ.id);
+                    if (coreInfo) {
+                      return (
+                        <div className="tf-quiz-context-bar" role="note" aria-label="老师强调原题定位">
+                          <div className="tf-quiz-context-bar__main">
+                            <span className="badge badge--ink num">老师强调 · 习题 {coreInfo.code}</span>
+                            <span className="tf-quiz-context-bar__text">{coreInfo.archetype}</span>
+                          </div>
+                          <button
+                            type="button"
+                            className="btn btn--secondary btn--xs"
+                            onClick={() => {
+                              setBankTab('teacher');
+                              setTeacherDeckMode('related_all');
+                              setTeacherChapterFilter(coreInfo.chapterId);
+                              setTeacherTargetCode(coreInfo.code);
+                              setCurIndex(0);
+                              setLastSubmission(null);
+                            }}
+                          >
+                            <Layers size={13} aria-hidden="true" />
+                            <span>刷本题相关题 {coreInfo.relatedIds.length} 道</span>
+                          </button>
+                        </div>
+                      );
+                    }
+                    if (relInfo) {
+                      const firstCode = relInfo.targetCodes[0];
+                      return (
+                        <div className="tf-quiz-context-bar" role="note" aria-label="同风格高度相关题定位">
+                          <div className="tf-quiz-context-bar__main">
+                            <span className="badge badge--ink num">
+                              对标习题 {relInfo.targetCodes.join(' / ')}
+                            </span>
+                            <span className="tf-quiz-context-bar__text">
+                              <RichInline text={relInfo.relationNote} />
+                            </span>
+                          </div>
+                          {firstCode && (
+                            <button
+                              type="button"
+                              className="btn btn--secondary btn--xs"
+                              onClick={() => {
+                                const targetIdx = TEACHER_CORE_ITEMS.findIndex(
+                                  (x) => x.code === firstCode,
+                                );
+                                setBankTab('teacher');
+                                setTeacherDeckMode('core23');
+                                setTeacherChapterFilter('all');
+                                setTeacherTargetCode('all');
+                                setCurIndex(targetIdx >= 0 ? targetIdx : 0);
+                                setLastSubmission(null);
+                              }}
+                            >
+                              <BookOpen size={13} aria-hidden="true" />
+                              <span>回看原题 {firstCode}</span>
+                            </button>
+                          )}
+                        </div>
+                      );
+                    }
+                    return null;
+                  })()}
 
                   <div ref={quizCaptureRef} className="quiz-capture-scope">
                   {/* Original Stem Card */}
@@ -3096,6 +3439,26 @@ export function MockExamBank({
                             </span>
                           )}
                         </div>
+                        {(() => {
+                          const coreInfo = TEACHER_CORE_BY_QID.get(currentQ.id);
+                          if (!coreInfo) return null;
+                          return (
+                            <div className="tf-method-box">
+                              <div className="tf-method-box__row">
+                                <span className="tf-method-box__tag">考法骨架</span>
+                                <div className="tf-method-box__text">
+                                  <RichInline text={coreInfo.methodSummary} />
+                                </div>
+                              </div>
+                              <div className="tf-method-box__row">
+                                <span className="tf-method-box__tag tf-method-box__tag--warn">易错提醒</span>
+                                <div className="tf-method-box__text">
+                                  <RichInline text={coreInfo.examTip} />
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })()}
                         <RichExamContent markdown={currentQ.answerMarkdown} />
                         {(() => {
                           const richAnchors = currentQ.anchors
@@ -3325,51 +3688,6 @@ export function MockExamBank({
             </div>
           )}
         </>
-      )}
-
-      {/* Mode Teacher: Dedicated Teacher-Emphasized 23 Problems + 112 Related Exam-Style Topics */}
-      {bankTab === 'teacher' && (
-        <Suspense fallback={<SkeletonCards count={4} label="正在载入老师重点 23 题与高度相关题专题…" />}>
-          <TeacherFocusStudio
-            cardIndex={cardIndex}
-            problemIndex={problemIndex}
-            userState={userState}
-            mockPractice={practiceState}
-            mockDataset={dataset}
-            mockLoading={loading}
-            mockError={error}
-            onRetryMockLoad={onRetryLoad}
-            onToggleChecked={onToggleChecked}
-            onUpdateCustomNote={onUpdateCustomNote}
-            onOpenContext={onOpenContext}
-            onUpdateSelfNote={onUpdateSelfNote}
-            onRecordSubjective={onRecordSubjective}
-            onRecordOptionSelect={onRecordOptionSelect}
-            onSubmitMultiOption={onSubmitMultiOption}
-            onJumpToPaper={(paperId, questionIdx) => {
-              setSelectedPaperId(paperId);
-              setTypeFilter('all');
-              setBankTab('paper');
-              setCurIndex(questionIdx ?? 0);
-              setLastSubmission(null);
-              window.setTimeout(() => {
-                quizAreaRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }, 40);
-            }}
-            onJumpToTeacherCompose={() => {
-              setComposePreset('teacher');
-              setBankTab('compose');
-              setCurIndex(0);
-              setLastSubmission(null);
-              window.setTimeout(() => {
-                quizAreaRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }, 40);
-            }}
-            onJumpToCard={onJumpToCard}
-            onJumpToProblem={onJumpToDeepProblem}
-            onSwitchToFeedback={onSwitchToFeedback}
-          />
-        </Suspense>
       )}
 
       {/* Mode E: Full Bank Search & Browse */}

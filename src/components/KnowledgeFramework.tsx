@@ -198,7 +198,9 @@ interface KnowledgeFrameworkProps {
   onJumpToChapterProblems: (chapterId: string) => void;
   onJumpToChapterQuiz: (chapterId: string) => void;
   onJumpToPaper: (paperId: number, questionIdx?: number) => void;
-  onJumpToTeacherFocus: () => void;
+  onJumpToTeacherFocus: (
+    mode?: 'core23' | 'related_calc' | 'related_obj' | 'related_all',
+  ) => void;
   onJumpToTeacherCompose: () => void;
   onJumpToSrsReview: () => void;
   onJumpToReaderDoc: (docFile: string, isPpt: boolean) => void;
@@ -484,18 +486,18 @@ export function KnowledgeFramework({
           <button
             type="button"
             className="btn btn--primary btn--sm"
-            onClick={onJumpToTeacherFocus}
+            onClick={() => onJumpToTeacherFocus('core23')}
           >
             <Award size={14} aria-hidden="true" />
-            <span>进入在线刷题 · 老师重点专题</span>
+            <span>刷老师强调 23 题</span>
           </button>
           <button
             type="button"
             className="btn btn--secondary btn--sm"
-            onClick={() => onJumpToPaper(30, 0)}
+            onClick={() => onJumpToTeacherFocus('related_all')}
           >
             <Play size={14} aria-hidden="true" />
-            <span>直接刷 23 道原题卷</span>
+            <span>刷 112 道高度相关题</span>
           </button>
           <button
             type="button"

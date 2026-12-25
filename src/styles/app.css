@@ -7422,6 +7422,38 @@ th .katex-inline-wrap--formula {
   );
   margin-bottom: var(--space-3);
 }
+.tf-quiz-context-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 9px 12px;
+  border: 1px solid var(--color-gold-border);
+  border-left: 4px solid var(--color-textbook-mark-underline);
+  background: var(--color-gold-soft);
+}
+.tf-quiz-context-bar__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.tf-quiz-context-bar__text {
+  font-size: var(--text-13);
+  line-height: 1.5;
+  color: var(--color-text);
+}
+.tf-style-drawer {
+  padding-top: var(--space-2);
+  border-top: 1px dashed var(--color-border-strong);
+}
+.sheet-cell--code {
+  font-size: 12px;
+  letter-spacing: -0.02em;
+}
 .tf-studio {
   display: flex;
   flex-direction: column;

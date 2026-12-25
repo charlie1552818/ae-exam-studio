@@ -353,6 +353,9 @@ export default function App() {
   const [mockSeedComposePreset, setMockSeedComposePreset] = useState<
     'balanced' | 'highfreq' | 'unseen' | 'teacher' | undefined
   >(undefined);
+  const [mockSeedTeacherMode, setMockSeedTeacherMode] = useState<
+    'core23' | 'related_calc' | 'related_obj' | 'related_all' | undefined
+  >(undefined);
   const [mockJumpNonce, setMockJumpNonce] = useState<number>(0);
 
   // Lazy-loaded datasets (cached in IndexedDB)
@@ -1355,16 +1358,20 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
-  const handleJumpToTeacherFocus = useCallback(() => {
-    setMockSeedChapter(undefined);
-    setMockSeedPaperId(undefined);
-    setMockSeedQuestionIdx(undefined);
-    setMockSeedComposePreset(undefined);
-    setMockSeedTab('teacher');
-    setMockJumpNonce((n) => n + 1);
-    setActiveView('mockbank');
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
+  const handleJumpToTeacherFocus = useCallback(
+    (mode: 'core23' | 'related_calc' | 'related_obj' | 'related_all' = 'core23') => {
+      setMockSeedChapter(undefined);
+      setMockSeedPaperId(undefined);
+      setMockSeedQuestionIdx(undefined);
+      setMockSeedComposePreset(undefined);
+      setMockSeedTeacherMode(mode);
+      setMockSeedTab('teacher');
+      setMockJumpNonce((n) => n + 1);
+      setActiveView('mockbank');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    },
+    [],
+  );
 
   const handleJumpToTeacherCompose = useCallback(() => {
     setMockSeedChapter(undefined);
@@ -1789,13 +1796,12 @@ export default function App() {
                 error={mockError}
                 onRetryLoad={fetchMockExams}
                 chapters={STUDY_INDEX.chapters}
-                cardIndex={STUDY_INDEX.cardIndex}
-                problemIndex={STUDY_INDEX.problemIndex}
                 initialChapterFilter={mockSeedChapter}
                 initialPaperId={mockSeedPaperId}
                 initialQuestionIdx={mockSeedQuestionIdx}
                 initialTab={mockSeedTab}
                 initialComposePreset={mockSeedComposePreset}
+                initialTeacherMode={mockSeedTeacherMode}
                 initialJumpNonce={mockJumpNonce}
                 userState={userState}
                 onToggleChecked={handleToggleChecked}
@@ -1821,8 +1827,6 @@ export default function App() {
                 onOpenPptRef={handleOpenPptRef}
                 onOpenPdf={handleOpenPdf}
                 onJumpToDeepProblem={handleJumpToProblem}
-                onJumpToCard={handleJumpToCard}
-                onSwitchToFeedback={() => setActiveView('feedback')}
               />
             )}
 

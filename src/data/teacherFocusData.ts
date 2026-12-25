@@ -651,3 +651,25 @@ export const TEACHER_RELATED_ID_SET = new Set<string>([
   ...TEACHER_RELATED_CALC_IDS,
   ...TEACHER_RELATED_OBJ_IDS,
 ]);
+
+export const TEACHER_CORE_BY_QID = new Map<string, TeacherCoreItem>(
+  TEACHER_CORE_ITEMS.map((item) => [item.questionId, item]),
+);
+
+export const TEACHER_CORE_BY_CODE = new Map<string, TeacherCoreItem>(
+  TEACHER_CORE_ITEMS.map((item) => [item.code, item]),
+);
+
+export interface RelatedExamLookup extends RelatedExamItem {
+  chapterId: 'ch2' | 'ch3' | 'ch4' | 'ch5' | 'ch6' | 'ch7';
+  chapterNum: number;
+}
+
+export const TEACHER_RELATED_BY_QID = new Map<string, RelatedExamLookup>(
+  RELATED_STYLE_TRACKS.flatMap((track) =>
+    track.items.map((item) => [
+      item.questionId,
+      { ...item, chapterId: track.chapterId, chapterNum: track.chapterNum },
+    ]),
+  ),
+);
