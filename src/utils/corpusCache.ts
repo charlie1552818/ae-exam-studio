@@ -1,6 +1,6 @@
 const DB_NAME = 'ae-exam-studio-cache-v1';
 const STORE_NAME = 'json_datasets';
-const CACHE_VERSION = '2026-12-25-v7';
+const CACHE_VERSION = '2026-12-25-v8';
 
 interface CacheEnvelope<T> {
   key: string;
@@ -75,7 +75,14 @@ export async function fetchJsonCached<T>(cacheKey: string, url: string): Promise
   if (cached !== null) {
     return cached;
   }
-  const res = await fetch(url);
+  const sep = url.includes('?') ? '&' : '?';
+  const versionedUrl = `${url}${sep}v=${encodeURIComponent(CACHE_VERSION)}`;
+  let res: Response;
+  try {
+    res = await fetch(versionedUrl, { cache: 'no-cache' });
+  } catch {
+    res = await fetch(url);
+  }
   if (!res.ok) {
     throw new Error(`HTTP ${res.status}`);
   }

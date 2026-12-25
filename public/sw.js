@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'ae-studio-shell-v20';
-const RUNTIME_CACHE = 'ae-studio-runtime-v20';
+const SHELL_CACHE = 'ae-studio-shell-v21';
+const RUNTIME_CACHE = 'ae-studio-runtime-v21';
 const PDF_CACHE_PRESERVE = 'ae-exam-pdf-v1';
 const MAX_RUNTIME_ENTRIES = 320;
 
@@ -71,6 +71,28 @@ self.addEventListener('fetch', (event) => {
   const isCacheableAsset =
     /\.(?:js|css|woff2?|svg|png|json|pdf|webmanifest)$/i.test(url.pathname);
   if (!isCacheableAsset) return;
+
+  const isMutableDataOrCircuit =
+    /\.json$/i.test(url.pathname) || /\/circuits\/[^/]+\.svg$/i.test(url.pathname);
+
+  if (isMutableDataOrCircuit) {
+    event.respondWith(
+      caches.open(RUNTIME_CACHE).then(async (cache) => {
+        try {
+          const res = await fetch(req, { cache: 'no-cache' });
+          if (res && res.ok && res.status === 200) {
+            cache.put(req, res.clone()).then(() => trimCache(RUNTIME_CACHE, MAX_RUNTIME_ENTRIES));
+          }
+          return res;
+        } catch {
+          const exact = await cache.match(req);
+          if (exact) return exact;
+          return (await cache.match(url.origin + url.pathname)) || Response.error();
+        }
+      }),
+    );
+    return;
+  }
 
   event.respondWith(
     caches.open(RUNTIME_CACHE).then(async (cache) => {
