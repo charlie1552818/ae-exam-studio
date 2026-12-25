@@ -35013,7 +35013,7 @@
     "subHeading": "",
     "page": "P182",
     "searchPrefix": "```circuit题5-9图Rails: +V_C",
-    "text": "```circuit\n题5-9图\nRails: +V_CC (top), GND (bottom rail)\nActive devices (four direct-coupled unlabeled BJTs left-to-right: T_1, T_2, T_3, T_4):\n- Input source \\dot{U}_s: (+) at bottom of R_s, (-) at GND; R_s: \\dot{U}_s(+) -- N_B1\n- T_1 (NPN): B=N_B1, C=N_C1, E=N_E1; R_1 (+V_CC -- N_C1), R_2 (N_E1 -- GND)\n- T_2 (PNP): B=N_C1, E=+V_CC, C=N_C2; R_3 (N_C2 -- GND)\n- T_3 (NPN): B=N_C2, C=N_C3, E=N_E3; R_4 (+V_CC -- N_C3), R_5 (N_E3 -- GND)\n- T_4 (PNP): B=N_C3, E=N_E4, C=N_C4; R_6 (+V_CC -- N_E4), R_7 (N_C4 -- GND)\n- Load: C_L (N_E4 -- GND); output \\dot{U}_o taken across C_L (top terminal at N_E4, bottom terminal at GND)\n```"
+    "text": "```circuit\n题5-9图\nRails: +V_CC (top, open terminal on right), GND (bottom rail under R_5)\nActive devices (four direct-coupled unlabeled CE BJTs left-to-right: T_1, T_2, T_3, T_4):\n- Input source \\dot{U}_s: (+) at bottom of vertical R_s, (-) at GND; R_s: \\dot{U}_s(+) -- N_B1\n- T_1 (NPN CE): B=N_B1, C=N_C1, E=N_E1; R_1 (+V_CC -- N_C1), R_2 (N_E1 -- GND)\n- T_2 (PNP CE): B=N_C1, E=N_E2, C=N_C2; unlabeled emitter resistor (+V_CC -- N_E2), R_3 (N_C2 -- GND)\n- T_3 (NPN CE): B=N_C2, C=N_C3, E=N_E3; R_4 (+V_CC -- N_C3), R_5 (N_E3 -- GND)\n- T_4 (NPN CE): B=N_C3, C=N_C4, E=N_E4; R_6 (+V_CC -- N_C4), R_7 (N_E4 -- GND)\n- Load: C_L (N_C4 -- GND); output \\dot{U}_o taken across C_L (top terminal at N_C4, bottom terminal at GND)\n```"
   },
   {
     "id": "tb-02919",
@@ -45885,7 +45885,7 @@
     "subHeading": "",
     "page": "P242",
     "searchPrefix": "```circuit题7-4图Rails: +V_C",
-    "text": "```circuit\n题7-4图\nRails: +V_CC, -V_CC, GND\nSubcircuit 1 (two-stage differential-input amplifier, open terminals ①, ②, ③, ④):\n- Differential pair: two N-channel MOSFETs M_1 (left) and M_2 (right) with common source N_S:\n  - M_1: G=①, D=N_D1, S=N_S\n  - M_2: G=③, D=+V_CC, S=N_S\n  - R_2: +V_CC -- N_D1\n  - Tail constant-current source I: N_S -- -V_CC\n  - Left gate resistor R_1 (1 kΩ): ① -- ② (② connected to GND)\n  - Right gate resistor R_1: ③ -- GND\n- Second stage: PNP BJT VT (B=N_D1, E=N_E, C=N_C):\n  - R_3: +V_CC -- N_E\n  - R_4: N_C -- -V_CC\n  - Output coupling capacitor: N_C -- ④ (node ④ labeled u_O)\nSubcircuit 2 (Wien-bridge RC network, open terminals ⑤, ⑥, ⑦):\n- Series arm: ⑤ -- R (16 kΩ) -- C (0.01 μF) -- ⑥\n- Parallel arm: ⑥ -- (R || C) -- ⑦ (⑦ connected to GND)\nSubcircuit 3 (feedback resistor, open terminals ⑧, ⑨):\n- R_f: ⑧ -- ⑨\n```"
+    "text": "```circuit\n题7-4图\nRails: +V_CC, -V_CC, GND\nSubcircuit 1 (two-stage differential-input amplifier, open terminals ①, ②, ③, ④):\n- Differential pair: two N-channel enhancement-mode MOSFETs (3-segment broken channel) M_1 (left) and M_2 (right) with common source N_S:\n  - M_1: G=①, D=N_D1, S=N_S\n  - M_2: G=③, D=+V_CC, S=N_S\n  - R_2: +V_CC -- N_D1\n  - Tail constant-current source I: N_S -- -V_CC\n  - Left gate resistor R_1 (1 kΩ): ① -- ② (② connected to GND)\n  - Right gate resistor R_1: ③ -- open terminal above GND\n- Second stage: PNP BJT VT (B=N_D1, E=N_E, C=N_C):\n  - R_3: +V_CC -- N_E\n  - R_4: N_C -- -V_CC\n  - Output coupling capacitor: N_C -- ④ (node ④ labeled u_O)\nSubcircuit 2 (Wien-bridge RC network, open terminals ⑤, ⑥, ⑦):\n- Series arm: ⑤ -- R (16 kΩ) -- C (0.01 μF) -- ⑥\n- Parallel arm: ⑥ -- (C || R) -- ⑦ (⑦ is a floating open terminal with NO ground symbol; must be wired to grounded ②)\nSubcircuit 3 (feedback resistor, open terminals ⑧, ⑨):\n- R_f: ⑧ -- ⑨\n```"
   },
   {
     "id": "tb-03825",
@@ -45933,7 +45933,7 @@
     "subHeading": "",
     "page": "P242",
     "searchPrefix": "（1）$R'_{\\mathrm{W}}$ 的下限值；",
-    "text": "（1）$R'_{\\mathrm{W}}$ 的下限值；"
+    "text": "（1）$R'_{\\mathrm{w}}$ 的下限值；"
   },
   {
     "id": "tb-03829",
@@ -45957,7 +45957,7 @@
     "subHeading": "",
     "page": "P242",
     "searchPrefix": "```circuit题7-6图Ground: GND",
-    "text": "```circuit\n题7-6图\nGround: GND\nActive device: OpAmp A ('-'=N_inv, '+'=N_noninv, out=N_out)\nNegative feedback network:\n- R (10 kΩ): GND -- N_inv\n- R_f (18 kΩ): N_inv -- N_mid\n- R'_W (5.1 kΩ, variable resistor, wiper tied to N_mid): N_mid -- N_out\nPositive feedback (Wien-bridge RC network with ganged variable resistors R_2, R_3):\n- Parallel arm (between N_noninv and GND):\n  - C (0.01 μF): N_noninv -- GND\n  - Series combination of R_2 (variable) and R_1 (10 kΩ): N_noninv -- R_2 -- R_1 -- GND\n- Series arm (between N_noninv and N_out):\n  - Series combination of C (0.01 μF), R_3 (variable, 100 kΩ), and R_1 (10 kΩ): N_noninv -- C -- R_3 -- R_1 -- N_out\n- R_2 and R_3 are mechanically ganged dual potentiometers (0..100 kΩ, dashed mechanical link shown)\n```"
+    "text": "```circuit\n题7-6图\nGround: GND\nActive device: OpAmp A ('-'=N_inv, '+'=N_noninv, out=N_out)\nNegative feedback network:\n- R (10 kΩ): GND -- N_inv\n- R_f (18 kΩ): N_inv -- N_mid\n- Potentiometer (5.1 kΩ, top wiper tied to N_mid, right active segment bracketed as R'_w): N_mid -- N_out\nPositive feedback (Wien-bridge RC network with two mechanically ganged variable resistors both labeled R_2):\n- Parallel arm (between N_noninv and GND):\n  - C (0.01 μF): N_noninv -- GND\n  - Series combination of R_2 (variable, 100 kΩ) and R_1 (10 kΩ): N_noninv -- R_2 -- R_1 -- GND\n- Series arm (between N_noninv and N_out):\n  - Series combination of C (0.01 μF), R_2 (variable, 100 kΩ), and R_1 (10 kΩ): N_noninv -- C -- R_2 -- R_1 -- N_out\n- Both variable resistors labeled R_2 are mechanically ganged dual potentiometers (0..100 kΩ, horizontal dashed link shown)\n```"
   },
   {
     "id": "tb-03831",
