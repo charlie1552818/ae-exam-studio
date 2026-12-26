@@ -53,7 +53,7 @@ function Ex26BjtRegionVisual() {
               className={Math.abs(vbb - v) < 0.06 ? 'fqv__chip fqv__chip--active' : 'fqv__chip'}
               onClick={() => setVbb(v)}
             >
-              V_BB = {v} V
+              <i>V</i><sub>BB</sub> = {v} V
             </button>
           ))}
         </div>
@@ -66,20 +66,24 @@ function Ex26BjtRegionVisual() {
             step={0.05}
             value={vbb}
             onChange={(e) => setVbb(Number(e.target.value))}
-            aria-label="调节基极电源电压 V_BB"
+            aria-label="调节基极电源电压"
           />
         </label>
       </div>
 
-      <svg viewBox="0 0 580 212" className="fqv__svg" role="img" aria-label="习题 2-6 晶体管直流负载线与输入输出电压传输曲线">
+      <svg viewBox="0 0 580 218" className="fqv__svg" role="img" aria-label="习题 2-6 晶体管直流负载线与输入输出电压传输曲线">
         {/* Left: Output Characteristics & DC Load Line */}
-        <rect x="46" y="32" width="14" height="144" fill="var(--color-error-soft)" />
+        <rect x="46" y="34" width="14" height="142" fill="var(--color-error-soft)" />
         <rect x="46" y="164" width="238" height="12" fill="var(--color-warning-soft)" />
-        <line x1="46" y1="176" x2="290" y2="176" stroke="var(--color-text)" strokeWidth="1.2" />
+        <line x1="46" y1="176" x2="292" y2="176" stroke="var(--color-text)" strokeWidth="1.2" />
         <line x1="46" y1="176" x2="46" y2="24" stroke="var(--color-text)" strokeWidth="1.2" />
         <text x="46" y="17" fontSize="11" fontWeight="600" fill="var(--color-text)">输出特性与直流负载线</text>
-        <text x="262" y="193" fontSize="10" fill="var(--color-text-3)">u_CE (V)</text>
-        <text x="16" y="34" fontSize="10" fill="var(--color-text-3)">i_C</text>
+        <text x="292" y="168" fontSize="10" textAnchor="end" fill="var(--color-text-3)">
+          u<tspan dy="2.5" fontSize="7.5">CE</tspan><tspan dy="-2.5"> (V)</tspan>
+        </text>
+        <text x="16" y="34" fontSize="10" fill="var(--color-text-3)">
+          i<tspan dy="2.5" fontSize="7.5">C</tspan>
+        </text>
 
         {/* IB family curves */}
         {[2, 4.5, 7, 9.5, 11.7].map((icLev, idx) => {
@@ -97,42 +101,49 @@ function Ex26BjtRegionVisual() {
 
         {/* DC load line: (0, 12mA) to (12V, 0) */}
         <line x1={mx(0)} y1={my(12)} x2={mx(12)} y2={my(0)} stroke="var(--color-text)" strokeWidth="1.9" />
-        <text x={mx(12) - 18} y="191" fontSize="9.5" fill="var(--color-text-2)">12V</text>
-        <text x="16" y={my(12) + 4} fontSize="9.5" fill="var(--color-text-2)">12mA</text>
+        <text x={mx(12)} y="192" fontSize="9.5" textAnchor="middle" fill="var(--color-text-2)">12 V</text>
+        <text x="12" y={my(12) + 4} fontSize="9.5" fill="var(--color-text-2)">12 mA</text>
 
         {/* Operating point projections */}
         <line x1={qx} y1={qy} x2={qx} y2="176" stroke={regionTone} strokeWidth="1.2" strokeDasharray="3 2" />
         <line x1="46" y1={qy} x2={qx} y2={qy} stroke={regionTone} strokeWidth="1.2" strokeDasharray="3 2" />
         <circle cx={qx} cy={qy} r="5" fill={regionTone} stroke="var(--color-surface)" strokeWidth="1.5" />
         <text
-          x={qx > 195 ? qx - 98 : qx + 8}
-          y={qy < 54 ? qy + 15 : qy - 8}
+          x={qx > 190 ? qx - 10 : qx + 8}
+          y={qy < 54 ? qy + 16 : qy - 8}
           fontSize="11"
           fontWeight="700"
+          textAnchor={qx > 190 ? 'end' : 'start'}
           fill={regionTone}
         >
-          {regionLabel} ({uo.toFixed(1)}V)
+          {regionLabel} {uo.toFixed(1)} V
         </text>
 
         {/* Vertical divider */}
-        <line x1="306" y1="16" x2="306" y2="196" stroke="var(--color-border)" strokeWidth="1" />
+        <line x1="306" y1="16" x2="306" y2="202" stroke="var(--color-border)" strokeWidth="1" />
 
         {/* Right: u_O vs V_BB Transfer Characteristic */}
-        <text x="342" y="17" fontSize="11" fontWeight="600" fill="var(--color-text)">输出电压 u_O 随 V_BB 变化</text>
-        <line x1="342" y1="176" x2="564" y2="176" stroke="var(--color-text)" strokeWidth="1.2" />
+        <text x="342" y="17" fontSize="11" fontWeight="600" fill="var(--color-text)">
+          输出电压 u<tspan dy="2.5" fontSize="8">O</tspan><tspan dy="-2.5"> 随 V</tspan><tspan dy="2.5" fontSize="8">BB</tspan><tspan dy="-2.5"> 变化</tspan>
+        </text>
+        <line x1="342" y1="176" x2="566" y2="176" stroke="var(--color-text)" strokeWidth="1.2" />
         <line x1="342" y1="176" x2="342" y2="24" stroke="var(--color-text)" strokeWidth="1.2" />
-        <text x="530" y="193" fontSize="10" fill="var(--color-text-3)">V_BB (V)</text>
-        <text x="316" y="34" fontSize="10" fill="var(--color-text-3)">u_O</text>
+        <text x="566" y="168" fontSize="10" textAnchor="end" fill="var(--color-text-3)">
+          V<tspan dy="2.5" fontSize="7.5">BB</tspan><tspan dy="-2.5"> (V)</tspan>
+        </text>
+        <text x="316" y="34" fontSize="10" fill="var(--color-text-3)">
+          u<tspan dy="2.5" fontSize="7.5">O</tspan>
+        </text>
 
         {/* Region boundary vertical dashes at 0.7V and 1.87V */}
-        <line x1={tx(0.7)} y1="30" x2={tx(0.7)} y2="176" stroke="var(--color-border-strong)" strokeWidth="1" strokeDasharray="3 3" />
-        <line x1={tx(vbbSat)} y1="30" x2={tx(vbbSat)} y2="176" stroke="var(--color-border-strong)" strokeWidth="1" strokeDasharray="3 3" />
-        <text x={tx(0.32)} y="46" fontSize="9.5" textAnchor="middle" fill="var(--color-warning)">截止</text>
-        <text x={tx(1.28)} y="46" fontSize="9.5" textAnchor="middle" fill="var(--color-gold-accent)">放大</text>
-        <text x={tx(2.9)} y="46" fontSize="9.5" textAnchor="middle" fill="var(--color-error)">饱和</text>
-        <text x={tx(0.7)} y="190" fontSize="9" textAnchor="middle" fill="var(--color-text-3)">0.7</text>
-        <text x={tx(vbbSat)} y="190" fontSize="9" textAnchor="middle" fill="var(--color-text-3)">1.87</text>
-        <text x={tx(3)} y="190" fontSize="9" textAnchor="middle" fill="var(--color-text-3)">3.0</text>
+        <line x1={tx(0.7)} y1="32" x2={tx(0.7)} y2="176" stroke="var(--color-border-strong)" strokeWidth="1" strokeDasharray="3 3" />
+        <line x1={tx(vbbSat)} y1="32" x2={tx(vbbSat)} y2="176" stroke="var(--color-border-strong)" strokeWidth="1" strokeDasharray="3 3" />
+        <text x={tx(0.35)} y="62" fontSize="9.5" textAnchor="middle" fill="var(--color-warning)">截止</text>
+        <text x={tx(1.28)} y="62" fontSize="9.5" textAnchor="middle" fill="var(--color-gold-accent)">放大</text>
+        <text x={tx(2.9)} y="62" fontSize="9.5" textAnchor="middle" fill="var(--color-error)">饱和</text>
+        <text x={tx(0.7)} y="192" fontSize="9.5" textAnchor="middle" fill="var(--color-text-3)">0.7</text>
+        <text x={tx(vbbSat)} y="192" fontSize="9.5" textAnchor="middle" fill="var(--color-text-3)">1.87</text>
+        <text x={tx(3)} y="192" fontSize="9.5" textAnchor="middle" fill="var(--color-text-3)">3.0</text>
 
         {/* Transfer polyline */}
         <polyline
@@ -146,9 +157,9 @@ function Ex26BjtRegionVisual() {
 
       <div className="fqv__readout num">
         <span>状态 <strong>{regionLabel}</strong></span>
-        <span>I_B = <strong>{ibUa.toFixed(0)} μA</strong></span>
-        <span>I_C = <strong>{icMa.toFixed(2)} mA</strong></span>
-        <span>u_O = <strong>{uo.toFixed(1)} V</strong></span>
+        <span><i>I</i><sub>B</sub> = <strong>{ibUa.toFixed(0)} μA</strong></span>
+        <span><i>I</i><sub>C</sub> = <strong>{icMa.toFixed(2)} mA</strong></span>
+        <span><i>u</i><sub>O</sub> = <strong>{uo.toFixed(1)} V</strong></span>
       </div>
     </div>
   );
@@ -421,7 +432,7 @@ function Ex616ComparatorsVisual() {
           ))}
         </div>
         <label className="fqv__slider">
-          <span>u_I = {uiVal.toFixed(1)} V</span>
+          <span><i>u</i><sub>I</sub> = {uiVal.toFixed(1)} V</span>
           <input
             type="range"
             min={-9}
@@ -429,7 +440,7 @@ function Ex616ComparatorsVisual() {
             step={0.5}
             value={uiVal}
             onChange={(e) => setUiVal(Number(e.target.value))}
-            aria-label="调节比较器输入电压 u_I"
+            aria-label="调节比较器输入电压"
           />
         </label>
       </div>
@@ -518,7 +529,7 @@ function Ex616ComparatorsVisual() {
 
       <div className="fqv__readout num">
         <span>{cur.info}</span>
-        <span>当前 u_O = <strong>{uoNow > 0 ? `+${uoNow}` : uoNow} V</strong></span>
+        <span>当前 <i>u</i><sub>O</sub> = <strong>{uoNow > 0 ? `+${uoNow}` : uoNow} V</strong></span>
       </div>
     </div>
   );
@@ -567,7 +578,7 @@ function Ex76WienVisual({ is74 = false }: { is74?: boolean }) {
       <div className="fqv__bar">
         {!is74 && (
           <label className="fqv__slider">
-            <span>R₂ = {r2} kΩ</span>
+            <span><i>R</i><sub>2</sub> = {r2} kΩ</span>
             <input
               type="range"
               min={0}
@@ -575,12 +586,18 @@ function Ex76WienVisual({ is74 = false }: { is74?: boolean }) {
               step={2}
               value={r2}
               onChange={(e) => setR2(Number(e.target.value))}
-              aria-label="调节同轴双联电阻 R2"
+              aria-label="调节同轴双联电阻"
             />
           </label>
         )}
         <label className="fqv__slider">
-          <span>{is74 ? `R_f = ${rw.toFixed(1)} kΩ` : `R'_w = ${rw.toFixed(1)} kΩ`}</span>
+          <span>
+            {is74 ? (
+              <><i>R</i><sub>f</sub> = {rw.toFixed(1)} kΩ</>
+            ) : (
+              <><i>R</i>&apos;<sub>w</sub> = {rw.toFixed(1)} kΩ</>
+            )}
+          </span>
           <input
             type="range"
             min={0.5}
@@ -628,9 +645,9 @@ function Ex76WienVisual({ is74 = false }: { is74?: boolean }) {
       </svg>
 
       <div className="fqv__readout num">
-        <span>R_eff = <strong>{rEff} kΩ</strong></span>
-        <span>f₀ = <strong>{f0 >= 1000 ? `${(f0 / 1000).toFixed(2)} kHz` : `${f0.toFixed(1)} Hz`}</strong></span>
-        <span>A_uf = <strong>{auf.toFixed(2)}</strong></span>
+        <span><i>R</i><sub>eff</sub> = <strong>{rEff} kΩ</strong></span>
+        <span><i>f</i><sub>0</sub> = <strong>{f0 >= 1000 ? `${(f0 / 1000).toFixed(2)} kHz` : `${f0.toFixed(1)} Hz`}</strong></span>
+        <span><i>A</i><sub>uf</sub> = <strong>{auf.toFixed(2)}</strong></span>
         <span>临界下限 <strong>2.0 kΩ</strong></span>
       </div>
     </div>
@@ -671,7 +688,7 @@ function Ex713PwmVisual() {
     <div className="fqv">
       <div className="fqv__bar">
         <label className="fqv__slider">
-          <span>控制电压 u_I = {ui >= 0 ? `+${ui.toFixed(1)}` : ui.toFixed(1)} V</span>
+          <span>控制电压 <i>u</i><sub>I</sub> = {ui >= 0 ? `+${ui.toFixed(1)}` : ui.toFixed(1)} V</span>
           <input
             type="range"
             min={-8}
@@ -679,7 +696,7 @@ function Ex713PwmVisual() {
             step={0.5}
             value={ui}
             onChange={(e) => setUi(Number(e.target.value))}
-            aria-label="调节 PWM 控制电压 u_I"
+            aria-label="调节 PWM 控制电压"
           />
         </label>
         <button type="button" className="fqv__chip" onClick={() => setUi(2.5)}>
@@ -758,7 +775,7 @@ function Ex310JfetRootVisual() {
     <div className="fqv">
       <div className="fqv__bar">
         <label className="fqv__slider">
-          <span>源极电阻 R_s = {rs.toFixed(1)} kΩ</span>
+          <span>源极电阻 <i>R</i><sub>s</sub> = {rs.toFixed(1)} kΩ</span>
           <input
             type="range"
             min={1.0}
@@ -812,9 +829,9 @@ function Ex310JfetRootVisual() {
       </svg>
 
       <div className="fqv__readout num">
-        <span>U_GSQ = <strong>{r1.toFixed(2)} V</strong></span>
-        <span>I_DQ = <strong>{id1.toFixed(2)} mA</strong></span>
-        <span>跨导 g_m = <strong>{gm.toFixed(2)} mS</strong></span>
+        <span><i>U</i><sub>GSQ</sub> = <strong>{r1.toFixed(2)} V</strong></span>
+        <span><i>I</i><sub>DQ</sub> = <strong>{id1.toFixed(2)} mA</strong></span>
+        <span>跨导 <i>g</i><sub>m</sub> = <strong>{gm.toFixed(2)} mS</strong></span>
       </div>
     </div>
   );

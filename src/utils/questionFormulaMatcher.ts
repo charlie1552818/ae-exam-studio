@@ -2,14 +2,29 @@ import { CRAM_FORMULAS, type CramFormulaItem } from '../data/cramSheetData';
 import type { MockQuestion } from '../types';
 import { analyzeQuestionVisuals } from './questionVisualAnalyzer';
 
-const FORMULA_BY_ID = new Map<string, CramFormulaItem>(CRAM_FORMULAS.map((f) => [f.id, f]));
+const SUPPLEMENTAL_FORMULAS: Record<string, CramFormulaItem> = {
+  'f-ch2-region': {
+    id: 'f-ch2-region',
+    chapterId: 'ch2',
+    tier: 'S',
+    title: 'BJT 截止、放大与饱和三区临界判别式',
+    formula: '$I_{\\mathrm{B}} = \\dfrac{V_{\\mathrm{BB}} - U_{\\mathrm{BEQ}}}{R_{\\mathrm{b}}}$，$I_{\\mathrm{BS}} = \\dfrac{V_{\\mathrm{CC}} - U_{\\mathrm{CES}}}{\\beta R_{\\mathrm{c}}}$，$u_{\\mathrm{O}} = V_{\\mathrm{CC}} - I_{\\mathrm{C}} R_{\\mathrm{c}}$',
+    condition: '$V_{\\mathrm{BB}} \\le U_{\\mathrm{on}}$ 为截止区；$0 < I_{\\mathrm{B}} < I_{\\mathrm{BS}}$ 为放大区；$I_{\\mathrm{B}} \\ge I_{\\mathrm{BS}}$ 为饱和区且 $u_{\\mathrm{O}} = U_{\\mathrm{CES}}$',
+    shortcut: '算出临界基极电流 $I_{\\mathrm{BS}}$ 后直接与各档 $I_{\\mathrm{B}}$ 比大小即可判区',
+  },
+};
+
+const FORMULA_BY_ID = new Map<string, CramFormulaItem>([
+  ...CRAM_FORMULAS.map((f) => [f.id, f] as const),
+  ...Object.entries(SUPPLEMENTAL_FORMULAS),
+]);
 
 /**
  * Exact hand-verified formula IDs for all 23 teacher-emphasized exercises + key companions.
  */
 const EXACT_FORMULA_MAP: Record<string, string[]> = {
   // Ch2
-  'AE-TB-C02-Q16': ['f-ch2-bjt-cur', 'f-ch2-ce'],
+  'AE-TB-C02-Q16': ['f-ch2-region', 'f-ch2-bjt-cur'],
   'AE-TB-C02-Q17': ['f-ch2-bjt-cur', 'f-ch2-rbe', 'f-ch2-ce'],
   'AE-TB-C02-Q18': ['f-ch2-bjt-cur', 'f-ch2-rbe', 'f-ch2-ce'],
   'AE-TB-C02-Q19': ['f-ch2-bjt-cur', 'f-ch2-ce'],

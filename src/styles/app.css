@@ -9165,9 +9165,11 @@ th .katex-inline-wrap--formula {
 
 .fs-formula-item__math {
   font-size: var(--text-15);
-  line-height: 1.75;
+  line-height: 2.05;
   color: var(--color-text);
   overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
 }
 
 .fs-formula-item__scene {
@@ -9206,9 +9208,10 @@ th .katex-inline-wrap--formula {
   border-left: 2px solid var(--color-gold-accent);
   background: var(--color-surface);
   font-size: var(--text-15);
-  line-height: 1.75;
+  line-height: 2.05;
   color: var(--color-text);
   overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .fs-formula-entry__scene,
