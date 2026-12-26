@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { ChevronRight } from 'lucide-react';
 import {
   CRAM_CONSTANTS_AND_UNITS,
   CRAM_FORMULAS,
@@ -8,13 +9,9 @@ import type { VisualQuestionInput } from '../utils/questionVisualAnalyzer';
 import { FocusedQuestionVisual } from './FocusedQuestionVisual';
 import { RichInline } from './RichExamContent';
 
-interface MinimalFormulaStudioProps {
-  onJumpToPractice: (chapterId: string) => void;
-}
+export type FormulaChapterId = Exclude<CramChapterId, 'all'>;
 
-type ChapterId = Exclude<CramChapterId, 'all'>;
-
-const CHAPTER_LIST: Array<{ id: ChapterId; short: string; title: string }> = [
+export const FORMULA_CHAPTER_LIST: Array<{ id: FormulaChapterId; short: string; title: string }> = [
   { id: 'ch5', short: '第5章 负反馈', title: '第 5 章 放大电路中的负反馈' },
   { id: 'ch1', short: '第1章', title: '第 1 章 半导体二极管' },
   { id: 'ch2', short: '第2章', title: '第 2 章 三极管与基本放大电路' },
@@ -26,11 +23,7 @@ const CHAPTER_LIST: Array<{ id: ChapterId; short: string; title: string }> = [
   { id: 'ch9', short: '第9章', title: '第 9 章 直流稳压电源' },
 ];
 
-/**
- * Each chapter maps to its highest-signal interactive visualization seed
- * (reusing flagship bespoke visualizers for Ch2, Ch3, Ch5, Ch6, Ch7).
- */
-const CHAPTER_VISUAL_SEED: Record<ChapterId, VisualQuestionInput> = {
+const CHAPTER_VISUAL_SEED: Record<FormulaChapterId, VisualQuestionInput> = {
   ch1: {
     id: 'formula-ch1',
     chapterId: 'ch1',
@@ -96,11 +89,14 @@ const CHAPTER_VISUAL_SEED: Record<ChapterId, VisualQuestionInput> = {
   },
 };
 
-export function MinimalFormulaStudio({ onJumpToPractice }: MinimalFormulaStudioProps) {
-  const [chapter, setChapter] = useState<ChapterId>('ch5');
+interface MinimalFormulaStudioProps {
+  chapter: FormulaChapterId;
+  onJumpToPractice: (chapterId: string) => void;
+}
 
+export function MinimalFormulaStudio({ chapter, onJumpToPractice }: MinimalFormulaStudioProps) {
   const currentChapterMeta =
-    CHAPTER_LIST.find((c) => c.id === chapter) ?? CHAPTER_LIST[0];
+    FORMULA_CHAPTER_LIST.find((c) => c.id === chapter) ?? FORMULA_CHAPTER_LIST[0];
 
   const formulas = useMemo(
     () => CRAM_FORMULAS.filter((item) => item.chapterId === chapter),
@@ -115,85 +111,76 @@ export function MinimalFormulaStudio({ onJumpToPractice }: MinimalFormulaStudioP
   const visualSeed = CHAPTER_VISUAL_SEED[chapter];
 
   return (
-    <div className="fs-page">
-      {/* Quiet Single-Line Chapter Navigation Strip */}
-      <nav className="fs-ch-strip" role="tablist" aria-label="按章节查看公式">
-        {CHAPTER_LIST.map((ch) => (
-          <button
-            key={ch.id}
-            type="button"
-            role="tab"
-            className={chapter === ch.id ? 'fs-ch-tab fs-ch-tab--active' : 'fs-ch-tab'}
-            aria-selected={chapter === ch.id}
-            onClick={() => setChapter(ch.id)}
-          >
-            {ch.short}
-          </button>
-        ))}
-      </nav>
-
-      {/* Identical Flat 2-Column Layout: Left = Formulas & Application Scenarios | Right (Sticky) = Live Interactive Visual */}
-      <div className="fs-columns">
-        <section className="fs-col-left" aria-label="该章公式与应用场景">
-          <div className="fs-sec-head">
-            <h1 className="fs-sec-label">{currentChapterMeta.title}</h1>
+    <div className="min-formulas-wrap">
+      <div className="min-spread">
+        {/* Left: Chapter Interactive Visualization */}
+        <section className="min-col-left" aria-label="章节实时交互可视化">
+          <div className="min-pane-head">
+            <span className="min-pane-head__label">公式与交互图解</span>
+            <span className="min-pane-head__topic">{currentChapterMeta.title}</span>
           </div>
 
-          <div className="fs-formula-ledger">
-            {formulas.map((item) => (
-              <article key={item.id} className="fs-formula-entry">
-                <h2 className="fs-formula-entry__title">
-                  <RichInline text={item.title} />
-                </h2>
-                <div className="fs-formula-entry__math">
-                  <RichInline text={item.formula} />
-                </div>
-                <p className="fs-formula-entry__scene">
-                  <span className="fs-inline-key">应用场景</span>
-                  <RichInline text={item.condition} />
-                </p>
-                <p className="fs-formula-entry__tip">
-                  <span className="fs-inline-key">解题要点</span>
-                  <RichInline text={item.shortcut} />
-                </p>
-              </article>
-            ))}
-          </div>
+          <FocusedQuestionVisual key={visualSeed.id} question={visualSeed} />
 
           {constants.length > 0 && (
-            <div className="fs-const-section" aria-label="常用常数与换算">
-              <div className="fs-sec-head">
-                <h2 className="fs-sec-label">常用数值与换算</h2>
-              </div>
+            <div className="min-const-box" aria-label="该章常用数值与换算">
+              <div className="min-const-box__head">常用数值与换算</div>
               {constants.map((row) => (
-                <div key={row.id} className="fs-const-line">
-                  <div className="fs-const-line__item">
+                <div key={row.id} className="min-const-row">
+                  <span className="min-const-row__k">
                     <RichInline text={row.item} />
-                  </div>
-                  <div className="fs-const-line__val">
+                  </span>
+                  <span className="min-const-row__v">
                     <RichInline text={row.value} />
-                  </div>
+                  </span>
                 </div>
               ))}
             </div>
           )}
         </section>
 
-        <aside className="fs-col-right" aria-label="章节实时交互可视化">
-          <section className="fs-block">
-            <div className="fs-sec-head">
-              <h2 className="fs-sec-label">交互可视化</h2>
+        {/* Right: Clean Hairline-Separated Formula & Scenario Ledger */}
+        <section className="min-col-right" aria-label="该章全部核心公式与应用场景">
+          <div className="min-qcard">
+            <div className="min-qcard__head">
+              <div className="min-qcard__meta">
+                <strong className="min-qcard__accent">核心公式与应用场景</strong>
+                <span>{formulas.length} 条</span>
+              </div>
               <button
                 type="button"
-                className="fs-quiet-toggle"
+                className="min-ghost-btn"
                 onClick={() => onJumpToPractice(chapter)}
               >
-                练习该章题目
+                <span>看对应题目</span>
+                <ChevronRight size={14} aria-hidden="true" />
               </button>
             </div>
-            <FocusedQuestionVisual key={visualSeed.id} question={visualSeed} />
-          </section>
-        </aside>
+
+            <div className="min-f-list">
+              {formulas.map((item) => (
+                <article key={item.id} className="min-f-item">
+                  <h2 className="min-f-item__title">
+                    <RichInline text={item.title} />
+                  </h2>
+                  <div className="min-formula-hero min-formula-hero--inline">
+                    <div className="min-formula-hero__math">
+                      <RichInline text={item.formula} />
+                    </div>
+                  </div>
+                  <p className="min-f-item__scene">
+                    <span className="min-f-key">应用场景</span>
+                    <RichInline text={item.condition} />
+                  </p>
+                  <p className="min-f-item__tip">
+                    <span className="min-f-key">解题要点</span>
+                    <RichInline text={item.shortcut} />
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   );

@@ -1,5 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Camera, Check, ChevronLeft, ChevronRight, Eye, EyeOff } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  Camera,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  EyeOff,
+  RotateCcw,
+} from 'lucide-react';
 import type { MockExamDataset, MockPracticeState, MockQuestion, UserAnnotationState } from '../types';
 import {
   TEACHER_CORE_BY_QID,
@@ -9,6 +18,11 @@ import {
 import { getFormulasForQuestion } from '../utils/questionFormulaMatcher';
 import { copyQuestionScreenshotToClipboard } from '../utils/questionScreenshot';
 import { FocusedQuestionVisual } from './FocusedQuestionVisual';
+import {
+  FORMULA_CHAPTER_LIST,
+  MinimalFormulaStudio,
+  type FormulaChapterId,
+} from './MinimalFormulaStudio';
 import { RichExamContent, RichInline } from './RichExamContent';
 import { HighlightedText } from './VerbatimLocatorBar';
 
@@ -17,8 +31,8 @@ interface FocusedStudyStudioProps {
   loading: boolean;
   error: string | null;
   onRetryLoad: () => void;
-  seedChapter?: string;
-  seedNonce: number;
+  initialSubView?: 'practice' | 'formulas';
+  appearanceControl: ReactNode;
   practiceState: MockPracticeState;
   userState: UserAnnotationState;
   onRecordOptionSelect: (
@@ -29,6 +43,13 @@ interface FocusedStudyStudioProps {
     answerKeys: string[] | undefined,
     round: number,
   ) => void;
+  onSubmitMultiOption: (
+    dedupeKey: string,
+    answerKeys: string[] | undefined,
+    round: number,
+  ) => void;
+  onResetQuestionRound: (dedupeKey: string) => void;
+  onUpdateSelfNote: (dedupeKey: string, note: string) => void;
   onToggleChecked: (tbKey: string, localKey?: string) => void;
   onOpenContext: (corpusId: string, highlight?: string) => void;
 }
@@ -47,25 +68,35 @@ type DeckKey =
   | 'ch9'
   | 'all';
 
-const DECK_OPTIONS: Array<{ key: DeckKey; label: string }> = [
-  { key: 'teacher23', label: '老师重点 23 题' },
-  { key: 'ch5', label: '第 5 章 负反馈专项' },
-  { key: 'related49', label: '同风格计算大题 49 题' },
-  { key: 'ch1', label: '第 1 章 二极管' },
-  { key: 'ch2', label: '第 2 章 三极管与放大' },
-  { key: 'ch3', label: '第 3 章 场效应管' },
-  { key: 'ch4', label: '第 4 章 差分与运放' },
-  { key: 'ch6', label: '第 6 章 运放运算与比较器' },
-  { key: 'ch7', label: '第 7 章 波形发生电路' },
-  { key: 'ch8', label: '第 8 章 功率放大电路' },
-  { key: 'ch9', label: '第 9 章 直流稳压电源' },
-  { key: 'all', label: '全部题库 518 题' },
+const DECK_GROUPS: Array<{ group: string; items: Array<{ key: DeckKey; label: string }> }> = [
+  {
+    group: '期末高回报重点专题',
+    items: [
+      { key: 'teacher23', label: '老师重点 23 题' },
+      { key: 'ch5', label: '第 5 章 负反馈专项（30 分核心）' },
+      { key: 'related49', label: '同风格计算大题 49 题' },
+    ],
+  },
+  {
+    group: '按章节逐章精刷',
+    items: [
+      { key: 'ch1', label: '第 1 章 半导体二极管' },
+      { key: 'ch2', label: '第 2 章 三极管与放大电路' },
+      { key: 'ch3', label: '第 3 章 场效应管' },
+      { key: 'ch4', label: '第 4 章 差分放大与集成运放' },
+      { key: 'ch6', label: '第 6 章 运放运算与比较器' },
+      { key: 'ch7', label: '第 7 章 波形发生电路' },
+      { key: 'ch8', label: '第 8 章 功率放大电路' },
+      { key: 'ch9', label: '第 9 章 直流稳压电源' },
+      { key: 'all', label: '全部题库 518 题' },
+    ],
+  },
 ];
 
-/**
- * Strips verbose metadata header (`**【严格对应考点】**` with internal kc-chX IDs)
- * so the reader sees the actual reasoning and derivation immediately.
- */
+const DECK_LABEL_MAP = new Map<DeckKey, string>(
+  DECK_GROUPS.flatMap((g) => g.items.map((it) => [it.key, it.label] as const)),
+);
+
 function stripVerboseMetaHeader(md: string): string {
   const cleaned = md.replace(/^\*\*【严格对应考点】\*\*[\s\S]*?(?=\n\*\*【|\n###|\n\*\*（|$)/, '').trim();
   return cleaned || md;
@@ -76,31 +107,26 @@ export function FocusedStudyStudio({
   loading,
   error,
   onRetryLoad,
-  seedChapter,
-  seedNonce,
+  initialSubView = 'practice',
+  appearanceControl,
   practiceState,
   userState,
   onRecordOptionSelect,
+  onSubmitMultiOption,
+  onResetQuestionRound,
+  onUpdateSelfNote,
   onToggleChecked,
   onOpenContext,
 }: FocusedStudyStudioProps) {
+  const [subView, setSubView] = useState<'practice' | 'formulas'>(initialSubView);
+  const [formulaChapter, setFormulaChapter] = useState<FormulaChapterId>('ch5');
   const [deck, setDeck] = useState<DeckKey>('teacher23');
   const [curIndex, setCurIndex] = useState<number>(0);
-  const [hideAnswer, setHideAnswer] = useState<boolean>(false);
+  const [revealedMap, setRevealedMap] = useState<Record<string, boolean>>({});
   const [pickerOpen, setPickerOpen] = useState<boolean>(false);
   const [shotState, setShotState] = useState<'idle' | 'busy' | 'done'>('idle');
   const pickerRef = useRef<HTMLDivElement | null>(null);
   const captureRef = useRef<HTMLDivElement | null>(null);
-
-  // Sync when user jumps from Formula view ("练习该章题目")
-  useEffect(() => {
-    if (!seedNonce || !seedChapter) return;
-    const validKeys = new Set<string>(DECK_OPTIONS.map((o) => o.key));
-    if (validKeys.has(seedChapter)) {
-      setDeck(seedChapter as DeckKey);
-      setCurIndex(0);
-    }
-  }, [seedChapter, seedNonce]);
 
   const questions = useMemo<MockQuestion[]>(() => {
     if (!dataset) return [];
@@ -114,7 +140,6 @@ export function FocusedStudyStudio({
     if (deck === 'all') {
       return dataset.questions;
     }
-    // Chapter deck: textbook exercises first, then calculation/objective
     const chQs = dataset.questions.filter((q) => q.chapterId === deck);
     return [...chQs].sort((a, b) => {
       const aTb = a.id.startsWith('AE-TB-') ? 0 : 1;
@@ -127,7 +152,6 @@ export function FocusedStudyStudio({
   const safeIdx = questions.length > 0 ? Math.min(curIndex, questions.length - 1) : 0;
   const currentQ = questions[safeIdx] ?? null;
 
-  // Close index popover on outside click / Escape
   useEffect(() => {
     if (!pickerOpen) return;
     const onDown = (e: MouseEvent) => {
@@ -146,8 +170,9 @@ export function FocusedStudyStudio({
     };
   }, [pickerOpen]);
 
-  // Keyboard Left/Right navigation
+  // Keyboard Left/Right navigation in question view
   useEffect(() => {
+    if (subView !== 'practice') return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const t = e.target as HTMLElement | null;
@@ -162,7 +187,7 @@ export function FocusedStudyStudio({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [questions.length]);
+  }, [subView, questions.length]);
 
   const matchedFormulas = useMemo(
     () => (currentQ ? getFormulasForQuestion(currentQ) : []),
@@ -174,317 +199,510 @@ export function FocusedStudyStudio({
     [currentQ],
   );
 
+  const handleToggleReveal = () => {
+    if (!currentQ) return;
+    const next = !revealedMap[currentQ.id];
+    if (next) {
+      const picked = practiceState.selectedOptions[currentQ.dedupeKey] ?? [];
+      if (
+        currentQ.options.length > 0 &&
+        picked.length > 0 &&
+        !practiceState.submittedKeys[currentQ.dedupeKey]
+      ) {
+        onSubmitMultiOption(currentQ.dedupeKey, currentQ.answerKeys, 1);
+      }
+    }
+    setRevealedMap((prev) => ({ ...prev, [currentQ.id]: next }));
+  };
+
+  const handlePickOption = (optKey: string) => {
+    if (!currentQ) return;
+    const isMulti = (currentQ.answerKeys?.length ?? 0) > 1;
+    onRecordOptionSelect(currentQ.dedupeKey, optKey, isMulti, !isMulti, currentQ.answerKeys, 1);
+    if (!isMulti) {
+      setRevealedMap((prev) => ({ ...prev, [currentQ.id]: true }));
+    }
+  };
+
+  const handleResetCurrent = () => {
+    if (!currentQ) return;
+    onResetQuestionRound(currentQ.dedupeKey);
+    onUpdateSelfNote(currentQ.dedupeKey, '');
+    setRevealedMap((prev) => ({ ...prev, [currentQ.id]: false }));
+  };
+
   const handleScreenshot = () => {
     if (!currentQ || !captureRef.current) return;
+    const hasOptions = currentQ.options.length > 0;
     const sel = practiceState.selectedOptions[currentQ.dedupeKey] ?? [];
-    const summary =
-      currentQ.options.length > 0
-        ? sel.length > 0
-          ? [...sel].sort().join('、')
-          : '尚未选择'
-        : undefined;
+    const draft = practiceState.selfNotes[currentQ.dedupeKey] ?? '';
+
+    const summary = hasOptions
+      ? sel.length > 0
+        ? [...sel].sort().join('、')
+        : '尚未选择'
+      : draft.trim()
+        ? '见上方我的作答'
+        : '尚未填写作答';
+
     setShotState('busy');
     void copyQuestionScreenshotToClipboard({
       sourceElements: [captureRef.current],
-      headerMeta: currentQ.sourceLabel || currentQ.id,
-      fileName: `模电_${currentQ.id}`,
+      headerMeta: `${DECK_LABEL_MAP.get(deck) ?? '刷题'} · 第 ${safeIdx + 1}/${questions.length} 题 · ${currentQ.type}`,
+      fileName: `模电_${currentQ.id}_题目与作答`,
       userAnswerSummary: summary,
+      userDraftText: hasOptions ? undefined : draft,
     })
       .then(() => {
         setShotState('done');
-        window.setTimeout(() => setShotState('idle'), 1800);
+        window.setTimeout(() => setShotState('idle'), 2000);
       })
       .catch(() => setShotState('idle'));
   };
 
-  if (loading && !dataset) {
-    return (
-      <div className="fs-loading">
-        <p>正在加载题目、公式与交互图解…</p>
-      </div>
-    );
-  }
+  const handleJumpFromFormula = (chId: string) => {
+    const valid: DeckKey[] = ['ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9'];
+    if (valid.includes(chId as DeckKey)) {
+      setDeck(chId as DeckKey);
+      setCurIndex(0);
+    }
+    setSubView('practice');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
 
-  if (error && !dataset) {
-    return (
-      <div className="fs-loading">
-        <p>题库加载失败：{error}</p>
-        <button type="button" className="fs-text-btn" onClick={onRetryLoad}>
-          重新加载
-        </button>
-      </div>
-    );
-  }
+  const progressPct =
+    questions.length > 0 ? Math.round(((safeIdx + 1) / questions.length) * 100) : 0;
 
-  if (!currentQ) {
-    return (
-      <div className="fs-loading">
-        <p>当前范围暂无题目。</p>
-      </div>
-    );
-  }
+  const coreMeta = currentQ ? TEACHER_CORE_BY_QID.get(currentQ.id) : undefined;
+  const selectedOpts = currentQ ? practiceState.selectedOptions[currentQ.dedupeKey] ?? [] : [];
+  const draftText = currentQ ? practiceState.selfNotes[currentQ.dedupeKey] ?? '' : '';
+  const answerKeySet = new Set(currentQ?.answerKeys ?? []);
+  const anchors = currentQ?.anchors ?? [];
+  const isRevealed = currentQ ? Boolean(revealedMap[currentQ.id]) : false;
+  const hasOptions = (currentQ?.options.length ?? 0) > 0;
+  const hasUserAttempt = hasOptions ? selectedOpts.length > 0 : draftText.trim().length > 0;
 
-  const coreMeta = TEACHER_CORE_BY_QID.get(currentQ.id);
-  const selectedOpts = practiceState.selectedOptions[currentQ.dedupeKey] ?? [];
-  const answerKeySet = new Set(currentQ.answerKeys ?? []);
-  const anchors = currentQ.anchors ?? [];
+  const primaryFormula = matchedFormulas[0];
+  const secondaryFormulas = matchedFormulas.slice(1);
 
   return (
-    <div className="fs-page">
-      {/* Ultra-Thin Quiet Context Strip: 1 deck select + minimal pager + quiet screenshot */}
-      <div className="fs-strip">
-        <div className="fs-strip__left">
-          <select
-            className="fs-deck-select"
-            aria-label="选择题组或章节"
-            value={deck}
-            onChange={(e) => {
-              setDeck(e.target.value as DeckKey);
-              setCurIndex(0);
-              setPickerOpen(false);
-            }}
-          >
-            {DECK_OPTIONS.map((opt) => (
-              <option key={opt.key} value={opt.key}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-          <span className="fs-strip__title">
-            {coreMeta ? `习题 ${coreMeta.code} ${coreMeta.archetype}` : currentQ.sourceLabel || currentQ.id}
-          </span>
-        </div>
+    <div className="min-shell">
+      {/* SINGLE 45px Sticky Topbar (matches phys-exam-studio) */}
+      <header className="min-bar">
+        <div className="min-bar__inner">
+          {subView === 'practice' ? (
+            <>
+              <div className="min-bar__left">
+                <div className="min-picker" ref={pickerRef}>
+                  <button
+                    type="button"
+                    className="min-picker__trigger"
+                    aria-expanded={pickerOpen}
+                    onClick={() => setPickerOpen((v) => !v)}
+                  >
+                    <strong className="min-picker__deck">
+                      {DECK_LABEL_MAP.get(deck) ?? '老师重点 23 题'}
+                    </strong>
+                    <span className="min-picker__idx num">
+                      {questions.length > 0 ? `${safeIdx + 1} / ${questions.length}` : '—'}
+                    </span>
+                    <ChevronDown size={14} aria-hidden="true" />
+                  </button>
 
-        <div className="fs-strip__right">
-          <div className="fs-pager" ref={pickerRef}>
-            <button
-              type="button"
-              className="fs-icon-btn"
-              disabled={safeIdx <= 0}
-              onClick={() => setCurIndex((i) => Math.max(0, i - 1))}
-              aria-label="上一题"
-            >
-              <ChevronLeft size={16} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className="fs-index-btn num"
-              aria-expanded={pickerOpen}
-              onClick={() => setPickerOpen((v) => !v)}
-              title="点击按题号跳转"
-            >
-              {safeIdx + 1} / {questions.length}
-            </button>
-            <button
-              type="button"
-              className="fs-icon-btn"
-              disabled={safeIdx >= questions.length - 1}
-              onClick={() => setCurIndex((i) => Math.min(questions.length - 1, i + 1))}
-              aria-label="下一题"
-            >
-              <ChevronRight size={16} aria-hidden="true" />
-            </button>
-
-            {pickerOpen && (
-              <div className="fs-jump-popover" role="dialog" aria-label="选择题号">
-                <div className="fs-jump-grid">
-                  {questions.map((q, idx) => {
-                    const meta = TEACHER_CORE_BY_QID.get(q.id);
-                    return (
-                      <button
-                        key={q.id}
-                        type="button"
-                        className={
-                          idx === safeIdx ? 'fs-jump-cell fs-jump-cell--active num' : 'fs-jump-cell num'
-                        }
-                        onClick={() => {
-                          setCurIndex(idx);
-                          setPickerOpen(false);
-                          window.scrollTo({ top: 0, behavior: 'auto' });
+                  {pickerOpen && (
+                    <div className="min-picker__popover" role="dialog" aria-label="切换套卷章节与题号">
+                      <label className="min-picker__label" htmlFor="min-deck-select">
+                        选择套卷或章节
+                      </label>
+                      <select
+                        id="min-deck-select"
+                        className="min-picker__select"
+                        value={deck}
+                        onChange={(e) => {
+                          setDeck(e.target.value as DeckKey);
+                          setCurIndex(0);
                         }}
                       >
-                        {meta ? meta.code : idx + 1}
-                      </button>
-                    );
-                  })}
+                        {DECK_GROUPS.map((g) => (
+                          <optgroup key={g.group} label={g.group}>
+                            {g.items.map((opt) => (
+                              <option key={opt.key} value={opt.key}>
+                                {opt.label}
+                              </option>
+                            ))}
+                          </optgroup>
+                        ))}
+                      </select>
+
+                      <div className="min-picker__grid">
+                        {questions.map((q, idx) => {
+                          const meta = TEACHER_CORE_BY_QID.get(q.id);
+                          const sel = practiceState.selectedOptions[q.dedupeKey] ?? [];
+                          const isSub = Boolean(practiceState.submittedKeys[q.dedupeKey]);
+                          const hasNote = (practiceState.selfNotes[q.dedupeKey]?.trim().length ?? 0) > 0;
+                          const isOk =
+                            isSub &&
+                            q.answerKeys &&
+                            q.answerKeys.length > 0 &&
+                            [...sel].sort().join('') === [...q.answerKeys].sort().join('');
+                          const isBad =
+                            isSub &&
+                            q.answerKeys &&
+                            q.answerKeys.length > 0 &&
+                            sel.length > 0 &&
+                            !isOk;
+
+                          let cls = 'min-picker__cell num';
+                          if (idx === safeIdx) cls += ' min-picker__cell--active';
+                          else if (isOk) cls += ' min-picker__cell--ok';
+                          else if (isBad) cls += ' min-picker__cell--bad';
+                          else if (sel.length > 0 || hasNote) cls += ' min-picker__cell--done';
+
+                          return (
+                            <button
+                              key={q.id}
+                              type="button"
+                              className={cls}
+                              onClick={() => {
+                                setCurIndex(idx);
+                                setPickerOpen(false);
+                                window.scrollTo({ top: 0, behavior: 'auto' });
+                              }}
+                            >
+                              {meta ? meta.code : idx + 1}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <div className="min-bar__nav-arrows">
+                  <button
+                    type="button"
+                    className="min-ghost-icon"
+                    disabled={safeIdx <= 0}
+                    onClick={() => setCurIndex((i) => Math.max(0, i - 1))}
+                    aria-label="上一题"
+                  >
+                    <ChevronLeft size={15} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className="min-ghost-icon"
+                    disabled={safeIdx >= questions.length - 1}
+                    onClick={() => setCurIndex((i) => Math.min(questions.length - 1, i + 1))}
+                    aria-label="下一题"
+                  >
+                    <ChevronRight size={15} aria-hidden="true" />
+                  </button>
                 </div>
               </div>
-            )}
-          </div>
 
-          <button
-            type="button"
-            className="fs-text-btn"
-            disabled={shotState === 'busy'}
-            onClick={handleScreenshot}
-            title="复制题目与你的作答为图片，不含解答"
-          >
-            {shotState === 'done' ? <Check size={14} aria-hidden="true" /> : <Camera size={14} aria-hidden="true" />}
-            <span>{shotState === 'done' ? '已复制' : '截图'}</span>
+              <div className="min-bar__right">
+                <button
+                  type="button"
+                  className="min-bar__action"
+                  onClick={() => {
+                    if (currentQ?.chapterId && FORMULA_CHAPTER_LIST.some((c) => c.id === currentQ.chapterId)) {
+                      setFormulaChapter(currentQ.chapterId as FormulaChapterId);
+                    }
+                    setSubView('formulas');
+                    window.scrollTo({ top: 0, behavior: 'auto' });
+                  }}
+                >
+                  全部公式
+                </button>
+                <button
+                  type="button"
+                  className="min-bar__action"
+                  disabled={!currentQ || shotState === 'busy'}
+                  onClick={handleScreenshot}
+                  title="复制题目、选项或电路图连同你的作答为图片，不含解答"
+                >
+                  {shotState === 'done' ? <Check size={14} aria-hidden="true" /> : <Camera size={14} aria-hidden="true" />}
+                  <span>{shotState === 'done' ? '已复制' : '截图'}</span>
+                </button>
+                {appearanceControl}
+              </div>
+            </>
+          ) : (
+            <>
+              <nav className="min-bar__chapters" role="tablist" aria-label="按章查看公式">
+                {FORMULA_CHAPTER_LIST.map((ch) => (
+                  <button
+                    key={ch.id}
+                    type="button"
+                    role="tab"
+                    className={
+                      formulaChapter === ch.id
+                        ? 'min-bar__ch-tab min-bar__ch-tab--active'
+                        : 'min-bar__ch-tab'
+                    }
+                    aria-selected={formulaChapter === ch.id}
+                    onClick={() => setFormulaChapter(ch.id)}
+                  >
+                    {ch.short}
+                  </button>
+                ))}
+              </nav>
+              <div className="min-bar__right">
+                <button
+                  type="button"
+                  className="min-bar__action min-bar__action--strong"
+                  onClick={() => {
+                    setSubView('practice');
+                    window.scrollTo({ top: 0, behavior: 'auto' });
+                  }}
+                >
+                  返回题目
+                </button>
+                {appearanceControl}
+              </div>
+            </>
+          )}
+        </div>
+
+        {subView === 'practice' && (
+          <div className="min-progress" aria-hidden="true">
+            <span className="min-progress__fill" style={{ width: `${progressPct}%` }} />
+          </div>
+        )}
+      </header>
+
+      {/* BODY */}
+      {subView === 'formulas' ? (
+        <MinimalFormulaStudio chapter={formulaChapter} onJumpToPractice={handleJumpFromFormula} />
+      ) : loading && !dataset ? (
+        <div className="min-loading">正在加载复习视图…</div>
+      ) : error && !dataset ? (
+        <div className="min-loading">
+          <p>题库加载失败：{error}</p>
+          <button type="button" className="min-ghost-btn" onClick={onRetryLoad}>
+            重新加载
           </button>
         </div>
-      </div>
-
-      {/* Main 2-Column Editorial Canvas: Left = Question + Solution | Right (Sticky) = Visualization + Formulas */}
-      <div className="fs-columns">
-        {/* LEFT COLUMN: Question Content + Directly Visible Solution */}
-        <article className="fs-col-left">
-          <section className="fs-block" ref={captureRef} aria-label="题目内容">
-            <div className="fs-sec-head">
-              <h1 className="fs-sec-label">题目</h1>
-            </div>
-            <div className="fs-stem">
-              <RichExamContent markdown={currentQ.stemMarkdown} />
-            </div>
-
-            {currentQ.options.length > 0 && (
-              <div className="fs-options" role="list" aria-label="题目选项">
-                {currentQ.options.map((opt) => {
-                  const picked = selectedOpts.includes(opt.key);
-                  const isCorrect = answerKeySet.has(opt.key);
-                  let cls = 'fs-option';
-                  if (picked && !hideAnswer) {
-                    cls += isCorrect ? ' fs-option--correct' : ' fs-option--wrong';
-                  } else if (picked) {
-                    cls += ' fs-option--picked';
-                  } else if (!hideAnswer && selectedOpts.length > 0 && isCorrect) {
-                    cls += ' fs-option--correct';
-                  }
-                  return (
-                    <button
-                      key={opt.key}
-                      type="button"
-                      className={cls}
-                      onClick={() =>
-                        onRecordOptionSelect(
-                          currentQ.dedupeKey,
-                          opt.key,
-                          (currentQ.answerKeys?.length ?? 0) > 1,
-                          true,
-                          currentQ.answerKeys,
-                          1,
-                        )
-                      }
-                    >
-                      <span className="fs-option__key">{opt.key}</span>
-                      <span className="fs-option__text">
-                        <RichInline text={opt.text} />
-                      </span>
-                    </button>
-                  );
-                })}
+      ) : !currentQ ? (
+        <div className="min-loading">当前题组暂无题目。</div>
+      ) : (
+        <div className="min-spread-wrap">
+          <div className="min-spread">
+            {/* LEFT COLUMN: 第一部分 · 公式与应用场景 + 双图可视化 + 滑块 + 四步推导 */}
+            <section className="min-col-left" aria-label="公式与应用场景及交互可视化">
+              <div className="min-pane-head">
+                <span className="min-pane-head__label">公式与应用场景</span>
+                <span className="min-pane-head__topic">
+                  {coreMeta ? `习题 ${coreMeta.code} ${coreMeta.archetype}` : currentQ.sourceLabel || currentQ.type}
+                </span>
               </div>
-            )}
-          </section>
 
-          <section className="fs-block fs-block--answer" aria-label="题目解答">
-            <div className="fs-sec-head">
-              <h2 className="fs-sec-label">解答</h2>
-              <button
-                type="button"
-                className="fs-quiet-toggle"
-                onClick={() => setHideAnswer((v) => !v)}
-              >
-                {hideAnswer ? <Eye size={14} aria-hidden="true" /> : <EyeOff size={14} aria-hidden="true" />}
-                <span>{hideAnswer ? '显示解答' : '遮住解答'}</span>
-              </button>
-            </div>
+              {primaryFormula && (
+                <div className="min-formula-hero">
+                  <div className="min-formula-hero__math">
+                    <RichInline text={primaryFormula.formula} />
+                  </div>
+                  <p className="min-formula-hero__scene">
+                    <RichInline text={primaryFormula.condition} />
+                  </p>
+                </div>
+              )}
 
-            {hideAnswer ? (
-              <button
-                type="button"
-                className="fs-reveal-strip"
-                onClick={() => setHideAnswer(false)}
-              >
-                点击展开完整推导与标准答案
-              </button>
-            ) : (
-              <>
-                {currentQ.errata && (
-                  <p className="fs-errata-line">
-                    <strong>{currentQ.errata.tag}：</strong>
-                    <RichInline text={currentQ.errata.note} />
+              <FocusedQuestionVisual key={currentQ.id} question={currentQ} />
+
+              {secondaryFormulas.length > 0 && (
+                <div className="min-extra-formulas">
+                  {secondaryFormulas.map((f) => (
+                    <div key={f.id} className="min-extra-formula-row">
+                      <span className="min-extra-formula-row__title">
+                        <RichInline text={f.title} />
+                      </span>
+                      <div className="min-extra-formula-row__math">
+                        <RichInline text={f.formula} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+
+            {/* RIGHT COLUMN: 第二部分 · 题目与详解（带作答区、默认隐藏答案、含作答截图） */}
+            <section className="min-col-right" aria-label="题目与详解">
+              <article className="min-qcard">
+                <div className="min-qcard__head">
+                  <div className="min-qcard__meta">
+                    <strong className="min-qcard__accent">题目与详解</strong>
+                    <span className="num">第 {safeIdx + 1} 题</span>
+                    <span>{currentQ.type}</span>
+                  </div>
+                  <div className="min-qcard__head-actions">
+                    {hasUserAttempt && (
+                      <button
+                        type="button"
+                        className="min-ghost-btn"
+                        onClick={handleResetCurrent}
+                        title="清空作答重做这道题"
+                      >
+                        <RotateCcw size={13} aria-hidden="true" />
+                        <span>重做</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      className="min-ghost-btn"
+                      onClick={handleToggleReveal}
+                    >
+                      {isRevealed ? <EyeOff size={14} aria-hidden="true" /> : <Eye size={14} aria-hidden="true" />}
+                      <span>{isRevealed ? '隐去解答' : '查看解答'}</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* CAPTURE REGION: Stem + Schematic + User Options/Draft (STRICTLY NO SOLUTION) */}
+                <div ref={captureRef} className="min-qcard__capture">
+                  <div className="min-qcard__stem">
+                    <RichExamContent markdown={currentQ.stemMarkdown} />
+                  </div>
+
+                  {hasOptions ? (
+                    <div className="min-opt-grid" role="list" aria-label="题目选项">
+                      {currentQ.options.map((opt) => {
+                        const picked = selectedOpts.includes(opt.key);
+                        const isCorrect = answerKeySet.has(opt.key);
+                        let cls = 'fs-option min-opt';
+                        if (isRevealed) {
+                          if (picked && isCorrect) cls += ' fs-option--correct';
+                          else if (picked && !isCorrect) cls += ' fs-option--wrong';
+                          else if (isCorrect) cls += ' fs-option--correct';
+                        } else if (picked) {
+                          cls += ' fs-option--picked';
+                        }
+                        return (
+                          <button
+                            key={opt.key}
+                            type="button"
+                            className={cls}
+                            data-user-picked={picked ? 'true' : 'false'}
+                            aria-pressed={picked}
+                            onClick={() => handlePickOption(opt.key)}
+                          >
+                            <span className="min-opt__badge">{opt.key}</span>
+                            <span className="min-opt__text">
+                              <RichInline text={opt.text} />
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="min-draft-wrap">
+                      <label className="min-draft-label" htmlFor={`min-draft-${currentQ.id}`}>
+                        我的作答
+                      </label>
+                      <textarea
+                        id={`min-draft-${currentQ.id}`}
+                        className="min-draft-input"
+                        rows={3}
+                        value={draftText}
+                        onChange={(e) => onUpdateSelfNote(currentQ.dedupeKey, e.target.value)}
+                        placeholder="写下你的解题步骤或结果；点击顶部「截图」可连同题目与你的作答一并复制"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {!isRevealed && (
+                  <p className="min-qcard__hint">
+                    {hasOptions
+                      ? '直接点击选项作答，作答后自动展开详解；点顶部「截图」仅含题目与你的作答'
+                      : '完成作答后点击右上角「查看解答」对照解析，点顶部「截图」连同你的作答一并复制'}
                   </p>
                 )}
-                <div className="fs-answer-body">
-                  <RichExamContent markdown={cleanedAnswer} />
-                </div>
 
-                {/* Compact Flat Gold-Orange Textbook Highlights */}
-                {anchors.length > 0 && (
-                  <div className="fs-textbook-list" aria-label="对应教材原文高亮">
-                    <div className="fs-sec-head">
-                      <h3 className="fs-sec-label">教材原文与批注</h3>
+                {isRevealed && (
+                  <div className="min-answer-box" aria-label="标准答案与详解">
+                    {currentQ.errata && (
+                      <p className="fs-errata-line">
+                        <strong>{currentQ.errata.tag}：</strong>
+                        <RichInline text={currentQ.errata.note} />
+                      </p>
+                    )}
+                    <div className="fs-answer-body">
+                      <RichExamContent markdown={cleanedAnswer} />
                     </div>
-                    {anchors.map((anc, idx) => {
-                      const tbKey = `tb:${anc.corpusId}`;
-                      const localKey = `fs:${currentQ.id}:${anc.corpusId}:${idx}`;
-                      const checked = Boolean(userState.checkedIds[tbKey] || userState.checkedIds[localKey]);
-                      return (
-                        <div key={`${anc.corpusId}-${idx}`} className="fs-tb-row">
-                          <div className="fs-tb-quote">
-                            <HighlightedText text={anc.fullText ?? ''} highlight={anc.highlight ?? ''} />
-                          </div>
-                          <div className="fs-tb-note">
-                            <RichInline text={anc.marginNote ?? ''} />
-                          </div>
-                          <div className="fs-tb-foot">
-                            <button
-                              type="button"
-                              className="fs-tb-loc"
-                              onClick={() => onOpenContext(anc.corpusId, anc.highlight)}
-                            >
-                              {anc.page || '教材'} {anc.section}
-                            </button>
-                            <button
-                              type="button"
-                              className={checked ? 'fs-tb-check fs-tb-check--done' : 'fs-tb-check'}
-                              onClick={() => onToggleChecked(tbKey, localKey)}
-                            >
-                              {checked ? '已勾选' : '勾选已看'}
-                            </button>
-                          </div>
+
+                    {anchors.length > 0 && (
+                      <div className="fs-textbook-list" aria-label="教材原文与批注">
+                        <div className="fs-sec-head">
+                          <h3 className="fs-sec-label">教材原文与批注</h3>
                         </div>
-                      );
-                    })}
+                        {anchors.map((anc, idx) => {
+                          const tbKey = `tb:${anc.corpusId}`;
+                          const localKey = `fs:${currentQ.id}:${anc.corpusId}:${idx}`;
+                          const checked = Boolean(userState.checkedIds[tbKey] || userState.checkedIds[localKey]);
+                          return (
+                            <div key={`${anc.corpusId}-${idx}`} className="fs-tb-row">
+                              <div className="fs-tb-quote">
+                                <HighlightedText text={anc.fullText ?? ''} highlight={anc.highlight ?? ''} />
+                              </div>
+                              <div className="fs-tb-note">
+                                <RichInline text={anc.marginNote ?? ''} />
+                              </div>
+                              <div className="fs-tb-foot">
+                                <button
+                                  type="button"
+                                  className="fs-tb-loc"
+                                  onClick={() => onOpenContext(anc.corpusId, anc.highlight)}
+                                >
+                                  {anc.page || '教材'} {anc.section}
+                                </button>
+                                <button
+                                  type="button"
+                                  className={checked ? 'fs-tb-check fs-tb-check--done' : 'fs-tb-check'}
+                                  onClick={() => onToggleChecked(tbKey, localKey)}
+                                >
+                                  {checked ? '已勾选' : '勾选已看'}
+                                </button>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 )}
-              </>
-            )}
-          </section>
-        </article>
 
-        {/* RIGHT COLUMN (Sticky): Live Problem-Specific Visualization + Exact Formulas */}
-        <aside className="fs-col-right" aria-label="交互可视化与做题公式">
-          <section className="fs-block" aria-label="可视化图解">
-            <div className="fs-sec-head">
-              <h2 className="fs-sec-label">可视化</h2>
-            </div>
-            <FocusedQuestionVisual key={currentQ.id} question={currentQ} />
-          </section>
-
-          <section className="fs-block fs-block--formulas" aria-label="做题公式">
-            <div className="fs-sec-head">
-              <h2 className="fs-sec-label">做题公式</h2>
-            </div>
-            <div className="fs-formula-list">
-              {matchedFormulas.map((f) => (
-                <div key={f.id} className="fs-formula-item">
-                  <div className="fs-formula-item__title">
-                    <RichInline text={f.title} />
-                  </div>
-                  <div className="fs-formula-item__math">
-                    <RichInline text={f.formula} />
-                  </div>
-                  <div className="fs-formula-item__scene">
-                    <RichInline text={f.condition} />
-                  </div>
+                <div className="min-qcard__foot">
+                  <button
+                    type="button"
+                    className="min-foot-btn"
+                    disabled={safeIdx <= 0}
+                    onClick={() => {
+                      setCurIndex((i) => Math.max(0, i - 1));
+                      window.scrollTo({ top: 0, behavior: 'auto' });
+                    }}
+                  >
+                    <ChevronLeft size={14} aria-hidden="true" />
+                    <span>上一题</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="min-foot-btn"
+                    disabled={safeIdx >= questions.length - 1}
+                    onClick={() => {
+                      setCurIndex((i) => Math.min(questions.length - 1, i + 1));
+                      window.scrollTo({ top: 0, behavior: 'auto' });
+                    }}
+                  >
+                    <span>下一题</span>
+                    <ChevronRight size={14} aria-hidden="true" />
+                  </button>
                 </div>
-              ))}
-            </div>
-          </section>
-        </aside>
-      </div>
+              </article>
+            </section>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

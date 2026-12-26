@@ -9,7 +9,6 @@ import {
   Network,
   RefreshCw,
   Search,
-  SlidersHorizontal,
   Sun,
   Target,
   X,
@@ -68,9 +67,6 @@ const ProblemWalkthrough = lazy(() =>
 );
 const MockExamBank = lazy(() =>
   import('./components/MockExamBank').then((m) => ({ default: m.MockExamBank })),
-);
-const MinimalFormulaStudio = lazy(() =>
-  import('./components/MinimalFormulaStudio').then((m) => ({ default: m.MinimalFormulaStudio })),
 );
 const FocusedStudyStudio = lazy(() =>
   import('./components/FocusedStudyStudio').then((m) => ({ default: m.FocusedStudyStudio })),
@@ -391,8 +387,6 @@ export default function App() {
     'core23' | 'related_calc' | 'related_obj' | 'related_all' | undefined
   >(undefined);
   const [mockJumpNonce, setMockJumpNonce] = useState<number>(0);
-  const [focusedSeedChapter, setFocusedSeedChapter] = useState<string | undefined>(undefined);
-  const [focusedSeedNonce, setFocusedSeedNonce] = useState<number>(0);
 
   // Lazy-loaded datasets (cached in IndexedDB)
   const [corpus, setCorpus] = useState<CorpusRecord[] | null>(null);
@@ -418,7 +412,7 @@ export default function App() {
   const [drawerTarget, setDrawerTarget] = useState<ContextDrawerTarget | null>(null);
   const [theme, setTheme] = useState<ThemeMode>(() => detectInitialTheme());
   const [uiMode, setUiMode] = useState<UiMode>(() => detectInitialUiMode());
-  const [minimalSection, setMinimalSection] = useState<MinimalSection>(() =>
+  const [minimalSection] = useState<MinimalSection>(() =>
     detectInitialMinimalSection(),
   );
   const [appearanceOpen, setAppearanceOpen] = useState(false);
@@ -755,14 +749,14 @@ export default function App() {
     if (
       (activeView === 'mockbank' ||
         activeView === 'feedback' ||
-        (uiMode === 'minimal' && minimalSection === 'practice')) &&
+        uiMode === 'minimal') &&
       !mockDataset &&
       !mockLoading &&
       !mockError
     ) {
       void fetchMockExams();
     }
-  }, [uiMode, minimalSection, activeView, mockDataset, mockLoading, mockError, fetchMockExams]);
+  }, [uiMode, activeView, mockDataset, mockLoading, mockError, fetchMockExams]);
 
   // Handlers for annotations & problems (supports optional aliasKey for cross-view textbook sync)
   const handleToggleChecked = useCallback(
@@ -1409,13 +1403,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
-  const handleMinimalJumpToChapterPractice = useCallback((chapterId: string) => {
-    setFocusedSeedChapter(chapterId);
-    setFocusedSeedNonce((n) => n + 1);
-    setMinimalSection('practice');
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
-
   const handleJumpToChapterQuiz = useCallback((chapterId: string) => {
     setMockSeedPaperId(undefined);
     setMockSeedQuestionIdx(undefined);
@@ -1532,6 +1519,15 @@ export default function App() {
     typeof navigator !== 'undefined' &&
     /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent);
 
+  const appearanceLabel =
+    uiMode === 'minimal'
+      ? theme === 'dark'
+        ? '极简墨黑'
+        : '极简米白'
+      : theme === 'dark'
+        ? '工作台黑'
+        : '工作台白';
+
   const appearanceControl = (
     <div className="appearance-wrap" ref={appearanceRef}>
       <button
@@ -1540,15 +1536,15 @@ export default function App() {
         aria-expanded={appearanceOpen}
         aria-haspopup="dialog"
         aria-label="切换外观与界面布局"
-        title="切换极简版/完整版与浅色/深色外观"
+        title="切换极简版与完整工作台、浅色与深色配色"
         onClick={() => setAppearanceOpen((v) => !v)}
       >
         {theme === 'dark' ? (
-          <Moon size={15} aria-hidden="true" />
+          <Moon size={14} aria-hidden="true" />
         ) : (
-          <Sun size={15} aria-hidden="true" />
+          <Sun size={14} aria-hidden="true" />
         )}
-        <span>外观</span>
+        <span>{appearanceLabel}</span>
       </button>
 
       {appearanceOpen && (
@@ -1648,92 +1644,7 @@ export default function App() {
         onExportBackup={handleExportUnifiedBackup}
       />
 
-      {uiMode === 'minimal' ? (
-        <header className={scrolled ? 'minimal-topbar minimal-topbar--scrolled' : 'minimal-topbar'}>
-          <div className="minimal-topbar__inner">
-            <a
-              href="?section=practice"
-              className="brand minimal-brand"
-              onClick={(e) => {
-                e.preventDefault();
-                setMinimalSection('practice');
-                window.scrollTo({ top: 0, behavior: 'auto' });
-              }}
-            >
-              <span className="brand__mark" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M1.8 8.8H5M1.8 15.2H5"
-                    stroke="currentColor"
-                    strokeWidth="1.9"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M5 4.2L15.4 12L5 19.8Z"
-                    stroke="currentColor"
-                    strokeWidth="1.9"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M7.2 9.6H9.6M8.4 8.4V10.8M7.2 14.4H9.6"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M15.4 12C16.2 12 16.5 7.2 17.6 7.2C18.7 7.2 18.9 16.8 20 16.8C21.1 16.8 21.4 12 22.2 12"
-                    stroke="currentColor"
-                    strokeWidth="1.9"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-              <span className="brand__name">模拟电子技术</span>
-            </a>
-
-            <nav className="minimal-nav" role="tablist" aria-label="极简双板块导航">
-              <button
-                id="minimal-tab-practice"
-                type="button"
-                role="tab"
-                className={
-                  minimalSection === 'practice'
-                    ? 'minimal-nav__tab minimal-nav__tab--active'
-                    : 'minimal-nav__tab'
-                }
-                aria-selected={minimalSection === 'practice'}
-                aria-controls="minimal-panel-practice"
-                onClick={() => {
-                  setMinimalSection('practice');
-                  window.scrollTo({ top: 0, behavior: 'auto' });
-                }}
-              >
-                <span>题目与详解</span>
-              </button>
-              <button
-                id="minimal-tab-formulas"
-                type="button"
-                role="tab"
-                className={
-                  minimalSection === 'formulas'
-                    ? 'minimal-nav__tab minimal-nav__tab--active'
-                    : 'minimal-nav__tab'
-                }
-                aria-selected={minimalSection === 'formulas'}
-                aria-controls="minimal-panel-formulas"
-                onClick={() => {
-                  setMinimalSection('formulas');
-                  window.scrollTo({ top: 0, behavior: 'auto' });
-                }}
-              >
-                <span>公式与应用</span>
-              </button>
-            </nav>
-
-            <div className="minimal-topbar__actions">{appearanceControl}</div>
-          </div>
-        </header>
-      ) : (
+      {uiMode === 'classic' && (
       <header className={scrolled ? 'topbar topbar--scrolled' : 'topbar'}>
         <div className="topbar__inner">
           <a
@@ -1856,34 +1767,26 @@ export default function App() {
       </header>
       )}
 
-      <main id="main-workspace" className={uiMode === 'minimal' ? 'workspace workspace--minimal' : 'workspace'}>
+      <main id="main-workspace" className={uiMode === 'minimal' ? 'workspace-minimal-root' : 'workspace'}>
         {uiMode === 'minimal' ? (
-          <div
-            id={`minimal-panel-${minimalSection}`}
-            role="tabpanel"
-            aria-labelledby={`minimal-tab-${minimalSection}`}
-            className="workspace__panel workspace__panel--minimal"
-          >
-            <Suspense fallback={<SkeletonCards count={2} label="正在加载页面内容…" />}>
-              {minimalSection === 'formulas' ? (
-                <MinimalFormulaStudio onJumpToPractice={handleMinimalJumpToChapterPractice} />
-              ) : (
-                <FocusedStudyStudio
-                  dataset={mockDataset}
-                  loading={mockLoading}
-                  error={mockError}
-                  onRetryLoad={fetchMockExams}
-                  seedChapter={focusedSeedChapter}
-                  seedNonce={focusedSeedNonce}
-                  practiceState={mockPractice}
-                  userState={userState}
-                  onRecordOptionSelect={handleRecordOptionSelect}
-                  onToggleChecked={handleToggleChecked}
-                  onOpenContext={handleOpenContext}
-                />
-              )}
-            </Suspense>
-          </div>
+          <Suspense fallback={<SkeletonCards count={2} label="正在加载极简复习视图…" />}>
+            <FocusedStudyStudio
+              dataset={mockDataset}
+              loading={mockLoading}
+              error={mockError}
+              onRetryLoad={fetchMockExams}
+              initialSubView={minimalSection}
+              appearanceControl={appearanceControl}
+              practiceState={mockPractice}
+              userState={userState}
+              onRecordOptionSelect={handleRecordOptionSelect}
+              onSubmitMultiOption={handleSubmitMultiOption}
+              onResetQuestionRound={handleResetQuestionRound}
+              onUpdateSelfNote={handleUpdateMockSelfNote}
+              onToggleChecked={handleToggleChecked}
+              onOpenContext={handleOpenContext}
+            />
+          </Suspense>
         ) : (
         <div
           id={`panel-${activeView}`}
@@ -2158,31 +2061,8 @@ export default function App() {
         )}
       </main>
 
-      {/* Mobile bottom tab bar (< 768px; automatically hidden during phone quiz focus mode) */}
-      {uiMode === 'minimal' ? (
-        <nav className="mobile-bottom-nav mobile-bottom-nav--minimal" role="tablist" aria-label="移动端双板块导航">
-          <button
-            type="button"
-            role="tab"
-            className="mobile-bottom-nav__btn"
-            aria-selected={minimalSection === 'practice'}
-            onClick={() => setMinimalSection('practice')}
-          >
-            <Layers size={18} aria-hidden="true" />
-            <span>题目与详解</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            className="mobile-bottom-nav__btn"
-            aria-selected={minimalSection === 'formulas'}
-            onClick={() => setMinimalSection('formulas')}
-          >
-            <SlidersHorizontal size={18} aria-hidden="true" />
-            <span>公式与应用</span>
-          </button>
-        </nav>
-      ) : (
+      {/* Mobile bottom tab bar (< 768px; classic full workbench only) */}
+      {uiMode === 'classic' && (
       <nav className="mobile-bottom-nav" role="tablist" aria-label="移动端主导航">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
@@ -2240,16 +2120,8 @@ export default function App() {
               handleJumpToProblem(pid);
             }}
             onSelectPaper={(pid) => {
-              if (uiMode === 'minimal') {
-                setMockSeedChapter(undefined);
-                setMockSeedTab('paper');
-                setMockSeedPaperId(pid);
-                setMockSeedQuestionIdx(0);
-                setMockJumpNonce((n) => n + 1);
-                setMinimalSection('practice');
-              } else {
-                handleJumpToPaper(pid);
-              }
+              setUiMode('classic');
+              handleJumpToPaper(pid);
             }}
             onSearchReader={(q) => {
               setUiMode('classic');

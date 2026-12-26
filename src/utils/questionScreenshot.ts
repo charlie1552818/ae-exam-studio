@@ -136,6 +136,21 @@ function sanitizeClonedNode(origRoot: HTMLElement, cloneRoot: HTMLElement): { ha
     }
   });
 
+  // 4b. Neutralize FocusedStudyStudio option buttons so screenshots show user choice only
+  cloneRoot.querySelectorAll<HTMLElement>('.fs-option').forEach((opt) => {
+    opt.classList.remove('fs-option--correct', 'fs-option--wrong');
+    const isPicked = opt.getAttribute('data-user-picked') === 'true';
+    if (isPicked) {
+      opt.classList.add('fs-option--picked');
+      const pill = document.createElement('span');
+      pill.className = 'shot-picked-pill';
+      pill.textContent = '已选';
+      opt.appendChild(pill);
+    } else {
+      opt.classList.remove('fs-option--picked');
+    }
+  });
+
   // 5. Neutralize browse-mode option pills
   cloneRoot.querySelectorAll<HTMLElement>('.browse-opt-pill').forEach((pill) => {
     const isPicked = pill.getAttribute('data-user-picked') === 'true';

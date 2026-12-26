@@ -9,8 +9,33 @@ interface FocusedQuestionVisualProps {
   question: VisualQuestionInput;
 }
 
+interface StepItem {
+  head: string;
+  body: string;
+}
+
+function DeductionStepsStrip({ steps }: { steps: StepItem[] }) {
+  return (
+    <div className="fqv__steps" aria-label="四步解题推导流程">
+      {steps.slice(0, 4).map((st, idx) => (
+        <div key={idx} className="fqv__step-slot">
+          <div className="fqv__step-box">
+            <div className="fqv__step-head">{st.head}</div>
+            <div className="fqv__step-body">{st.body}</div>
+          </div>
+          {idx < 3 && (
+            <svg width="14" height="12" viewBox="0 0 14 12" className="fqv__step-arrow" aria-hidden="true">
+              <path d="M1 6H11M8 2.5L12 6L8 9.5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /* ========================================================================== */
-/* Bespoke Visual 1: 习题 2-6 · BJT 三区定量判别（V_BB = 0 / 1 / 3 V）         */
+/* 1. 习题 2-6 · BJT 三区定量判别（上下双全宽图 + 滑块 + 四步推导）            */
 /* ========================================================================== */
 function Ex26BjtRegionVisual() {
   const [vbb, setVbb] = useState<number>(1.0);
@@ -32,356 +57,309 @@ function Ex26BjtRegionVisual() {
   const regionLabel = isCutoff ? '截止区' : isSat ? '饱和区' : '放大区';
   const regionTone = isCutoff ? 'var(--color-warning)' : isSat ? 'var(--color-error)' : 'var(--color-gold-accent)';
 
-  const mx = (u: number) => 46 + (Math.max(0, Math.min(13, u)) / 13) * 238;
-  const my = (ic: number) => 176 - (Math.max(0, Math.min(13.5, ic)) / 13.5) * 144;
+  // Top chart: Output characteristics & DC Load Line (540x154)
+  const mx = (u: number) => 56 + (Math.max(0, Math.min(13, u)) / 13) * 442;
+  const my = (ic: number) => 130 - (Math.max(0, Math.min(13.5, ic)) / 13.5) * 102;
   const qx = mx(uo);
   const qy = my(icMa);
 
-  // V_BB -> u_O transfer curve on right panel (x: 332..560 for V_BB in [0, 4], y: 176..32 for u_O in [0, 13])
-  const tx = (v: number) => 342 + (Math.max(0, Math.min(4, v)) / 4) * 214;
-  const ty = (u: number) => 176 - (Math.max(0, Math.min(13, u)) / 13) * 144;
+  // Bottom chart: u_O vs V_BB transfer curve (540x142)
+  const tx = (v: number) => 56 + (Math.max(0, Math.min(4, v)) / 4) * 442;
+  const ty = (u: number) => 118 - (Math.max(0, Math.min(13, u)) / 13) * 92;
   const vbbSat = ube + (ibs / 1000) * rb; // 1.87 V
 
   return (
     <div className="fqv">
-      <div className="fqv__bar">
-        <div className="fqv__presets" role="group" aria-label="切换题目三档输入电压">
-          {[0, 1, 3].map((v) => (
-            <button
-              key={v}
-              type="button"
-              className={Math.abs(vbb - v) < 0.06 ? 'fqv__chip fqv__chip--active' : 'fqv__chip'}
-              onClick={() => setVbb(v)}
-            >
-              <i>V</i><sub>BB</sub> = {v} V
-            </button>
-          ))}
-        </div>
-        <label className="fqv__slider">
-          <span>{vbb.toFixed(2)} V</span>
-          <input
-            type="range"
-            min={0}
-            max={4}
-            step={0.05}
-            value={vbb}
-            onChange={(e) => setVbb(Number(e.target.value))}
-            aria-label="调节基极电源电压"
+      {/* Top Diagram: Output Characteristics + DC Load Line */}
+      <div className="fqv__box">
+        <svg viewBox="0 0 540 156" className="fqv__svg" role="img" aria-label="BJT 输出特性曲线与直流负载线">
+          <rect x="56" y="28" width="24" height="102" fill="var(--color-error-soft)" />
+          <rect x="56" y="121" width="442" height="9" fill="var(--color-warning-soft)" />
+          <line x1="56" y1="130" x2="512" y2="130" stroke="var(--color-text)" strokeWidth="1.2" />
+          <line x1="56" y1="130" x2="56" y2="18" stroke="var(--color-text)" strokeWidth="1.2" />
+          <text x="64" y="17" fontSize="11" fontWeight="600" fill="var(--color-text)">输出特性曲线与直流负载线</text>
+          <text x="512" y="123" fontSize="10" textAnchor="end" fill="var(--color-text-3)">
+            u<tspan dy="2.5" fontSize="7.5">CE</tspan><tspan dy="-2.5"> (V)</tspan>
+          </text>
+          <text x="20" y="26" fontSize="10" fill="var(--color-text-3)">
+            i<tspan dy="2.5" fontSize="7.5">C</tspan>
+          </text>
+          <text x="16" y={my(12) + 4} fontSize="9.5" fill="var(--color-text-2)">12 mA</text>
+          <text x={mx(12)} y="145" fontSize="9.5" textAnchor="middle" fill="var(--color-text-2)">12 V</text>
+
+          {[2, 4.5, 7, 9.5, 11.7].map((icLev, idx) => {
+            const y = my(icLev);
+            return (
+              <path
+                key={idx}
+                d={`M 56 130 Q 67 ${y} 88 ${y} L 490 ${y - 2}`}
+                fill="none"
+                stroke="var(--color-border-strong)"
+                strokeWidth="0.9"
+              />
+            );
+          })}
+
+          <line x1={mx(0)} y1={my(12)} x2={mx(12)} y2={my(0)} stroke="var(--color-text)" strokeWidth="2" />
+          <line x1={qx} y1={qy} x2={qx} y2="130" stroke={regionTone} strokeWidth="1.2" strokeDasharray="4 3" />
+          <line x1="56" y1={qy} x2={qx} y2={qy} stroke={regionTone} strokeWidth="1.2" strokeDasharray="4 3" />
+          <circle cx={qx} cy={qy} r="5.2" fill={regionTone} stroke="var(--color-surface)" strokeWidth="1.6" />
+          <text
+            x={qx > 350 ? qx - 10 : qx + 10}
+            y={qy < 48 ? qy + 16 : qy - 8}
+            fontSize="11.5"
+            fontWeight="700"
+            textAnchor={qx > 350 ? 'end' : 'start'}
+            fill={regionTone}
+          >
+            工作点 Q · {regionLabel} ({uo.toFixed(1)} V, {icMa.toFixed(2)} mA)
+          </text>
+        </svg>
+      </div>
+
+      {/* Bottom Diagram: u_O vs V_BB Transfer Curve */}
+      <div className="fqv__box">
+        <svg viewBox="0 0 540 144" className="fqv__svg" role="img" aria-label="输出电压随基极电源变化曲线">
+          <line x1="56" y1="118" x2="512" y2="118" stroke="var(--color-text)" strokeWidth="1.2" />
+          <line x1="56" y1="118" x2="56" y2="18" stroke="var(--color-text)" strokeWidth="1.2" />
+          <text x="64" y="17" fontSize="11" fontWeight="600" fill="var(--color-text)">
+            输出电压 u<tspan dy="2.5" fontSize="8">O</tspan><tspan dy="-2.5"> 随 V</tspan><tspan dy="2.5" fontSize="8">BB</tspan><tspan dy="-2.5"> 分段传输特性</tspan>
+          </text>
+          <text x="512" y="111" fontSize="10" textAnchor="end" fill="var(--color-text-3)">
+            V<tspan dy="2.5" fontSize="7.5">BB</tspan><tspan dy="-2.5"> (V)</tspan>
+          </text>
+          <text x="20" y="26" fontSize="10" fill="var(--color-text-3)">
+            u<tspan dy="2.5" fontSize="7.5">O</tspan>
+          </text>
+
+          <line x1={tx(0.7)} y1="24" x2={tx(0.7)} y2="118" stroke="var(--color-border-strong)" strokeWidth="1" strokeDasharray="3 3" />
+          <line x1={tx(vbbSat)} y1="24" x2={tx(vbbSat)} y2="118" stroke="var(--color-border-strong)" strokeWidth="1" strokeDasharray="3 3" />
+          <text x={tx(0.35)} y="50" fontSize="10" fontWeight="600" textAnchor="middle" fill="var(--color-warning)">截止区</text>
+          <text x={tx(1.28)} y="50" fontSize="10" fontWeight="600" textAnchor="middle" fill="var(--color-gold-accent)">线性放大区</text>
+          <text x={tx(2.94)} y="50" fontSize="10" fontWeight="600" textAnchor="middle" fill="var(--color-error)">饱和区</text>
+          <text x={tx(0.7)} y="133" fontSize="9.5" textAnchor="middle" fill="var(--color-text-3)">0.7 V</text>
+          <text x={tx(vbbSat)} y="133" fontSize="9.5" textAnchor="middle" fill="var(--color-text-3)">1.87 V</text>
+          <text x={tx(3)} y="133" fontSize="9.5" textAnchor="middle" fill="var(--color-text-3)">3.0 V</text>
+
+          <polyline
+            points={`${tx(0)},${ty(12)} ${tx(0.7)},${ty(12)} ${tx(vbbSat)},${ty(0.3)} ${tx(4)},${ty(0.3)}`}
+            fill="none"
+            stroke="var(--color-text)"
+            strokeWidth="2.1"
           />
-        </label>
+          <circle cx={tx(vbb)} cy={ty(uo)} r="5.2" fill={regionTone} stroke="var(--color-surface)" strokeWidth="1.6" />
+        </svg>
       </div>
 
-      <svg viewBox="0 0 580 218" className="fqv__svg" role="img" aria-label="习题 2-6 晶体管直流负载线与输入输出电压传输曲线">
-        {/* Left: Output Characteristics & DC Load Line */}
-        <rect x="46" y="34" width="14" height="142" fill="var(--color-error-soft)" />
-        <rect x="46" y="164" width="238" height="12" fill="var(--color-warning-soft)" />
-        <line x1="46" y1="176" x2="292" y2="176" stroke="var(--color-text)" strokeWidth="1.2" />
-        <line x1="46" y1="176" x2="46" y2="24" stroke="var(--color-text)" strokeWidth="1.2" />
-        <text x="46" y="17" fontSize="11" fontWeight="600" fill="var(--color-text)">输出特性与直流负载线</text>
-        <text x="292" y="168" fontSize="10" textAnchor="end" fill="var(--color-text-3)">
-          u<tspan dy="2.5" fontSize="7.5">CE</tspan><tspan dy="-2.5"> (V)</tspan>
-        </text>
-        <text x="16" y="34" fontSize="10" fill="var(--color-text-3)">
-          i<tspan dy="2.5" fontSize="7.5">C</tspan>
-        </text>
-
-        {/* IB family curves */}
-        {[2, 4.5, 7, 9.5, 11.7].map((icLev, idx) => {
-          const y = my(icLev);
-          return (
-            <path
-              key={idx}
-              d={`M 46 176 Q 53 ${y} 66 ${y} L 280 ${y - 2}`}
-              fill="none"
-              stroke="var(--color-border-strong)"
-              strokeWidth="0.9"
-            />
-          );
-        })}
-
-        {/* DC load line: (0, 12mA) to (12V, 0) */}
-        <line x1={mx(0)} y1={my(12)} x2={mx(12)} y2={my(0)} stroke="var(--color-text)" strokeWidth="1.9" />
-        <text x={mx(12)} y="192" fontSize="9.5" textAnchor="middle" fill="var(--color-text-2)">12 V</text>
-        <text x="12" y={my(12) + 4} fontSize="9.5" fill="var(--color-text-2)">12 mA</text>
-
-        {/* Operating point projections */}
-        <line x1={qx} y1={qy} x2={qx} y2="176" stroke={regionTone} strokeWidth="1.2" strokeDasharray="3 2" />
-        <line x1="46" y1={qy} x2={qx} y2={qy} stroke={regionTone} strokeWidth="1.2" strokeDasharray="3 2" />
-        <circle cx={qx} cy={qy} r="5" fill={regionTone} stroke="var(--color-surface)" strokeWidth="1.5" />
-        <text
-          x={qx > 190 ? qx - 10 : qx + 8}
-          y={qy < 54 ? qy + 16 : qy - 8}
-          fontSize="11"
-          fontWeight="700"
-          textAnchor={qx > 190 ? 'end' : 'start'}
-          fill={regionTone}
-        >
-          {regionLabel} {uo.toFixed(1)} V
-        </text>
-
-        {/* Vertical divider */}
-        <line x1="306" y1="16" x2="306" y2="202" stroke="var(--color-border)" strokeWidth="1" />
-
-        {/* Right: u_O vs V_BB Transfer Characteristic */}
-        <text x="342" y="17" fontSize="11" fontWeight="600" fill="var(--color-text)">
-          输出电压 u<tspan dy="2.5" fontSize="8">O</tspan><tspan dy="-2.5"> 随 V</tspan><tspan dy="2.5" fontSize="8">BB</tspan><tspan dy="-2.5"> 变化</tspan>
-        </text>
-        <line x1="342" y1="176" x2="566" y2="176" stroke="var(--color-text)" strokeWidth="1.2" />
-        <line x1="342" y1="176" x2="342" y2="24" stroke="var(--color-text)" strokeWidth="1.2" />
-        <text x="566" y="168" fontSize="10" textAnchor="end" fill="var(--color-text-3)">
-          V<tspan dy="2.5" fontSize="7.5">BB</tspan><tspan dy="-2.5"> (V)</tspan>
-        </text>
-        <text x="316" y="34" fontSize="10" fill="var(--color-text-3)">
-          u<tspan dy="2.5" fontSize="7.5">O</tspan>
-        </text>
-
-        {/* Region boundary vertical dashes at 0.7V and 1.87V */}
-        <line x1={tx(0.7)} y1="32" x2={tx(0.7)} y2="176" stroke="var(--color-border-strong)" strokeWidth="1" strokeDasharray="3 3" />
-        <line x1={tx(vbbSat)} y1="32" x2={tx(vbbSat)} y2="176" stroke="var(--color-border-strong)" strokeWidth="1" strokeDasharray="3 3" />
-        <text x={tx(0.35)} y="62" fontSize="9.5" textAnchor="middle" fill="var(--color-warning)">截止</text>
-        <text x={tx(1.28)} y="62" fontSize="9.5" textAnchor="middle" fill="var(--color-gold-accent)">放大</text>
-        <text x={tx(2.9)} y="62" fontSize="9.5" textAnchor="middle" fill="var(--color-error)">饱和</text>
-        <text x={tx(0.7)} y="192" fontSize="9.5" textAnchor="middle" fill="var(--color-text-3)">0.7</text>
-        <text x={tx(vbbSat)} y="192" fontSize="9.5" textAnchor="middle" fill="var(--color-text-3)">1.87</text>
-        <text x={tx(3)} y="192" fontSize="9.5" textAnchor="middle" fill="var(--color-text-3)">3.0</text>
-
-        {/* Transfer polyline */}
-        <polyline
-          points={`${tx(0)},${ty(12)} ${tx(0.7)},${ty(12)} ${tx(vbbSat)},${ty(0.3)} ${tx(4)},${ty(0.3)}`}
-          fill="none"
-          stroke="var(--color-text)"
-          strokeWidth="2.1"
+      {/* Unified Slider + Preset Bar */}
+      <div className="fqv__slider-box">
+        <div className="fqv__slider-meta num">
+          <div className="fqv__presets" role="group" aria-label="切换题目三档输入电压">
+            {[0, 1, 3].map((v) => (
+              <button
+                key={v}
+                type="button"
+                className={Math.abs(vbb - v) < 0.06 ? 'fqv__chip fqv__chip--active' : 'fqv__chip'}
+                onClick={() => setVbb(v)}
+              >
+                <i>V</i><sub>BB</sub> = {v} V
+              </button>
+            ))}
+          </div>
+          <span>
+            <i>I</i><sub>B</sub> = <strong>{ibUa.toFixed(0)} μA</strong> · <i>u</i><sub>O</sub> = <strong>{uo.toFixed(1)} V</strong>
+          </span>
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={4}
+          step={0.05}
+          value={vbb}
+          onChange={(e) => setVbb(Number(e.target.value))}
+          aria-label="调节基极电源电压"
         />
-        <circle cx={tx(vbb)} cy={ty(uo)} r="5" fill={regionTone} stroke="var(--color-surface)" strokeWidth="1.5" />
-      </svg>
-
-      <div className="fqv__readout num">
-        <span>状态 <strong>{regionLabel}</strong></span>
-        <span><i>I</i><sub>B</sub> = <strong>{ibUa.toFixed(0)} μA</strong></span>
-        <span><i>I</i><sub>C</sub> = <strong>{icMa.toFixed(2)} mA</strong></span>
-        <span><i>u</i><sub>O</sub> = <strong>{uo.toFixed(1)} V</strong></span>
       </div>
+
+      <DeductionStepsStrip
+        steps={[
+          { head: '已知参数', body: 'VCC=12V, Rc=1kΩ, Rb=5kΩ' },
+          { head: '临界电流', body: 'IBS = (VCC-0.3)/βRc = 234μA' },
+          { head: '分档判区', body: '对比 IB 与 0 和 IBS' },
+          { head: '输出核对', body: '放大算减压，饱和取 0.3V' },
+        ]}
+      />
     </div>
   );
 }
 
 /* ========================================================================== */
-/* Bespoke Visual 2: 习题 5-9 & 5-10 · 四级共射极性链与负反馈补线              */
+/* 2. 习题 5-9 & 5-10 · 四级共射极性链 + 负反馈性能柱状图 + 四步推导           */
 /* ========================================================================== */
 function Ex59FeedbackWiringVisual({ is510 = false }: { is510?: boolean }) {
   const [caseIdx, setCaseIdx] = useState<1 | 2 | 3>(1);
+  const [depth, setDepth] = useState<number>(10);
 
   const isCurrentShunt = !is510 && caseIdx === 2;
-  const titleMap: Record<1 | 2 | 3, string> = {
-    1: '电压串联负反馈 · 接 c₄(+) 至 e₁(+)',
-    2: '电流并联负反馈 · 接 e₄(-) 至 b₁(+)',
-    3: '电压串联负反馈 · 接 c₄(+) 至 e₁(+)',
-  };
-  const effectText = is510
-    ? '输入电阻增大 (1+AF) 倍，输出电阻减小 (1+AF) 倍，深度负反馈得 R_f = 19 R₂'
-    : caseIdx === 1
-      ? '输入电阻增大至 (1 + AF) R_i，满足提高输入阻抗指标'
-      : caseIdx === 2
-        ? '输出电阻增大至 (1 + AF) R_o，输出电流 i_c4 趋于恒定'
-        : '输出电阻降至 R_o / (1 + AF)，减小 R_of C_L 时间常数并展宽高频带';
-
   const stages = [
-    { x: 58, name: 'T₁ NPN', sub: '共射反相', inPol: 'b₁(+)', outPol: 'c₁(-)', extra: 'e₁(+)' },
-    { x: 186, name: 'T₂ PNP', sub: '共射反相', inPol: 'b₂(-)', outPol: 'c₂(+)', extra: '' },
-    { x: 314, name: 'T₃ NPN', sub: '共射反相', inPol: 'b₃(+)', outPol: 'c₃(-)', extra: '' },
-    { x: 442, name: 'T₄ NPN', sub: '共射反相', inPol: 'b₄(-)', outPol: 'c₄(+)', extra: 'e₄(-)' },
+    { x: 48, name: 'T₁ NPN', inPol: 'b₁(+)', outPol: 'c₁(-)', extra: 'e₁(+)' },
+    { x: 168, name: 'T₂ PNP', inPol: 'b₂(-)', outPol: 'c₂(+)', extra: '' },
+    { x: 288, name: 'T₃ NPN', inPol: 'b₃(+)', outPol: 'c₃(-)', extra: '' },
+    { x: 408, name: 'T₄ NPN', inPol: 'b₄(-)', outPol: 'c₄(+)', extra: 'e₄(-)' },
   ];
+
+  const metrics = isCurrentShunt
+    ? [
+        { label: '输入电阻 Rif', dir: '减小', pct: Math.max(12, Math.round(90 / Math.sqrt(depth))), tone: 'var(--color-text-3)', val: `÷ ${depth}` },
+        { label: '输出电阻 Rof', dir: '增大', pct: Math.min(96, 36 + depth * 2), tone: 'var(--color-gold-accent)', val: `× ${depth}` },
+        { label: '输出电流稳定度', dir: '提高', pct: Math.min(96, 40 + depth * 2), tone: 'var(--color-success)', val: `× ${depth}` },
+      ]
+    : [
+        { label: '输入电阻 Rif', dir: '增大', pct: Math.min(96, 36 + depth * 2), tone: 'var(--color-gold-accent)', val: `× ${depth}` },
+        { label: '输出电阻 Rof', dir: '减小', pct: Math.max(12, Math.round(90 / Math.sqrt(depth))), tone: 'var(--color-success)', val: `÷ ${depth}` },
+        { label: '上限频率 fHf', dir: '展宽', pct: Math.min(96, 40 + depth * 2), tone: 'var(--color-gold-accent)', val: `× ${depth}` },
+      ];
 
   return (
     <div className="fqv">
-      {!is510 && (
-        <div className="fqv__bar">
-          <div className="fqv__presets" role="group" aria-label="切换习题 5-9 三个小问">
-            <button
-              type="button"
-              className={caseIdx === 1 ? 'fqv__chip fqv__chip--active' : 'fqv__chip'}
-              onClick={() => setCaseIdx(1)}
-            >
-              第1问 增输入阻抗
-            </button>
-            <button
-              type="button"
-              className={caseIdx === 2 ? 'fqv__chip fqv__chip--active' : 'fqv__chip'}
-              onClick={() => setCaseIdx(2)}
-            >
-              第2问 稳输出电流
-            </button>
-            <button
-              type="button"
-              className={caseIdx === 3 ? 'fqv__chip fqv__chip--active' : 'fqv__chip'}
-              onClick={() => setCaseIdx(3)}
-            >
-              第3问 改善电容失真
-            </button>
-          </div>
-        </div>
-      )}
+      {/* Top Diagram: 4-Stage Polarity Chain & Active Feedback Loop */}
+      <div className="fqv__box">
+        <svg viewBox="0 0 540 168" className="fqv__svg" role="img" aria-label="四级直接耦合共射极性链与负反馈连线">
+          <text x="14" y="16" fontSize="11" fontWeight="700" fill="var(--color-text)">
+            {isCurrentShunt ? '电流并联负反馈 · e₄(-) 经 R_f 接回 b₁(+)' : '电压串联负反馈 · c₄(+) 经 R_f 接回 e₁(+)'}
+          </text>
 
-      <svg viewBox="0 0 580 218" className="fqv__svg" role="img" aria-label="四级直接耦合共射极性链与负反馈连线图">
-        <text x="16" y="18" fontSize="11.5" fontWeight="700" fill="var(--color-text)">
-          {is510 ? '电压串联负反馈 · 接 c₄(+) 至 e₁(+)' : titleMap[caseIdx]}
-        </text>
+          {stages.map((st, idx) => (
+            <g key={st.name}>
+              <rect x={st.x} y="30" width="90" height="58" fill="var(--color-surface-2)" stroke="var(--color-border-strong)" strokeWidth="1.2" />
+              <text x={st.x + 45} y="49" fontSize="11" fontWeight="700" textAnchor="middle" fill="var(--color-text)">{st.name}</text>
+              <text x={st.x + 45} y="63" fontSize="9.5" textAnchor="middle" fill="var(--color-text-3)">共射反相</text>
+              <text x={st.x + 10} y="80" fontSize="9.5" fill="var(--color-text-2)">{st.inPol}</text>
+              <text x={st.x + 80} y="80" fontSize="9.5" fontWeight="700" textAnchor="end" fill="var(--color-gold-accent)">{st.outPol}</text>
+              {st.extra && (
+                <g>
+                  <line x1={st.x + 45} y1="88" x2={st.x + 45} y2="108" stroke="var(--color-border-strong)" strokeWidth="1.2" />
+                  <circle
+                    cx={st.x + 45}
+                    cy="108"
+                    r="3.8"
+                    fill={(!isCurrentShunt && idx === 0) || (isCurrentShunt && idx === 3) ? 'var(--color-gold-accent)' : 'var(--color-surface)'}
+                    stroke="var(--color-text)"
+                    strokeWidth="1.2"
+                  />
+                  <text x={st.x + 45} y="123" fontSize="9.5" fontWeight="700" textAnchor="middle" fill="var(--color-text-2)">
+                    {st.extra} {idx === 0 ? 'R₂上端' : 'R₇上端'}
+                  </text>
+                </g>
+              )}
+              {idx < 3 && (
+                <g>
+                  <line x1={st.x + 90} y1="59" x2={st.x + 120} y2="59" stroke="var(--color-text)" strokeWidth="1.3" />
+                  <polygon points={`${st.x + 120},59 ${st.x + 114},55.5 ${st.x + 114},62.5`} fill="var(--color-text)" />
+                </g>
+              )}
+            </g>
+          ))}
 
-        {/* Forward stages */}
-        {stages.map((st, idx) => (
-          <g key={st.name}>
-            <rect
-              x={st.x}
-              y="46"
-              width="94"
-              height="68"
-              fill="var(--color-surface)"
-              stroke="var(--color-border-strong)"
-              strokeWidth="1.2"
-            />
-            <text x={st.x + 47} y="66" fontSize="11.5" fontWeight="700" textAnchor="middle" fill="var(--color-text)">
-              {st.name}
-            </text>
-            <text x={st.x + 47} y="82" fontSize="10" textAnchor="middle" fill="var(--color-text-3)">
-              {st.sub}
-            </text>
-            <text x={st.x + 12} y="102" fontSize="10" fontWeight="600" fill="var(--color-text-2)">
-              {st.inPol}
-            </text>
-            <text x={st.x + 82} y="102" fontSize="10" fontWeight="700" textAnchor="end" fill="var(--color-gold-accent)">
-              {st.outPol}
-            </text>
-            {st.extra && (
-              <g>
-                <line x1={st.x + 47} y1="114" x2={st.x + 47} y2="136" stroke="var(--color-border-strong)" strokeWidth="1.2" />
-                <circle
-                  cx={st.x + 47}
-                  cy="136"
-                  r="4"
-                  fill={
-                    (!isCurrentShunt && idx === 0) || (isCurrentShunt && idx === 3)
-                      ? 'var(--color-gold-accent)'
-                      : 'var(--color-surface)'
-                  }
-                  stroke="var(--color-text)"
-                  strokeWidth="1.3"
-                />
-                <text
-                  x={st.x + 47}
-                  y="153"
-                  fontSize="10.5"
-                  fontWeight="700"
-                  textAnchor="middle"
-                  fill={
-                    (!isCurrentShunt && idx === 0) || (isCurrentShunt && idx === 3)
-                      ? 'var(--color-gold-accent)'
-                      : 'var(--color-text-2)'
-                  }
-                >
-                  {st.extra} {idx === 0 ? 'R₂上端' : 'R₇上端'}
-                </text>
-              </g>
-            )}
-            {idx < 3 && (
-              <g>
-                <line x1={st.x + 94} y1="80" x2={st.x + 128} y2="80" stroke="var(--color-text)" strokeWidth="1.4" />
-                <polygon points={`${st.x + 128},80 ${st.x + 121},76 ${st.x + 121},84`} fill="var(--color-text)" />
-              </g>
-            )}
-          </g>
-        ))}
+          <line x1="12" y1="59" x2="48" y2="59" stroke="var(--color-text)" strokeWidth="1.4" />
+          <circle cx="34" cy="59" r="3.8" fill={isCurrentShunt ? 'var(--color-gold-accent)' : 'var(--color-surface)'} stroke="var(--color-text)" strokeWidth="1.2" />
+          <line x1="498" y1="59" x2="528" y2="59" stroke="var(--color-text)" strokeWidth="1.4" />
+          <circle cx="514" cy="59" r="3.8" fill={!isCurrentShunt ? 'var(--color-gold-accent)' : 'var(--color-surface)'} stroke="var(--color-text)" strokeWidth="1.2" />
 
-        {/* Input arrow into b1 */}
-        <line x1="16" y1="80" x2="58" y2="80" stroke="var(--color-text)" strokeWidth="1.5" />
-        <circle
-          cx="44"
-          cy="80"
-          r="4"
-          fill={isCurrentShunt ? 'var(--color-gold-accent)' : 'var(--color-surface)'}
-          stroke="var(--color-text)"
-          strokeWidth="1.3"
-        />
-        <text x="16" y="70" fontSize="10.5" fontWeight="600" fill="var(--color-text)">u_s</text>
-
-        {/* Output arrow from c4 */}
-        <line x1="536" y1="80" x2="564" y2="80" stroke="var(--color-text)" strokeWidth="1.5" />
-        <circle
-          cx="552"
-          cy="80"
-          r="4"
-          fill={!isCurrentShunt ? 'var(--color-gold-accent)' : 'var(--color-surface)'}
-          stroke="var(--color-text)"
-          strokeWidth="1.3"
-        />
-        <text x="552" y="68" fontSize="10.5" fontWeight="700" textAnchor="middle" fill={!isCurrentShunt ? 'var(--color-gold-accent)' : 'var(--color-text)'}>
-          u_o(+)
-        </text>
-
-        {/* Active Feedback Loop Wire */}
-        {!isCurrentShunt ? (
-          <g>
-            <path
-              d="M 552 84 L 552 184 L 105 184 L 105 142"
-              fill="none"
-              stroke="var(--color-gold-accent)"
-              strokeWidth="2.4"
-            />
-            <polygon points="105,140 100,149 110,149" fill="var(--color-gold-accent)" />
-            <rect x="274" y="172" width="110" height="22" fill="var(--color-gold-soft)" stroke="var(--color-gold-accent)" strokeWidth="1.3" />
-            <text x="329" y="187" fontSize="11" fontWeight="700" textAnchor="middle" fill="var(--color-gold-ink)">
-              反馈支路 R_f
-            </text>
-            <text x="329" y="209" fontSize="10" textAnchor="middle" fill="var(--color-text-2)">
-              c₄(+) 抬高 e₁(+) 削弱 u_be1 = u_b1 - u_e1，负反馈成立
-            </text>
-          </g>
-        ) : (
-          <g>
-            <path
-              d="M 489 140 L 489 184 L 44 184 L 44 86"
-              fill="none"
-              stroke="var(--color-gold-accent)"
-              strokeWidth="2.4"
-            />
-            <polygon points="44,84 39,93 49,93" fill="var(--color-gold-accent)" />
-            <rect x="218" y="172" width="110" height="22" fill="var(--color-gold-soft)" stroke="var(--color-gold-accent)" strokeWidth="1.3" />
-            <text x="273" y="187" fontSize="11" fontWeight="700" textAnchor="middle" fill="var(--color-gold-ink)">
-              反馈支路 R_f
-            </text>
-            <text x="290" y="209" fontSize="10" textAnchor="middle" fill="var(--color-text-2)">
-              e₄(-) 从 b₁(+) 分流抽走输入电流 i_b1，负反馈成立
-            </text>
-          </g>
-        )}
-      </svg>
-
-      <div className="fqv__readout">
-        <span>{effectText}</span>
+          {!isCurrentShunt ? (
+            <g>
+              <path d="M 514 63 L 514 146 L 93 146 L 93 114" fill="none" stroke="var(--color-gold-accent)" strokeWidth="2.3" />
+              <polygon points="93,112 88.5,120 97.5,120" fill="var(--color-gold-accent)" />
+              <rect x="246" y="135" width="110" height="22" fill="var(--color-gold-soft)" stroke="var(--color-gold-accent)" strokeWidth="1.2" />
+              <text x="301" y="150" fontSize="10.5" fontWeight="700" textAnchor="middle" fill="var(--color-gold-ink)">反馈支路 Rf</text>
+            </g>
+          ) : (
+            <g>
+              <path d="M 453 112 L 453 146 L 34 146 L 34 65" fill="none" stroke="var(--color-gold-accent)" strokeWidth="2.3" />
+              <polygon points="34,63 29.5,71 38.5,71" fill="var(--color-gold-accent)" />
+              <rect x="196" y="135" width="110" height="22" fill="var(--color-gold-soft)" stroke="var(--color-gold-accent)" strokeWidth="1.2" />
+              <text x="251" y="150" fontSize="10.5" fontWeight="700" textAnchor="middle" fill="var(--color-gold-ink)">反馈支路 Rf</text>
+            </g>
+          )}
+        </svg>
       </div>
+
+      {/* Bottom Diagram: Quantitative Performance Impact */}
+      <div className="fqv__box">
+        <svg viewBox="0 0 540 124" className="fqv__svg" role="img" aria-label="负反馈深度对阻抗与频带定量影响">
+          <text x="14" y="18" fontSize="11" fontWeight="600" fill="var(--color-text)">
+            反馈深度 1 + AF = {depth} 倍时的阻抗与频带变化
+          </text>
+          {metrics.map((m, idx) => {
+            const y = 38 + idx * 29;
+            return (
+              <g key={m.label}>
+                <text x="14" y={y + 11} fontSize="10.5" fontWeight="600" fill="var(--color-text-2)">{m.label}</text>
+                <rect x="128" y={y} width="320" height="14" fill="var(--color-surface-2)" stroke="var(--color-border)" strokeWidth="1" />
+                <rect x="128" y={y} width={(320 * m.pct) / 100} height="14" fill={m.tone} />
+                <text x="458" y={y + 11} fontSize="10.5" fontWeight="700" fill="var(--color-text)">{m.dir} {m.val}</text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      {/* Controls Bar */}
+      <div className="fqv__slider-box">
+        <div className="fqv__slider-meta num">
+          {!is510 ? (
+            <div className="fqv__presets" role="group" aria-label="切换习题 5-9 三个小问">
+              <button type="button" className={caseIdx === 1 ? 'fqv__chip fqv__chip--active' : 'fqv__chip'} onClick={() => setCaseIdx(1)}>第1问 增输入阻抗</button>
+              <button type="button" className={caseIdx === 2 ? 'fqv__chip fqv__chip--active' : 'fqv__chip'} onClick={() => setCaseIdx(2)}>第2问 稳输出电流</button>
+              <button type="button" className={caseIdx === 3 ? 'fqv__chip fqv__chip--active' : 'fqv__chip'} onClick={() => setCaseIdx(3)}>第3问 改善电容失真</button>
+            </div>
+          ) : (
+            <span>深度负反馈目标 <strong>|<i>A</i><sub>uf</sub>| = 20</strong> · <strong><i>R</i><sub>f</sub> = 19 <i>R</i><sub>2</sub></strong></span>
+          )}
+          <span>深度 <strong>1 + AF = {depth}</strong></span>
+        </div>
+        <input
+          type="range"
+          min={2}
+          max={25}
+          step={1}
+          value={depth}
+          onChange={(e) => setDepth(Number(e.target.value))}
+          aria-label="调节负反馈深度"
+        />
+      </div>
+
+      <DeductionStepsStrip
+        steps={[
+          { head: '定组态', body: isCurrentShunt ? '稳电流取电流反馈' : '增阻降阻选电压串联' },
+          { head: '标极性', body: '四级共射累计四次反相' },
+          { head: '选节点', body: isCurrentShunt ? 'e₄(-) 连回 b₁(+)' : 'c₄(+) 连回 e₁(+)' },
+          { head: '查隔直', body: '保静态时串隔直电容' },
+        ]}
+      />
     </div>
   );
 }
 
 /* ========================================================================== */
-/* Bespoke Visual 3: 习题 6-16 · 五类电压比较器传输特性 (a)–(e)                */
+/* 3. 习题 6-16 · 五类电压比较器（上：传输特性 | 下：同步波形）                */
 /* ========================================================================== */
 function Ex616ComparatorsVisual() {
   const [sub, setSub] = useState<'a' | 'b' | 'c' | 'd' | 'e'>('c');
   const [uiVal, setUiVal] = useState<number>(1.5);
 
-  const meta: Record<'a' | 'b' | 'c' | 'd' | 'e', { name: string; uoh: number; uol: number; info: string }> = {
-    a: { name: '图 a 同相单限', uoh: 8, uol: -8, info: '门限 U_T = -3 V，高于 -3 V 输出 +8 V' },
-    b: { name: '图 b 不对称过零', uoh: 5, uol: -0.2, info: '过零翻转，正向稳压 +5 V，负向锗管钳位 -0.2 V' },
-    c: { name: '图 c 反相滞回', uoh: 6, uol: -6, info: '顺时针滞回，下门限 0 V，上门限 +4 V，回差 4 V' },
-    d: { name: '图 d 同相滞回', uoh: 6, uol: -6, info: '逆时针滞回，下门限 +1.5 V，上门限 +7.5 V，回差 6 V' },
-    e: { name: '图 e 窗口比较器', uoh: 5, uol: -5, info: '双门限 ±3 V，窗内输出 +5 V，窗外输出 -5 V' },
+  const meta: Record<'a' | 'b' | 'c' | 'd' | 'e', { name: string; info: string; dir: string }> = {
+    a: { name: '图 a 同相单限比较器', info: '门限 -3 V，输出 ±8 V', dir: '过 -3 V 上跳' },
+    b: { name: '图 b 不对称限幅过零', info: '门限 0 V，+5 V / -0.2 V', dir: '锗管负向钳位' },
+    c: { name: '图 c 反相滞回比较器', info: '下限 0 V，上限 +4 V', dir: '顺时针滞回环' },
+    d: { name: '图 d 同相滞回比较器', info: '下限 +1.5 V，上限 +7.5 V', dir: '逆时针滞回环' },
+    e: { name: '图 e 窗口比较器', info: '双门限 ±3 V，输出 ±5 V', dir: '窗内 +5 V' },
   };
 
   const cur = meta[sub];
-  const mx = (u: number) => 165 + (Math.max(-10, Math.min(10, u)) / 10) * 124;
-  const my = (u: number) => 108 - (Math.max(-9.5, Math.min(9.5, u)) / 9.5) * 76;
+  const mx = (u: number) => 270 + (Math.max(-10, Math.min(10, u)) / 10) * 214;
+  const my = (u: number) => 80 - (Math.max(-9.5, Math.min(9.5, u)) / 9.5) * 56;
 
-  // Evaluate output for current uiVal (assuming rising branch in hysteresis zone)
   const evalOut = (u: number, rising: boolean): number => {
     if (sub === 'a') return u >= -3 ? 8 : -8;
     if (sub === 'b') return u >= 0 ? 5 : -0.2;
@@ -389,17 +367,15 @@ function Ex616ComparatorsVisual() {
     if (sub === 'd') return u > 7.5 ? 6 : u < 1.5 ? -6 : rising ? -6 : 6;
     return u > -3 && u < 3 ? 5 : -5;
   };
-
   const uoNow = evalOut(uiVal, true);
 
-  // Right oscilloscope: sine wave u_I(t) = 9 sin(wt) -> square output u_O(t)
   const inPts: string[] = [];
   const outPts: string[] = [];
   let prevU = 0;
   let stateOut = evalOut(0, true);
-  for (let i = 0; i <= 120; i += 1) {
-    const t = i / 120;
-    const x = 336 + t * 224;
+  for (let i = 0; i <= 140; i += 1) {
+    const t = i / 140;
+    const x = 44 + t * 468;
     const u = 9 * Math.sin(t * Math.PI * 2);
     const rising = u >= prevU;
     if (sub === 'c') {
@@ -412,254 +388,175 @@ function Ex616ComparatorsVisual() {
       stateOut = evalOut(u, rising);
     }
     prevU = u;
-    inPts.push(`${x.toFixed(1)},${(108 - (u / 10) * 66).toFixed(1)}`);
-    outPts.push(`${x.toFixed(1)},${(108 - (stateOut / 10) * 66).toFixed(1)}`);
+    inPts.push(`${x.toFixed(1)},${(74 - (u / 10) * 48).toFixed(1)}`);
+    outPts.push(`${x.toFixed(1)},${(74 - (stateOut / 10) * 48).toFixed(1)}`);
   }
 
   return (
     <div className="fqv">
-      <div className="fqv__bar">
-        <div className="fqv__presets" role="group" aria-label="切换习题 6-16 五幅子图">
-          {(['a', 'b', 'c', 'd', 'e'] as const).map((k) => (
-            <button
-              key={k}
-              type="button"
-              className={sub === k ? 'fqv__chip fqv__chip--active' : 'fqv__chip'}
-              onClick={() => setSub(k)}
-            >
-              图 {k}
-            </button>
-          ))}
+      <div className="fqv__box">
+        <svg viewBox="0 0 540 156" className="fqv__svg" role="img" aria-label="电压比较器传输特性曲线">
+          <text x="14" y="17" fontSize="11" fontWeight="700" fill="var(--color-text)">{cur.name} · 电压传输特性</text>
+          <line x1="44" y1="80" x2="500" y2="80" stroke="var(--color-border-strong)" strokeWidth="1.1" />
+          <line x1="270" y1="22" x2="270" y2="144" stroke="var(--color-border-strong)" strokeWidth="1.1" />
+          <text x="498" y="73" fontSize="10" textAnchor="end" fill="var(--color-text-3)">u_I</text>
+          <text x="278" y="30" fontSize="10" fill="var(--color-text-3)">u_O</text>
+
+          {sub === 'a' && <polyline points={`${mx(-10)},${my(-8)} ${mx(-3)},${my(-8)} ${mx(-3)},${my(8)} ${mx(10)},${my(8)}`} fill="none" stroke="var(--color-gold-accent)" strokeWidth="2.4" />}
+          {sub === 'b' && <polyline points={`${mx(-10)},${my(-0.2)} ${mx(0)},${my(-0.2)} ${mx(0)},${my(5)} ${mx(10)},${my(5)}`} fill="none" stroke="var(--color-gold-accent)" strokeWidth="2.4" />}
+          {sub === 'c' && (
+            <g>
+              <polyline points={`${mx(-10)},${my(6)} ${mx(4)},${my(6)} ${mx(4)},${my(-6)} ${mx(10)},${my(-6)}`} fill="none" stroke="var(--color-gold-accent)" strokeWidth="2.3" />
+              <polyline points={`${mx(4)},${my(-6)} ${mx(0)},${my(-6)} ${mx(0)},${my(6)}`} fill="none" stroke="var(--color-text)" strokeWidth="1.9" strokeDasharray="4 3" />
+            </g>
+          )}
+          {sub === 'd' && (
+            <g>
+              <polyline points={`${mx(-10)},${my(-6)} ${mx(7.5)},${my(-6)} ${mx(7.5)},${my(6)} ${mx(10)},${my(6)}`} fill="none" stroke="var(--color-gold-accent)" strokeWidth="2.3" />
+              <polyline points={`${mx(7.5)},${my(6)} ${mx(1.5)},${my(6)} ${mx(1.5)},${my(-6)}`} fill="none" stroke="var(--color-text)" strokeWidth="1.9" strokeDasharray="4 3" />
+            </g>
+          )}
+          {sub === 'e' && <polyline points={`${mx(-10)},${my(-5)} ${mx(-3)},${my(-5)} ${mx(-3)},${my(5)} ${mx(3)},${my(5)} ${mx(3)},${my(-5)} ${mx(10)},${my(-5)}`} fill="none" stroke="var(--color-gold-accent)" strokeWidth="2.4" />}
+          <circle cx={mx(uiVal)} cy={my(uoNow)} r="5" fill="var(--color-text)" stroke="var(--color-surface)" strokeWidth="1.5" />
+        </svg>
+      </div>
+
+      <div className="fqv__box">
+        <svg viewBox="0 0 540 138" className="fqv__svg" role="img" aria-label="正弦输入与比较器输出同步波形">
+          <text x="14" y="17" fontSize="11" fontWeight="600" fill="var(--color-text)">正弦激励响应波形 · 虚线输入 / 实线输出</text>
+          <line x1="44" y1="74" x2="512" y2="74" stroke="var(--color-border-strong)" strokeWidth="1" strokeDasharray="3 3" />
+          <polyline points={inPts.join(' ')} fill="none" stroke="var(--color-text-3)" strokeWidth="1.5" strokeDasharray="4 3" />
+          <polyline points={outPts.join(' ')} fill="none" stroke="var(--color-gold-accent)" strokeWidth="2.3" />
+        </svg>
+      </div>
+
+      <div className="fqv__slider-box">
+        <div className="fqv__slider-meta num">
+          <div className="fqv__presets" role="group" aria-label="切换习题 6-16 五幅子图">
+            {(['a', 'b', 'c', 'd', 'e'] as const).map((k) => (
+              <button key={k} type="button" className={sub === k ? 'fqv__chip fqv__chip--active' : 'fqv__chip'} onClick={() => setSub(k)}>
+                图 {k}
+              </button>
+            ))}
+          </div>
+          <span><i>u</i><sub>I</sub> = <strong>{uiVal.toFixed(1)} V</strong> · <i>u</i><sub>O</sub> = <strong>{uoNow > 0 ? `+${uoNow}` : uoNow} V</strong></span>
         </div>
-        <label className="fqv__slider">
-          <span><i>u</i><sub>I</sub> = {uiVal.toFixed(1)} V</span>
-          <input
-            type="range"
-            min={-9}
-            max={9}
-            step={0.5}
-            value={uiVal}
-            onChange={(e) => setUiVal(Number(e.target.value))}
-            aria-label="调节比较器输入电压"
-          />
-        </label>
+        <input type="range" min={-9} max={9} step={0.5} value={uiVal} onChange={(e) => setUiVal(Number(e.target.value))} aria-label="调节比较器输入电压" />
       </div>
 
-      <svg viewBox="0 0 580 212" className="fqv__svg" role="img" aria-label="习题 6-16 电压比较器传输特性曲线与输出波形">
-        {/* Left: Transfer Characteristic */}
-        <text x="16" y="17" fontSize="11" fontWeight="700" fill="var(--color-text)">{cur.name} 传输特性</text>
-        <line x1="34" y1="108" x2="294" y2="108" stroke="var(--color-border-strong)" strokeWidth="1.1" />
-        <line x1="165" y1="24" x2="165" y2="192" stroke="var(--color-border-strong)" strokeWidth="1.1" />
-        <text x="278" y="122" fontSize="9.5" fill="var(--color-text-3)">u_I</text>
-        <text x="170" y="34" fontSize="9.5" fill="var(--color-text-3)">u_O</text>
-
-        {sub === 'a' && (
-          <polyline
-            points={`${mx(-10)},${my(-8)} ${mx(-3)},${my(-8)} ${mx(-3)},${my(8)} ${mx(10)},${my(8)}`}
-            fill="none"
-            stroke="var(--color-gold-accent)"
-            strokeWidth="2.3"
-          />
-        )}
-        {sub === 'b' && (
-          <polyline
-            points={`${mx(-10)},${my(-0.2)} ${mx(0)},${my(-0.2)} ${mx(0)},${my(5)} ${mx(10)},${my(5)}`}
-            fill="none"
-            stroke="var(--color-gold-accent)"
-            strokeWidth="2.3"
-          />
-        )}
-        {sub === 'c' && (
-          <g>
-            <polyline
-              points={`${mx(-10)},${my(6)} ${mx(4)},${my(6)} ${mx(4)},${my(-6)} ${mx(10)},${my(-6)}`}
-              fill="none"
-              stroke="var(--color-gold-accent)"
-              strokeWidth="2.2"
-            />
-            <polyline
-              points={`${mx(4)},${my(-6)} ${mx(0)},${my(-6)} ${mx(0)},${my(6)}`}
-              fill="none"
-              stroke="var(--color-text)"
-              strokeWidth="1.9"
-              strokeDasharray="4 2"
-            />
-            <text x={mx(2)} y={my(6) - 6} fontSize="9.5" textAnchor="middle" fill="var(--color-gold-accent)">顺时针</text>
-          </g>
-        )}
-        {sub === 'd' && (
-          <g>
-            <polyline
-              points={`${mx(-10)},${my(-6)} ${mx(7.5)},${my(-6)} ${mx(7.5)},${my(6)} ${mx(10)},${my(6)}`}
-              fill="none"
-              stroke="var(--color-gold-accent)"
-              strokeWidth="2.2"
-            />
-            <polyline
-              points={`${mx(7.5)},${my(6)} ${mx(1.5)},${my(6)} ${mx(1.5)},${my(-6)}`}
-              fill="none"
-              stroke="var(--color-text)"
-              strokeWidth="1.9"
-              strokeDasharray="4 2"
-            />
-            <text x={mx(4.5)} y={my(6) - 6} fontSize="9.5" textAnchor="middle" fill="var(--color-gold-accent)">逆时针</text>
-          </g>
-        )}
-        {sub === 'e' && (
-          <polyline
-            points={`${mx(-10)},${my(-5)} ${mx(-3)},${my(-5)} ${mx(-3)},${my(5)} ${mx(3)},${my(5)} ${mx(3)},${my(-5)} ${mx(10)},${my(-5)}`}
-            fill="none"
-            stroke="var(--color-gold-accent)"
-            strokeWidth="2.3"
-          />
-        )}
-
-        <circle cx={mx(uiVal)} cy={my(uoNow)} r="4.8" fill="var(--color-text)" stroke="var(--color-surface)" strokeWidth="1.4" />
-
-        {/* Divider */}
-        <line x1="312" y1="16" x2="312" y2="196" stroke="var(--color-border)" strokeWidth="1" />
-
-        {/* Right: Synchronized waveform */}
-        <text x="336" y="17" fontSize="11" fontWeight="700" fill="var(--color-text)">正弦激励响应波形</text>
-        <line x1="336" y1="108" x2="562" y2="108" stroke="var(--color-border-strong)" strokeWidth="1" strokeDasharray="3 3" />
-        <polyline points={inPts.join(' ')} fill="none" stroke="var(--color-text-3)" strokeWidth="1.4" strokeDasharray="4 3" />
-        <polyline points={outPts.join(' ')} fill="none" stroke="var(--color-gold-accent)" strokeWidth="2.2" />
-        <text x="336" y="196" fontSize="9.8" fill="var(--color-text-3)">虚线 u_I(t) = 9sin(ωt) · 实线 u_O(t)</text>
-      </svg>
-
-      <div className="fqv__readout num">
-        <span>{cur.info}</span>
-        <span>当前 <i>u</i><sub>O</sub> = <strong>{uoNow > 0 ? `+${uoNow}` : uoNow} V</strong></span>
-      </div>
+      <DeductionStepsStrip
+        steps={[
+          { head: '定电平', body: '稳压管或锗管定限幅' },
+          { head: '列平衡', body: '令 u+ = u- 解门限' },
+          { head: '判转向', body: cur.dir },
+          { head: '画特性', body: cur.info },
+        ]}
+      />
     </div>
   );
 }
 
 /* ========================================================================== */
-/* Bespoke Visual 4: 习题 7-4 & 7-6 · 文氏电桥选频频率与起振阈值               */
+/* 4. 习题 7-4 & 7-6 · 文氏电桥（上：选频幅频相频 | 下：起振波形）             */
 /* ========================================================================== */
 function Ex76WienVisual({ is74 = false }: { is74?: boolean }) {
-  const [r2, setR2] = useState<number>(is74 ? 6 : 20); // kOhm (for 7-6: 0..100, R_eff = 10 + r2; for 7-4: fixed 16 kOhm)
-  const [rw, setRw] = useState<number>(2.4); // kOhm (for 7-6: 0..5.1, threshold = 2.0 kOhm)
+  const [r2, setR2] = useState<number>(20);
+  const [rw, setRw] = useState<number>(2.4);
 
   const rEff = is74 ? 16 : 10 + r2;
-  const f0 = 1 / (2 * Math.PI * rEff * 1e3 * 0.01e-6); // Hz
+  const f0 = 1 / (2 * Math.PI * rEff * 1e3 * 0.01e-6);
   const auf = is74 ? 1 + rw : 1 + (18 + rw) / 10;
   const canStart = auf > 3.001;
 
-  // Bell curve |F(f/f0)| & phase curve
   const magPts: string[] = [];
   const phPts: string[] = [];
-  for (let i = 0; i <= 80; i += 1) {
-    const ratio = Math.pow(10, -1 + (i / 80) * 2); // 0.1 to 10
+  for (let i = 0; i <= 90; i += 1) {
+    const ratio = Math.pow(10, -1 + (i / 90) * 2);
     const diff = ratio - 1 / ratio;
     const mag = 1 / Math.sqrt(9 + diff * diff);
-    const phi = -Math.atan(diff / 3); // rad in (-pi/2, pi/2)
-    const x = 44 + (i / 80) * 234;
-    const ym = 176 - (mag / 0.38) * 134;
-    const yp = 109 - (phi / (Math.PI / 2)) * 62;
-    magPts.push(`${x.toFixed(1)},${ym.toFixed(1)}`);
-    phPts.push(`${x.toFixed(1)},${yp.toFixed(1)}`);
+    const phi = -Math.atan(diff / 3);
+    const x = 52 + (i / 90) * 452;
+    magPts.push(`${x.toFixed(1)},${(128 - (mag / 0.38) * 96).toFixed(1)}`);
+    phPts.push(`${x.toFixed(1)},${(80 - (phi / (Math.PI / 2)) * 44).toFixed(1)}`);
   }
 
-  // Right: Startup envelope vs decay
   const envPts: string[] = [];
-  for (let i = 0; i <= 110; i += 1) {
-    const t = i / 110;
-    const x = 330 + t * 230;
+  for (let i = 0; i <= 120; i += 1) {
+    const t = i / 120;
+    const x = 44 + t * 468;
     const growth = auf < 2.95 ? Math.exp(-3.2 * t) : auf > 3.35 ? Math.min(1, 0.25 + 1.8 * t) : 0.22 + 0.78 * (1 - Math.exp(-4 * t));
-    const raw = growth * Math.sin(t * Math.PI * 10);
+    const raw = growth * Math.sin(t * Math.PI * 12);
     const clipped = auf > 3.35 ? Math.max(-0.76, Math.min(0.76, raw * 1.25)) : raw * 0.85;
-    envPts.push(`${x.toFixed(1)},${(108 - clipped * 62).toFixed(1)}`);
+    envPts.push(`${x.toFixed(1)},${(74 - clipped * 46).toFixed(1)}`);
   }
 
   return (
     <div className="fqv">
-      <div className="fqv__bar">
-        {!is74 && (
-          <label className="fqv__slider">
-            <span><i>R</i><sub>2</sub> = {r2} kΩ</span>
-            <input
-              type="range"
-              min={0}
-              max={100}
-              step={2}
-              value={r2}
-              onChange={(e) => setR2(Number(e.target.value))}
-              aria-label="调节同轴双联电阻"
-            />
-          </label>
-        )}
-        <label className="fqv__slider">
-          <span>
-            {is74 ? (
-              <><i>R</i><sub>f</sub> = {rw.toFixed(1)} kΩ</>
-            ) : (
-              <><i>R</i>&apos;<sub>w</sub> = {rw.toFixed(1)} kΩ</>
-            )}
-          </span>
-          <input
-            type="range"
-            min={0.5}
-            max={5.1}
-            step={0.1}
-            value={rw}
-            onChange={(e) => setRw(Number(e.target.value))}
-            aria-label="调节反馈电阻判断起振"
+      <div className="fqv__box">
+        <svg viewBox="0 0 540 152" className="fqv__svg" role="img" aria-label="文氏电桥选频网络幅频与相频曲线">
+          <text x="14" y="17" fontSize="11" fontWeight="700" fill="var(--color-text)">RC 串并联选频网络 · |F(f)| 实线 / φ(f) 虚线</text>
+          <line x1="52" y1="128" x2="508" y2="128" stroke="var(--color-text)" strokeWidth="1.2" />
+          <line x1="52" y1="128" x2="52" y2="24" stroke="var(--color-text)" strokeWidth="1.2" />
+          <line x1="278" y1="26" x2="278" y2="128" stroke="var(--color-gold-accent)" strokeWidth="1.2" strokeDasharray="3 3" />
+          <polyline points={magPts.join(' ')} fill="none" stroke="var(--color-gold-accent)" strokeWidth="2.3" />
+          <polyline points={phPts.join(' ')} fill="none" stroke="var(--color-text-3)" strokeWidth="1.5" strokeDasharray="4 3" />
+          <circle cx="278" cy={128 - (1 / 3 / 0.38) * 96} r="4.8" fill="var(--color-gold-accent)" />
+          <text x="288" y="42" fontSize="10.5" fontWeight="700" fill="var(--color-gold-accent)">|F|max = 1/3, φ = 0°</text>
+          <text x="278" y="144" fontSize="10.5" fontWeight="700" textAnchor="middle" fill="var(--color-text)">
+            f₀ = {f0 >= 1000 ? `${(f0 / 1000).toFixed(2)} kHz` : `${f0.toFixed(1)} Hz`}
+          </text>
+        </svg>
+      </div>
+
+      <div className="fqv__box">
+        <svg viewBox="0 0 540 134" className="fqv__svg" role="img" aria-label="正弦波起振与稳幅波形">
+          <text x="14" y="17" fontSize="11" fontWeight="600" fill="var(--color-text)">
+            闭环增益 Auf = {auf.toFixed(2)} · {!canStart ? '不足 3 衰减停振' : auf > 3.35 ? '过高出现削波失真' : '略大于 3 稳定起振'}
+          </text>
+          <line x1="44" y1="74" x2="512" y2="74" stroke="var(--color-border-strong)" strokeWidth="1" strokeDasharray="3 3" />
+          <polyline
+            points={envPts.join(' ')}
+            fill="none"
+            stroke={!canStart ? 'var(--color-error)' : auf > 3.35 ? 'var(--color-warning)' : 'var(--color-gold-accent)'}
+            strokeWidth="2.2"
           />
-        </label>
+        </svg>
       </div>
 
-      <svg viewBox="0 0 580 210" className="fqv__svg" role="img" aria-label="文氏电桥选频幅频相频曲线与起振波形">
-        <text x="16" y="17" fontSize="11" fontWeight="700" fill="var(--color-text)">选频网络 |F(f)| 与相移 φ_F(f)</text>
-        <line x1="44" y1="176" x2="286" y2="176" stroke="var(--color-text)" strokeWidth="1.2" />
-        <line x1="44" y1="176" x2="44" y2="28" stroke="var(--color-text)" strokeWidth="1.2" />
-        <line x1="161" y1="32" x2="161" y2="176" stroke="var(--color-gold-accent)" strokeWidth="1.2" strokeDasharray="3 3" />
-        <polyline points={magPts.join(' ')} fill="none" stroke="var(--color-gold-accent)" strokeWidth="2.3" />
-        <polyline points={phPts.join(' ')} fill="none" stroke="var(--color-text-3)" strokeWidth="1.5" strokeDasharray="4 3" />
-        <circle cx="161" cy={176 - (1 / 3 / 0.38) * 134} r="4.5" fill="var(--color-gold-accent)" />
-        <text x="169" y="54" fontSize="10" fontWeight="700" fill="var(--color-gold-accent)">|F|_max = 1/3, φ = 0°</text>
-        <text x="161" y="193" fontSize="10" fontWeight="700" textAnchor="middle" fill="var(--color-text)">
-          f₀ = {f0 >= 1000 ? `${(f0 / 1000).toFixed(2)} kHz` : `${f0.toFixed(1)} Hz`}
-        </text>
-
-        <line x1="306" y1="16" x2="306" y2="196" stroke="var(--color-border)" strokeWidth="1" />
-
-        <text x="330" y="17" fontSize="11" fontWeight="700" fill="var(--color-text)">
-          起振判断 · A_uf = {auf.toFixed(2)} {canStart ? '> 3 可起振' : '≤ 3 停振'}
-        </text>
-        <line x1="330" y1="108" x2="562" y2="108" stroke="var(--color-border-strong)" strokeWidth="1" strokeDasharray="3 3" />
-        <polyline
-          points={envPts.join(' ')}
-          fill="none"
-          stroke={!canStart ? 'var(--color-error)' : auf > 3.35 ? 'var(--color-warning)' : 'var(--color-gold-accent)'}
-          strokeWidth="2.1"
-        />
-        <text x="330" y="194" fontSize="10" fill="var(--color-text-2)">
-          {!canStart
-            ? '增益不足 3，振荡衰减停振'
-            : auf > 3.35
-              ? '增益过高，无稳幅元件时波形顶部削波'
-              : '略大于临界值 3，稳定起振且正弦度良好'}
-        </text>
-      </svg>
-
-      <div className="fqv__readout num">
-        <span><i>R</i><sub>eff</sub> = <strong>{rEff} kΩ</strong></span>
-        <span><i>f</i><sub>0</sub> = <strong>{f0 >= 1000 ? `${(f0 / 1000).toFixed(2)} kHz` : `${f0.toFixed(1)} Hz`}</strong></span>
-        <span><i>A</i><sub>uf</sub> = <strong>{auf.toFixed(2)}</strong></span>
-        <span>临界下限 <strong>2.0 kΩ</strong></span>
+      <div className="fqv__slider-box">
+        <div className="fqv__slider-meta num">
+          <span>
+            {!is74 && <><i>R</i><sub>2</sub> = <strong>{r2} kΩ</strong> · </>}
+            {is74 ? <><i>R</i><sub>f</sub></> : <><i>R</i>&apos;<sub>w</sub></>} = <strong>{rw.toFixed(1)} kΩ</strong>
+          </span>
+          <span><i>f</i><sub>0</sub> = <strong>{f0 >= 1000 ? `${(f0 / 1000).toFixed(2)} kHz` : `${f0.toFixed(1)} Hz`}</strong></span>
+        </div>
+        <div className="fqv__dual-sliders">
+          {!is74 && (
+            <input type="range" min={0} max={100} step={2} value={r2} onChange={(e) => setR2(Number(e.target.value))} aria-label="调节双联电阻 R2" />
+          )}
+          <input type="range" min={0.5} max={5.1} step={0.1} value={rw} onChange={(e) => setRw(Number(e.target.value))} aria-label="调节反馈电阻" />
+        </div>
       </div>
+
+      <DeductionStepsStrip
+        steps={[
+          { head: '核相位', body: '同相放大配 0° 选频' },
+          { head: '起振限', body: '1+(Rf+R\'w)/R > 3' },
+          { head: '算极值', body: 'Reff 取 10 至 110 kΩ' },
+          { head: '频段核', body: '144.7 Hz 至 1.59 kHz' },
+        ]}
+      />
     </div>
   );
 }
 
 /* ========================================================================== */
-/* Bespoke Visual 5: 习题 7-13 · 方波-三角波-PWM 占空比同步波形                */
+/* 5. 习题 7-13 · 方波-三角波-PWM 占空比                                      */
 /* ========================================================================== */
 function Ex713PwmVisual() {
   const [ui, setUi] = useState<number>(2.5);
-  const um = 9; // +-9 V triangular wave
+  const um = 9;
   const duty = Math.max(0.05, Math.min(0.95, (um + ui) / (2 * um)));
 
   const sqPts: string[] = [];
@@ -667,98 +564,87 @@ function Ex713PwmVisual() {
   const pwmPts: string[] = [];
 
   for (let i = 0; i <= 160; i += 1) {
-    const t = (i / 160) * 2; // 2 full periods
-    const x = 58 + (i / 160) * 498;
+    const t = (i / 160) * 2;
+    const x = 52 + (i / 160) * 460;
     const phase = t % 1;
-    // u_O2 square: +12 on [0, 0.5), -12 on [0.5, 1)
     const uo2 = phase < 0.5 ? 12 : -12;
-    // u_O1 inverted integral of u_O2: falls from +9 to -9 on [0, 0.5), rises from -9 to +9 on [0.5, 1)
     const uo1 = phase < 0.5 ? 9 - 36 * phase : -9 + 36 * (phase - 0.5);
-    // u_O3 PWM: +12 when u_I > u_O1, -12 otherwise
     const uo3 = ui > uo1 ? 12 : -12;
 
-    sqPts.push(`${x.toFixed(1)},${(48 - (uo2 / 12) * 18).toFixed(1)}`);
-    triPts.push(`${x.toFixed(1)},${(112 - (uo1 / 9) * 24).toFixed(1)}`);
-    pwmPts.push(`${x.toFixed(1)},${(176 - (uo3 / 12) * 18).toFixed(1)}`);
+    sqPts.push(`${x.toFixed(1)},${(42 - (uo2 / 12) * 16).toFixed(1)}`);
+    triPts.push(`${x.toFixed(1)},${(104 - (uo1 / 9) * 26).toFixed(1)}`);
+    pwmPts.push(`${x.toFixed(1)},${(68 - (uo3 / 12) * 28).toFixed(1)}`);
   }
 
-  const yUi = 112 - (ui / 9) * 24;
+  const yUi = 104 - (ui / 9) * 26;
 
   return (
     <div className="fqv">
-      <div className="fqv__bar">
-        <label className="fqv__slider">
-          <span>控制电压 <i>u</i><sub>I</sub> = {ui >= 0 ? `+${ui.toFixed(1)}` : ui.toFixed(1)} V</span>
-          <input
-            type="range"
-            min={-8}
-            max={8}
-            step={0.5}
-            value={ui}
-            onChange={(e) => setUi(Number(e.target.value))}
-            aria-label="调节 PWM 控制电压"
-          />
-        </label>
-        <button type="button" className="fqv__chip" onClick={() => setUi(2.5)}>
-          题设 2.5 V
-        </button>
+      <div className="fqv__box">
+        <svg viewBox="0 0 540 150" className="fqv__svg" role="img" aria-label="方波与三角波截切图示">
+          <text x="12" y="46" fontSize="10.5" fontWeight="700" fill="var(--color-text-2)">uO2</text>
+          <line x1="50" y1="42" x2="516" y2="42" stroke="var(--color-border)" strokeWidth="1" strokeDasharray="3 3" />
+          <polyline points={sqPts.join(' ')} fill="none" stroke="var(--color-text-2)" strokeWidth="1.8" />
+
+          <text x="12" y="108" fontSize="10.5" fontWeight="700" fill="var(--color-text)">uO1</text>
+          <line x1="50" y1="104" x2="516" y2="104" stroke="var(--color-border)" strokeWidth="1" strokeDasharray="3 3" />
+          <polyline points={triPts.join(' ')} fill="none" stroke="var(--color-text)" strokeWidth="2.1" />
+          <line x1="50" y1={yUi} x2="516" y2={yUi} stroke="var(--color-gold-accent)" strokeWidth="1.7" strokeDasharray="5 3" />
+          <text x="54" y="72" fontSize="9.8" fontWeight="600" fill="var(--color-gold-accent)">三角波 ±9 V 被控制电压 uI 截切</text>
+        </svg>
       </div>
 
-      <svg viewBox="0 0 580 212" className="fqv__svg" role="img" aria-label="习题 7-13 方波、三角波与 PWM 脉宽调制三通道同步波形">
-        {/* Track 1: u_O2 */}
-        <text x="12" y="52" fontSize="10.5" fontWeight="700" fill="var(--color-text)">u_O2</text>
-        <line x1="56" y1="48" x2="560" y2="48" stroke="var(--color-border)" strokeWidth="1" strokeDasharray="3 3" />
-        <polyline points={sqPts.join(' ')} fill="none" stroke="var(--color-text-2)" strokeWidth="1.8" />
-        <text x="58" y="24" fontSize="9.5" fill="var(--color-text-3)">方波 ±12 V</text>
-
-        {/* Track 2: u_O1 + u_I slicing line */}
-        <text x="12" y="116" fontSize="10.5" fontWeight="700" fill="var(--color-text)">u_O1</text>
-        <line x1="56" y1="112" x2="560" y2="112" stroke="var(--color-border)" strokeWidth="1" strokeDasharray="3 3" />
-        <polyline points={triPts.join(' ')} fill="none" stroke="var(--color-text)" strokeWidth="2" />
-        <line x1="56" y1={yUi} x2="560" y2={yUi} stroke="var(--color-gold-accent)" strokeWidth="1.6" strokeDasharray="5 3" />
-        <text x="58" y="84" fontSize="9.5" fill="var(--color-gold-accent)">三角波 ±9 V 被水平线 u_I 截切</text>
-
-        {/* Track 3: u_O3 PWM */}
-        <text x="12" y="180" fontSize="10.5" fontWeight="700" fill="var(--color-gold-accent)">u_O3</text>
-        <line x1="56" y1="176" x2="560" y2="176" stroke="var(--color-border)" strokeWidth="1" strokeDasharray="3 3" />
-        <polyline points={pwmPts.join(' ')} fill="none" stroke="var(--color-gold-accent)" strokeWidth="2.3" />
-        <text x="58" y="152" fontSize="9.5" fill="var(--color-text-3)">PWM 输出 ±12 V · u_I 越大正脉宽越宽</text>
-      </svg>
-
-      <div className="fqv__readout num">
-        <span>三角波峰值 <strong>±9 V</strong></span>
-        <span>占空比 D = <strong>{(duty * 100).toFixed(1)}%</strong></span>
-        <span>关系式 <strong>D = 0.5 + u_I / 18</strong></span>
+      <div className="fqv__box">
+        <svg viewBox="0 0 540 124" className="fqv__svg" role="img" aria-label="PWM 矩形波输出波形">
+          <text x="14" y="18" fontSize="11" fontWeight="700" fill="var(--color-gold-accent)">
+            PWM 输出 uO3 ±12 V · 实时占空比 D = {(duty * 100).toFixed(1)}%
+          </text>
+          <line x1="50" y1="68" x2="516" y2="68" stroke="var(--color-border)" strokeWidth="1" strokeDasharray="3 3" />
+          <polyline points={pwmPts.join(' ')} fill="none" stroke="var(--color-gold-accent)" strokeWidth="2.4" />
+        </svg>
       </div>
+
+      <div className="fqv__slider-box">
+        <div className="fqv__slider-meta num">
+          <span>控制电压 <i>u</i><sub>I</sub> = <strong>{ui >= 0 ? `+${ui.toFixed(1)}` : ui.toFixed(1)} V</strong></span>
+          <button type="button" className="fqv__chip fqv__chip--active" onClick={() => setUi(2.5)}>题设 2.5 V</button>
+        </div>
+        <input type="range" min={-8} max={8} step={0.5} value={ui} onChange={(e) => setUi(Number(e.target.value))} aria-label="调节控制电压" />
+      </div>
+
+      <DeductionStepsStrip
+        steps={[
+          { head: '求峰值', body: 'Um = (R2/R3)UOM = 9V' },
+          { head: '定截切', body: 'uI > uO1 时输出 +12V' },
+          { head: '算占空', body: 'D = 0.5 + uI / 18' },
+          { head: '查故障', body: '电容短断路使 uO2 锁高' },
+        ]}
+      />
     </div>
   );
 }
 
 /* ========================================================================== */
-/* Bespoke Visual 6: 习题 3-10 · JFET 平方律求 Q 点与剔除伪根                  */
+/* 6. 习题 3-10 · JFET 平方律求 Q 点与剔除伪根                                 */
 /* ========================================================================== */
 function Ex310JfetRootVisual() {
-  const [rs, setRs] = useState<number>(2.0); // kOhm
-  const idss = 4.5; // mA
-  const uoff = -3.0; // V
-  const ugq = 3.0; // 18 * 100 / 600 = 3 V
+  const [rs, setRs] = useState<number>(2.0);
+  const idss = 4.5;
+  const uoff = -3.0;
+  const ugq = 3.0;
 
-  // Solve id = idss * (1 - (ugq - id * rs)/uoff)^2
-  // Let ugs = ugq - id * rs => id = (ugq - ugs)/rs = idss * (1 - ugs/uoff)^2
-  // (idss / uoff^2) ugs^2 + (-2*idss/uoff + 1/rs) ugs + (idss - ugq/rs) = 0
-  const a = idss / (uoff * uoff); // 0.5
-  const b = (-2 * idss) / uoff + 1 / rs; // 3 + 1/rs
+  const a = idss / (uoff * uoff);
+  const b = (-2 * idss) / uoff + 1 / rs;
   const c = idss - ugq / rs;
   const disc = Math.max(0, b * b - 4 * a * c);
-  const r1 = (-b + Math.sqrt(disc)) / (2 * a); // physical root in (-3, 0)
-  const r2 = (-b - Math.sqrt(disc)) / (2 * a); // spurious root < -3
+  const r1 = (-b + Math.sqrt(disc)) / (2 * a);
+  const r2 = (-b - Math.sqrt(disc)) / (2 * a);
   const id1 = (ugq - r1) / rs;
   const id2 = (ugq - r2) / rs;
-  const gm = (-2 * idss / uoff) * (1 - r1 / uoff);
+  const gm = ((-2 * idss) / uoff) * (1 - r1 / uoff);
 
-  // Map u_GS in [-6.5, 3.5] -> x in [38, 540], i_D in [0, 6] -> y in [182, 28]
-  const mx = (u: number) => 38 + ((u + 6.5) / 10) * 502;
-  const my = (id: number) => 182 - (Math.max(0, Math.min(6, id)) / 6) * 154;
+  const mx = (u: number) => 42 + ((u + 6.5) / 10) * 466;
+  const my = (id: number) => 130 - (Math.max(0, Math.min(6, id)) / 6) * 104;
 
   const validPts: string[] = [];
   const fakePts: string[] = [];
@@ -771,74 +657,77 @@ function Ex310JfetRootVisual() {
     }
   }
 
+  // Bottom synchronized inverted CS waveform
+  const wIn: string[] = [];
+  const wOut: string[] = [];
+  for (let i = 0; i <= 100; i += 1) {
+    const t = i / 100;
+    const x = 44 + t * 468;
+    const s = Math.sin(t * Math.PI * 4);
+    wIn.push(`${x.toFixed(1)},${(66 - s * 22).toFixed(1)}`);
+    wOut.push(`${x.toFixed(1)},${(66 + s * Math.min(44, gm * 18)).toFixed(1)}`);
+  }
+
   return (
     <div className="fqv">
-      <div className="fqv__bar">
-        <label className="fqv__slider">
-          <span>源极电阻 <i>R</i><sub>s</sub> = {rs.toFixed(1)} kΩ</span>
-          <input
-            type="range"
-            min={1.0}
-            max={4.0}
-            step={0.2}
-            value={rs}
-            onChange={(e) => setRs(Number(e.target.value))}
-            aria-label="调节源极电阻观察双根变化"
-          />
-        </label>
-        <button type="button" className="fqv__chip" onClick={() => setRs(2.0)}>
-          题设 2 kΩ
-        </button>
+      <div className="fqv__box">
+        <svg viewBox="0 0 540 156" className="fqv__svg" role="img" aria-label="JFET 转移特性与偏置直线交点去伪根">
+          <rect x={mx(-3)} y="26" width={mx(0) - mx(-3)} height="104" fill="var(--color-gold-soft)" opacity="0.48" />
+          <line x1="36" y1="130" x2="516" y2="130" stroke="var(--color-text)" strokeWidth="1.2" />
+          <line x1={mx(0)} y1="136" x2={mx(0)} y2="20" stroke="var(--color-text)" strokeWidth="1.2" />
+          <polyline points={fakePts.join(' ')} fill="none" stroke="var(--color-text-3)" strokeWidth="1.4" strokeDasharray="4 3" />
+          <polyline points={validPts.join(' ')} fill="none" stroke="var(--color-text)" strokeWidth="2.2" />
+          <line x1={mx(ugq)} y1={my(0)} x2={mx(ugq - 5.6 * rs)} y2={my(5.6)} stroke="var(--color-gold-accent)" strokeWidth="2" />
+
+          {r2 >= -6.4 && id2 <= 5.9 && (
+            <g>
+              <circle cx={mx(r2)} cy={my(id2)} r="4.5" fill="var(--color-surface)" stroke="var(--color-error)" strokeWidth="1.8" />
+              <text x={mx(r2) - 6} y={my(id2) - 8} fontSize="10" fontWeight="600" textAnchor="end" fill="var(--color-error)">
+                伪根 {r2.toFixed(2)}V 舍去
+              </text>
+            </g>
+          )}
+          <circle cx={mx(r1)} cy={my(id1)} r="5.2" fill="var(--color-gold-accent)" stroke="var(--color-surface)" strokeWidth="1.5" />
+          <text x={mx(r1) + 8} y={my(id1) - 8} fontSize="10.8" fontWeight="700" fill="var(--color-gold-ink)">
+            合法根 Q ({r1.toFixed(2)}V, {id1.toFixed(2)}mA)
+          </text>
+          <text x={mx(-3)} y="145" fontSize="9.5" textAnchor="middle" fill="var(--color-text-2)">-3 V</text>
+          <text x={mx(0)} y="145" fontSize="9.5" textAnchor="middle" fill="var(--color-text-2)">0</text>
+          <text x={mx(3)} y="145" fontSize="9.5" textAnchor="middle" fill="var(--color-text-2)">UGQ = +3 V</text>
+        </svg>
       </div>
 
-      <svg viewBox="0 0 580 212" className="fqv__svg" role="img" aria-label="习题 3-10 转移特性曲线与偏置直线双交点去伪根图示">
-        {/* Valid region highlight */}
-        <rect x={mx(-3)} y="28" width={mx(0) - mx(-3)} height="154" fill="var(--color-gold-soft)" opacity="0.45" />
-        <line x1="34" y1="182" x2="554" y2="182" stroke="var(--color-text)" strokeWidth="1.2" />
-        <line x1={mx(0)} y1="188" x2={mx(0)} y2="24" stroke="var(--color-text)" strokeWidth="1.2" />
-
-        {/* Dashed spurious left parabola branch */}
-        <polyline points={fakePts.join(' ')} fill="none" stroke="var(--color-text-3)" strokeWidth="1.4" strokeDasharray="4 3" />
-        {/* Solid physical transfer curve */}
-        <polyline points={validPts.join(' ')} fill="none" stroke="var(--color-text)" strokeWidth="2.2" />
-        {/* Bias load line u_GS = U_GQ - i_D R_s */}
-        <line x1={mx(ugq)} y1={my(0)} x2={mx(ugq - 5.6 * rs)} y2={my(5.6)} stroke="var(--color-gold-accent)" strokeWidth="1.9" />
-
-        {/* Spurious root */}
-        {r2 >= -6.4 && id2 <= 5.9 && (
-          <g>
-            <circle cx={mx(r2)} cy={my(id2)} r="4.5" fill="var(--color-surface)" stroke="var(--color-error)" strokeWidth="1.8" />
-            <text x={mx(r2) - 4} y={my(id2) - 9} fontSize="10" fontWeight="600" textAnchor="end" fill="var(--color-error)">
-              伪根 {r2.toFixed(2)}V 舍去
-            </text>
-          </g>
-        )}
-
-        {/* Valid physical root Q */}
-        <circle cx={mx(r1)} cy={my(id1)} r="5.2" fill="var(--color-gold-accent)" stroke="var(--color-surface)" strokeWidth="1.5" />
-        <text x={mx(r1) + 8} y={my(id1) - 8} fontSize="11" fontWeight="700" fill="var(--color-gold-ink)">
-          合法根 Q ({r1.toFixed(2)}V, {id1.toFixed(2)}mA)
-        </text>
-
-        <text x={mx(-3)} y="198" fontSize="9.5" textAnchor="middle" fill="var(--color-text-2)">U_GS(off) = -3V</text>
-        <text x={mx(0)} y="198" fontSize="9.5" textAnchor="middle" fill="var(--color-text-2)">0</text>
-        <text x={mx(3)} y="198" fontSize="9.5" textAnchor="middle" fill="var(--color-text-2)">U_GQ = +3V</text>
-        <text x={mx(-1.5)} y="43" fontSize="10" fontWeight="600" textAnchor="middle" fill="var(--color-gold-ink)">
-          合法区间 (-3V, 0V)
-        </text>
-      </svg>
-
-      <div className="fqv__readout num">
-        <span><i>U</i><sub>GSQ</sub> = <strong>{r1.toFixed(2)} V</strong></span>
-        <span><i>I</i><sub>DQ</sub> = <strong>{id1.toFixed(2)} mA</strong></span>
-        <span>跨导 <i>g</i><sub>m</sub> = <strong>{gm.toFixed(2)} mS</strong></span>
+      <div className="fqv__box">
+        <svg viewBox="0 0 540 120" className="fqv__svg" role="img" aria-label="共源放大输入输出反相波形">
+          <text x="14" y="17" fontSize="11" fontWeight="600" fill="var(--color-text)">共源极反相放大波形 · 跨导 gm = {gm.toFixed(2)} mS</text>
+          <line x1="44" y1="66" x2="512" y2="66" stroke="var(--color-border-strong)" strokeWidth="1" strokeDasharray="3 3" />
+          <polyline points={wIn.join(' ')} fill="none" stroke="var(--color-text-3)" strokeWidth="1.5" strokeDasharray="4 3" />
+          <polyline points={wOut.join(' ')} fill="none" stroke="var(--color-gold-accent)" strokeWidth="2.3" />
+        </svg>
       </div>
+
+      <div className="fqv__slider-box">
+        <div className="fqv__slider-meta num">
+          <span><i>R</i><sub>s</sub> = <strong>{rs.toFixed(1)} kΩ</strong> · <i>U</i><sub>GSQ</sub> = <strong>{r1.toFixed(2)} V</strong> · <i>g</i><sub>m</sub> = <strong>{gm.toFixed(2)} mS</strong></span>
+          <button type="button" className="fqv__chip fqv__chip--active" onClick={() => setRs(2.0)}>题设 2 kΩ</button>
+        </div>
+        <input type="range" min={1.0} max={4.0} step={0.2} value={rs} onChange={(e) => setRs(Number(e.target.value))} aria-label="调节源极电阻" />
+      </div>
+
+      <DeductionStepsStrip
+        steps={[
+          { head: '列分压', body: 'UGQ = VDD·R2/(R1+R2)' },
+          { head: '解方程', body: '联立平方律得两个根' },
+          { head: '去伪根', body: '保留 (-3V, 0V) 合法根' },
+          { head: '求动态', body: 'gm 与 Au = -gmR\'L' },
+        ]}
+      />
     </div>
   );
 }
 
 /* ========================================================================== */
-/* Unified Dispatcher: Bespoke visuals for flagship problems + clean fallback */
+/* Unified Dispatcher: Bespoke dual-panel visuals + clean 29-family fallback  */
 /* ========================================================================== */
 export function FocusedQuestionVisual({ question }: FocusedQuestionVisualProps) {
   const id = question.id;
@@ -852,15 +741,23 @@ export function FocusedQuestionVisual({ question }: FocusedQuestionVisualProps) 
   if (id === 'AE-TB-C07-Q19') return <Ex713PwmVisual />;
   if (id === 'AE-TB-C03-Q28') return <Ex310JfetRootVisual />;
 
-  // Clean borderless fallback using the 29-family engine in bare single-view mode
   const spec = analyzeQuestionVisuals(question);
+  const steps: StepItem[] =
+    spec.flowSteps.length >= 4
+      ? spec.flowSteps.slice(0, 4).map((s) => ({ head: s.tag, body: s.title }))
+      : [
+          { head: '已知对象', body: spec.familyLabel },
+          { head: '等效模型', body: spec.equivModel.title },
+          { head: '核心方程', body: spec.equivModel.gainFormula },
+          { head: '结果核对', body: '检查单位、相位与工作区' },
+        ];
+
   return (
     <div className="fqv fqv--engine">
-      <QuestionVisualStudio key={question.id} question={question} bare />
-      <div className="fqv__readout">
-        <span>{spec.familyLabel}</span>
-        {spec.equivModel.gainFormula && <span>{spec.equivModel.gainFormula}</span>}
+      <div className="fqv__box fqv__box--engine">
+        <QuestionVisualStudio key={question.id} question={question} bare />
       </div>
+      <DeductionStepsStrip steps={steps} />
     </div>
   );
 }
