@@ -105,14 +105,17 @@ function Ex26BjtRegionVisual() {
           <line x1="56" y1={qy} x2={qx} y2={qy} stroke={regionTone} strokeWidth="1.2" strokeDasharray="4 3" />
           <circle cx={qx} cy={qy} r="5.2" fill={regionTone} stroke="var(--color-surface)" strokeWidth="1.6" />
           <text
-            x={qx > 350 ? qx - 10 : qx + 10}
-            y={qy < 48 ? qy + 16 : qy - 8}
-            fontSize="11.5"
+            x={qx > 460 ? qx - 9 : qx + 9}
+            y={qy < 48 ? qy + 14 : qy - 8}
+            fontSize="10.5"
             fontWeight="700"
-            textAnchor={qx > 350 ? 'end' : 'start'}
+            textAnchor={qx > 460 ? 'end' : 'start'}
             fill={regionTone}
           >
-            工作点 Q · {regionLabel} ({uo.toFixed(1)} V, {icMa.toFixed(2)} mA)
+            Q
+          </text>
+          <text x="508" y="34" fontSize="11" fontWeight="700" textAnchor="end" fill={regionTone}>
+            {regionLabel} · {uo.toFixed(1)} V / {icMa.toFixed(2)} mA
           </text>
         </svg>
       </div>
@@ -247,7 +250,14 @@ function Ex59FeedbackWiringVisual({ is510 = false }: { is510?: boolean }) {
                     stroke="var(--color-text)"
                     strokeWidth="1.2"
                   />
-                  <text x={st.x + 45} y="123" fontSize="9.5" fontWeight="700" textAnchor="middle" fill="var(--color-text-2)">
+                  <text
+                    x={idx === 0 ? st.x + 54 : st.x + 36}
+                    y="112"
+                    fontSize="9.5"
+                    fontWeight="700"
+                    textAnchor={idx === 0 ? 'start' : 'end'}
+                    fill="var(--color-text-2)"
+                  >
                     {st.extra} {idx === 0 ? 'R₂上端' : 'R₇上端'}
                   </text>
                 </g>
