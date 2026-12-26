@@ -16,6 +16,7 @@ type VisualTabId = 'curve' | 'flow' | 'equiv' | 'metrics';
 interface QuestionVisualStudioProps {
   question: VisualQuestionInput;
   compact?: boolean;
+  bare?: boolean;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -1256,10 +1257,46 @@ function MetricsAndStepsPanel({ steps, bars }: { steps: FlowStepNode[]; bars: Ma
 /* Main Studio Wrapper                                                        */
 /* -------------------------------------------------------------------------- */
 
-export function QuestionVisualStudio({ question, compact = false }: QuestionVisualStudioProps) {
+export function QuestionVisualStudio({
+  question,
+  compact = false,
+  bare = false,
+}: QuestionVisualStudioProps) {
   const spec = useMemo(() => analyzeQuestionVisuals(question), [question]);
   const [activeTab, setActiveTab] = useState<VisualTabId>('curve');
   const [showAll, setShowAll] = useState<boolean>(false);
+
+  if (bare) {
+    return (
+      <div className="qviz-bare">
+        <div className="qviz-bare__switch" role="tablist" aria-label="切换图解模式">
+          <button
+            type="button"
+            role="tab"
+            className={activeTab === 'curve' ? 'qviz-bare__btn qviz-bare__btn--active' : 'qviz-bare__btn'}
+            aria-selected={activeTab === 'curve'}
+            onClick={() => setActiveTab('curve')}
+          >
+            特性与波形
+          </button>
+          <button
+            type="button"
+            role="tab"
+            className={activeTab === 'equiv' ? 'qviz-bare__btn qviz-bare__btn--active' : 'qviz-bare__btn'}
+            aria-selected={activeTab === 'equiv'}
+            onClick={() => setActiveTab('equiv')}
+          >
+            等效模型
+          </button>
+        </div>
+        {activeTab === 'curve' ? (
+          <CurveAndWavePanel key={`${spec.questionId}-bare-c`} spec={spec} />
+        ) : (
+          <EquivModelPanel model={spec.equivModel} />
+        )}
+      </div>
+    );
+  }
 
   const tabs: Array<{ id: VisualTabId; label: string; icon: typeof Activity }> = [
     { id: 'curve', label: '特性与波形', icon: Activity },
