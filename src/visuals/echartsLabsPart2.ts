@@ -1066,10 +1066,10 @@ export const ECHARTS_LABS_PART2: Record<string, EChartsLabConfig> = {
       return {
         backgroundColor: c.bg,
         tooltip: baseTooltip(c),
-        legend: { top: 4, right: 12, textStyle: { color: c.ink2, fontSize: 10.5 } },
+        legend: { top: 2, left: 'center', itemGap: 14, textStyle: { color: c.ink2, fontSize: 10.5 } },
         grid: [
-          { left: 48, right: '55%', top: 38, bottom: 40 },
-          { left: '53%', right: 20, top: 38, bottom: 40 },
+          { left: 48, right: '55%', top: 52, bottom: 40 },
+          { left: '53%', right: 20, top: 52, bottom: 40 },
         ],
         xAxis: [
           { gridIndex: 0, type: 'value', name: '输入 uI (V)', nameLocation: 'middle', nameGap: 24, min: -6, max: 6, ...ax },
