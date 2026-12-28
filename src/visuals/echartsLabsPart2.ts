@@ -1019,8 +1019,8 @@ export const ECHARTS_LABS_PART2: Record<string, EChartsLabConfig> = {
     ],
     presets: [
       { label: '标准抗噪滞回窗', values: { rRatio: 0.35, noise: 0.8 } },
-      { label: '窗口过窄→误翻转抖动', values: { rRatio: 0.1, noise: 2.0 } },
-      { label: '加宽回差→彻底消抖', values: { rRatio: 0.55, noise: 2.0 } },
+      { label: '窗口过窄致误翻转', values: { rRatio: 0.1, noise: 2.0 } },
+      { label: '加宽回差消除抖动', values: { rRatio: 0.55, noise: 2.0 } },
     ],
     statusLine: (p) => {
       const rr = p.rRatio ?? 0.35;

@@ -664,8 +664,8 @@ export const ECHARTS_LABS_PART1: Record<string, EChartsLabConfig> = {
     ],
     presets: [
       { label: '正常稳压工况', values: { ui: 12, r: 300, rl: 600 } },
-      { label: '低压重负载→截止分压', values: { ui: 8, r: 400, rl: 400 } },
-      { label: '高压轻负载→过流烧毁', values: { ui: 21, r: 200, rl: 2000 } },
+      { label: '低压重负载转截止分压', values: { ui: 8, r: 400, rl: 400 } },
+      { label: '高压轻负载转过流烧毁', values: { ui: 21, r: 200, rl: 2000 } },
     ],
     prediction: {
       prompt: '若电源电压不变而负载电阻突然断开为空载，流过稳压管的电流会如何变化？',
@@ -757,7 +757,7 @@ export const ECHARTS_LABS_PART1: Record<string, EChartsLabConfig> = {
                 [{ name: '安全稳压窗口 (5~45 mA)', yAxis: -5, itemStyle: { color: c.greenSoft } }, { yAxis: -45 }],
                 [{ name: '过流烧毁区 (>45 mA)', yAxis: -45, itemStyle: { color: c.redSoft } }, { yAxis: -60 }],
               ],
-              label: { color: c.ink2, fontSize: 10.5, position: 'insideRight' },
+              label: { color: c.ink2, fontSize: 10.5, position: 'insideLeft', distance: 12 },
             },
             markPoint: {
               symbol: 'circle',
@@ -1031,8 +1031,8 @@ export const ECHARTS_LABS_PART1: Record<string, EChartsLabConfig> = {
     ],
     presets: [
       { label: '线性区居中偏置', values: { rb1: 20, re: 1.0, rc: 2.5 } },
-      { label: '偏置过高→进入饱和区', values: { rb1: 42, re: 0.5, rc: 3.5 } },
-      { label: '偏置过低→逼近截止区', values: { rb1: 10, re: 2.5, rc: 1.5 } },
+      { label: '偏置过高进饱和区', values: { rb1: 42, re: 0.5, rc: 3.5 } },
+      { label: '偏置过低近截止区', values: { rb1: 10, re: 2.5, rc: 1.5 } },
     ],
     statusLine: (p) => {
       const rb1 = p.rb1 ?? 20;
@@ -1212,9 +1212,9 @@ export const ECHARTS_LABS_PART1: Record<string, EChartsLabConfig> = {
     ],
     presets: [
       { label: '最佳居中 Q 点 (无失真)', values: { ibq: 48, swing: 2.5 } },
-      { label: 'Q 点过高→饱和失真 (削底)', values: { ibq: 84, swing: 3.0 } },
-      { label: 'Q 点过低→截止失真 (削顶)', values: { ibq: 16, swing: 3.0 } },
-      { label: '输入过大→双向削波', values: { ibq: 48, swing: 5.0 } },
+      { label: 'Q 点过高致饱和削底', values: { ibq: 84, swing: 3.0 } },
+      { label: 'Q 点过低致截止削顶', values: { ibq: 16, swing: 3.0 } },
+      { label: '输入过大双向削波', values: { ibq: 48, swing: 5.0 } },
     ],
     prediction: {
       prompt: '在 NPN 共射极放大电路中，若静态工作点设置过高，输出电压波形会先出现哪种失真？',
