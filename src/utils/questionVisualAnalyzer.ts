@@ -509,9 +509,17 @@ function extractParams(
   const auVal = matchCleanAu(cleanStem, cleanAns);
   const riM = matchCleanResistance(cleanAns, 'R_?\\{?i[df]?\\}?') ?? matchCleanResistance(cleanStem, 'R_?\\{?i[df]?\\}?');
   const roM = matchCleanResistance(cleanAns, 'R_?\\{?o[f]?\\}?') ?? matchCleanResistance(cleanStem, 'R_?\\{?o[f]?\\}?');
-  const uzM = matchNumberWithUnit(cleanCombined, /U_?\{?Z\}?\s*[=≈]\s*[±+-]?\s*(\d+(?:\.\d+)?)\s*(V)/i);
-  const utPlusM = matchNumberWithUnit(cleanCombined, /U_?\{?T\+\}?\s*[=≈]\s*([+-]?\d+(?:\.\d+)?)\s*(V)/i);
-  const utMinusM = matchNumberWithUnit(cleanCombined, /U_?\{?T-\}?\s*[=≈]\s*([+-]?\d+(?:\.\d+)?)\s*(V)/i);
+  const uzM =
+    matchNumberWithUnit(cleanCombined, /[UV]_?\{?(?:\\mathrm\{)?Z\}?\}?\s*[=≈]\s*[±+-]?\s*(\d+(?:\.\d+)?)\s*(V)/i) ??
+    matchNumberWithUnit(cleanCombined, /限幅(?:为|在|至)?\s*[±]\s*(\d+(?:\.\d+)?)\s*(V)/i);
+  const utPlusM = matchNumberWithUnit(
+    cleanCombined,
+    /[UV]_?\{?(?:\\mathrm\{)?T\s*\+\}?\}?\s*[=≈]\s*([+-]?\d+(?:\.\d+)?)\s*(V)/i,
+  );
+  const utMinusM = matchNumberWithUnit(
+    cleanCombined,
+    /[UV]_?\{?(?:\\mathrm\{)?T\s*-\}?\}?\s*[=≈]\s*([+-]?\d+(?:\.\d+)?)\s*(V)/i,
+  );
   const f0M = matchNumberWithUnit(cleanCombined, /f_?\{?0\}?\s*[=≈]\s*(\d+(?:\.\d+)?)\s*(MHz|kHz|Hz)/i);
   const ugsOffM = matchNumberWithUnit(cleanCombined, /U_?\{?GS\(off\)\}?\s*=\s*(-?\d+(?:\.\d+)?)\s*(V)/i);
   const ugsThM = matchNumberWithUnit(cleanCombined, /U_?\{?GS\(th\)\}?\s*=\s*(-?\d+(?:\.\d+)?)\s*(V)/i);

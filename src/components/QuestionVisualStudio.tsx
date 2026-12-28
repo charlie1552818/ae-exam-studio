@@ -50,7 +50,18 @@ function CurveAndWavePanel({ spec }: { spec: QuestionVisualSpec }) {
   const [diodeUs, setDiodeUs] = useState<number>(initDiodeUs);
 
   const [fbDepth, setFbDepth] = useState<number>(10); // 1 + AF
-  const [compRatio, setCompRatio] = useState<number>(0.35); // R1 / (R1 + R2)
+  const initCompRatio = (() => {
+    const uzVal = Math.max(3, Math.min(15, params.uz ?? 6));
+    if (params.utPlus !== undefined && Math.abs(params.utPlus) > 0) {
+      return Math.max(0.15, Math.min(0.65, +(Math.abs(params.utPlus) / uzVal).toFixed(2)));
+    }
+    if (params.r1 && params.rf) {
+      const r = params.r1 / (params.r1 + params.rf);
+      return Math.max(0.15, Math.min(0.65, +r.toFixed(2)));
+    }
+    return 0.35;
+  })();
+  const [compRatio, setCompRatio] = useState<number>(initCompRatio); // R1 / (R1 + R2)
   const [singleUt, setSingleUt] = useState<number>(0); // Single-threshold comparator UT (V)
   const initLinGain =
     params.au !== undefined && Math.abs(params.au) >= 0.5 && Math.abs(params.au) <= 5
@@ -716,8 +727,8 @@ function CurveAndWavePanel({ spec }: { spec: QuestionVisualSpec }) {
     const uz = Math.max(3, Math.min(15, params.uz ?? 6));
 
     // Dynamic scaling so curves with UZ = 12 V never overflow the SVG box
-    const utHystPos = params.utPlus !== undefined ? params.utPlus : +(uz * compRatio).toFixed(2);
-    const utHystNeg = params.utMinus !== undefined ? params.utMinus : -+(uz * compRatio).toFixed(2);
+    const utHystPos = +(uz * compRatio).toFixed(2);
+    const utHystNeg = -+(uz * compRatio).toFixed(2);
     const utEffPos = isHyst ? Math.max(utHystPos, utHystNeg) : isWin ? Math.max(1.5, Math.abs(singleUt) || 3) : singleUt;
     const utEffNeg = isHyst ? Math.min(utHystPos, utHystNeg) : isWin ? -Math.max(1.5, Math.abs(singleUt) || 3) : singleUt;
 

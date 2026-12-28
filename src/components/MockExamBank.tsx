@@ -3413,7 +3413,11 @@ export function MockExamBank({
                     </div>
                   )}
 
-                  <DiagramRenderer type={currentQ.diagramType} />
+                  <DiagramRenderer
+                    type={currentQ.diagramType}
+                    initialRatio={currentQ.id === 'AE-P02-Q07' ? 0.5 : undefined}
+                    titleLabel={currentQ.id === 'AE-P02-Q07' ? 'A卷七 · 解题四步模板（R1=R2=1kΩ）' : undefined}
+                  />
 
                   {/* Selectable Option Cards (auto-shuffled per round/retry & locked once graded) */}
                   {currentQ.options.length > 0 && currentShuffled && (() => {

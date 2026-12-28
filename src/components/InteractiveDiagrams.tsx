@@ -1,7 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { DiagramType } from '../types';
 
-export function DiagramRenderer({ type }: { type?: DiagramType }) {
+export function DiagramRenderer({
+  type,
+  initialRatio,
+  titleLabel,
+}: {
+  type?: DiagramType;
+  initialRatio?: number;
+  titleLabel?: string;
+}) {
   if (!type) return null;
   switch (type) {
     case 'diode_limiter':
@@ -17,7 +25,7 @@ export function DiagramRenderer({ type }: { type?: DiagramType }) {
     case 'neg_feedback_4':
       return <NegFeedback4Diagram />;
     case 'opamp_hysteresis':
-      return <OpAmpHysteresisDiagram />;
+      return <OpAmpHysteresisDiagram initialRatio={initialRatio} titleLabel={titleLabel} />;
     case 'osc_barkhausen':
       return <OscBarkhausenDiagram />;
     default:
@@ -111,7 +119,7 @@ export function DiodeLimiterDiagram() {
           <svg viewBox="0 0 640 184" className="diagram-svg" role="img" aria-label="双管优先导通判定步骤">
             <rect x="0" y="0" width="640" height="184" fill="#F8F6F1" />
             <rect x="24" y="16" width="280" height="152" fill="#EFECE4" stroke="#CFC8BA" strokeWidth="1.2" />
-            <text x="40" y="40" fontSize="12.5" fontWeight="700" fill="#161614">A卷一(b) 双管竞争三步法</text>
+            <text x="40" y="40" fontSize="12.5" fontWeight="700" fill="#161614">典型例题 · 双管竞争三步法（0V 与 -3V 阴极）</text>
             <text x="40" y="66" fontSize="11.2" fill="#373632">1. 第一步假设 D1、D2 全断开：</text>
             <text x="50" y="84" fontSize="11" fill="#1E4DB7">公共阳极开路电位 = +6 V</text>
             <text x="40" y="108" fontSize="11.2" fill="#373632">2. 比较开路正向压差：</text>
@@ -524,11 +532,21 @@ export function NegFeedback4Diagram() {
 }
 
 /* ==================== 7. 滞回电压比较器传输特性 ==================== */
-export function OpAmpHysteresisDiagram() {
-  const [ratio, setRatio] = useState<number>(0.33); // R1/(R1+R2)
+export function OpAmpHysteresisDiagram({
+  initialRatio = 1 / 3,
+  titleLabel,
+}: {
+  initialRatio?: number;
+  titleLabel?: string;
+} = {}) {
+  const [ratio, setRatio] = useState<number>(initialRatio);
+  useEffect(() => {
+    setRatio(initialRatio);
+  }, [initialRatio]);
   const uz = 6;
   const ut = +(uz * ratio).toFixed(2);
   const utPx = ut * 24;
+  const cardTitle = titleLabel ?? (Math.abs(initialRatio - 0.5) < 0.01 ? 'A卷七 · 解题四步模板（R1=R2=1kΩ）' : '滞回比较器 · 解题四步模板');
 
   return (
     <figure className="diagram-card">
@@ -559,7 +577,7 @@ export function OpAmpHysteresisDiagram() {
         <text x="278" y="142" fontSize="10.5" fontWeight="700" fill="#1E4DB7">-UZ (-6V)</text>
 
         <rect x="372" y="22" width="244" height="152" fill="#EFECE4" stroke="#CFC8BA" strokeWidth="1.2" />
-        <text x="386" y="46" fontSize="12.5" fontWeight="700" fill="#161614">A卷七 · 解题四步模板</text>
+        <text x="386" y="46" fontSize="12.5" fontWeight="700" fill="#161614">{cardTitle}</text>
         <text x="386" y="72" fontSize="11.2" fill="#373632">1. u+ = [R1/(R1+R2)]·uo = {ratio.toFixed(2)} uo</text>
         <text x="386" y="96" fontSize="11.2" fill="#A83324">2. uo=+6V，得 UT+ = +{ut} V</text>
         <text x="386" y="118" fontSize="11.2" fill="#2B6B46">3. uo=-6V，得 UT- = -{ut} V</text>
