@@ -75,13 +75,13 @@
 <rect x="478.0" y="383.0" width="632.0" height="58.5" fill="#F9EAE7" stroke="#A83324" stroke-width="0.75" />
 <line x1="478.0" y1="383.0" x2="478.0" y2="441.5" stroke="#8B5A12" stroke-width="2.0" />
 <text x="488.0" y="399.9" font-size="9.0" fill="#161614">矩形波（方波）发生器：滞回比较器 + RC 充放电积分反馈，周期 </text>
-<text x="488.0" y="415.4" font-size="9.0" fill="#161614">T = 2RC·ln[(1+R1/R2)/(1-R1/R2)]（对称阈值 ±UT 时 T=2RC</text>
-<text x="488.0" y="430.9" font-size="9.0" fill="#161614">·ln((1+B)/(1-B))）</text>
+<text x="488.0" y="415.4" font-size="9.0" fill="#161614">T = 2RC·ln(1 + 2R1/R2)（B = R1/(R1+R2)，对称阈值 ±UT 时</text>
+<text x="488.0" y="430.9" font-size="9.0" fill="#161614">T = 2RC·ln[(1+B)/(1-B)]）</text>
 <rect x="1025.0" y="403.2" width="78.0" height="18.0" fill="#A83324" />
 <text x="1064.0" y="415.4" text-anchor="middle" font-size="7.6" font-weight="700" fill="#F8F6F1">01PPT S6</text>
 <rect x="478.0" y="448.5" width="632.0" height="58.5" fill="#E9EFFB" stroke="#1E4DB7" stroke-width="0.75" />
 <line x1="478.0" y1="448.5" x2="478.0" y2="507.0" stroke="#8B5A12" stroke-width="2.0" />
-<text x="488.0" y="465.4" font-size="9.0" fill="#161614">三角波 &amp; 锯齿波发生器：滞回比较器 + 反向积分器级联输出三角</text>
+<text x="488.0" y="465.4" font-size="9.0" fill="#161614">三角波 &amp; 锯齿波发生器：滞回比较器 + 反相积分器级联输出三角</text>
 <text x="488.0" y="480.9" font-size="9.0" fill="#161614">波（占空比 50%）；给充放电支路加二极管分流不等阻值即得锯齿</text>
 <text x="488.0" y="496.4" font-size="9.0" fill="#161614">波</text>
 <rect x="1025.0" y="468.8" width="78.0" height="18.0" fill="#1E4DB7" />
