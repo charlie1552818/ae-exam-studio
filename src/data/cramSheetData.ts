@@ -270,7 +270,7 @@ export const CRAM_CONSTANTS_AND_UNITS: CramConstantRow[] = [
 ];
 
 // =========================================================================
-// 2. 全 9 章核心必背公式（38 条，按章梳理，遮挡模式下可隐藏公式自测）
+// 2. 全 9 章核心必背公式（41 条，按章梳理，遮挡模式下可隐藏公式自测）
 // =========================================================================
 export const CRAM_FORMULAS: CramFormulaItem[] = [
   // Ch1
@@ -628,7 +628,7 @@ export const CRAM_FORMULAS: CramFormulaItem[] = [
     tier: 'S',
     title: '矩形波与三角波发生器周期公式',
     formula: '对称矩形波：$T = 2RC\\ln\\left(1 + \\dfrac{2R_1}{R_2}\\right)$；滞回+积分三角波：$U_{om} = \\dfrac{R_1}{R_2}U_Z$，$T = \\dfrac{4R_1 R_3 C}{R_2}$',
-    condition: '矩形波中 $R_1$ 接地、$R_2$ 接反馈组成滞回比较器（反馈系数 $B = \\dfrac{R_1}{R_1+R_2}$）；若 $R_1=R_2$，则 $T = 2RC\\ln 3 \\approx 2.2RC$',
+    condition: '矩形波中 $R_1$ 接地、$R_2$ 接反馈组成滞回比较器（反馈系数 $B = \\dfrac{R_1}{R_1+R_2}$）；三角波中 $R_1$ 接积分输出 $u_o$、$R_2$ 接比较器输出 $u_{o1}$；若矩形波 $R_1=R_2$，则 $T = 2RC\\ln 3 \\approx 2.2RC$',
     shortcut: '万能推导防记反 $R_1/R_2$：永远是 $T = 2RC\\ln\\dfrac{1+B}{1-B}$，其中 $B = \\dfrac{U_{T+}}{U_Z}$ 为正反馈分压比！',
     linkedProblemId: 'prob-ch7-2',
   },
@@ -639,7 +639,7 @@ export const CRAM_FORMULAS: CramFormulaItem[] = [
     chapterId: 'ch8',
     tier: 'S',
     title: '双电源互补对称功放（OCL）核心三式',
-    formula: '$P_{om} = \\dfrac{(V_{CC}-U_{CES})^2}{2R_L} \\approx \\dfrac{V_{CC}^2}{2R_L}$，$P_{V\\max} = \\dfrac{2V_{CC}^2}{\\pi R_L}$，$\\eta_{\\max} = \\dfrac{\\pi}{4}\\cdot\\dfrac{V_{CC}-U_{CES}}{V_{CC}} \\approx 78.5\\%$',
+    formula: '$P_{om} = \\dfrac{(V_{CC}-U_{CES})^2}{2R_L} \\approx \\dfrac{V_{CC}^2}{2R_L}$，$P_{V\\max} = \\dfrac{2V_{CC}(V_{CC}-U_{CES})}{\\pi R_L} \\approx \\dfrac{2V_{CC}^2}{\\pi R_L}$，$\\eta_{\\max} = \\dfrac{\\pi}{4}\\cdot\\dfrac{V_{CC}-U_{CES}}{V_{CC}} \\approx 78.5\\%$',
     condition: '乙类或甲乙类双电源 $\\pm V_{CC}$ 推挽输出；一般输出幅值 $U_{om}$ 时 $P_o = \\dfrac{U_{om}^2}{2R_L}$，$P_V = \\dfrac{2V_{CC}U_{om}}{\\pi R_L}$',
     shortcut: '若题给 $U_{CES}$ 必须带 $(V_{CC}-U_{CES})$ 算，未给时直接用 $V_{CC}$ 理想近似',
     linkedProblemId: 'prob-ch8-1',
@@ -734,7 +734,7 @@ export const CRAM_SECONDARY_CONCLUSIONS: CramConclusionItem[] = [
     tier: 'S',
     tag: '稳压管组合',
     cue: '两只稳压管（$U_{Z1}, U_{Z2}$，正压 $0.7\\,\\mathrm{V}$）串并联输出',
-    conclusion: '反向串联（背靠背）：双向限幅 $\\pm(U_{Z1}+0.7\\,\\mathrm{V})$ 或 $\\pm(U_{Z2}+0.7\\,\\mathrm{V})$；同向串联稳压：$U_{Z1}+U_{Z2}$；同向并联稳压：取**较小**的 $\\min(U_{Z1}, U_{Z2})$！',
+    conclusion: '反向串联（背靠背）：双向限幅为 $+(U_{Z1}+0.7\\,\\mathrm{V})$ 与 $-(U_{Z2}+0.7\\,\\mathrm{V})$（两管对称 $U_{Z1}=U_{Z2}=U_Z$ 时为 $\\pm(U_Z+0.7\\,\\mathrm{V})$）；同向串联稳压：$U_{Z1}+U_{Z2}$；同向并联稳压：取**较小**的 $\\min(U_{Z1}, U_{Z2})$！',
     why: '同向并联时稳压值小的管子先击穿钳位，大管无法达到击穿电压。',
   },
 
@@ -933,7 +933,7 @@ export const CRAM_SECONDARY_CONCLUSIONS: CramConclusionItem[] = [
     tier: 'A',
     tag: '滤波器秒辨',
     cue: '看电路图 2 秒辨认低通/高通/带通/带阻滤波器',
-    conclusion: '用极限频率法（$f\\to 0$ 电容开路，$f\\to\\infty$ 电容短路）：① $f\\to 0$ 通、$f\\to\\infty$ 断（电容并联接地）→ **低通 LPF**；② $f\\to 0$ 断、$f\\to\\infty$ 通（电容串联在信号路）→ **高通 HPF**；③ LPF 与 HPF 串联（且 $f_{H\\text{低}} > f_{L\\text{高}}$）→ **带通 BPF**；并联相加 → **带阻 BEF**（滤除 $50\\,\\mathrm{Hz}$ 工频干扰）！',
+    conclusion: '用极限频率法（$f\\to 0$ 电容开路，$f\\to\\infty$ 电容短路）：① $f\\to 0$ 通、$f\\to\\infty$ 断（电容并联接地）→ **低通 LPF**；② $f\\to 0$ 断、$f\\to\\infty$ 通（电容串联在信号路）→ **高通 HPF**；③ LPF 与 HPF 串联（且 $f_{H\\text{低}} > f_{L\\text{高}}$）→ **带通 BPF**；并联相加（且 $f_{H\\text{低}} < f_{L\\text{高}}$）→ **带阻 BEF**（滤除 $50\\,\\mathrm{Hz}$ 工频干扰）！',
     why: '无需背电路图编号，直接代入直流开路与高频短路 2 秒必对。',
   },
 
@@ -964,7 +964,7 @@ export const CRAM_SECONDARY_CONCLUSIONS: CramConclusionItem[] = [
     tier: 'S',
     tag: '功放分类与交越失真',
     cue: '甲类 / 乙类 / 甲乙类功放效率与交越失真消除',
-    conclusion: '**甲类**：导通角 $360^\\circ$，无交越失真但静态损耗大，最高效率仅 **$50\\%$**；**乙类**：导通角 $180^\\circ$，效率最高 **$78.5\\%$**，但因发射结死区电压在过零处产生**交越失真**；**甲乙类**：加二极管或 $U_{BE}$ 倍增偏置使两管微导通，**既消除交越失真又保留高效率**！',
+    conclusion: '**甲类**：导通角 $360^\\circ$，无交越失真但静态损耗大，最高效率仅 **$50\\%$**（变压器耦合；阻容或直接耦合仅 $25\\%$）；**乙类**：导通角 $180^\\circ$，效率最高 **$78.5\\%$**，但因发射结死区电压在过零处产生**交越失真**；**甲乙类**：加二极管或 $U_{BE}$ 倍增偏置使两管微导通，**既消除交越失真又保留高效率**！',
     why: '交越失真本质是两管均处于死区未导通造成的过零台阶。',
   },
   {

@@ -40,6 +40,7 @@ import type {
   ContextDrawerTarget,
   MockExamDataset,
   MockPaper,
+  MockPaperCategory,
   MockPaperSubmission,
   MockPracticeState,
   MockQuestion,
@@ -97,7 +98,9 @@ import { copyQuestionScreenshotToClipboard } from '../utils/questionScreenshot';
 import {
   EmptyState,
   MobileSheet,
+  PAPER_CATEGORY_ORDER,
   PaperCombobox,
+  resolvePaperCategory,
   ScrollStrip,
   SkeletonCards,
   ToastNotice,
@@ -438,6 +441,8 @@ export function MockExamBank({
 }: MockExamBankProps) {
   const [bankTab, setBankTab] = useState<BankTab>(initialTab ?? 'paper');
   const [selectedPaperId, setSelectedPaperId] = useState<number>(initialPaperId ?? 1);
+  const [paperCatalogCat, setPaperCatalogCat] = useState<'all' | MockPaperCategory>('gdut_real');
+  const [paperCatalogOpen, setPaperCatalogOpen] = useState<boolean>(true);
   const [quizRuleMode, setQuizRuleMode] = useState<QuizRuleMode>('instant');
   const [typeFilter, setTypeFilter] = useState<'all' | MockQuestionType>('all');
   const [shuffleOptionsEnabled, setShuffleOptionsEnabled] = useState<boolean>(true);
@@ -571,6 +576,8 @@ export function MockExamBank({
     }
     if (initialPaperId !== undefined) {
       setSelectedPaperId(initialPaperId);
+      const found = dataset?.papers.find((p) => p.id === initialPaperId);
+      if (found) setPaperCatalogCat(resolvePaperCategory(found));
       setBankTab('paper');
       setCurIndex(initialQuestionIdx ?? 0);
       setLastSubmission(null);
@@ -1933,10 +1940,10 @@ export function MockExamBank({
         <header className="page-header">
           <div className="page-header__main">
             <h1>在线刷题</h1>
-            <p className="page-header__sub">正在载入 32 套试卷与 518 道模拟电子技术题库（含老师强调 23 题专题、同风格关联题、全 9 章教材题与负反馈 30 分专项）…</p>
+            <p className="page-header__sub">正在载入全部模拟电子技术真题套卷、模拟试卷、雨课堂作业、教材习题与负反馈专项题库…</p>
           </div>
         </header>
-        <SkeletonCards count={4} label="正在加载 518 道模拟电子技术完整刷题题库" />
+        <SkeletonCards count={4} label="正在加载模拟电子技术完整刷题题库" />
       </div>
     );
   }
@@ -2434,54 +2441,138 @@ export function MockExamBank({
       </div>
       )}
 
-      {/* Mode A: Searchable Grouped Paper Combobox + Type Filter + Shuffle Switch */}
+      {/* Mode A: Searchable Grouped Paper Combobox + Categorized Full Paper Catalog + Type Filter + Shuffle Switch */}
       {!minimalMode && bankTab === 'paper' && (
-        <div className="paper-picker-bar">
-          <div className="paper-picker-bar__combo">
-            <PaperCombobox
-              papers={dataset.papers}
-              selectedPaperId={selectedPaperId}
-              paperRounds={practiceState.paperRounds}
-              onSelectPaper={(id) => {
-                setSelectedPaperId(id);
-                setTypeFilter('all');
-                setCurIndex(0);
-                setLastSubmission(null);
-              }}
-            />
+        <div className="paper-picker-stack">
+          <div className="paper-picker-bar">
+            <div className="paper-picker-bar__combo">
+              <PaperCombobox
+                papers={dataset.papers}
+                selectedPaperId={selectedPaperId}
+                paperRounds={practiceState.paperRounds}
+                onSelectPaper={(id) => {
+                  setSelectedPaperId(id);
+                  const found = dataset.papers.find((p) => p.id === id);
+                  if (found) setPaperCatalogCat(resolvePaperCategory(found));
+                  setTypeFilter('all');
+                  setCurIndex(0);
+                  setLastSubmission(null);
+                }}
+              />
+            </div>
+            <div className="paper-picker-bar__right">
+              <button
+                type="button"
+                className="btn btn--secondary btn--sm"
+                aria-expanded={paperCatalogOpen}
+                onClick={() => setPaperCatalogOpen((v) => !v)}
+              >
+                <Layers size={14} aria-hidden="true" />
+                <span>{paperCatalogOpen ? '收起套卷目录' : `展开全部 ${dataset.papers.length} 套试卷`}</span>
+              </button>
+              <ToggleSwitch
+                id="ae-shuffle-options-switch"
+                checked={shuffleOptionsEnabled}
+                onChange={setShuffleOptionsEnabled}
+                label="选项自动乱序"
+              />
+            </div>
+            <div className="type-filter-bar" role="group" aria-label="按题型筛选">
+              <span className="type-filter-bar__label">题型：</span>
+              {ALL_QUESTION_TYPES.map((t) => {
+                const cnt =
+                  t.id === 'all'
+                    ? activeDeckInfo.unfilteredQuestions.length
+                    : activeDeckInfo.unfilteredQuestions.filter((q) => q.type === t.id).length;
+                if (t.id !== 'all' && cnt === 0) return null;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    className={typeFilter === t.id ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+                    aria-pressed={typeFilter === t.id}
+                    onClick={() => {
+                      setTypeFilter(t.id);
+                      setCurIndex(0);
+                    }}
+                  >
+                    {t.label} · {cnt}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-          <div className="paper-picker-bar__right">
-            <ToggleSwitch
-              id="ae-shuffle-options-switch"
-              checked={shuffleOptionsEnabled}
-              onChange={setShuffleOptionsEnabled}
-              label="选项自动乱序"
-            />
-          </div>
-          <div className="type-filter-bar" role="group" aria-label="按题型筛选">
-            <span className="type-filter-bar__label">题型：</span>
-            {ALL_QUESTION_TYPES.map((t) => {
-              const cnt =
-                t.id === 'all'
-                  ? activeDeckInfo.unfilteredQuestions.length
-                  : activeDeckInfo.unfilteredQuestions.filter((q) => q.type === t.id).length;
-              if (t.id !== 'all' && cnt === 0) return null;
-              return (
+
+          {paperCatalogOpen && (
+            <div className="paper-catalog" role="region" aria-label="按分类直接选择套卷">
+              <div className="paper-catalog__tabs" role="tablist" aria-label="试卷分类">
+                {PAPER_CATEGORY_ORDER.map((meta) => {
+                  const cnt = dataset.papers.filter((p) => resolvePaperCategory(p) === meta.id).length;
+                  if (cnt === 0) return null;
+                  const active = paperCatalogCat === meta.id;
+                  return (
+                    <button
+                      key={meta.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      className={active ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+                      onClick={() => setPaperCatalogCat(meta.id)}
+                    >
+                      {meta.shortLabel} · {cnt}
+                    </button>
+                  );
+                })}
                 <button
-                  key={t.id}
                   type="button"
-                  className={typeFilter === t.id ? 'chip chip--active chip--sm' : 'chip chip--sm'}
-                  aria-pressed={typeFilter === t.id}
-                  onClick={() => {
-                    setTypeFilter(t.id);
-                    setCurIndex(0);
-                  }}
+                  role="tab"
+                  aria-selected={paperCatalogCat === 'all'}
+                  className={paperCatalogCat === 'all' ? 'chip chip--active chip--sm' : 'chip chip--sm'}
+                  onClick={() => setPaperCatalogCat('all')}
                 >
-                  {t.label} ({cnt})
+                  全部套卷 · {dataset.papers.length}
                 </button>
-              );
-            })}
-          </div>
+              </div>
+
+              <div className="paper-catalog__grid" role="list" aria-label="可选试卷列表">
+                {dataset.papers
+                  .filter(
+                    (p) => paperCatalogCat === 'all' || resolvePaperCategory(p) === paperCatalogCat,
+                  )
+                  .map((p) => {
+                    const isSelected = p.id === selectedPaperId;
+                    const round = practiceState.paperRounds[p.id] ?? 1;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        role="listitem"
+                        className={
+                          isSelected
+                            ? 'paper-catalog__item paper-catalog__item--active'
+                            : 'paper-catalog__item'
+                        }
+                        aria-pressed={isSelected}
+                        onClick={() => {
+                          setSelectedPaperId(p.id);
+                          setTypeFilter('all');
+                          setCurIndex(0);
+                          setLastSubmission(null);
+                        }}
+                      >
+                        <div className="paper-catalog__item-head">
+                          <span className="paper-catalog__item-id num">套卷 {p.id}</span>
+                          <span className="paper-catalog__item-meta num">
+                            {p.questionCount} 题 · {p.totalScore} 分{round > 1 ? ` · 第${round}轮` : ''}
+                          </span>
+                        </div>
+                        <div className="paper-catalog__item-title">{p.title}</div>
+                      </button>
+                    );
+                  })}
+              </div>
+            </div>
+          )}
         </div>
       )}
 

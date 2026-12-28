@@ -261,9 +261,21 @@ export type ContextDrawerTarget =
       highlight?: string;
     };
 
+export type MockPaperCategory =
+  | 'gdut_real'
+  | 'mock_paper'
+  | 'uni_mock'
+  | 'rain_hw'
+  | 'teacher_focus'
+  | 'ch5_sprint'
+  | 'textbook'
+  | 'ppt'
+  | 'chapter_drill';
+
 export interface MockPaper {
   id: number;
   title: string;
+  category?: MockPaperCategory;
   questionCount: number;
   totalScore: number;
   typeSummary: string;

@@ -1016,7 +1016,7 @@ export function ExamCramStudio({
                 <span>六、20 条考场血泪避坑红黑榜（少踩 3 个坑直接多拿 15 分）</span>
               </h2>
               <p className="cram-section__sub">
-                汇总历年广工期末与 518 道刷题库里翻车率最高的 20 个扣分点，左侧看错因、右侧背正解。
+                汇总历年广工期末真题与全套刷题库中出错率最高的 20 个扣分点，左侧看错因，右侧记正解。
               </p>
             </div>
             <span className="badge badge--ink num">{filteredTraps.length} 条</span>

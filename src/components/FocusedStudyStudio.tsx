@@ -25,6 +25,7 @@ import {
 } from './MinimalFormulaStudio';
 import { RichExamContent, RichInline } from './RichExamContent';
 import { HighlightedText } from './VerbatimLocatorBar';
+import { PAPER_CATEGORY_ORDER, resolvePaperCategory } from './UiPrimitives';
 
 interface FocusedStudyStudioProps {
   dataset: MockExamDataset | null;
@@ -54,26 +55,14 @@ interface FocusedStudyStudioProps {
   onOpenContext: (corpusId: string, highlight?: string) => void;
 }
 
-type DeckKey =
-  | 'teacher23'
-  | 'related49'
-  | 'ch5'
-  | 'ch1'
-  | 'ch2'
-  | 'ch3'
-  | 'ch4'
-  | 'ch6'
-  | 'ch7'
-  | 'ch8'
-  | 'ch9'
-  | 'all';
+type DeckKey = string;
 
-const DECK_GROUPS: Array<{ group: string; items: Array<{ key: DeckKey; label: string }> }> = [
+const STATIC_DECK_GROUPS: Array<{ group: string; items: Array<{ key: DeckKey; label: string }> }> = [
   {
     group: '期末高回报重点专题',
     items: [
       { key: 'teacher23', label: '老师重点 23 题' },
-      { key: 'ch5', label: '第 5 章 负反馈专项（30 分核心）' },
+      { key: 'ch5', label: '第 5 章 负反馈专项 30 分核心' },
       { key: 'related49', label: '同风格计算大题 49 题' },
     ],
   },
@@ -88,14 +77,10 @@ const DECK_GROUPS: Array<{ group: string; items: Array<{ key: DeckKey; label: st
       { key: 'ch7', label: '第 7 章 波形发生电路' },
       { key: 'ch8', label: '第 8 章 功率放大电路' },
       { key: 'ch9', label: '第 9 章 直流稳压电源' },
-      { key: 'all', label: '全部题库 518 题' },
+      { key: 'all', label: '全部题库汇总' },
     ],
   },
 ];
-
-const DECK_LABEL_MAP = new Map<DeckKey, string>(
-  DECK_GROUPS.flatMap((g) => g.items.map((it) => [it.key, it.label] as const)),
-);
 
 function stripVerboseMetaHeader(md: string): string {
   const cleaned = md.replace(/^\*\*【严格对应考点】\*\*[\s\S]*?(?=\n\*\*【|\n###|\n\*\*（|$)/, '').trim();
@@ -128,9 +113,50 @@ export function FocusedStudyStudio({
   const pickerRef = useRef<HTMLDivElement | null>(null);
   const captureRef = useRef<HTMLDivElement | null>(null);
 
+  const deckGroups = useMemo(() => {
+    const out: Array<{ group: string; items: Array<{ key: DeckKey; label: string }> }> = [
+      STATIC_DECK_GROUPS[0],
+    ];
+    if (dataset) {
+      for (const meta of PAPER_CATEGORY_ORDER) {
+        const list = dataset.papers.filter((p) => resolvePaperCategory(p) === meta.id);
+        if (list.length === 0) continue;
+        out.push({
+          group: `${meta.label} · 共 ${list.length} 套`,
+          items: list.map((p) => ({
+            key: `paper:${p.id}`,
+            label: `套卷 ${p.id} · ${p.title} · ${p.questionCount} 题`,
+          })),
+        });
+      }
+    }
+    const chItems = STATIC_DECK_GROUPS[1].items.map((it) =>
+      it.key === 'all' && dataset
+        ? { key: 'all', label: `全部题库 · 共 ${dataset.questions.length} 题` }
+        : it,
+    );
+    out.push({ group: STATIC_DECK_GROUPS[1].group, items: chItems });
+    return out;
+  }, [dataset]);
+
+  const deckLabelMap = useMemo(
+    () => new Map<DeckKey, string>(deckGroups.flatMap((g) => g.items.map((it) => [it.key, it.label] as const))),
+    [deckGroups],
+  );
+
   const questions = useMemo<MockQuestion[]>(() => {
     if (!dataset) return [];
     const byId = new Map<string, MockQuestion>(dataset.questions.map((q) => [q.id, q]));
+    if (deck.startsWith('paper:')) {
+      const pid = Number(deck.slice(6));
+      const paper = dataset.papers.find((p) => p.id === pid);
+      if (paper) {
+        return paper.questionIds
+          .map((id) => byId.get(id))
+          .filter((x): x is MockQuestion => Boolean(x));
+      }
+      return dataset.questions.filter((q) => q.paperId === pid);
+    }
     if (deck === 'teacher23') {
       return TEACHER_CORE_QUESTION_IDS.map((id) => byId.get(id)).filter((x): x is MockQuestion => Boolean(x));
     }
@@ -248,7 +274,7 @@ export function FocusedStudyStudio({
     setShotState('busy');
     void copyQuestionScreenshotToClipboard({
       sourceElements: [captureRef.current],
-      headerMeta: `${DECK_LABEL_MAP.get(deck) ?? '刷题'} · 第 ${safeIdx + 1}/${questions.length} 题 · ${currentQ.type}`,
+      headerMeta: `${deckLabelMap.get(deck) ?? '刷题'} · 第 ${safeIdx + 1}/${questions.length} 题 · ${currentQ.type}`,
       fileName: `模电_${currentQ.id}_题目与作答`,
       userAnswerSummary: summary,
       userDraftText: hasOptions ? undefined : draft,
@@ -301,7 +327,7 @@ export function FocusedStudyStudio({
                     onClick={() => setPickerOpen((v) => !v)}
                   >
                     <strong className="min-picker__deck">
-                      {DECK_LABEL_MAP.get(deck) ?? '老师重点 23 题'}
+                      {deckLabelMap.get(deck) ?? '老师重点 23 题'}
                     </strong>
                     <span className="min-picker__idx num">
                       {questions.length > 0 ? `${safeIdx + 1} / ${questions.length}` : '—'}
@@ -323,7 +349,7 @@ export function FocusedStudyStudio({
                           setCurIndex(0);
                         }}
                       >
-                        {DECK_GROUPS.map((g) => (
+                        {deckGroups.map((g) => (
                           <optgroup key={g.group} label={g.group}>
                             {g.items.map((opt) => (
                               <option key={opt.key} value={opt.key}>

@@ -142,7 +142,7 @@ const NAV_ITEMS: Array<{
     id: 'framework',
     label: '导图与资料',
     shortLabel: '导图',
-    title: '10 张矢量思维导图、9 章蓝图与 50 份雨课堂/教材原始资料中心',
+    title: '10 张矢量思维导图、9 章蓝图与全部真题试卷、雨课堂和教材原始资料中心',
     icon: Network,
   },
   {
@@ -177,7 +177,7 @@ const NAV_ITEMS: Array<{
     id: 'mockbank',
     label: '在线刷题',
     shortLabel: '刷题',
-    title: '32 套卷共 518 题自动判分（含老师强调 23 题与 112 题高度相关专题、同风格 100 分组卷与第 5 章 30 分卷）、错题本与正确率曲线',
+    title: '全部本地历年真题卷、大学模拟卷、雨课堂作业、老师强调 23 题专题与教材习题按套卷刷题，支持自动判分、错题本与正确率曲线',
     icon: Layers,
   },
   {
@@ -1887,6 +1887,7 @@ export default function App() {
                 problemIndex={STUDY_INDEX.problemIndex}
                 userState={userState}
                 mockPractice={mockPractice}
+                mockDataset={mockDataset}
                 resumeState={resumeState}
                 dueSrsCount={dueSrsCount}
                 inWeChat={inWeChat}

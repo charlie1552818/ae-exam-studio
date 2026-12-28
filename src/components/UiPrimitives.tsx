@@ -1,7 +1,38 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Check, ChevronDown, HelpCircle, Search, X } from 'lucide-react';
-import type { MockPaper } from '../types';
+import type { MockPaper, MockPaperCategory } from '../types';
+
+export const PAPER_CATEGORY_ORDER: Array<{
+  id: MockPaperCategory;
+  label: string;
+  shortLabel: string;
+}> = [
+  { id: 'gdut_real', label: '广工历年真题卷', shortLabel: '广工真题' },
+  { id: 'mock_paper', label: '期末真题与试题汇总', shortLabel: '期末与汇总' },
+  { id: 'uni_mock', label: '大学期末模拟试题集', shortLabel: '模拟试题一至十八' },
+  { id: 'rain_hw', label: '雨课堂作业卷', shortLabel: '雨课堂作业' },
+  { id: 'teacher_focus', label: '老师强调与同风格专题卷', shortLabel: '老师重点' },
+  { id: 'ch5_sprint', label: '第 5 章负反馈 30 分专项卷', shortLabel: '负反馈专项' },
+  { id: 'textbook', label: '教材各章课后习题卷', shortLabel: '教材习题' },
+  { id: 'ppt', label: '雨课堂课件例题与实验卷', shortLabel: '课件与实验' },
+  { id: 'chapter_drill', label: '分章基础强化训练', shortLabel: '章节强化' },
+];
+
+export function resolvePaperCategory(p: MockPaper): MockPaperCategory {
+  if (p.category) return p.category;
+  if (p.title.includes('广东工业大学') || p.title.includes('广工')) return 'gdut_real';
+  if (p.title.includes('大学期末模拟试题')) return 'uni_mock';
+  if (p.title.includes('雨课堂作业')) return 'rain_hw';
+  if (p.id >= 30 && p.id <= 32) return 'teacher_focus';
+  if (p.id >= 27 && p.id <= 29) return 'ch5_sprint';
+  if (p.id >= 11 && p.id <= 19) return 'textbook';
+  if (p.id === 10 || (p.id >= 20 && p.id <= 26)) return 'ppt';
+  if (p.id === 1 || p.id === 2 || p.title.includes('模拟试卷') || p.title.includes('试题汇总')) {
+    return 'mock_paper';
+  }
+  return 'chapter_drill';
+}
 
 /** Compact circular progress ring for top bar & status widgets */
 export function ProgressRing({
@@ -266,32 +297,28 @@ export function PaperCombobox({
 
   const grouped = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const groups: Array<{ label: string; items: MockPaper[] }> = [
-      { label: '老师强调与同风格专题卷', items: [] },
-      { label: '历年真题试卷', items: [] },
-      { label: '分章专项强化', items: [] },
-      { label: '雨课堂实验专题', items: [] },
-    ];
+    const bucket = new Map<MockPaperCategory, MockPaper[]>();
+    for (const meta of PAPER_CATEGORY_ORDER) {
+      bucket.set(meta.id, []);
+    }
     for (const p of papers) {
+      const cat = resolvePaperCategory(p);
+      const catLabel = PAPER_CATEGORY_ORDER.find((c) => c.id === cat)?.label ?? '';
       if (
         q &&
         !p.title.toLowerCase().includes(q) &&
         !p.typeSummary.toLowerCase().includes(q) &&
+        !catLabel.toLowerCase().includes(q) &&
         !String(p.id).includes(q)
       ) {
         continue;
       }
-      if (p.id >= 30) {
-        groups[0].items.push(p);
-      } else if (p.id === 1 || p.id === 2 || p.title.includes('真题')) {
-        groups[1].items.push(p);
-      } else if (p.title.includes('实验')) {
-        groups[3].items.push(p);
-      } else {
-        groups[2].items.push(p);
-      }
+      bucket.get(cat)?.push(p);
     }
-    return groups.filter((g) => g.items.length > 0);
+    return PAPER_CATEGORY_ORDER.map((meta) => ({
+      label: meta.label,
+      items: bucket.get(meta.id) ?? [],
+    })).filter((g) => g.items.length > 0);
   }, [papers, query]);
 
   return (

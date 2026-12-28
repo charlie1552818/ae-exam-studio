@@ -29,6 +29,7 @@ import type {
   Chapter,
   ContextDrawerTarget,
   MaterialsManifest,
+  MockExamDataset,
   MockPracticeState,
   UserAnnotationState,
 } from '../types';
@@ -39,7 +40,13 @@ import type { ResumeState } from '../utils/resumeStore';
 import { stripMarkdownPlain } from '../utils/markdownPlain';
 import { RichInline } from './RichExamContent';
 import { InteractiveMindMapStage } from './InteractiveMindMapStage';
-import { EmptyState, ScrollStrip, SkeletonCards, UsageTipPopover } from './UiPrimitives';
+import {
+  EmptyState,
+  resolvePaperCategory,
+  ScrollStrip,
+  SkeletonCards,
+  UsageTipPopover,
+} from './UiPrimitives';
 
 type PdfOpenTarget = Extract<ContextDrawerTarget, { kind: 'pdf' }>;
 
@@ -180,6 +187,7 @@ interface KnowledgeFrameworkProps {
   problemIndex: StudyProblemSummary[];
   userState: UserAnnotationState;
   mockPractice: MockPracticeState;
+  mockDataset: MockExamDataset | null;
   resumeState: ResumeState;
   dueSrsCount: number;
   inWeChat: boolean;
@@ -214,6 +222,7 @@ export function KnowledgeFramework({
   problemIndex,
   userState,
   mockPractice,
+  mockDataset,
   resumeState,
   dueSrsCount,
   inWeChat,
@@ -243,6 +252,13 @@ export function KnowledgeFramework({
   const [showCollectionDetails, setShowCollectionDetails] = useState(false);
   const [previewImgUrl, setPreviewImgUrl] = useState<{ url: string; title: string } | null>(null);
   const baseUrl = import.meta.env.BASE_URL;
+
+  const totalPapersCount = mockDataset?.papers.length ?? 65;
+  const totalQuestionsCount = mockDataset?.summary.totalQuestions ?? 1200;
+  const gdutRealPapers = useMemo(
+    () => (mockDataset?.papers ?? []).filter((p) => resolvePaperCategory(p) === 'gdut_real'),
+    [mockDataset],
+  );
 
   const activeMap = MIND_MAPS.find((m) => m.id === activeMapId) ?? MIND_MAPS[0];
 
@@ -399,13 +415,13 @@ export function KnowledgeFramework({
                 </button>
                 <UsageTipPopover
                   label="使用说明"
-                  summary="本页集成 10 张纯矢量思维导图、9 章考点蓝图、放大/负反馈速查表与 50 份原始资料（含雨课堂 2026秋全部 14 节课堂与 4 个实验 PPT）；顶部导航或 Ctrl/⌘ K 可直达第 5 章负反馈 30 分专项攻坚、44 节金橙色教材带读、25 道真题精讲、29 卷 518 题循环刷题（含全 9 章教材题、全 25 套 PPT 例题及 3 套负反馈专项卷）与全文检索。"
+                  summary={`页面集成 10 张纯矢量思维导图、9 章考点蓝图、放大与负反馈速查表及 ${manifest?.totalFiles ?? 80} 份原始资料；顶部导航或 Ctrl/⌘ K 可直达第 5 章负反馈 30 分专项、44 节教材带读、25 道真题精讲与 ${totalPapersCount} 套试卷共 ${totalQuestionsCount} 题在线刷题。`}
                 />
               </div>
             </div>
             <h1 className="hero-panel__title">导图与资料总览</h1>
             <p className="hero-panel__lead">
-              一站汇聚雨课堂 2026秋全部 14 次课堂与 4 个实验高清 PPT、夏益民/杨健教材 9 章全文与全量课后习题、全 25 套 PPT 逐页例题、第 5 章负反馈 30 分专项攻坚与 303 张国标矢量电路图/PPT 原题图，共 29 卷 518 题在线刷题库。
+              汇聚广工历年真题卷、大学期末模拟试题集、雨课堂 2026 秋全部课堂与实验 PPT、夏益民与杨健教材全 9 章全文和课后习题及第 5 章负反馈 30 分专项，共 {totalPapersCount} 套试卷、{totalQuestionsCount} 道在线刷题库。
             </p>
             <button
               type="button"
@@ -446,8 +462,8 @@ export function KnowledgeFramework({
               <Layers size={18} />
             </span>
             <div className="kpi-tile__body">
-              <span className="kpi-tile__val num">518</span>
-              <span className="kpi-tile__label">刷题总题（含负反馈 108 题专项）</span>
+              <span className="kpi-tile__val num">{totalQuestionsCount}</span>
+              <span className="kpi-tile__label">道题 · 共 {totalPapersCount} 套试卷</span>
             </div>
           </div>
           <div className="kpi-tile">
@@ -682,10 +698,10 @@ export function KnowledgeFramework({
             <span className="module-card__icon">
               <Layers size={18} aria-hidden="true" />
             </span>
-            <span className="badge num">32 卷 · 518 题</span>
+            <span className="badge num">{totalPapersCount} 卷 · {totalQuestionsCount} 题</span>
           </div>
           <h3 className="module-card__title">在线刷题</h3>
-          <p className="module-card__desc">随机选项洗牌、即时判分、错题间隔复习与走势图</p>
+          <p className="module-card__desc">按广工真题、模拟卷、雨课堂作业与章节自由选卷，即时判分与错题复习</p>
           <span className="module-card__go">
             开始刷题 <ArrowRight size={14} aria-hidden="true" />
           </span>
@@ -721,41 +737,45 @@ export function KnowledgeFramework({
         </div>
 
         <div className="shortcut-grid">
-          <button type="button" className="shortcut-card" onClick={() => onJumpToPaper(1)}>
-            <div className="shortcut-card__top">
-              <span className="badge badge--accent">期末真题</span>
-              <ArrowUpRight size={15} className="shortcut-card__arrow" aria-hidden="true" />
-            </div>
-            <strong className="shortcut-card__title">模拟电子技术期末综合真题卷</strong>
-            <span className="shortcut-card__meta num">18 题 · 选择 / 填空 / 综合大题</span>
-          </button>
+          {gdutRealPapers.length > 0 ? (
+            gdutRealPapers.slice(0, 8).map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                className="shortcut-card"
+                onClick={() => onJumpToPaper(p.id)}
+              >
+                <div className="shortcut-card__top">
+                  <span className="badge badge--accent">广工真题 · 套卷 {p.id}</span>
+                  <ArrowUpRight size={15} className="shortcut-card__arrow" aria-hidden="true" />
+                </div>
+                <strong className="shortcut-card__title">{p.title}</strong>
+                <span className="shortcut-card__meta num">
+                  {p.questionCount} 题 · {p.totalScore} 分 · {p.typeSummary}
+                </span>
+              </button>
+            ))
+          ) : (
+            <>
+              <button type="button" className="shortcut-card" onClick={() => onJumpToPaper(1)}>
+                <div className="shortcut-card__top">
+                  <span className="badge badge--accent">期末真题</span>
+                  <ArrowUpRight size={15} className="shortcut-card__arrow" aria-hidden="true" />
+                </div>
+                <strong className="shortcut-card__title">模拟电子技术期末综合真题卷</strong>
+                <span className="shortcut-card__meta num">22 题 · 选择 / 填空 / 综合大题</span>
+              </button>
 
-          <button type="button" className="shortcut-card" onClick={() => onJumpToPaper(2)}>
-            <div className="shortcut-card__top">
-              <span className="badge badge--accent">A卷真题</span>
-              <ArrowUpRight size={15} className="shortcut-card__arrow" aria-hidden="true" />
-            </div>
-            <strong className="shortcut-card__title">模拟电子技术基础 A 卷九大题</strong>
-            <span className="shortcut-card__meta num">9 大题 · 全九章典型综合计算</span>
-          </button>
-
-          <button type="button" className="shortcut-card" onClick={() => onJumpToPaper(7)}>
-            <div className="shortcut-card__top">
-              <span className="badge badge--success">重难点必刷</span>
-              <ArrowUpRight size={15} className="shortcut-card__arrow" aria-hidden="true" />
-            </div>
-            <strong className="shortcut-card__title">第 5 章负反馈与深度估算专项</strong>
-            <span className="shortcut-card__meta num">16 题 · 组态判别 + 虚短虚断</span>
-          </button>
-
-          <button type="button" className="shortcut-card" onClick={() => onJumpToPaper(10)}>
-            <div className="shortcut-card__top">
-              <span className="badge badge--success">雨课堂实验</span>
-              <ArrowUpRight size={15} className="shortcut-card__arrow" aria-hidden="true" />
-            </div>
-            <strong className="shortcut-card__title">实验 1–4 调试与测试实务卷</strong>
-            <span className="shortcut-card__meta num">14 题 · Q点 / RiRo / 差分 / 反馈</span>
-          </button>
+              <button type="button" className="shortcut-card" onClick={() => onJumpToPaper(2)}>
+                <div className="shortcut-card__top">
+                  <span className="badge badge--accent">A卷真题</span>
+                  <ArrowUpRight size={15} className="shortcut-card__arrow" aria-hidden="true" />
+                </div>
+                <strong className="shortcut-card__title">模拟电子技术基础 A 卷九大题</strong>
+                <span className="shortcut-card__meta num">9 大题 · 全九章典型综合计算</span>
+              </button>
+            </>
+          )}
         </div>
 
         <div className="quick-resources-row" aria-label="常用原件直达">

@@ -12,6 +12,15 @@ const SUPPLEMENTAL_FORMULAS: Record<string, CramFormulaItem> = {
     condition: '$V_{\\mathrm{BB}} \\le U_{\\mathrm{on}}$ 为截止区；$0 < I_{\\mathrm{B}} < I_{\\mathrm{BS}}$ 为放大区；$I_{\\mathrm{B}} \\ge I_{\\mathrm{BS}}$ 为饱和区且 $u_{\\mathrm{O}} = U_{\\mathrm{CES}}$',
     shortcut: '算出临界基极电流 $I_{\\mathrm{BS}}$ 后直接与各档 $I_{\\mathrm{B}}$ 比大小即可判区',
   },
+  'f-ch6-comp-single': {
+    id: 'f-ch6-comp-single',
+    chapterId: 'ch6',
+    tier: 'S',
+    title: '单门限与窗口电压比较器翻转判据',
+    formula: '令 $u_+ = u_-$ 解得临界门限 $U_T$；输出锁定于 $+U_{\\mathrm{OM}}/+U_Z$ 或 $-U_{\\mathrm{OM}}/-U_Z$',
+    condition: '运放工作在开环非线性饱和区，没有正反馈回差；窗口比较器由双单限比较器组合实现区间判决',
+    shortcut: '确定输出高低限幅电平后令净输入为零求 $U_T$，按输入信号接同相端或反相端确定跃变方向',
+  },
 };
 
 const FORMULA_BY_ID = new Map<string, CramFormulaItem>([
@@ -46,8 +55,8 @@ const EXACT_FORMULA_MAP: Record<string, string[]> = {
   'AE-TB-C05-Q17': ['f-ch5-vs', 'f-ch5-perf'],
   // Ch6
   'AE-TB-C06-Q14': ['f-ch6-prop', 'f-ch6-diff'],
-  'AE-TB-C06-Q20': ['f-ch6-prop', 'f-ch6-int', 'f-ch6-hyst'],
-  'AE-TB-C06-Q23': ['f-ch6-hyst'],
+  'AE-TB-C06-Q20': ['f-ch6-prop', 'f-ch6-diff', 'f-ch6-int', 'f-ch6-comp-single'],
+  'AE-TB-C06-Q23': ['f-ch6-hyst', 'f-ch6-comp-single'],
   // Ch7
   'AE-TB-C07-Q10': ['f-ch7-rc', 'f-ch7-bark'],
   'AE-TB-C07-Q12': ['f-ch7-rc', 'f-ch7-bark'],
@@ -67,8 +76,9 @@ const FAMILY_FORMULA_MAP: Record<string, string[]> = {
   fet_jfet: ['f-ch3-jfet', 'f-ch3-cs'],
   fet_emos: ['f-ch3-emos', 'f-ch3-cs'],
   fet_dmos: ['f-ch3-jfet', 'f-ch3-cs'],
-  fet_cd: ['f-ch3-cd', 'f-ch3-emos'],
+  fet_cd: ['f-ch3-cd', 'f-ch3-jfet'],
   diff_amp: ['f-ch4-ds', 'f-ch4-dd', 'f-ch4-decomp'],
+  ch4_current_source: ['f-ch4-cs', 'f-ch4-q'],
   opamp_ideal: ['f-ch6-prop', 'f-ch4-decomp'],
   fb_vs: ['f-ch5-vs', 'f-ch5-perf'],
   fb_vp: ['f-ch5-vp', 'f-ch5-perf'],
@@ -78,30 +88,61 @@ const FAMILY_FORMULA_MAP: Record<string, string[]> = {
   fb_dc: ['f-ch5-general', 'f-ch5-perf'],
   opamp_linear: ['f-ch6-prop', 'f-ch6-diff'],
   opamp_int_diff: ['f-ch6-int', 'f-ch6-prop'],
-  opamp_comp_single: ['f-ch6-hyst'],
+  opamp_filter: ['f-ch6-filter', 'f-ch6-prop'],
+  opamp_comp_single: ['f-ch6-comp-single'],
   opamp_comp_hyst: ['f-ch6-hyst'],
   osc_wien: ['f-ch7-rc', 'f-ch7-bark'],
   osc_lc: ['f-ch7-lc', 'f-ch7-bark'],
   osc_nonsine: ['f-ch7-rect', 'f-ch6-int'],
   power_ocl: ['f-ch8-ocl', 'f-ch8-select'],
+  power_otl: ['f-ch8-otl', 'f-ch8-select'],
   psu_cascade: ['f-ch9-rect', 'f-ch9-reg'],
 };
 
+function resolveIds(ids: string[], limit?: number): CramFormulaItem[] {
+  const found = ids
+    .map((id) => FORMULA_BY_ID.get(id))
+    .filter((x): x is CramFormulaItem => Boolean(x));
+  return limit !== undefined ? found.slice(0, limit) : found;
+}
+
 /**
- * Returns the 2-3 most relevant KaTeX formulas + application scenarios for a specific question.
+ * Returns the 2-4 most relevant KaTeX formulas + application scenarios for a specific question.
  */
 export function getFormulasForQuestion(q: MockQuestion): CramFormulaItem[] {
   const exact = EXACT_FORMULA_MAP[q.id];
   if (exact) {
-    const found = exact.map((id) => FORMULA_BY_ID.get(id)).filter((x): x is CramFormulaItem => Boolean(x));
-    if (found.length > 0) return found.slice(0, 3);
+    const found = resolveIds(exact, 4);
+    if (found.length > 0) return found;
   }
 
   const spec = analyzeQuestionVisuals(q);
+  const topicText = `${q.stemMarkdown}\n${q.searchKeyword ?? ''}`;
+
+  // Topic-aware routing for formulas shared inside a chapter
+  if (
+    q.chapterId === 'ch2' &&
+    /截止频率|频率响应|波特图|通频带|密勒|f_?\{?[LHT]\}?|高频信号|低频信号/i.test(topicText)
+  ) {
+    return resolveIds(['f-ch2-freq', 'f-ch2-multi', 'f-ch2-ce'], 3);
+  }
+
+  if (
+    q.chapterId === 'ch9' &&
+    /稳压系数|S_?\{?r\}?|稳压电路性能|理想.*稳压|开关.*稳压|开关电源/i.test(topicText)
+  ) {
+    return resolveIds(['f-ch9-sr', 'f-ch9-reg'], 3);
+  }
+
+  if (spec.family === 'fet_cd') {
+    const ids = spec.params.fetDeviceType === 'emos' ? ['f-ch3-cd', 'f-ch3-emos'] : ['f-ch3-cd', 'f-ch3-jfet'];
+    return resolveIds(ids, 3);
+  }
+
   const byFamily = FAMILY_FORMULA_MAP[spec.family];
   if (byFamily) {
-    const found = byFamily.map((id) => FORMULA_BY_ID.get(id)).filter((x): x is CramFormulaItem => Boolean(x));
-    if (found.length > 0) return found.slice(0, 3);
+    const found = resolveIds(byFamily, 3);
+    if (found.length > 0) return found;
   }
 
   const chapterMatches = CRAM_FORMULAS.filter((f) => f.chapterId === q.chapterId);
