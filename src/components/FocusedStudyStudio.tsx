@@ -61,6 +61,7 @@ const STATIC_DECK_GROUPS: Array<{ group: string; items: Array<{ key: DeckKey; la
   {
     group: '期末高回报重点专题',
     items: [
+      { key: 'paper:67', label: '广工 2024—2025A 期末真题卷 7大题100分' },
       { key: 'teacher23', label: '老师重点 23 题' },
       { key: 'ch5', label: '第 5 章 负反馈专项 30 分核心' },
       { key: 'related49', label: '同风格计算大题 49 题' },
@@ -87,6 +88,39 @@ function stripVerboseMetaHeader(md: string): string {
   return cleaned || md;
 }
 
+const FOCUSED_NAV_CACHE_KEY = 'ae-exam-studio-focused-nav-v1';
+
+interface FocusedNavCache {
+  subView: 'practice' | 'formulas';
+  formulaChapter: FormulaChapterId;
+  deck: DeckKey;
+  curIndex: number;
+}
+
+function loadFocusedNavCache(initialSubView: 'practice' | 'formulas'): FocusedNavCache {
+  try {
+    const raw = window.localStorage.getItem(FOCUSED_NAV_CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<FocusedNavCache>;
+      return {
+        subView: parsed.subView === 'formulas' ? 'formulas' : 'practice',
+        formulaChapter:
+          parsed.formulaChapter && FORMULA_CHAPTER_LIST.some((c) => c.id === parsed.formulaChapter)
+            ? parsed.formulaChapter
+            : 'ch5',
+        deck: typeof parsed.deck === 'string' && parsed.deck ? parsed.deck : 'teacher23',
+        curIndex:
+          typeof parsed.curIndex === 'number' && Number.isFinite(parsed.curIndex) && parsed.curIndex >= 0
+            ? Math.floor(parsed.curIndex)
+            : 0,
+      };
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return { subView: initialSubView, formulaChapter: 'ch5', deck: 'teacher23', curIndex: 0 };
+}
+
 export function FocusedStudyStudio({
   dataset,
   loading,
@@ -103,15 +137,25 @@ export function FocusedStudyStudio({
   onToggleChecked,
   onOpenContext,
 }: FocusedStudyStudioProps) {
-  const [subView, setSubView] = useState<'practice' | 'formulas'>(initialSubView);
-  const [formulaChapter, setFormulaChapter] = useState<FormulaChapterId>('ch5');
-  const [deck, setDeck] = useState<DeckKey>('teacher23');
-  const [curIndex, setCurIndex] = useState<number>(0);
+  const cachedNav = useMemo(() => loadFocusedNavCache(initialSubView), [initialSubView]);
+  const [subView, setSubView] = useState<'practice' | 'formulas'>(cachedNav.subView);
+  const [formulaChapter, setFormulaChapter] = useState<FormulaChapterId>(cachedNav.formulaChapter);
+  const [deck, setDeck] = useState<DeckKey>(cachedNav.deck);
+  const [curIndex, setCurIndex] = useState<number>(cachedNav.curIndex);
   const [revealedMap, setRevealedMap] = useState<Record<string, boolean>>({});
   const [pickerOpen, setPickerOpen] = useState<boolean>(false);
   const [shotState, setShotState] = useState<'idle' | 'busy' | 'done'>('idle');
   const pickerRef = useRef<HTMLDivElement | null>(null);
   const captureRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    try {
+      const payload: FocusedNavCache = { subView, formulaChapter, deck, curIndex };
+      window.localStorage.setItem(FOCUSED_NAV_CACHE_KEY, JSON.stringify(payload));
+    } catch {
+      // ignore storage errors
+    }
+  }, [subView, formulaChapter, deck, curIndex]);
 
   const deckGroups = useMemo(() => {
     const out: Array<{ group: string; items: Array<{ key: DeckKey; label: string }> }> = [
