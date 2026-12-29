@@ -40,15 +40,15 @@ export function renderPlatePartC(plateId: string) {
           <Gnd x={228} y={208} />
 
           {/* Base voltage source VBB */}
-          <circle cx="58" cy="170" r="14" fill={BG} stroke={GOLD} strokeWidth={1.8} />
-          <Txt x="58" y="166" size={11} color={GOLD_INK} bold anchor="middle">+</Txt>
-          <Txt x="58" y="179" size={12} color={GOLD_INK} bold anchor="middle">−</Txt>
-          <line x1="58" y1="184" x2="58" y2="208" stroke={INK} strokeWidth={1.7} />
-          <line x1="58" y1="156" x2="58" y2="140" stroke={INK} strokeWidth={1.7} />
-          <Sym x={34} y={174} main="V" sub="BB" color={GOLD_INK} anchor="end" size={13} />
+          <circle cx="66" cy="170" r="14" fill={BG} stroke={GOLD} strokeWidth={1.8} />
+          <Txt x="66" y="166" size={11} color={GOLD_INK} bold anchor="middle">+</Txt>
+          <Txt x="66" y="179" size={12} color={GOLD_INK} bold anchor="middle">−</Txt>
+          <line x1="66" y1="184" x2="66" y2="208" stroke={INK} strokeWidth={1.7} />
+          <line x1="66" y1="156" x2="66" y2="140" stroke={INK} strokeWidth={1.7} />
+          <Sym x={46} y={173} main="V" sub="BB" color={GOLD_INK} anchor="end" size={12.5} />
 
           {/* Base resistor Rb & IB arrow */}
-          <line x1="58" y1="140" x2="96" y2="140" stroke={INK} strokeWidth={1.7} />
+          <line x1="66" y1="140" x2="96" y2="140" stroke={INK} strokeWidth={1.7} />
           <Res cx={116} cy={140} w={38} h={13} />
           <Sym x={116} y={125} main="R" sub="b" anchor="middle" size={12.5} />
           <line x1="135" y1="140" x2="196" y2="140" stroke={INK} strokeWidth={1.7} />
