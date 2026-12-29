@@ -1237,7 +1237,7 @@ export function KnowledgeFramework({
           <div>
             <h2 className="fw-section__title">资料中心</h2>
             <p className="fw-section__sub">
-              全部 25 份雨课堂与专题 PPT、9 章教材 Word、真题试卷、实验指导与课堂笔记均支持站内预览与原件下载。
+              全部 26 份雨课堂与专题总复习 PPT、9 章教材 Word、真题试卷、实验指导与课堂笔记均支持站内预览与原件下载。
             </p>
           </div>
           {manifest && (

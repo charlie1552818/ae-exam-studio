@@ -184,7 +184,7 @@ const NAV_ITEMS: Array<{
     id: 'reader',
     label: '全文检索',
     shortLabel: '检索',
-    title: '秒搜夏益民教材 Word、25 份雨课堂/专题 PPT 与真题笔记 PDF',
+    title: '快速搜索夏益民教材 Word、26 份雨课堂与总复习专题 PPT 与真题笔记 PDF',
     icon: Search,
   },
 ];
@@ -1868,7 +1868,7 @@ export default function App() {
               <div className="page-header__main">
                 <h1>全文检索</h1>
                 <p className="page-header__sub">
-                  跨 9 章教材 Word（4,531 段）、25 份雨课堂/专题 PPT（461 页）与真题/实验/课堂笔记智能检索。
+                  跨 9 章教材 Word 4,531 段、26 份雨课堂与总复习专题 PPT 477 页与真题、实验、课堂笔记检索。
                 </p>
               </div>
               <div className="page-header__meta">

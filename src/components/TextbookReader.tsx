@@ -57,6 +57,49 @@ interface Props {
   onPrintNotes: () => void;
 }
 
+/** Slice preview text without splitting an open $...$ or $$...$$ LaTeX expression. */
+function safeMathSlice(text: string, maxLen: number): string {
+  if (text.length <= maxLen) return text;
+  let inMath: null | '$' | '$$' = null;
+  let mathStart = -1;
+  let i = 0;
+  while (i < text.length) {
+    if (text[i] === '\\') {
+      i += 2;
+      continue;
+    }
+    if (text[i] === '$') {
+      const isDouble = text[i + 1] === '$';
+      const delim: '$' | '$$' = isDouble ? '$$' : '$';
+      if (inMath === null) {
+        inMath = delim;
+        mathStart = i;
+        i += delim.length;
+        continue;
+      }
+      if (inMath === delim) {
+        const end = i + delim.length;
+        const start = mathStart;
+        inMath = null;
+        mathStart = -1;
+        i = end;
+        if (i >= maxLen) {
+          return i - maxLen <= 60 ? text.slice(0, i) : text.slice(0, start).trimEnd();
+        }
+        continue;
+      }
+    }
+    i += 1;
+    if (i >= maxLen && inMath === null) {
+      return text.slice(0, i);
+    }
+  }
+  if (inMath !== null && mathStart >= 0) {
+    return text.slice(0, mathStart).trimEnd();
+  }
+  return text.slice(0, maxLen);
+}
+
 const HOT_KEYWORDS = [
   '静态工作点',
   '微变等效',
@@ -460,7 +503,7 @@ export function TextbookReader({
                       </div>
                       <div className="result-card__snippet">
                         <HighlightedText
-                          text={isCircuitOrFigureBlock(r.text) ? r.text : r.text.slice(0, 380)}
+                          text={isCircuitOrFigureBlock(r.text) ? r.text : safeMathSlice(r.text, 380)}
                           highlight={pickHighlightTerm(r.text, expandedQuery)}
                           cleanBoxDrawing
                           compactCircuit
@@ -572,7 +615,7 @@ export function TextbookReader({
                       </h3>
                       <p className="result-card__snippet">
                         <HighlightedText
-                          text={r.text.slice(0, 320)}
+                          text={safeMathSlice(r.text, 320)}
                           highlight={pickHighlightTerm(r.text, expandedQuery)}
                           cleanBoxDrawing
                         />
@@ -675,7 +718,7 @@ export function TextbookReader({
                       </div>
                       <p className="result-card__snippet">
                         <HighlightedText
-                          text={r.text.slice(0, 320)}
+                          text={safeMathSlice(r.text, 320)}
                           highlight={pickHighlightTerm(r.text, expandedQuery)}
                           cleanBoxDrawing
                         />
