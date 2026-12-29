@@ -1,11 +1,12 @@
 {
   "totalFiles": 95,
   "totalSizeMB": 90.57,
-  "pptSlidesIndexed": 461,
+  "pptSlidesIndexed": 477,
   "textbookParagraphsIndexed": 4531,
   "syllabusLinesIndexed": 112,
   "notesPagesIndexed": 211,
   "deckCounts": {
+    "L25_Review_2025_01.pdf": 16,
     "L01_20260902_Intro.pptx": 27,
     "L02_20260909_Semiconductor.pptx": 19,
     "L03_20260916_Sec1.2_Diode.pptx": 15,
@@ -985,7 +986,7 @@
       "sizeLabel": "2.43 MB",
       "chapterId": "all",
       "indexed": true,
-      "note": "16 页期末总复习串讲讲义",
+      "note": "2025 年 L25 期末总复习 PPT 全 16 页已逐页入库课件检索与套卷 68 精讲题库",
       "previewPdfUrl": "materials/exams/gdut-l25-review-2025.pdf",
       "pages": 16
     },
