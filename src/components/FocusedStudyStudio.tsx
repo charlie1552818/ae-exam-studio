@@ -18,6 +18,7 @@ import {
 import { getFormulasForQuestion } from '../utils/questionFormulaMatcher';
 import { copyQuestionScreenshotToClipboard } from '../utils/questionScreenshot';
 import { FocusedQuestionVisual } from './FocusedQuestionVisual';
+import { FormulaSchematicCard } from './FormulaSchematicCard';
 import {
   FORMULA_CHAPTER_LIST,
   MinimalFormulaStudio,
@@ -575,6 +576,7 @@ export function FocusedStudyStudio({
                   <p className="min-formula-hero__scene">
                     <RichInline text={primaryFormula.condition} />
                   </p>
+                  <FormulaSchematicCard formulaId={primaryFormula.id} />
                 </div>
               )}
 

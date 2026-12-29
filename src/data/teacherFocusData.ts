@@ -68,7 +68,7 @@ export const TEACHER_CORE_ITEMS: TeacherCoreItem[] = [
     questionId: 'AE-TB-C02-Q16',
     chapterId: 'ch2',
     chapterLabel: '第 2 章 · 三极管与基本放大',
-    archetype: 'BJT 截止、放大与饱和三区定量判别',
+    archetype: '双极型三极管截止、放大与饱和三区定量判别',
     methodSummary:
       '按 $V_{\\mathrm{BB}}$ 分档判断：与导通压降 $U_{\\mathrm{BEQ}} = 0.7\\,\\mathrm{V}$ 比较判截止，再算 $I_{\\mathrm{B}}$ 并对比临界饱和电流 $I_{\\mathrm{BS}} = \\dfrac{V_{\\mathrm{CC}} - U_{\\mathrm{CES}}}{\\beta R_{\\mathrm{c}}}$ 判放大与饱和。',
     examTip: '算完 $I_{\\mathrm{C}} = \\beta I_{\\mathrm{B}}$ 之后必须验证 $u_{\\mathrm{CE}} = V_{\\mathrm{CC}} - I_{\\mathrm{C}} R_{\\mathrm{c}}$ 是否大于 $U_{\\mathrm{CES}}$，饱和区不再满足 $I_{\\mathrm{C}} = \\beta I_{\\mathrm{B}}$。',

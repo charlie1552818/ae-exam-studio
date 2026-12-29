@@ -7,6 +7,7 @@ import {
 } from '../data/cramSheetData';
 import type { VisualQuestionInput } from '../utils/questionVisualAnalyzer';
 import { FocusedQuestionVisual } from './FocusedQuestionVisual';
+import { FormulaSchematicCard } from './FormulaSchematicCard';
 import { RichInline } from './RichExamContent';
 
 export type FormulaChapterId = Exclude<CramChapterId, 'all'>;
@@ -168,6 +169,7 @@ export function MinimalFormulaStudio({ chapter, onJumpToPractice }: MinimalFormu
                       <RichInline text={item.formula} />
                     </div>
                   </div>
+                  <FormulaSchematicCard formulaId={item.id} compact />
                   <p className="min-f-item__scene">
                     <span className="min-f-key">应用场景</span>
                     <RichInline text={item.condition} />

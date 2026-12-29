@@ -33,6 +33,7 @@ import {
   type CramChapterId,
   type CramTier,
 } from '../data/cramSheetData';
+import { FormulaSchematicCard } from './FormulaSchematicCard';
 import { RichInline } from './RichExamContent';
 import { ScrollStrip, UsageTipPopover } from './UiPrimitives';
 
@@ -707,6 +708,8 @@ export function ExamCramStudio({
                       '点击揭晓必背公式',
                     )}
                   </div>
+
+                  <FormulaSchematicCard formulaId={f.id} compact />
 
                   <p className="cram-card__meta">
                     <strong>适用前提：</strong>
