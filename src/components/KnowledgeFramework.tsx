@@ -441,7 +441,7 @@ export function KnowledgeFramework({
             </button>
             {showCollectionDetails && (
               <p className="hero-panel__details">
-                完整收录 2026秋杨健老师雨课堂全部 14 节课堂讲义（278 页高清原图）+ 4 个实验课件（34 页高清排版还原）+ 本地 7 份专题拓展 PPT（149 页），共 25 份课件 461 页全部完成中文 OCR 索引、站内 PDF 逐页预览及逐页例题/随堂测验/思考题提取（117 题配 144 张无剧透高清题图与解图）；配套夏益民/杨健《模拟电子技术》第 1–9 章 Word 全文（4,531 段含 LaTeX 公式）与全部 202 道课后习题（配 159 张基于 schemdraw/matplotlib 绘制的标准矢量电路原理图与特性曲线）、历年期末与 A 卷真题解析、实验指导书、课堂笔记与错题日志，结合 10 张矢量思维导图、8 个交互原理图解与 29 套共 518 题循环刷题试卷。
+                完整收录 2025 年 L25 期末总复习 PPT 全部 16 页、杨健老师雨课堂全部 14 节课堂讲义 278 页、4 个实验课件 34 页与 7 份专题拓展 PPT 149 页，共 26 份课件 477 页全部完成中文 OCR 索引、站内 PDF 逐页预览及逐页例题提取；配套夏益民与杨健《模拟电子技术》第 1 至 9 章教材全文 4,531 段含 LaTeX 公式与全部课后习题、历年期末真题与模拟卷解析、实验指导书、课堂笔记与错题日志，结合 10 张矢量思维导图、交互电路实验台与全部 {totalPapersCount} 套共 {totalQuestionsCount} 题循环刷题试卷。
               </p>
             )}
           </div>
@@ -471,7 +471,7 @@ export function KnowledgeFramework({
               <Presentation size={18} />
             </span>
             <div className="kpi-tile__body">
-              <span className="kpi-tile__val num">461</span>
+              <span className="kpi-tile__val num">{manifest?.pptSlidesIndexed ?? 477}</span>
               <span className="kpi-tile__label">页雨课堂与专题 PPT</span>
             </div>
           </div>
@@ -719,10 +719,10 @@ export function KnowledgeFramework({
             <span className="module-card__icon">
               <Search size={18} aria-hidden="true" />
             </span>
-            <span className="badge num">5,203 单元</span>
+            <span className="badge num">5,219 单元</span>
           </div>
           <h3 className="module-card__title">全文检索</h3>
-          <p className="module-card__desc">秒搜 9 章教材 Word、461 页 PPT 与 211 页真题笔记</p>
+          <p className="module-card__desc">快速搜索 9 章教材 Word、477 页 PPT 与 211 页真题笔记</p>
           <span className="module-card__go">
             打开检索 <ArrowRight size={14} aria-hidden="true" />
           </span>
@@ -737,6 +737,20 @@ export function KnowledgeFramework({
         </div>
 
         <div className="shortcut-grid">
+          <button
+            type="button"
+            className="shortcut-card"
+            onClick={() => onJumpToPaper(68)}
+          >
+            <div className="shortcut-card__top">
+              <span className="badge badge--accent">2025 总复习 PPT · 专门入口</span>
+              <ArrowUpRight size={15} className="shortcut-card__arrow" aria-hidden="true" />
+            </div>
+            <strong className="shortcut-card__title">2025 年 L25 期末总复习 PPT 全 16 页逐页精讲</strong>
+            <span className="shortcut-card__meta num">
+              16 页高清原页 · 逐页批注与完整分步解答 · 物理量配图与实验台
+            </span>
+          </button>
           {gdutRealPapers.length > 0 ? (
             gdutRealPapers.slice(0, 8).map((p) => (
               <button
@@ -779,6 +793,14 @@ export function KnowledgeFramework({
         </div>
 
         <div className="quick-resources-row" aria-label="常用原件直达">
+          <button
+            type="button"
+            className="btn btn--primary btn--sm"
+            onClick={() => onOpenPptRef('L25_Review_2025_01.pdf', 1)}
+          >
+            <Presentation size={14} aria-hidden="true" />
+            <span>2025 年 L25 总复习 PPT 原页 16 页</span>
+          </button>
           <a
             className="btn btn--secondary btn--sm"
             href={`${baseUrl}materials/textbook/AE_textbook_Full.docx`}

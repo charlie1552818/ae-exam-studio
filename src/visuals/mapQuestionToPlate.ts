@@ -1,7 +1,27 @@
 import type { VisualQuestionInput } from '../utils/questionVisualAnalyzer';
 
+const L25_PLATE_BY_ID: Record<string, string> = {
+  'AE-P68-Q01': 'bjt_out_regions',
+  'AE-P68-Q02': 'diode_clip_rect',
+  'AE-P68-Q03': 'diode_clip_rect',
+  'AE-P68-Q04': 'zener_circuit',
+  'AE-P68-Q05': 'zener_circuit',
+  'AE-P68-Q06': 'bjt_out_regions',
+  'AE-P68-Q07': 'bjt_dc_qpoint',
+  'AE-P68-Q08': 'two_stage_cascade',
+  'AE-P68-Q09': 'fet_three_types',
+  'AE-P68-Q10': 'fb_polarity_topo',
+  'AE-P68-Q11': 'fb_four_circuits',
+  'AE-P68-Q12': 'fb_multistage',
+  'AE-P68-Q13': 'wien_bridge',
+  'AE-P68-Q14': 'wave_gen_cascade',
+  'AE-P68-Q15': 'wave_gen_cascade',
+  'AE-P68-Q16': 'wave_gen_cascade',
+};
+
 /** Map any ae-exam-studio question or formula chapter seed to the exact ECharts lab plate ID. */
 export function mapQuestionToEChartsPlate(q: VisualQuestionInput): string {
+  if (q.id && L25_PLATE_BY_ID[q.id]) return L25_PLATE_BY_ID[q.id];
   const txt = `${q.id ?? ''} ${q.chapterId ?? ''} ${q.stemMarkdown ?? ''} ${q.answerMarkdown ?? ''}`;
   const ch = q.chapterId ?? '';
 

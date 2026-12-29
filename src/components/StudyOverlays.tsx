@@ -101,7 +101,7 @@ export function CommandPaletteModal({
         meta:
           expanded.expandedAliases.length > 0
             ? `已自动扩展：${expanded.expandedAliases.slice(0, 4).join(' / ')}`
-            : '跨 4,531 段教材 Word、461 页 PPT 与 211 页真题/笔记',
+            : '跨 4,531 段教材 Word、477 页 PPT 与 211 页真题/笔记',
       });
     }
 

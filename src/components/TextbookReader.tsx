@@ -364,7 +364,7 @@ export function TextbookReader({
             onClick={() => setSubTab('ppt')}
           >
             <span>原版 PPT</span>
-            <span className="underline-tab__count num">{pptCorpus?.length ?? 980} 页</span>
+            <span className="underline-tab__count num">{pptCorpus?.length ?? 477} 页</span>
           </button>
           <button
             type="button"
@@ -511,7 +511,7 @@ export function TextbookReader({
               aria-pressed={pptDocFilter === 'all'}
               onClick={() => setPptDocFilter('all')}
             >
-              全部 25 套课件（461 页）
+              全部 {pptDocs.length || 26} 套课件 · {pptCorpus?.length ?? 477} 页
             </button>
             {pptDocs.map((d) => (
               <button

@@ -62,6 +62,23 @@ const EXACT_FORMULA_MAP: Record<string, string[]> = {
   'AE-TB-C07-Q12': ['f-ch7-rc', 'f-ch7-bark'],
   'AE-TB-C07-Q16': ['f-ch6-int', 'f-ch6-hyst'],
   'AE-TB-C07-Q19': ['f-ch7-rect', 'f-ch6-int', 'f-ch6-hyst'],
+  // 2025 L25 Final Review PPT (All 16 slides)
+  'AE-P68-Q01': ['f-ch2-region', 'f-ch5-general', 'f-ch7-rc'],
+  'AE-P68-Q02': ['f-ch1-rd', 'f-ch1-shockley'],
+  'AE-P68-Q03': ['f-ch1-rd', 'f-ch1-shockley'],
+  'AE-P68-Q04': ['f-ch1-zener-r', 'f-ch1-rd'],
+  'AE-P68-Q05': ['f-ch1-zener-r', 'f-ch1-rd'],
+  'AE-P68-Q06': ['f-ch2-region', 'f-ch2-bjt-cur'],
+  'AE-P68-Q07': ['f-ch2-rbe', 'f-ch2-ce', 'f-ch2-ce-re'],
+  'AE-P68-Q08': ['f-ch2-multi', 'f-ch2-ce', 'f-ch2-cc'],
+  'AE-P68-Q09': ['f-ch3-jfet', 'f-ch3-emos', 'f-ch3-cs'],
+  'AE-P68-Q10': ['f-ch5-general', 'f-ch5-vs', 'f-ch5-perf'],
+  'AE-P68-Q11': ['f-ch5-vs', 'f-ch5-vp', 'f-ch6-prop'],
+  'AE-P68-Q12': ['f-ch5-cs', 'f-ch5-cp', 'f-ch5-perf'],
+  'AE-P68-Q13': ['f-ch7-rc', 'f-ch7-bark'],
+  'AE-P68-Q14': ['f-ch7-rect', 'f-ch6-hyst', 'f-ch6-int'],
+  'AE-P68-Q15': ['f-ch7-rect', 'f-ch6-hyst', 'f-ch6-int'],
+  'AE-P68-Q16': ['f-ch7-rect', 'f-ch6-hyst', 'f-ch6-int'],
 };
 
 const FAMILY_FORMULA_MAP: Record<string, string[]> = {

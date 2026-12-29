@@ -1713,6 +1713,15 @@ export default function App() {
           <div className="topbar__actions">
             <button
               type="button"
+              className="btn btn--secondary btn--sm"
+              onClick={() => handleJumpToPaper(68, 0)}
+              title="直达 2025 年 L25 期末总复习 PPT 全 16 页逐页精讲"
+            >
+              <span>25年总复习PPT</span>
+            </button>
+
+            <button
+              type="button"
               className="topbar-search-btn"
               onClick={() => setPaletteOpen(true)}
               aria-label="打开全局快搜与直达（快捷键 Ctrl+K）"

@@ -38,6 +38,7 @@ interface Props {
 }
 
 export const PPT_PDF_MAP: Record<string, { pdfUrl: string; totalSlides: number; displayName: string }> = {
+  'L25_Review_2025_01.pdf': { pdfUrl: 'materials/exams/gdut-l25-review-2025.pdf', totalSlides: 16, displayName: '★ L25 2025 年期末总复习 PPT · 全 16 页' },
   'L01_20260902_Intro.pptx': { pdfUrl: 'materials/ppt-pdf/L01_20260902_Intro.pdf', totalSlides: 27, displayName: 'L01 模电绪论与半导体基础 (2026-09-02)' },
   'L02_20260909_Semiconductor.pptx': { pdfUrl: 'materials/ppt-pdf/L02_20260909_Semiconductor.pdf', totalSlides: 19, displayName: 'L02 半导体基础与PN结 (2026-09-09)' },
   'L03_20260916_Sec1.2_Diode.pptx': { pdfUrl: 'materials/ppt-pdf/L03_20260916_Sec1.2_Diode.pdf', totalSlides: 15, displayName: 'L03 §1.2 半导体二极管 (2026-09-16)' },
@@ -94,7 +95,10 @@ export function ContextDrawer({
       return {
         docFile: target.docFile,
         slideNum: target.slideNum,
-        materialUrl: `materials/ppt/${target.docFile}`,
+        materialUrl:
+          target.docFile === 'L25_Review_2025_01.pdf'
+            ? 'materials/exams/gdut-l25-review-2025.pdf'
+            : `materials/ppt/${target.docFile}`,
       };
     }
     if (target.pptId && pptCorpus) {

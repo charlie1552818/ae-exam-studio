@@ -62,6 +62,7 @@ const STATIC_DECK_GROUPS: Array<{ group: string; items: Array<{ key: DeckKey; la
   {
     group: '期末高回报重点专题',
     items: [
+      { key: 'paper:68', label: '2025 年总复习 PPT 全 16 页逐页精讲' },
       { key: 'paper:67', label: '广工 2024—2025A 期末真题卷 7大题100分' },
       { key: 'teacher23', label: '老师重点 23 题' },
       { key: 'ch5', label: '第 5 章 负反馈专项 30 分核心' },
@@ -474,6 +475,23 @@ export function FocusedStudyStudio({
               <div className="min-bar__right">
                 <button
                   type="button"
+                  className={
+                    deck === 'paper:68'
+                      ? 'min-bar__action min-bar__action--strong'
+                      : 'min-bar__action'
+                  }
+                  onClick={() => {
+                    setDeck('paper:68');
+                    setCurIndex(0);
+                    setSubView('practice');
+                    window.scrollTo({ top: 0, behavior: 'auto' });
+                  }}
+                  title="直达 2025 年 L25 期末总复习 PPT 全 16 页逐页精讲"
+                >
+                  25年总复习PPT
+                </button>
+                <button
+                  type="button"
                   className="min-bar__action"
                   onClick={() => {
                     if (currentQ?.chapterId && FORMULA_CHAPTER_LIST.some((c) => c.id === currentQ.chapterId)) {
@@ -519,6 +537,18 @@ export function FocusedStudyStudio({
                 ))}
               </nav>
               <div className="min-bar__right">
+                <button
+                  type="button"
+                  className="min-bar__action"
+                  onClick={() => {
+                    setDeck('paper:68');
+                    setCurIndex(0);
+                    setSubView('practice');
+                    window.scrollTo({ top: 0, behavior: 'auto' });
+                  }}
+                >
+                  25年总复习PPT
+                </button>
                 <button
                   type="button"
                   className="min-bar__action min-bar__action--strong"
