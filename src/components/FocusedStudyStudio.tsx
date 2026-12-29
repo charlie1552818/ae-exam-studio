@@ -90,7 +90,7 @@ function stripVerboseMetaHeader(md: string): string {
   return cleaned || md;
 }
 
-const FOCUSED_NAV_CACHE_KEY = 'ae-exam-studio-focused-nav-v1';
+const FOCUSED_NAV_CACHE_KEY = 'ae-exam-studio-focused-nav-v2';
 
 interface FocusedNavCache {
   subView: 'practice' | 'formulas';
@@ -110,7 +110,7 @@ function loadFocusedNavCache(initialSubView: 'practice' | 'formulas'): FocusedNa
           parsed.formulaChapter && FORMULA_CHAPTER_LIST.some((c) => c.id === parsed.formulaChapter)
             ? parsed.formulaChapter
             : 'ch5',
-        deck: typeof parsed.deck === 'string' && parsed.deck ? parsed.deck : 'teacher23',
+        deck: typeof parsed.deck === 'string' && parsed.deck ? parsed.deck : 'paper:68',
         curIndex:
           typeof parsed.curIndex === 'number' && Number.isFinite(parsed.curIndex) && parsed.curIndex >= 0
             ? Math.floor(parsed.curIndex)
@@ -120,7 +120,7 @@ function loadFocusedNavCache(initialSubView: 'practice' | 'formulas'): FocusedNa
   } catch {
     // ignore storage errors
   }
-  return { subView: initialSubView, formulaChapter: 'ch5', deck: 'teacher23', curIndex: 0 };
+  return { subView: initialSubView, formulaChapter: 'ch5', deck: 'paper:68', curIndex: 0 };
 }
 
 export function FocusedStudyStudio({
@@ -588,7 +588,32 @@ export function FocusedStudyStudio({
         <div className="min-loading">当前题组暂无题目。</div>
       ) : (
         <div className="min-spread-wrap">
-          <div className="min-spread">
+          {deck === 'paper:68' && questions.length > 0 && (
+            <div className="min-l25-strip" role="navigation" aria-label="2025 年总复习 PPT 16 页快捷导航">
+              <span className="min-l25-strip__title">25 年总复习 PPT · 第 {safeIdx + 1} / {questions.length} 页</span>
+              <div className="min-l25-strip__cells">
+                {questions.map((q, idx) => (
+                  <button
+                    key={q.id}
+                    type="button"
+                    className={
+                      idx === safeIdx
+                        ? 'min-l25-strip__cell min-l25-strip__cell--active num'
+                        : 'min-l25-strip__cell num'
+                    }
+                    aria-current={idx === safeIdx ? 'step' : undefined}
+                    onClick={() => {
+                      setCurIndex(idx);
+                      window.scrollTo({ top: 0, behavior: 'auto' });
+                    }}
+                  >
+                    {idx + 1}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className={deck === 'paper:68' ? 'min-spread min-spread--slide-first' : 'min-spread'}>
             {/* LEFT COLUMN: 第一部分 · 公式与应用场景 + 双图可视化 + 滑块 + 四步推导 */}
             <section className="min-col-left" aria-label="公式与应用场景及交互可视化">
               <div className="min-pane-head">

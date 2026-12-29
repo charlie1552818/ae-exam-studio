@@ -440,8 +440,8 @@ export function MockExamBank({
   minimalMode = false,
 }: MockExamBankProps) {
   const [bankTab, setBankTab] = useState<BankTab>(initialTab ?? 'paper');
-  const [selectedPaperId, setSelectedPaperId] = useState<number>(initialPaperId ?? 1);
-  const [paperCatalogCat, setPaperCatalogCat] = useState<'all' | MockPaperCategory>('gdut_real');
+  const [selectedPaperId, setSelectedPaperId] = useState<number>(initialPaperId ?? 68);
+  const [paperCatalogCat, setPaperCatalogCat] = useState<'all' | MockPaperCategory>('all');
   const [paperCatalogOpen, setPaperCatalogOpen] = useState<boolean>(true);
   const [quizRuleMode, setQuizRuleMode] = useState<QuizRuleMode>('instant');
   const [typeFilter, setTypeFilter] = useState<'all' | MockQuestionType>('all');
