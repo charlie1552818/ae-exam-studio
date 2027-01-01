@@ -1,6 +1,6 @@
 const DB_NAME = 'ae-exam-studio-cache-v1';
 const STORE_NAME = 'json_datasets';
-const CACHE_VERSION = '2026-12-29-v19-l25-all16';
+const CACHE_VERSION = '2027-01-01-v20-exam-15-10-4';
 
 interface CacheEnvelope<T> {
   key: string;

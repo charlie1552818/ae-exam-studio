@@ -63,7 +63,10 @@ const STATIC_DECK_GROUPS: Array<{ group: string; items: Array<{ key: DeckKey; la
     group: '期末高回报重点专题',
     items: [
       { key: 'paper:68', label: '2025 年总复习 PPT 全 16 页逐页精讲' },
+      { key: 'paper:71', label: '2025 考场三题型改编专项卷 · 填空 / 选择 / 计算' },
       { key: 'paper:67', label: '广工 2024—2025A 期末真题卷 7大题100分' },
+      { key: 'paper:69', label: '雨课堂课上习题 · 模电上课发的题目 74 题' },
+      { key: 'paper:70', label: '雨课堂课前预习测验合集 89 题' },
       { key: 'teacher23', label: '老师重点 23 题' },
       { key: 'ch5', label: '第 5 章 负反馈专项 30 分核心' },
       { key: 'related49', label: '同风格计算大题 49 题' },

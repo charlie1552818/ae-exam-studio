@@ -768,7 +768,7 @@ export function ExamCramStudio({
                 <span>三、选择 / 判断 / 填空秒杀二级结论</span>
               </h2>
               <p className="cram-section__sub">
-                记住「题眼 → 结论」条件反射，选择题与判断题 5 秒锁定唯一正解，省下全部时间攻 6 道计算大题！
+                记住题眼与结论的直接对应关系，填空 15 空与单选 10 题迅速锁定准确答案，省下充足时间攻克 4 道共 65 分的计算大题。
               </p>
             </div>
             <span className="badge badge--ink num">{filteredConclusions.length} 条</span>

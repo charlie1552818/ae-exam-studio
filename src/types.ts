@@ -243,6 +243,10 @@ export interface MockQuestion {
   isRealExam?: boolean;
   freq: number;
   appearsInPapers: number[];
+  composeSection?: 'fill' | 'mcq' | 'calc';
+  composeMaxScore?: number;
+  composeBlankCount?: number;
+  adaptedFromId?: string;
 }
 
 export type ContextDrawerTarget =

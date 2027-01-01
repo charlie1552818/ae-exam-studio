@@ -64,12 +64,15 @@ import {
   type ReinforcedMockQuestion,
 } from '../utils/aeReinforcementEngine';
 import {
-  AE_EXAM_CALC_SCORE,
-  AE_EXAM_JUDGE_SCORE,
+  AE_EXAM_CALC_TOTAL_SCORE,
+  AE_EXAM_FILL_TOTAL_SCORE,
+  AE_EXAM_FILL_UNIT_SCORE,
   AE_EXAM_MCQ_SCORE,
+  AE_EXAM_MCQ_TOTAL_SCORE,
   AE_EXAM_TOTAL_SCORE,
   composeAeStandardExam,
   exportComposedAeExamMarkdown,
+  isAeThreeExamTypeQuestion,
   loadComposeHistory,
   pushComposeHistory,
   type ComposeHistoryEntry,
@@ -514,7 +517,8 @@ export function MockExamBank({
     'ch8',
     'ch9',
   ]);
-  const [customOnlyObj, setCustomOnlyObj] = useState<boolean>(true);
+  const [customOnlyObj, setCustomOnlyObj] = useState<boolean>(false);
+  const [customOnlyThreeTypes, setCustomOnlyThreeTypes] = useState<boolean>(true);
   const [customCount, setCustomCount] = useState<number>(20);
   const [customShuffle, setCustomShuffle] = useState<boolean>(true);
   const [customSessionIds, setCustomSessionIds] = useState<string[]>([]);
@@ -920,31 +924,40 @@ export function MockExamBank({
   const composeScoreStats = useMemo(() => {
     if (!composedExam) {
       return {
+        fillPoints: 0,
+        fillMax: AE_EXAM_FILL_TOTAL_SCORE,
+        fillGradedCount: 0,
         mcqPoints: 0,
-        mcqMax: 40,
-        judgePoints: 0,
-        judgeMax: 0,
+        mcqMax: AE_EXAM_MCQ_TOTAL_SCORE,
         calcPoints: 0,
-        calcMax: 60,
+        calcMax: AE_EXAM_CALC_TOTAL_SCORE,
         calcGradedCount: 0,
         totalPoints: 0,
         totalMax: AE_EXAM_TOTAL_SCORE,
       };
     }
-    const mcqs = composedExam.questions.slice(0, composedExam.mcqCount);
-    const judges = composedExam.questions.slice(
-      composedExam.mcqCount,
-      composedExam.mcqCount + composedExam.judgeCount,
+    const fills = composedExam.questions.slice(0, composedExam.fillCount);
+    const mcqs = composedExam.questions.slice(
+      composedExam.fillCount,
+      composedExam.fillCount + composedExam.mcqCount,
     );
-    const calcs = composedExam.questions.slice(composedExam.mcqCount + composedExam.judgeCount);
+    const calcs = composedExam.questions.slice(composedExam.fillCount + composedExam.mcqCount);
+
+    let fillPoints = 0;
+    let fillGradedCount = 0;
+    for (const q of fills) {
+      const sc = composeCalcScores[`${composeSeed}:${q.dedupeKey}`];
+      if (sc !== undefined) {
+        fillPoints += sc;
+        fillGradedCount += 1;
+      }
+    }
+
     let mcqPoints = 0;
     for (const q of mcqs) {
       if (getGradeResult(q, practiceState) === 'correct') mcqPoints += AE_EXAM_MCQ_SCORE;
     }
-    let judgePoints = 0;
-    for (const q of judges) {
-      if (getGradeResult(q, practiceState) === 'correct') judgePoints += AE_EXAM_JUDGE_SCORE;
-    }
+
     let calcPoints = 0;
     let calcGradedCount = 0;
     for (const q of calcs) {
@@ -954,19 +967,21 @@ export function MockExamBank({
         calcGradedCount += 1;
       }
     }
+
+    const fillMax = composedExam.fillTotalScore;
     const mcqMax = composedExam.mcqCount * AE_EXAM_MCQ_SCORE;
-    const judgeMax = composedExam.judgeCount * AE_EXAM_JUDGE_SCORE;
-    const calcMax = composedExam.calcCount * AE_EXAM_CALC_SCORE;
+    const calcMax = composedExam.calcTotalScore;
     return {
+      fillPoints,
+      fillMax,
+      fillGradedCount,
       mcqPoints,
       mcqMax,
-      judgePoints,
-      judgeMax,
       calcPoints,
       calcMax,
       calcGradedCount,
-      totalPoints: mcqPoints + judgePoints + calcPoints,
-      totalMax: mcqMax + judgeMax + calcMax,
+      totalPoints: fillPoints + mcqPoints + calcPoints,
+      totalMax: fillMax + mcqMax + calcMax,
     };
   }, [composedExam, practiceState, composeCalcScores, composeSeed]);
 
@@ -1384,7 +1399,7 @@ export function MockExamBank({
     setCurIndex(0);
     setLastSubmission(null);
     setShowAnswerMap({});
-    showToast(`已避开前几套知识点重随机组卷 #${nextSeed}（${presetLabel} · 20单选+6大题=100分）`);
+    showToast(`已避开前几套知识点重随机组卷 #${nextSeed} · ${presetLabel} · 15空填空15分 + 10单选20分 + 4计算65分 = 100分`);
   };
 
   const handleExportComposedExam = () => {
@@ -1537,8 +1552,11 @@ export function MockExamBank({
     if (!dataset) return;
     const chSet = new Set(customChapters);
     let pool = dataset.questions.filter((q) => chSet.has(q.chapterId));
+    if (customOnlyThreeTypes) {
+      pool = pool.filter(isAeThreeExamTypeQuestion);
+    }
     if (customOnlyObj) {
-      pool = pool.filter((q) => Boolean(q.answerKeys && q.answerKeys.length > 0));
+      pool = pool.filter((q) => Boolean(q.answerKeys && q.answerKeys.length > 0 && q.options.length > 0));
     }
     if (customShuffle) {
       pool = shuffleArray(pool);
@@ -1635,24 +1653,31 @@ export function MockExamBank({
         ? Math.round((dashboardStats.deckObjDone / dashboardStats.deckObjTotal) * 100)
         : 0;
 
-    const renderSheetCell = (item: ReinforcedMockQuestion, idx: number, isCalcSlot = false) => {
+    const renderSheetCell = (
+      item: ReinforcedMockQuestion,
+      idx: number,
+      slotKind: 'default' | 'fill' | 'mcq' | 'calc' = 'default',
+    ) => {
+      const isSelfScoredSlot = slotKind === 'fill' || slotKind === 'calc';
+      const maxSlotPts = item.composeMaxScore ?? (slotKind === 'calc' ? 15 : 1);
       const grade = allowShowAnswer ? getGradeResult(item, practiceState) : 'ungraded';
       const picked = (practiceState.selectedOptions[item.dedupeKey]?.length ?? 0) > 0;
       const note = practiceState.selfNotes[item.dedupeKey]?.trim() ?? '';
       const rating = practiceState.selfRatings[item.dedupeKey];
-      const calcSc = isCalcSlot ? getComposedCalcScore(item) : undefined;
+      const selfSc = isSelfScoredSlot ? getComposedCalcScore(item) : undefined;
+      const passLine = maxSlotPts * 0.6;
       const isOk =
         grade === 'correct' ||
-        (allowShowAnswer && (isCalcSlot ? calcSc !== undefined && calcSc >= 6 : rating === 'mastered'));
+        (allowShowAnswer && (isSelfScoredSlot ? selfSc !== undefined && selfSc >= passLine : rating === 'mastered'));
       const isWrong =
         grade === 'wrong' ||
-        (allowShowAnswer && (isCalcSlot ? calcSc !== undefined && calcSc < 6 : rating === 'missed'));
-      const isPending = !isOk && !isWrong && (picked || note.length > 0 || rating === 'fuzzy' || calcSc !== undefined);
+        (allowShowAnswer && (isSelfScoredSlot ? selfSc !== undefined && selfSc < passLine : rating === 'missed'));
+      const isPending = !isOk && !isWrong && (picked || note.length > 0 || rating === 'fuzzy' || selfSc !== undefined);
       const isCurrent = idx === safeIndex;
       const reinf = item.reinforcementMeta;
 
       let cls = 'sheet-cell num';
-      if (isCalcSlot) cls += ' sheet-cell--calc';
+      if (slotKind === 'calc') cls += ' sheet-cell--calc';
       if (reinf?.kind === 'repeat') cls += ' sheet-cell--reinf-rep';
       else if (reinf?.kind === 'related') cls += ' sheet-cell--reinf-rel';
       if (isCurrent) cls += ' sheet-cell--active';
@@ -1679,12 +1704,14 @@ export function MockExamBank({
           ? `习题 ${coreMeta.code} · ${coreMeta.archetype}`
           : relMeta
             ? `对标 ${relMeta.targetCodes.join('/')} · ${item.type}`
-            : isCalcSlot
-              ? '计算大题 · 10分'
-              : item.type;
+            : slotKind === 'calc'
+              ? `计算大题 · ${maxSlotPts}分`
+              : slotKind === 'fill'
+                ? `填空题 · ${maxSlotPts}空 ${maxSlotPts}分`
+                : item.type;
       const statusLabel =
-        allowShowAnswer && isCalcSlot && calcSc !== undefined
-          ? `自评 ${calcSc}/10分`
+        allowShowAnswer && isSelfScoredSlot && selfSc !== undefined
+          ? `自评 ${selfSc}/${maxSlotPts}分`
           : isOk
             ? '正确'
             : isWrong
@@ -1712,8 +1739,8 @@ export function MockExamBank({
               {reinf.kind === 'repeat' ? `重${reinf.repeatIndex}` : '关'}
             </span>
           )}
-          {allowShowAnswer && isCalcSlot && calcSc !== undefined ? (
-            <span className="sheet-cell__pts num">{calcSc}分</span>
+          {allowShowAnswer && isSelfScoredSlot && selfSc !== undefined ? (
+            <span className="sheet-cell__pts num">{selfSc}分</span>
           ) : (
             <>
               {isOk && <Check size={10} className="sheet-cell__mark" aria-hidden="true" />}
@@ -1754,27 +1781,25 @@ export function MockExamBank({
         {isCompose && composedExam ? (
           <div className="compose-score-box" aria-label="模电100分考场标准卷计分板">
             <div className="compose-score-box__row">
-              <span>一、单选（{composedExam.mcqCount}×{AE_EXAM_MCQ_SCORE}分）</span>
+              <span>一、填空 · {composedExam.fillBlankCount}空×{AE_EXAM_FILL_UNIT_SCORE}分</span>
+              <strong className="num">
+                {allowShowAnswer ? composeScoreStats.fillPoints : '—'} / {composeScoreStats.fillMax} 分
+              </strong>
+            </div>
+            <div className="compose-score-box__row">
+              <span>二、选择 · {composedExam.mcqCount}题×{AE_EXAM_MCQ_SCORE}分</span>
               <strong className="num">
                 {allowShowAnswer ? composeScoreStats.mcqPoints : '—'} / {composeScoreStats.mcqMax} 分
               </strong>
             </div>
-            {composedExam.judgeCount > 0 && (
-              <div className="compose-score-box__row">
-                <span>判断（{composedExam.judgeCount}×{AE_EXAM_JUDGE_SCORE}分）</span>
-                <strong className="num">
-                  {allowShowAnswer ? composeScoreStats.judgePoints : '—'} / {composeScoreStats.judgeMax} 分
-                </strong>
-              </div>
-            )}
             <div className="compose-score-box__row">
-              <span>二、大题（{composedExam.calcCount}×{AE_EXAM_CALC_SCORE}分）</span>
+              <span>三、计算 · {composedExam.calcCount}题 · {composedExam.calcSlotScores.join('+')}</span>
               <strong className="num">
                 {allowShowAnswer ? composeScoreStats.calcPoints : '—'} / {composeScoreStats.calcMax} 分
               </strong>
             </div>
             <div className="compose-score-box__total">
-              <span>标准卷总分（Ch5 占 {composedExam.ch5Score} 分）</span>
+              <span>标准卷总分 · 第 5 章占 {composedExam.ch5Score} 分</span>
               <strong className="num">
                 {allowShowAnswer ? composeScoreStats.totalPoints : '待交卷'} / {composeScoreStats.totalMax} 分
               </strong>
@@ -1805,45 +1830,41 @@ export function MockExamBank({
         {isCompose && composedExam ? (
           <>
             <div className="sheet-section-title">
-              <span>一、单选题（1–{composedExam.mcqCount}）</span>
+              <span>一、填空题 · 1 至 {composedExam.fillCount} 题 · 共 {composedExam.fillBlankCount} 空</span>
+              <span className="num">{AE_EXAM_FILL_UNIT_SCORE}分/空 · 共{composeScoreStats.fillMax}分</span>
+            </div>
+            <div className="sheet-grid sheet-grid--part">
+              {baseActiveQuestions
+                .slice(0, composedExam.fillCount)
+                .map((q, idx) => renderSheetCell(q, idx, 'fill'))}
+            </div>
+
+            <div className="sheet-section-title">
+              <span>二、选择题 · {composedExam.fillCount + 1} 至 {composedExam.fillCount + composedExam.mcqCount} 题</span>
               <span className="num">{AE_EXAM_MCQ_SCORE}分/题 · 共{composeScoreStats.mcqMax}分</span>
             </div>
             <div className="sheet-grid sheet-grid--part">
               {baseActiveQuestions
-                .slice(0, composedExam.mcqCount)
-                .map((q, idx) => renderSheetCell(q, idx, false))}
+                .slice(composedExam.fillCount, composedExam.fillCount + composedExam.mcqCount)
+                .map((q, idx) => renderSheetCell(q, composedExam.fillCount + idx, 'mcq'))}
             </div>
 
-            {composedExam.judgeCount > 0 && (
-              <>
-                <div className="sheet-section-title">
-                  <span>判断题（{composedExam.mcqCount + 1}–{composedExam.mcqCount + composedExam.judgeCount}）</span>
-                  <span className="num">{AE_EXAM_JUDGE_SCORE}分/题 · 共{composeScoreStats.judgeMax}分</span>
-                </div>
-                <div className="sheet-grid sheet-grid--part">
-                  {baseActiveQuestions
-                    .slice(composedExam.mcqCount, composedExam.mcqCount + composedExam.judgeCount)
-                    .map((q, idx) => renderSheetCell(q, composedExam.mcqCount + idx, false))}
-                </div>
-              </>
-            )}
-
             <div className="sheet-section-title">
-              <span>二、计算大题（{composedExam.mcqCount + composedExam.judgeCount + 1}–{baseActiveQuestions.length}）</span>
-              <span className="num">{AE_EXAM_CALC_SCORE}分/题 · 共{composeScoreStats.calcMax}分</span>
+              <span>三、计算题 · {composedExam.fillCount + composedExam.mcqCount + 1} 至 {baseActiveQuestions.length} 题</span>
+              <span className="num">{composedExam.calcSlotScores.join('+')} · 共{composeScoreStats.calcMax}分</span>
             </div>
             <div className="sheet-grid sheet-grid--part sheet-grid--calc">
               {baseActiveQuestions
-                .slice(composedExam.mcqCount + composedExam.judgeCount)
+                .slice(composedExam.fillCount + composedExam.mcqCount)
                 .map((q, idx) =>
-                  renderSheetCell(q, composedExam.mcqCount + composedExam.judgeCount + idx, true),
+                  renderSheetCell(q, composedExam.fillCount + composedExam.mcqCount + idx, 'calc'),
                 )}
             </div>
           </>
         ) : (
           <div className="sheet-grid-tray">
             <div className="sheet-grid">
-              {baseActiveQuestions.map((q, idx) => renderSheetCell(q, idx, false))}
+              {baseActiveQuestions.map((q, idx) => renderSheetCell(q, idx, 'default'))}
             </div>
             {baseActiveQuestions.length > 35 && (
               <div className="sheet-grid-tray__foot num">
@@ -1872,7 +1893,7 @@ export function MockExamBank({
             <div className="sheet-grid-tray sheet-grid-tray--reinf">
               <div className="sheet-grid sheet-grid--reinf">
                 {activeReinforcementTail.map((q, idx) =>
-                  renderSheetCell(q, baseActiveQuestions.length + idx, false),
+                  renderSheetCell(q, baseActiveQuestions.length + idx, 'default'),
                 )}
               </div>
               {activeReinforcementTail.length > 20 && (
@@ -2389,7 +2410,7 @@ export function MockExamBank({
             [
               ['paper', '按套卷刷题', dataset.papers.length],
               ['teacher', '老师重点专题', 135],
-              ['compose', '考场100分组卷', composedExam?.questions.length ?? 26],
+              ['compose', '考场100分组卷', composedExam?.questions.length ?? 21],
               ['mcqtopic', '核心专题纯选', pureMcqTopicCounts.all ?? 0],
               ['custom', '自由组卷冲刺', null],
               ['srs', '今日复习', srsDueQuestions.length],
@@ -2751,16 +2772,19 @@ export function MockExamBank({
             <div className="compose-banner__top">
               <div className="compose-banner__meta">
                 <span className="badge badge--ink">
-                  考场标准组卷 · 满分 {composedExam.totalScore} 分（第 5 章负反馈占 {composedExam.ch5Score} 分）
+                  考场标准组卷 · 满分 {composedExam.totalScore} 分 · 第 5 章负反馈占 {composedExam.ch5Score} 分
                 </span>
                 <span className="compose-banner__rule num">
-                  一、单选 {composedExam.mcqCount}×{AE_EXAM_MCQ_SCORE}={composedExam.mcqCount * AE_EXAM_MCQ_SCORE} 分
+                  一、填空 {composedExam.fillBlankCount}空×{AE_EXAM_FILL_UNIT_SCORE}={composedExam.fillTotalScore} 分
                   {' ｜ '}
-                  二、大题 {composedExam.calcCount}×{AE_EXAM_CALC_SCORE}={composedExam.calcCount * AE_EXAM_CALC_SCORE} 分
+                  二、选择 {composedExam.mcqCount}×{AE_EXAM_MCQ_SCORE}={composedExam.mcqCount * AE_EXAM_MCQ_SCORE} 分
+                  {' ｜ '}
+                  三、计算 {composedExam.calcCount}题 · {composedExam.calcSlotScores.join('+')}={composedExam.calcTotalScore} 分
                   {' ｜ '}
                   覆盖 {composedExam.uniqueCategoryCount} 个知识点
+                  {composedExam.adaptedCount > 0 ? ` ｜ 含三题型改编 ${composedExam.adaptedCount} 题` : ''}
                   {composedExam.historyWindowSize > 0
-                    ? ` ｜ 与近 ${composedExam.historyWindowSize} 套错开（重题 ${composedExam.repeatedFromRecentCount}）`
+                    ? ` ｜ 与近 ${composedExam.historyWindowSize} 套错开 · 重题 ${composedExam.repeatedFromRecentCount}`
                     : ''}
                   {' ｜ '}
                   卷号 #{composeSeed}
@@ -2965,9 +2989,14 @@ export function MockExamBank({
 
           <div className="custom-quiz-controls">
             <ToggleSwitch
+              checked={customOnlyThreeTypes}
+              onChange={setCustomOnlyThreeTypes}
+              label="仅抽考场三题型：填空 / 单选 / 计算"
+            />
+            <ToggleSwitch
               checked={customOnlyObj}
               onChange={setCustomOnlyObj}
-              label="仅抽自动判分客观题"
+              label="仅抽自动判分选择题"
             />
             <ToggleSwitch
               checked={customShuffle}
@@ -3553,41 +3582,53 @@ export function MockExamBank({
                             {showAnswerMap[currentQ.dedupeKey] ? '隐藏标准答案' : '查看标准答案与解析'}
                           </span>
                         </button>
-                        {bankTab === 'compose' && allowShowAnswer ? (
-                          <div className="calc-score-picker" role="group" aria-label="计算大题10分制自评打分">
-                            <span className="calc-score-picker__label">本题 10 分自评：</span>
-                            {[10, 8, 6, 4, 0].map((pts) => {
-                              const curPts = getComposedCalcScore(currentQ);
-                              const active = curPts === pts;
-                              return (
-                                <button
-                                  key={pts}
-                                  type="button"
-                                  className={active ? 'chip chip--active chip--sm num' : 'chip chip--sm num'}
-                                  aria-pressed={active}
-                                  onClick={() => {
-                                    const scoreKey = `${composeSeed}:${currentQ.dedupeKey}`;
-                                    const prevPts = getComposedCalcScore(currentQ);
-                                    setComposeCalcScores((prev) => ({ ...prev, [scoreKey]: pts }));
-                                    const mappedRating: SelfRating =
-                                      pts >= 8 ? 'mastered' : pts >= 4 ? 'fuzzy' : 'missed';
-                                    onRecordSubjective(
-                                      currentQ.dedupeKey,
-                                      mappedRating,
-                                      isExamHandedIn ? 'exam' : 'instant',
-                                      currentRound,
-                                    );
-                                    if (pts < 6 && (prevPts === undefined || prevPts >= 6)) {
-                                      triggerWrongReinforcement([currentQ]);
-                                    }
-                                  }}
-                                >
-                                  {pts} 分
-                                </button>
-                              );
-                            })}
-                          </div>
-                        ) : (
+                        {bankTab === 'compose' && allowShowAnswer ? (() => {
+                          const isFillSlot = currentQ.composeSection === 'fill' || currentQ.type === '填空题';
+                          const maxPts = currentQ.composeMaxScore ?? (isFillSlot ? 1 : 15);
+                          const scoreChoices = isFillSlot
+                            ? Array.from({ length: maxPts + 1 }, (_, i) => maxPts - i)
+                            : maxPts === 20
+                              ? [20, 16, 12, 8, 4, 0]
+                              : [15, 12, 9, 6, 3, 0];
+                          const passThreshold = maxPts * 0.6;
+                          return (
+                            <div className="calc-score-picker" role="group" aria-label={`该题 ${maxPts} 分自评打分`}>
+                              <span className="calc-score-picker__label">
+                                {isFillSlot ? `该题 ${maxPts} 空 ${maxPts} 分自评：` : `该题 ${maxPts} 分自评：`}
+                              </span>
+                              {scoreChoices.map((pts) => {
+                                const curPts = getComposedCalcScore(currentQ);
+                                const active = curPts === pts;
+                                return (
+                                  <button
+                                    key={pts}
+                                    type="button"
+                                    className={active ? 'chip chip--active chip--sm num' : 'chip chip--sm num'}
+                                    aria-pressed={active}
+                                    onClick={() => {
+                                      const scoreKey = `${composeSeed}:${currentQ.dedupeKey}`;
+                                      const prevPts = getComposedCalcScore(currentQ);
+                                      setComposeCalcScores((prev) => ({ ...prev, [scoreKey]: pts }));
+                                      const mappedRating: SelfRating =
+                                        pts >= maxPts * 0.8 ? 'mastered' : pts >= maxPts * 0.4 ? 'fuzzy' : 'missed';
+                                      onRecordSubjective(
+                                        currentQ.dedupeKey,
+                                        mappedRating,
+                                        isExamHandedIn ? 'exam' : 'instant',
+                                        currentRound,
+                                      );
+                                      if (pts < passThreshold && (prevPts === undefined || prevPts >= passThreshold)) {
+                                        triggerWrongReinforcement([currentQ]);
+                                      }
+                                    }}
+                                  >
+                                    {pts} 分
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          );
+                        })() : (
                           <div className="btn-group">
                             {(['mastered', 'fuzzy', 'missed'] as SelfRating[]).map((r) => (
                               <button
