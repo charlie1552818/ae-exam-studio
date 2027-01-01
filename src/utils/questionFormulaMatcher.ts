@@ -138,6 +138,14 @@ export function getFormulasForQuestion(q: MockQuestion): CramFormulaItem[] {
 
   // Topic-aware routing for formulas shared inside a chapter
   if (
+    q.chapterId === 'ch4' &&
+    /阻容耦合|直接耦合|变压器耦合/.test(topicText) &&
+    !/运放|虚短|虚断|差分|差动/.test(topicText)
+  ) {
+    return resolveIds(['f-ch2-multi', 'f-ch4-q'], 2);
+  }
+
+  if (
     q.chapterId === 'ch2' &&
     /截止频率|频率响应|波特图|通频带|密勒|f_?\{?[LHT]\}?|高频信号|低频信号/i.test(topicText)
   ) {

@@ -139,7 +139,9 @@ export function countFillBlanks(q: MockQuestion): number {
     if (Number.isFinite(n) && n >= 1) return n;
   }
   const stem = q.stemMarkdown ?? '';
-  const blankMatches = stem.match(/_{2,}|（\s*）|\(\s*\)|\[填空\]/g);
+  const blankMatches = stem.match(
+    /_{2,}|（\s*）|\(\s*\)|\[填空\s*\d*\]|\\underline\{[^}]*\}/g,
+  );
   const fromStem = blankMatches ? blankMatches.length : 0;
   const fromKeys = Array.isArray(q.answerKeys) ? q.answerKeys.length : 0;
   const best = fromStem > 0 ? fromStem : fromKeys;
